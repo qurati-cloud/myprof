@@ -1,5 +1,4 @@
 import {accountService} from './account-service.mjs';
-import {hasAccess} from './access-policy.mjs';
 // Framework-neutral HTTP handler. authenticate must validate the session and CSRF/origin
 // for mutations; store must enforce serializable transactions and durable audit records.
 export function academyHandler({store,authenticate,clock=Date.now}) {
@@ -18,10 +17,10 @@ export function academyHandler({store,authenticate,clock=Date.now}) {
    }
    if(request.method==='POST'&&path==='/academy/api/trial')return reply(await service.startTrial(actor.id),201);
    if(request.method==='POST'&&path==='/academy/api/free-grants'){
-    const b=await request.json();return reply({id:await service.grantFree(actor.id,b.userId,b.scope)},201);
+    const b=await request.json();if(!b?.userId||!b.scope||typeof b.scope!=='object')return reply({error:'invalid_request'},400);return reply({id:await service.grantFree(actor.id,b.userId,b.scope)},201);
    }
    if(request.method==='POST'&&path==='/academy/api/revoke-free'){
-    const b=await request.json();await service.revoke(actor.id,b.grantId);return reply({ok:true});
+    const b=await request.json();if(!b?.grantId)return reply({error:'invalid_request'},400);await service.revoke(actor.id,b.grantId);return reply({ok:true});
    }
    return reply({error:'not_found'},404);
   }catch(e){
