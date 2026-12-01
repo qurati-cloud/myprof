@@ -18,7 +18,7 @@ curriculum.json contains six target program definitions and planned commercial p
 Implementation, tests, security checks, deployment verification, human approval for scientific content. Keep private student data and secrets outside public repository.
 
 ## Account service progress
-- access-policy.mjs and regression tests added; tests not yet executed.
+- Access policy and account service regression tests passed in the 15-test suite.
 - account-service.mjs defines transactional one-time trial and scoped free grant/revoke operations with audit events. Requires authenticated server adapter and transactional persistent store; not deployed or wired to UI.
 
 ## 2026-12-01 deployment and account audit
@@ -28,7 +28,7 @@ Implementation, tests, security checks, deployment verification, human approval 
 - Added `GET /api/health/academy`. It checks the D1 table and column references used by Academy administration and returns only readiness, without selecting or returning user records.
 - Academy admin handler errors now reach the Worker's existing error boundary. Empty course scopes are rejected.
 - The 15 local Node tests and the static site build passed. The SQLite integration test applies the proposed schema twice and exercises authenticated grant creation, revocation, role restrictions and audit history using test data.
-- Production D1 remains unverified at this checkpoint. Apply `worker/academy-migration.sql` to the existing production DB using authorized Cloudflare access, then verify the dedicated readiness endpoint and the signed-in admin workflow. The deploy workflow currently does not apply this SQL file.
+- The owner applied `worker/academy-migration.sql` in the Cloudflare D1 Console. The deployed `GET /api/health/academy` endpoint returned `{"status":"ready"}`, confirming the expected tables and columns exist. Production grants were not exercised because no signed-in administrator session was available in this work session.
 - Student identity, email confirmation and recovery, family accounts, and the transactional trial/entitlement adapter still need production integration. The preview is not a commercial release. Mobile and real cross-network Meet testing remain pending.
 - No expenses incurred.
 
