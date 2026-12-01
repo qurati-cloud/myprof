@@ -1,0 +1,91 @@
+{
+  "status": "draft",
+  "published": false,
+  "source": "original preliminary material, pending curriculum alignment and review",
+  "language": "ar",
+  "days": [
+    {
+      "day": 1,
+      "letters": [
+        "ب",
+        "م",
+        "ت"
+      ],
+      "activities": [
+        {
+          "type": "letterMatch",
+          "prompt": "اختر حرف الباء",
+          "choices": [
+            "ب",
+            "م",
+            "ت"
+          ],
+          "answer": "ب"
+        },
+        {
+          "type": "letterMatch",
+          "prompt": "اختر حرف الميم",
+          "choices": [
+            "ت",
+            "م",
+            "ب"
+          ],
+          "answer": "م"
+        },
+        {
+          "type": "handwriting",
+          "text": "ب م ت"
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "letters": [
+        "ا"
+      ],
+      "vowels": [
+        "َ"
+      ],
+      "activities": [
+        {
+          "type": "reading",
+          "text": "بَ مَ تَ بَا مَا تَا"
+        },
+        {
+          "type": "reading",
+          "text": "بَاب"
+        },
+        {
+          "type": "quiz",
+          "prompt": "اختر كلمة بَاب",
+          "choices": [
+            "بَاب",
+            "تَاب"
+          ],
+          "answer": "بَاب"
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "activities": [
+        {
+          "type": "letterMatch",
+          "prompt": "اختر حرف التاء",
+          "choices": [
+            "م",
+            "ت",
+            "ب"
+          ],
+          "answer": "ت"
+        },
+        {
+          "type": "reading",
+          "text": "بَاب تَاب",
+          "review": "human"
+        }
+      ]
+    }
+  ],
+  "notes": "Requires approved audio, meaning illustrations, matched baseline and follow-up assessment before publication."
+}
