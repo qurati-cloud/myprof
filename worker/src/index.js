@@ -1,3 +1,4 @@
+import { academyAdmin } from "./academy-admin.js";
 import { SETUP_HTML, SETUP_JS } from "./admin-page.js";
 import { ADMIN_HTML, ADMIN_JS, ADMIN_CSS } from "./admin-v2.js";
 const JSON_HEADERS = {
@@ -218,6 +219,8 @@ export default {
       if (path.startsWith("/api/admin/")) {
         const admin = await currentAdmin(request, env);
         if (!admin) return json(request, env, { success: false, message: "Authentication required" }, 401);
+
+        if (path.startsWith("/api/admin/academy/")) return academyAdmin(request, env, admin, json, readJson, isFirstParty);
 
         if (path === "/api/admin/me" && method === "GET") {
           return json(request, env, { success: true, user: { email: admin.email } });
