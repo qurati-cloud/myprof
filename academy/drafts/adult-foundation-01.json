@@ -1,0 +1,400 @@
+{
+  "status": "draft",
+  "sourceNote": "Original preliminary exercises; not extracted from supplied books. Pending source alignment and teacher review.",
+  "lessons": [
+    {
+      "id": "adult-01-001",
+      "track": "adult",
+      "level": 1,
+      "title": "التعرّف إلى حرف ب",
+      "reviewStatus": "draft",
+      "published": false,
+      "origin": "original-authoring",
+      "objectives": [
+        "تمييز حرف ب بصريًا",
+        "التعرف إلى صوت حرف ب"
+      ],
+      "newLetters": [
+        "ب"
+      ],
+      "prerequisites": [],
+      "instructionAudioId": "u001",
+      "blocks": [
+        {
+          "type": "animatedBoard",
+          "text": "ب"
+        },
+        {
+          "type": "audio",
+          "text": "ب",
+          "audioId": "a001"
+        },
+        {
+          "type": "handwriting",
+          "text": "ب"
+        },
+        {
+          "type": "quiz",
+          "spec": {
+            "type": "quiz",
+            "prompt": "اختر الحرف المطابق.",
+            "items": [
+              "ب",
+              "◆",
+              "○"
+            ],
+            "answers": [
+              "ب"
+            ]
+          }
+        }
+      ],
+      "supportInstructions": {
+        "en": "Listen, look, then select the matching letter.",
+        "fr": "Écoutez, regardez, puis choisissez la lettre correspondante."
+      },
+      "rubric": "تمييز الحرف بصريًا، ومراجعة نطقه مع المعلم.",
+      "recordings": [
+        {
+          "id": "u001",
+          "text": "اِسْتَمِعْ، ثُمَّ اخْتَرِ الْحَرْفَ الْمُمَاثِلَ."
+        },
+        {
+          "id": "a001",
+          "text": "ب",
+          "kind": "letterSound"
+        }
+      ]
+    },
+    {
+      "id": "adult-01-002",
+      "track": "adult",
+      "level": 1,
+      "title": "التعرّف إلى حرف م",
+      "reviewStatus": "draft",
+      "published": false,
+      "origin": "original-authoring",
+      "objectives": [
+        "تمييز حرف م بصريًا",
+        "التعرف إلى صوت حرف م"
+      ],
+      "newLetters": [
+        "م"
+      ],
+      "prerequisites": [
+        "adult-01-001"
+      ],
+      "instructionAudioId": "u002",
+      "blocks": [
+        {
+          "type": "animatedBoard",
+          "text": "م"
+        },
+        {
+          "type": "audio",
+          "text": "م",
+          "audioId": "a002"
+        },
+        {
+          "type": "handwriting",
+          "text": "م"
+        },
+        {
+          "type": "quiz",
+          "spec": {
+            "type": "quiz",
+            "prompt": "اختر الحرف المطابق.",
+            "items": [
+              "م",
+              "◆",
+              "○"
+            ],
+            "answers": [
+              "م"
+            ]
+          }
+        }
+      ],
+      "supportInstructions": {
+        "en": "Listen, look, then select the matching letter.",
+        "fr": "Écoutez, regardez, puis choisissez la lettre correspondante."
+      },
+      "rubric": "تمييز الحرف بصريًا، ومراجعة نطقه مع المعلم.",
+      "recordings": [
+        {
+          "id": "u002",
+          "text": "اِسْتَمِعْ، ثُمَّ اخْتَرِ الْحَرْفَ الْمُمَاثِلَ."
+        },
+        {
+          "id": "a002",
+          "text": "م",
+          "kind": "letterSound"
+        }
+      ]
+    },
+    {
+      "id": "adult-01-003",
+      "track": "adult",
+      "level": 1,
+      "title": "التعرّف إلى حرف ت",
+      "reviewStatus": "draft",
+      "published": false,
+      "origin": "original-authoring",
+      "objectives": [
+        "تمييز حرف ت بصريًا",
+        "التعرف إلى صوت حرف ت"
+      ],
+      "newLetters": [
+        "ت"
+      ],
+      "prerequisites": [
+        "adult-01-002"
+      ],
+      "instructionAudioId": "u003",
+      "blocks": [
+        {
+          "type": "animatedBoard",
+          "text": "ت"
+        },
+        {
+          "type": "audio",
+          "text": "ت",
+          "audioId": "a003"
+        },
+        {
+          "type": "handwriting",
+          "text": "ت"
+        },
+        {
+          "type": "quiz",
+          "spec": {
+            "type": "quiz",
+            "prompt": "اختر الحرف المطابق.",
+            "items": [
+              "ت",
+              "◆",
+              "○"
+            ],
+            "answers": [
+              "ت"
+            ]
+          }
+        }
+      ],
+      "supportInstructions": {
+        "en": "Listen, look, then select the matching letter.",
+        "fr": "Écoutez, regardez, puis choisissez la lettre correspondante."
+      },
+      "rubric": "تمييز الحرف بصريًا، ومراجعة نطقه مع المعلم.",
+      "recordings": [
+        {
+          "id": "u003",
+          "text": "اِسْتَمِعْ، ثُمَّ اخْتَرِ الْحَرْفَ الْمُمَاثِلَ."
+        },
+        {
+          "id": "a003",
+          "text": "ت",
+          "kind": "letterSound"
+        }
+      ]
+    },
+    {
+      "id": "adult-01-004",
+      "track": "adult",
+      "level": 1,
+      "title": "التعرّف إلى حرف ن",
+      "reviewStatus": "draft",
+      "published": false,
+      "origin": "original-authoring",
+      "objectives": [
+        "تمييز حرف ن بصريًا",
+        "التعرف إلى صوت حرف ن"
+      ],
+      "newLetters": [
+        "ن"
+      ],
+      "prerequisites": [
+        "adult-01-003"
+      ],
+      "instructionAudioId": "u004",
+      "blocks": [
+        {
+          "type": "animatedBoard",
+          "text": "ن"
+        },
+        {
+          "type": "audio",
+          "text": "ن",
+          "audioId": "a004"
+        },
+        {
+          "type": "handwriting",
+          "text": "ن"
+        },
+        {
+          "type": "quiz",
+          "spec": {
+            "type": "quiz",
+            "prompt": "اختر الحرف المطابق.",
+            "items": [
+              "ن",
+              "◆",
+              "○"
+            ],
+            "answers": [
+              "ن"
+            ]
+          }
+        }
+      ],
+      "supportInstructions": {
+        "en": "Listen, look, then select the matching letter.",
+        "fr": "Écoutez, regardez, puis choisissez la lettre correspondante."
+      },
+      "rubric": "تمييز الحرف بصريًا، ومراجعة نطقه مع المعلم.",
+      "recordings": [
+        {
+          "id": "u004",
+          "text": "اِسْتَمِعْ، ثُمَّ اخْتَرِ الْحَرْفَ الْمُمَاثِلَ."
+        },
+        {
+          "id": "a004",
+          "text": "ن",
+          "kind": "letterSound"
+        }
+      ]
+    },
+    {
+      "id": "adult-01-005",
+      "track": "adult",
+      "level": 1,
+      "title": "التعرّف إلى حرف س",
+      "reviewStatus": "draft",
+      "published": false,
+      "origin": "original-authoring",
+      "objectives": [
+        "تمييز حرف س بصريًا",
+        "التعرف إلى صوت حرف س"
+      ],
+      "newLetters": [
+        "س"
+      ],
+      "prerequisites": [
+        "adult-01-004"
+      ],
+      "instructionAudioId": "u005",
+      "blocks": [
+        {
+          "type": "animatedBoard",
+          "text": "س"
+        },
+        {
+          "type": "audio",
+          "text": "س",
+          "audioId": "a005"
+        },
+        {
+          "type": "handwriting",
+          "text": "س"
+        },
+        {
+          "type": "quiz",
+          "spec": {
+            "type": "quiz",
+            "prompt": "اختر الحرف المطابق.",
+            "items": [
+              "س",
+              "◆",
+              "○"
+            ],
+            "answers": [
+              "س"
+            ]
+          }
+        }
+      ],
+      "supportInstructions": {
+        "en": "Listen, look, then select the matching letter.",
+        "fr": "Écoutez, regardez, puis choisissez la lettre correspondante."
+      },
+      "rubric": "تمييز الحرف بصريًا، ومراجعة نطقه مع المعلم.",
+      "recordings": [
+        {
+          "id": "u005",
+          "text": "اِسْتَمِعْ، ثُمَّ اخْتَرِ الْحَرْفَ الْمُمَاثِلَ."
+        },
+        {
+          "id": "a005",
+          "text": "س",
+          "kind": "letterSound"
+        }
+      ]
+    },
+    {
+      "id": "adult-01-006",
+      "track": "adult",
+      "level": 1,
+      "title": "التعرّف إلى حرف ل",
+      "reviewStatus": "draft",
+      "published": false,
+      "origin": "original-authoring",
+      "objectives": [
+        "تمييز حرف ل بصريًا",
+        "التعرف إلى صوت حرف ل"
+      ],
+      "newLetters": [
+        "ل"
+      ],
+      "prerequisites": [
+        "adult-01-005"
+      ],
+      "instructionAudioId": "u006",
+      "blocks": [
+        {
+          "type": "animatedBoard",
+          "text": "ل"
+        },
+        {
+          "type": "audio",
+          "text": "ل",
+          "audioId": "a006"
+        },
+        {
+          "type": "handwriting",
+          "text": "ل"
+        },
+        {
+          "type": "quiz",
+          "spec": {
+            "type": "quiz",
+            "prompt": "اختر الحرف المطابق.",
+            "items": [
+              "ل",
+              "◆",
+              "○"
+            ],
+            "answers": [
+              "ل"
+            ]
+          }
+        }
+      ],
+      "supportInstructions": {
+        "en": "Listen, look, then select the matching letter.",
+        "fr": "Écoutez, regardez, puis choisissez la lettre correspondante."
+      },
+      "rubric": "تمييز الحرف بصريًا، ومراجعة نطقه مع المعلم.",
+      "recordings": [
+        {
+          "id": "u006",
+          "text": "اِسْتَمِعْ، ثُمَّ اخْتَرِ الْحَرْفَ الْمُمَاثِلَ."
+        },
+        {
+          "id": "a006",
+          "text": "ل",
+          "kind": "letterSound"
+        }
+      ]
+    }
+  ]
+}
