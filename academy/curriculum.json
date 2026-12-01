@@ -659,5 +659,69 @@
     "detectMissing": true,
     "detectDuplicates": true,
     "requireReview": true
+  },
+  "meetPlan": {
+    "status": "planned",
+    "name": "MyProf Meet",
+    "initialCapacity": {
+      "teachersMin": 5,
+      "teachersMax": 10,
+      "studentsPerTeacherMin": 1,
+      "studentsPerTeacherMax": 10
+    },
+    "roomTypes": [
+      "permanentTeacher",
+      "privateLesson",
+      "groupLesson",
+      "teamMeeting",
+      "lecture",
+      "oralExam",
+      "waitingRoom"
+    ],
+    "features": [
+      "audioVideo",
+      "screenShare",
+      "sharedWhiteboard",
+      "touchDrawing",
+      "richTextArabic",
+      "spreadsheet",
+      "pdfLibrary",
+      "youtube",
+      "virtualBackground",
+      "chat",
+      "raiseHand",
+      "breakoutRooms",
+      "liveExercises",
+      "saveBoard",
+      "consentRecording",
+      "moderation",
+      "attendance",
+      "scheduling"
+    ],
+    "roles": [
+      "owner",
+      "administrator",
+      "teacher",
+      "student",
+      "guest"
+    ],
+    "integration": [
+      "academyLessons",
+      "library",
+      "homework",
+      "assessment",
+      "familyAccounts"
+    ],
+    "privacy": {
+      "authenticatedPrivateRooms": true,
+      "recordingConsent": true,
+      "childSafeguards": true
+    },
+    "deployment": {
+      "freeFirst": true,
+      "paidServicesRequireApproval": true,
+      "capacityTestingRequired": true
+    },
+    "editableLabels": true
   }
 }
