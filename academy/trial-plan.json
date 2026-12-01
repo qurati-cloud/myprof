@@ -1,0 +1,82 @@
+{
+  "status": "draft",
+  "days": 3,
+  "cardRequired": false,
+  "tracks": [
+    "adult",
+    "child"
+  ],
+  "targetLanguage": "ar",
+  "placementRequired": true,
+  "paths": [
+    {
+      "id": "absolute-beginner",
+      "days": [
+        {
+          "day": 1,
+          "goal": "تمييز أصوات مجموعة من الحروف المدروسة",
+          "activities": [
+            "baseline",
+            "listen",
+            "letterMatch",
+            "handwriting"
+          ]
+        },
+        {
+          "day": 2,
+          "goal": "قراءة كلمات من الحروف والحركات المدروسة",
+          "activities": [
+            "review",
+            "animatedBoard",
+            "wordReading"
+          ]
+        },
+        {
+          "day": 3,
+          "goal": "قياس التحسن في القراءة والفهم",
+          "activities": [
+            "review",
+            "parallelAssessment",
+            "progressReport"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "existing-reader",
+      "days": [
+        {
+          "day": 1,
+          "goal": "تحديد مستوى القراءة والتعبير",
+          "activities": [
+            "baseline",
+            "reading",
+            "freeExpression"
+          ]
+        },
+        {
+          "day": 2,
+          "goal": "معالجة مهارة محددة",
+          "activities": [
+            "targetedPractice",
+            "review"
+          ]
+        },
+        {
+          "day": 3,
+          "goal": "قياس التقدم في المهارة نفسها",
+          "activities": [
+            "parallelAssessment",
+            "progressReport"
+          ]
+        }
+      ]
+    }
+  ],
+  "report": {
+    "compareSameSkill": true,
+    "showActualResultsOnly": true,
+    "preserveProgress": true
+  },
+  "publishOnlyApproved": true
+}
