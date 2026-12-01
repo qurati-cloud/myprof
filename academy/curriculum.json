@@ -80,7 +80,10 @@
     "sentenceComposition",
     "freeExpression",
     "quiz",
-    "game"
+    "game",
+    "paragraphComposition",
+    "storyOrder",
+    "imageMatch"
   ],
   "lessons": []
 }
