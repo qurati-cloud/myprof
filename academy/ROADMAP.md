@@ -16,3 +16,7 @@ Arabic first; independent adult and child curricula for ar,en,fr,es,ms,tr. No ne
 curriculum.json contains six target program definitions and planned commercial policy. This is configuration only; authentication, billing, marketing publication and production entitlement enforcement are not verified.
 ## Completion criteria
 Implementation, tests, security checks, deployment verification, human approval for scientific content. Keep private student data and secrets outside public repository.
+
+## Account service progress
+- access-policy.mjs and regression tests added; tests not yet executed.
+- account-service.mjs defines transactional one-time trial and scoped free grant/revoke operations with audit events. Requires authenticated server adapter and transactional persistent store; not deployed or wired to UI.
