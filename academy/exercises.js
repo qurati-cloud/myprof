@@ -16,6 +16,6 @@ export function mountExercise(root, spec) {
  }else if(['imageMatch','dialogue','quiz'].includes(spec.type)){
  if(spec.image){const img=el('img');img.src=spec.image;img.alt=spec.alt||'';img.style.maxWidth='100%';root.append(img)}
  for(const choice of spec.items||[])root.append(btn(choice,()=>check(choice)));
- }else{root.append(el('p','هذا النوع غير متاح بعد'))}
+ }else if(["parsing","conjugation","morphologyScale","derivation","vocalization","wordClass","spelling","sentenceAnalysis"].includes(spec.type)){if(spec.items?.length){for(const choice of spec.items)root.append(btn(choice,()=>check(choice)))}else{const input=el('textarea');input.setAttribute('aria-label','الإجابة');root.append(input,btn('تحقق',()=>check(input.value)))}}else{root.append(el('p','هذا النوع غير متاح بعد'))}
  root.append(feedback);
 }
