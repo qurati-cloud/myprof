@@ -10,7 +10,7 @@ shutil.copytree(root/'assets',out/'assets')
 # Publish only the public academy preview assets, never tests or private drafts.
 academy=out/'academy'
 academy.mkdir()
-for name in ['preview.html','student.html','student.js','lab.html','lab.js','exercises.html','exercises.js','index.html','studio.js','review.js','curriculum.json','progress.mjs','language.js','recall.mjs','recall.html','speech.js','foundation.mjs','recordings.mjs','ui.css','ui.js']:
+for name in ['preview.html','student.html','student.js','lab.html','lab.js','exercises.html','exercises.js','index.html','studio.js','review.js','curriculum.json','progress.mjs','language.js','recall.mjs','recall.html','speech.js','foundation.mjs','recordings.mjs','ui.css','ui.js','meet.html','meet.js']:
     shutil.copy2(root/'academy'/name,academy/name)
 assert (academy/'preview.html').is_file()
 # The public /admin/ path only redirects to the authenticated Worker.
