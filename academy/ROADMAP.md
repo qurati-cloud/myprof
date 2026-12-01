@@ -28,7 +28,7 @@ Implementation, tests, security checks, deployment verification, human approval 
 - Added `GET /api/health/academy`. It checks the D1 table and column references used by Academy administration and returns only readiness, without selecting or returning user records.
 - Academy admin handler errors now reach the Worker's existing error boundary. Empty course scopes are rejected.
 - The 15 local Node tests and the static site build passed. The SQLite integration test applies the proposed schema twice and exercises authenticated grant creation, revocation, role restrictions and audit history using test data.
-- The owner applied `worker/academy-migration.sql` in the Cloudflare D1 Console. The deployed `GET /api/health/academy` endpoint returned `{"status":"ready"}`, confirming the expected tables and columns exist. Production grants were not exercised because no signed-in administrator session was available in this work session.
+- The owner applied `worker/academy-migration.sql` in the Cloudflare D1 Console. The deployed `GET /api/health/academy` endpoint returned `{"status":"ready"}`, confirming the expected tables and columns exist. A direct unauthenticated request to `/api/admin/academy/users` returned `Authentication required`, as expected. Production grant creation and revocation still require testing from the authenticated admin UI.
 - Student identity, email confirmation and recovery, family accounts, and the transactional trial/entitlement adapter still need production integration. The preview is not a commercial release. Mobile and real cross-network Meet testing remain pending.
 - No expenses incurred.
 
