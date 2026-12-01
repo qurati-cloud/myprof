@@ -16,3 +16,6 @@ export function canAdvance(requiredSkills,assessments,threshold=.8){
 
 export function memorizationReady(requiredIds,results){return Array.isArray(requiredIds)&&requiredIds.length>0&&requiredIds.every(id=>{const a=results?.[id];return a?.approved===true&&a.recallWithoutText===true&&a.meaning===true&&a.application===true&&a.oralReviewed===true&&a.writtenRecall===true})}
 export function canAdvanceWithMemorization({requiredSkills,assessments,readingMastered,requiredMemorizationIds,memorizationResults,threshold=.8}){return canAdvance(requiredSkills,assessments,threshold)&&(!readingMastered||memorizationReady(requiredMemorizationIds,memorizationResults))}
+
+export function errorNotebook(state,approvedIds){const allowed=new Set(approvedIds);return Object.values(state).filter(x=>allowed.has(x.lessonId)&&x.errors>0).sort((a,b)=>Number(a.streak>0)-Number(b.streak>0)||b.errors-a.errors||b.last-a.last)}
+export function practicePriority(state,approvedIds,now=Date.now()){const due=dueReviews(state,approvedIds,now);const seen=new Set(due.map(x=>JSON.stringify([x.lessonId,x.exerciseId])));return due.concat(errorNotebook(state,approvedIds).filter(x=>x.streak===0&&!seen.has(JSON.stringify([x.lessonId,x.exerciseId]))))}
