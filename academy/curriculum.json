@@ -625,5 +625,39 @@
     "knownLettersOnlyInEarlyWords": true,
     "readingMasteryBeforeMandatoryTextMemorization": true,
     "placementOptional": true
+  },
+  "interfacePolicy": {
+    "mobileFirst": true,
+    "consistentIcons": true,
+    "arabicLabelsBesideIcons": true,
+    "spokenInstructions": true,
+    "largeTouchTargets": true,
+    "editableAllStrings": true,
+    "editableTranslations": true,
+    "editableImages": true,
+    "editableAudio": true
+  },
+  "recordingPolicy": {
+    "humanVoices": [
+      "m",
+      "f"
+    ],
+    "preferredFormat": "mp3",
+    "stableShortIds": true,
+    "filenamePattern": "{id}-{voice}.mp3",
+    "categories": [
+      "ui",
+      "letters",
+      "words",
+      "sentences",
+      "dialogues",
+      "texts",
+      "memorization"
+    ],
+    "exportScript": true,
+    "importByFilename": true,
+    "detectMissing": true,
+    "detectDuplicates": true,
+    "requireReview": true
   }
 }
