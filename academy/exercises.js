@@ -3,7 +3,7 @@ import{feedback as localizedFeedback,translated}from './language.js';
 export function mountExercise(root, spec, onAttempt=()=>{}) {
  const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n};
  root.replaceChildren(el('h3',spec.prompt));const help=translated(spec.translations?.prompt);if(help){const p=el('p',help);p.dir='auto';root.append(p)}const feedback=el('p');feedback.setAttribute('role','status');
- const normalize=s=>String(s).normalize('NFC').trim().replace(/\s+/g,' ');
+ const normalize=s=>{const t=String(s).normalize('NFC').trim().replace(/\s+/g,' ');return spec.type==='vocalization'?t:t.replace(/[\u064B-\u0652\u0670]/gu,'')};
  const accepted=Array.isArray(spec.answers)?spec.answers.map(normalize):[];
  function status(kind,message){feedback.textContent=message;feedback.style.color=({correct:'#15803d',incorrect:'#b91c1c',uncertain:'#a16207'})[kind];feedback.style.fontWeight='bold';feedback.dataset.state=kind}
  function check(s){if(!accepted.length||!normalize(s)){status('uncertain',localizedFeedback(2));return}const correct=accepted.includes(normalize(s));if(!correct&&spec.openEnded===true){status('uncertain',localizedFeedback(2));return}status(correct?'correct':'incorrect',localizedFeedback(correct?0:1));onAttempt(correct)}
