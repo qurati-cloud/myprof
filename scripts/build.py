@@ -7,6 +7,12 @@ out.mkdir()
 for name in ['index.html','app.css','app.js','manifest.webmanifest','sw.js']:
     shutil.copy2(root/name,out/name)
 shutil.copytree(root/'assets',out/'assets')
+# Publish only the public academy preview assets, never tests or private drafts.
+academy=out/'academy'
+academy.mkdir()
+for name in ['preview.html','student.html','student.js','lab.html','lab.js','exercises.html','exercises.js','index.html','studio.js','review.js','curriculum.json','progress.mjs']:
+    shutil.copy2(root/'academy'/name,academy/name)
+assert (academy/'preview.html').is_file()
 # The public /admin/ path only redirects to the authenticated Worker.
 # No administrator forms or credentials are hosted in GitHub Pages.
 shutil.copytree(root/'admin',out/'admin')
