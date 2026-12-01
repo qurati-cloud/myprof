@@ -723,5 +723,97 @@
       "capacityTestingRequired": true
     },
     "editableLabels": true
+  },
+  "targetPrograms": [
+    {
+      "id": "ar",
+      "name": "العربية",
+      "voice": "human",
+      "status": "draft",
+      "independentCurriculum": true,
+      "tracks": [
+        "adult",
+        "child"
+      ]
+    },
+    {
+      "id": "en",
+      "name": "English",
+      "voice": "tts",
+      "status": "planned",
+      "independentCurriculum": true,
+      "tracks": [
+        "adult",
+        "child"
+      ]
+    },
+    {
+      "id": "fr",
+      "name": "Français",
+      "voice": "tts",
+      "status": "planned",
+      "independentCurriculum": true,
+      "tracks": [
+        "adult",
+        "child"
+      ]
+    },
+    {
+      "id": "es",
+      "name": "Español",
+      "voice": "tts",
+      "status": "planned",
+      "independentCurriculum": true,
+      "tracks": [
+        "adult",
+        "child"
+      ]
+    },
+    {
+      "id": "ms",
+      "name": "Bahasa Melayu",
+      "voice": "tts",
+      "status": "planned",
+      "independentCurriculum": true,
+      "tracks": [
+        "adult",
+        "child"
+      ]
+    },
+    {
+      "id": "tr",
+      "name": "Türkçe",
+      "voice": "tts",
+      "status": "planned",
+      "independentCurriculum": true,
+      "tracks": [
+        "adult",
+        "child"
+      ]
+    }
+  ],
+  "commercialPolicy": {
+    "status": "planned",
+    "trialDays": 3,
+    "trialRequiresCard": false,
+    "automaticChargeWithoutConsent": false,
+    "adminFreeGrants": true,
+    "grantScopes": [
+      "language",
+      "level",
+      "course",
+      "all"
+    ],
+    "grantExpiryOptional": true,
+    "rolesSeparateFromEntitlements": true,
+    "paymentCandidates": [
+      "Stripe",
+      "PayPal",
+      "Whish Money",
+      "Google Play Billing",
+      "Apple In-App Purchase"
+    ],
+    "paidServicesRequireOwnerApproval": true,
+    "launchWebFirst": true
   }
 }
