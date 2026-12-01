@@ -36,15 +36,6 @@ jobs:
         if: steps.config.outputs.enabled == 'true'
         uses: actions/checkout@v4
 
-      - name: Apply additive Academy schema
-        if: steps.config.outputs.enabled == 'true'
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: 742e66c3463fcc71387b96c322c041b0
-          workingDirectory: worker
-          command: d1 execute DB --remote --file=academy-migration.sql --yes
-
       - name: Deploy to Cloudflare Workers
         if: steps.config.outputs.enabled == 'true'
         uses: cloudflare/wrangler-action@v3
@@ -64,10 +55,6 @@ jobs:
             const body = await response.json();
             if (body.success !== true || body.status !== "running") {
               throw new Error("Health check returned unexpected output");
-            }
-            const academy = await fetch("https://myprof-ai-api.quraaty.workers.dev/api/health/academy");
-            if (!academy.ok || (await academy.json()).status !== "ready") {
-              throw new Error("Academy D1 readiness check failed");
             }
             console.log("MyProf AI API responds successfully.");
           })().catch(error => { console.error(error.message); process.exitCode = 1; });

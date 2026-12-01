@@ -31,3 +31,9 @@ Implementation, tests, security checks, deployment verification, human approval 
 - Production D1 remains unverified at this checkpoint. Apply `worker/academy-migration.sql` to the existing production DB using authorized Cloudflare access, then verify the dedicated readiness endpoint and the signed-in admin workflow. The deploy workflow currently does not apply this SQL file.
 - Student identity, email confirmation and recovery, family accounts, and the transactional trial/entitlement adapter still need production integration. The preview is not a commercial release. Mobile and real cross-network Meet testing remain pending.
 - No expenses incurred.
+
+### Production verification
+
+- GitHub Actions passed the Academy suite and published the Worker and Pages at `b7cbfab`. The deployed Academy readiness endpoint returned `unavailable`.
+- Run 46747300945 attempted the existing additive D1 migration through the configured deploy token. Cloudflare rejected the D1 import with authentication error 10000. Restored the existing Worker deployment workflow so the D1 permission gap does not block unrelated deployments. Next use the authorized dashboard to apply the existing SQL and check readiness again.
+- Source review started with the 28-session Ajurrumiyyah worksheet and opening extracts of Takallam al-Arabiyya volumes 2 and 3. The Baghdad primer extract's text encoding was unreadable and needs visual review. Only the cover returned for the Arabic for Youth student book. No curriculum was approved or released from these partial reads.
