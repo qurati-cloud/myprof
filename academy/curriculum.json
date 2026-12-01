@@ -285,7 +285,153 @@
           "التطبيق النحوي",
           "مبادئ الصرف",
           "حفظ المتن"
-        ]
+        ],
+        "grammarPlan": {
+          "source": "تحصيص_متن_الآجرومية_28_حصة.xlsx",
+          "expectedSessions": 28,
+          "verifiedSessions": 23,
+          "status": "draft",
+          "sessions": [
+            {
+              "number": 1,
+              "title": "تعريف الكلام + أقسام الكلام + علامات الاسم والفعل والحرف",
+              "durationMinutes": 60,
+              "reviewStatus": "draft"
+            },
+            {
+              "number": 2,
+              "title": "باب الإعراب + علامات الإعراب: الرفع",
+              "durationMinutes": 60,
+              "reviewStatus": "draft"
+            },
+            {
+              "number": 3,
+              "title": "النصب + الخفض",
+              "durationMinutes": 60,
+              "reviewStatus": "draft"
+            },
+            {
+              "number": 4,
+              "title": "الجزم + المعربات بالحركات والمعربات بالحروف",
+              "durationMinutes": 60,
+              "reviewStatus": "draft"
+            },
+            {
+              "number": 5,
+              "title": "باب الأفعال: الماضي، المضارع، الأمر",
+              "durationMinutes": 60,
+              "reviewStatus": "draft"
+            },
+            {
+              "number": 6,
+              "title": "نواصب المضارع",
+              "durationMinutes": 60,
+              "reviewStatus": "draft"
+            },
+            {
+              "number": 7,
+              "title": "جوازم المضارع",
+              "durationMinutes": 60,
+              "reviewStatus": "draft"
+            },
+            {
+              "number": 8,
+              "title": "مرفوعات الأسماء إجمالًا + الفاعل: الظاهر والمضمر",
+              "durationMinutes": 60,
+              "reviewStatus": "draft"
+            },
+            {
+              "number": 9,
+              "title": "المفعول الذي لم يسم فاعله",
+              "durationMinutes": 60,
+              "reviewStatus": "draft"
+            },
+            {
+              "number": 10,
+              "title": "المبتدأ والخبر",
+              "durationMinutes": 60,
+              "reviewStatus": "draft"
+            },
+            {
+              "number": 11,
+              "title": "كان وأخواتها",
+              "durationMinutes": 60,
+              "reviewStatus": "draft"
+            },
+            {
+              "number": 12,
+              "title": "إن وأخواتها",
+              "durationMinutes": 60,
+              "reviewStatus": "draft"
+            },
+            {
+              "number": 13,
+              "title": "ظن وأخواتها",
+              "durationMinutes": 60,
+              "reviewStatus": "draft"
+            },
+            {
+              "number": 14,
+              "title": "النعت + المعرفة والنكرة",
+              "durationMinutes": 60,
+              "reviewStatus": "draft"
+            },
+            {
+              "number": 15,
+              "title": "العطف",
+              "durationMinutes": 60,
+              "reviewStatus": "draft"
+            },
+            {
+              "number": 16,
+              "title": "التوكيد",
+              "durationMinutes": 60,
+              "reviewStatus": "draft"
+            },
+            {
+              "number": 17,
+              "title": "البدل",
+              "durationMinutes": 60,
+              "reviewStatus": "draft"
+            },
+            {
+              "number": 18,
+              "title": "منصوبات الأسماء إجمالًا + المفعول به",
+              "durationMinutes": 60,
+              "reviewStatus": "draft"
+            },
+            {
+              "number": 19,
+              "title": "المصدر + المفعول المطلق",
+              "durationMinutes": 60,
+              "reviewStatus": "draft"
+            },
+            {
+              "number": 20,
+              "title": "ظرف الزمان وظرف المكان",
+              "durationMinutes": 60,
+              "reviewStatus": "draft"
+            },
+            {
+              "number": 21,
+              "title": "الحال",
+              "durationMinutes": 60,
+              "reviewStatus": "draft"
+            },
+            {
+              "number": 22,
+              "title": "التمييز",
+              "durationMinutes": 60,
+              "reviewStatus": "draft"
+            },
+            {
+              "number": 23,
+              "title": "الاستثناء",
+              "durationMinutes": 60,
+              "reviewStatus": "draft"
+            }
+          ]
+        }
       },
       {
         "level": 8,
