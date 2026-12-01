@@ -5,8 +5,11 @@ export function mountExercise(root, spec, onAttempt=()=>{}) {
  root.replaceChildren(el('h3',spec.prompt));const help=translated(spec.translations?.prompt);if(help){const p=el('p',help);p.dir='auto';root.append(p)}const feedback=el('p');feedback.setAttribute('role','status');
  const normalize=s=>{const t=String(s).normalize('NFC').trim().replace(/\s+/g,' ');return spec.type==='vocalization'?t:t.replace(/[\u064B-\u0652\u0670]/gu,'')};
  const accepted=Array.isArray(spec.answers)?spec.answers.map(normalize):[];
+ const bare=s=>String(s).normalize('NFC').replace(/[\u064B-\u0652\u0670]/gu,'');
+ function partialMarks(actual,expected){const a=actual.normalize('NFD').match(/\P{M}\p{M}*/gu)||[],b=expected.normalize('NFD').match(/\P{M}\p{M}*/gu)||[];return a.length===b.length&&a.every((x,i)=>x[0]===b[i][0]&&[...x.slice(1)].every(mark=>b[i].slice(1).includes(mark)));}
+ 
  function status(kind,message){feedback.textContent=message;feedback.style.color=({correct:'#15803d',incorrect:'#b91c1c',uncertain:'#a16207'})[kind];feedback.style.fontWeight='bold';feedback.dataset.state=kind}
- function check(s){if(!accepted.length||!normalize(s)){status('uncertain',localizedFeedback(2));return}const correct=accepted.includes(normalize(s));if(!correct&&spec.openEnded===true){status('uncertain',localizedFeedback(2));return}status(correct?'correct':'incorrect',localizedFeedback(correct?0:1));onAttempt(correct)}
+ function check(s){if(!accepted.length||!normalize(s)){status('uncertain',localizedFeedback(2));return}const correct=accepted.includes(normalize(s));if(!correct&&spec.type==='vocalization'&&accepted.some(a=>bare(a)===bare(normalize(s))&&partialMarks(normalize(s),a))){status('uncertain','◐');return}if(!correct&&spec.openEnded===true){status('uncertain',localizedFeedback(2));return}status(correct?'correct':'incorrect',localizedFeedback(correct?0:1));onAttempt(correct)}
  function btn(t,fn){const b=el('button',t);b.type='button';b.onclick=fn;return b}
  if(['sentenceComposition','paragraphComposition','storyOrder'].includes(spec.type)){
  let selected=[];const choices=el('div'),output=el('p');const items=spec.items||[];
