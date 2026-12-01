@@ -5,11 +5,12 @@ export function mountExercise(root, spec, onAttempt=()=>{}) {
  root.replaceChildren(el('h3',spec.prompt));const help=translated(spec.translations?.prompt);if(help){const p=el('p',help);p.dir='auto';root.append(p)}const feedback=el('p');feedback.setAttribute('role','status');
  const normalize=s=>String(s).normalize('NFC').trim().replace(/\s+/g,' ');
  const accepted=Array.isArray(spec.answers)?spec.answers.map(normalize):[];
- function check(s){if(!accepted.length){feedback.textContent=localizedFeedback(2);return}const correct=accepted.includes(normalize(s));feedback.textContent=localizedFeedback(correct?0:1);onAttempt(correct)}
+ function status(kind,message){feedback.textContent=message;feedback.style.color=({correct:'#15803d',incorrect:'#b91c1c',uncertain:'#a16207'})[kind];feedback.style.fontWeight='bold';feedback.dataset.state=kind}
+ function check(s){if(!accepted.length||!normalize(s)){status('uncertain',localizedFeedback(2));return}const correct=accepted.includes(normalize(s));if(!correct&&spec.openEnded===true){status('uncertain',localizedFeedback(2));return}status(correct?'correct':'incorrect',localizedFeedback(correct?0:1));onAttempt(correct)}
  function btn(t,fn){const b=el('button',t);b.type='button';b.onclick=fn;return b}
  if(['sentenceComposition','paragraphComposition','storyOrder'].includes(spec.type)){
  let selected=[];const choices=el('div'),output=el('p');const items=spec.items||[];
- const render=()=>{output.textContent=selected.map(i=>items[i]).join(' ');[...choices.children].forEach((b,i)=>b.disabled=selected.includes(i));feedback.textContent=''};
+ const render=()=>{output.textContent=selected.map(i=>items[i]).join(' ');[...choices.children].forEach((b,i)=>b.disabled=selected.includes(i));feedback.textContent='';delete feedback.dataset.state};
  items.forEach((s,i)=>choices.append(btn(s,()=>{selected.push(i);render()})));
  root.append(choices,output,btn('تراجع',()=>{selected.pop();render()}),btn('إعادة',()=>{selected=[];render()}),btn('تحقق',()=>check(selected.map(i=>items[i]).join(' '))));
  }else if(spec.type==='dictation'){
