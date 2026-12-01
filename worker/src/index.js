@@ -131,6 +131,19 @@ export default {
       return json(request, env, { success: true, service: "MyProf AI", status: "running", version: "2.2" });
     }
 
+    if (path === "/api/health/academy" && method === "GET") {
+      try {
+        await env.DB.prepare(`
+          SELECT u.trial_started_at, g.status, a.grant_id
+          FROM academy_users u, academy_grants g, academy_audit a
+          LIMIT 0
+        `).all();
+        return json(request, env, { status: "ready" });
+      } catch {
+        return json(request, env, { status: "unavailable" }, 503);
+      }
+    }
+
     if (path.startsWith("/media/") && method === "GET") {
       if (!env.MEDIA) return new Response("Media storage is not configured", { status: 503 });
       const key = decodeURIComponent(path.slice(7));
@@ -220,7 +233,7 @@ export default {
         const admin = await currentAdmin(request, env);
         if (!admin) return json(request, env, { success: false, message: "Authentication required" }, 401);
 
-        if (path.startsWith("/api/admin/academy/")) return academyAdmin(request, env, admin, json, readJson, isFirstParty);
+        if (path.startsWith("/api/admin/academy/")) return await academyAdmin(request, env, admin, json, readJson, isFirstParty);
 
         if (path === "/api/admin/me" && method === "GET") {
           return json(request, env, { success: true, user: { email: admin.email } });

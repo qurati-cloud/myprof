@@ -20,3 +20,14 @@ Implementation, tests, security checks, deployment verification, human approval 
 ## Account service progress
 - access-policy.mjs and regression tests added; tests not yet executed.
 - account-service.mjs defines transactional one-time trial and scoped free grant/revoke operations with audit events. Requires authenticated server adapter and transactional persistent store; not deployed or wired to UI.
+
+## 2026-12-01 deployment and account audit
+
+- Baseline `be07f38` preserved in `backup/myprof-before-academy-2026-12-01`.
+- GitHub Pages preview and the Worker health endpoint responded in desktop Chrome before deployment. Worker health reported 2.2, which does not identify the deployed revision or query D1.
+- Added `GET /api/health/academy`. It checks the D1 table and column references used by Academy administration and returns only readiness, without selecting or returning user records.
+- Academy admin handler errors now reach the Worker's existing error boundary. Empty course scopes are rejected.
+- The 15 local Node tests and the static site build passed. The SQLite integration test applies the proposed schema twice and exercises authenticated grant creation, revocation, role restrictions and audit history using test data.
+- Production D1 remains unverified at this checkpoint. Apply `worker/academy-migration.sql` to the existing production DB using authorized Cloudflare access, then verify the dedicated readiness endpoint and the signed-in admin workflow. The deploy workflow currently does not apply this SQL file.
+- Student identity, email confirmation and recovery, family accounts, and the transactional trial/entitlement adapter still need production integration. The preview is not a commercial release. Mobile and real cross-network Meet testing remain pending.
+- No expenses incurred.

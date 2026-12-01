@@ -10,7 +10,7 @@ export async function academyAdmin(request,env,admin,json,readJson,isFirstParty)
  }
  if(path==='/api/admin/academy/free-grants'&&request.method==='POST'){
   const b=await readJson(request),s=b?.scope;
-  if(typeof b?.userId!=='string'||!s||!['*','ar','en','fr','es','ms','tr'].includes(s.language)|| (s.level!=null&&(!Number.isInteger(s.level)||s.level<1))||(s.course!=null&&(typeof s.course!=='string'||s.course.length>200)))return json(request,env,{error:'invalid_request'},400);
+  if(typeof b?.userId!=='string'||!s||!['*','ar','en','fr','es','ms','tr'].includes(s.language)|| (s.level!=null&&(!Number.isInteger(s.level)||s.level<1))||(s.course!=null&&(typeof s.course!=='string'||!s.course.trim()||s.course.length>200)))return json(request,env,{error:'invalid_request'},400);
   const now=Date.now();
   if(s.endsAt!==null&&(!Number.isSafeInteger(s.endsAt)||s.endsAt<=now))return json(request,env,{error:'invalid_expiry'},400);
   const id=crypto.randomUUID();
