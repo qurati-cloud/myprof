@@ -93,5 +93,37 @@
     "spelling",
     "sentenceAnalysis"
   ],
-  "lessons": []
+  "lessons": [],
+  "translation": {
+    "supportLanguages": [
+      "ar",
+      "en",
+      "fr",
+      "tr",
+      "es",
+      "de"
+    ],
+    "automaticLevels": [
+      1,
+      2
+    ],
+    "toggleLevels": [
+      3
+    ],
+    "onDemandLevels": [
+      4
+    ],
+    "requireHumanReview": true,
+    "fields": [
+      "title",
+      "objectives",
+      "instructions",
+      "content",
+      "prompt",
+      "feedback",
+      "explanation",
+      "report"
+    ],
+    "revealAnswersDuringAssessment": false
+  }
 }
