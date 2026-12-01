@@ -179,5 +179,26 @@
     "phoneticAccuracyRequiresValidatedAudioModel": true,
     "retainAudioByDefault": false,
     "feedbackLanguage": "studentSupportLanguage"
+  },
+  "feedbackPolicy": {
+    "states": {
+      "correct": "green",
+      "incorrect": "red",
+      "uncertain": "orange",
+      "pending": "gray",
+      "active": "blue"
+    },
+    "uncertainCountsAsError": false,
+    "openAnswersRequireHumanReview": true,
+    "generateScientificExplanations": false,
+    "generateTerminology": false,
+    "approvedCorrectionsOnly": true,
+    "accessibleTextLabels": true
+  },
+  "adaptivePractice": {
+    "prioritizeErrors": true,
+    "repeatDueItems": true,
+    "changeScientificContent": false,
+    "changeMasteryRequirements": false
   }
 }
