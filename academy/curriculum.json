@@ -83,7 +83,15 @@
     "game",
     "paragraphComposition",
     "storyOrder",
-    "imageMatch"
+    "imageMatch",
+    "parsing",
+    "conjugation",
+    "morphologyScale",
+    "derivation",
+    "vocalization",
+    "wordClass",
+    "spelling",
+    "sentenceAnalysis"
   ],
   "lessons": []
 }
