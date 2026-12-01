@@ -1,10 +1,11 @@
+import{feedback as localizedFeedback,translated}from './language.js';
 // Data-driven exercises. No generated answers or external services.
 export function mountExercise(root, spec, onAttempt=()=>{}) {
  const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n};
- root.replaceChildren(el('h3',spec.prompt));const feedback=el('p');feedback.setAttribute('role','status');
+ root.replaceChildren(el('h3',spec.prompt));const help=translated(spec.translations?.prompt);if(help){const p=el('p',help);p.dir='auto';root.append(p)}const feedback=el('p');feedback.setAttribute('role','status');
  const normalize=s=>String(s).normalize('NFC').trim().replace(/\s+/g,' ');
  const accepted=Array.isArray(spec.answers)?spec.answers.map(normalize):[];
- function check(s){if(!accepted.length){feedback.textContent='مطلوب اعتماد الإجابات أولًا';return}const correct=accepted.includes(normalize(s));feedback.textContent=correct?'إجابة صحيحة':'حاول مرة أخرى';onAttempt(correct)}
+ function check(s){if(!accepted.length){feedback.textContent=localizedFeedback(2);return}const correct=accepted.includes(normalize(s));feedback.textContent=localizedFeedback(correct?0:1);onAttempt(correct)}
  function btn(t,fn){const b=el('button',t);b.type='button';b.onclick=fn;return b}
  if(['sentenceComposition','paragraphComposition','storyOrder'].includes(spec.type)){
  let selected=[];const choices=el('div'),output=el('p');const items=spec.items||[];
