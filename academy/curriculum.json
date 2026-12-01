@@ -155,7 +155,14 @@
       8,
       16,
       30
-    ]
+    ],
+    "audioPractice": {
+      "manualStop": true,
+      "localTemporaryRecording": true,
+      "allowPlayback": true,
+      "allowDeletion": true,
+      "automaticPass": false
+    }
   },
   "readAloud": {
     "required": false,
