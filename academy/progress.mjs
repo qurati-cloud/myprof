@@ -13,3 +13,6 @@ export function skillReport(state){const out={};for(const x of Object.values(sta
 export function canAdvance(requiredSkills,assessments,threshold=.8){
  const skills=new Set([...requiredSkills,'التعبير الشفهي','التعبير الكتابي']);return [...skills].every(skill=>{const a=assessments[skill];return a&&a.approved===true&&Number.isFinite(a.score)&&a.score>=threshold&&a.score<=1&&(!['التعبير الشفهي','التعبير الكتابي'].includes(skill)||a.humanReviewed===true)});
 }
+
+export function memorizationReady(requiredIds,results){return Array.isArray(requiredIds)&&requiredIds.length>0&&requiredIds.every(id=>{const a=results?.[id];return a?.approved===true&&a.recallWithoutText===true&&a.meaning===true&&a.application===true&&a.oralReviewed===true&&a.writtenRecall===true})}
+export function canAdvanceWithMemorization({requiredSkills,assessments,readingMastered,requiredMemorizationIds,memorizationResults,threshold=.8}){return canAdvance(requiredSkills,assessments,threshold)&&(!readingMastered||memorizationReady(requiredMemorizationIds,memorizationResults))}
