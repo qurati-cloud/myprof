@@ -1,0 +1,50 @@
+{
+  "status": "planned",
+  "budget": 0,
+  "launch": "approved Arabic web product",
+  "channels": [
+    "SEO",
+    "YouTube",
+    "Instagram",
+    "Facebook",
+    "TikTok",
+    "teacher partnerships"
+  ],
+  "weeklyContent": [
+    {
+      "day": 1,
+      "format": "short lesson",
+      "topic": "Arabic letter recognition"
+    },
+    {
+      "day": 2,
+      "format": "quiz",
+      "topic": "recognize a letter"
+    },
+    {
+      "day": 3,
+      "format": "short video",
+      "topic": "reading a first word"
+    },
+    {
+      "day": 4,
+      "format": "article",
+      "topic": "learning Arabic from zero"
+    },
+    {
+      "day": 5,
+      "format": "demo",
+      "topic": "approved trial experience"
+    }
+  ],
+  "metrics": [
+    "visits",
+    "trialStarts",
+    "trialCompletions",
+    "paidConversions",
+    "retention"
+  ],
+  "publicationRequiresAuthorizedAccount": true,
+  "claimsRequireEvidence": true,
+  "marketingConsentRequired": true
+}
