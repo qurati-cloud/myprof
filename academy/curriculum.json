@@ -207,5 +207,17 @@
     "repeatDueItems": true,
     "changeScientificContent": false,
     "changeMasteryRequirements": false
+  },
+  "writtenAssessment": {
+    "optionalDiacritics": true,
+    "optionalShadda": true,
+    "preserveHamza": true,
+    "preserveLetterIdentity": true,
+    "explicitVocalization": {
+      "missingMarks": "uncertain",
+      "wrongMarks": "incorrect",
+      "completeCorrectMarks": "correct"
+    },
+    "oralAssessmentSeparate": true
   }
 }
