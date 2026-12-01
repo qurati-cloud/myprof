@@ -1,0 +1,26 @@
+{
+  "status": "draft",
+  "publish": false,
+  "items": [
+    {
+      "channel": "Instagram",
+      "language": "ar",
+      "text": "هل تريد أن تبدأ تعلم العربية من الصفر؟ تعرّف إلى طريقة MyProf في تعلم الحروف والقراءة خطوة خطوة."
+    },
+    {
+      "channel": "Facebook",
+      "language": "en",
+      "text": "Start learning Arabic from the alphabet. Discover MyProf’s step-by-step approach to reading and practice."
+    },
+    {
+      "channel": "YouTube",
+      "language": "fr",
+      "text": "Apprendre à lire l’arabe : découvrez une méthode progressive pour débutants."
+    }
+  ],
+  "requires": [
+    "approved product availability",
+    "verified landing page",
+    "authorized social account"
+  ]
+}
