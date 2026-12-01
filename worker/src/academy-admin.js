@@ -21,5 +21,15 @@ export async function academyAdmin(request,env,admin,json,readJson,isFirstParty)
   if(!result[0].meta.changes)return json(request,env,{error:'user_unavailable'},404);
   return json(request,env,{id},201);
  }
+ if(path==='/api/admin/academy/revoke-free'&&request.method==='POST'){
+  const b=await readJson(request);
+  if(typeof b?.grantId!=='string')return json(request,env,{error:'invalid_request'},400);
+  const now=Date.now();
+  const result=await env.DB.batch([
+   env.DB.prepare("INSERT INTO academy_audit(id,actor_id,user_id,action,grant_id,at) SELECT ?,?,user_id,'revokeFree',id,? FROM academy_grants WHERE id=? AND kind='free' AND status='active'").bind(crypto.randomUUID(),admin.id,now,b.grantId),
+   env.DB.prepare("UPDATE academy_grants SET status='revoked' WHERE id=? AND kind='free' AND status='active'").bind(b.grantId)
+  ]);
+  return result[1].meta.changes?json(request,env,{ok:true}):json(request,env,{error:'grant_unavailable'},404);
+ }
  return json(request,env,{error:'not_found'},404);
 }
