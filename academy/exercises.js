@@ -1,10 +1,10 @@
 // Data-driven exercises. No generated answers or external services.
-export function mountExercise(root, spec) {
+export function mountExercise(root, spec, onAttempt=()=>{}) {
  const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n};
  root.replaceChildren(el('h3',spec.prompt));const feedback=el('p');feedback.setAttribute('role','status');
  const normalize=s=>String(s).normalize('NFC').trim().replace(/\s+/g,' ');
  const accepted=Array.isArray(spec.answers)?spec.answers.map(normalize):[];
- function check(s){feedback.textContent=!accepted.length?'مطلوب اعتماد الإجابات أولًا':accepted.includes(normalize(s))?'إجابة صحيحة':'حاول مرة أخرى'}
+ function check(s){if(!accepted.length){feedback.textContent='مطلوب اعتماد الإجابات أولًا';return}const correct=accepted.includes(normalize(s));feedback.textContent=correct?'إجابة صحيحة':'حاول مرة أخرى';onAttempt(correct)}
  function btn(t,fn){const b=el('button',t);b.type='button';b.onclick=fn;return b}
  if(['sentenceComposition','paragraphComposition','storyOrder'].includes(spec.type)){
  let selected=[];const choices=el('div'),output=el('p');const items=spec.items||[];
