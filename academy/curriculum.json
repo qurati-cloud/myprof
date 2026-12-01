@@ -156,5 +156,28 @@
       16,
       30
     ]
+  },
+  "readAloud": {
+    "required": false,
+    "assessmentModes": [
+      "shortSentence",
+      "passage",
+      "singleWordRetry"
+    ],
+    "states": [
+      "pending",
+      "correct",
+      "uncertain",
+      "incorrect"
+    ],
+    "penalizeSlowReading": false,
+    "penalizePauses": false,
+    "allowSyllableReading": true,
+    "allowWordRetry": true,
+    "unreadWordsAreErrors": false,
+    "fluencySeparate": true,
+    "phoneticAccuracyRequiresValidatedAudioModel": true,
+    "retainAudioByDefault": false,
+    "feedbackLanguage": "studentSupportLanguage"
   }
 }
