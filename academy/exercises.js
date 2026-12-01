@@ -1,0 +1,21 @@
+// Data-driven exercises. No generated answers or external services.
+export function mountExercise(root, spec) {
+ const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n};
+ root.replaceChildren(el('h3',spec.prompt));const feedback=el('p');feedback.setAttribute('role','status');
+ const normalize=s=>String(s).normalize('NFC').trim().replace(/\s+/g,' ');
+ const accepted=Array.isArray(spec.answers)?spec.answers.map(normalize):[];
+ function check(s){feedback.textContent=!accepted.length?'مطلوب اعتماد الإجابات أولًا':accepted.includes(normalize(s))?'إجابة صحيحة':'حاول مرة أخرى'}
+ function btn(t,fn){const b=el('button',t);b.type='button';b.onclick=fn;return b}
+ if(['sentenceComposition','paragraphComposition','storyOrder'].includes(spec.type)){
+ let selected=[];const choices=el('div'),output=el('p');const items=spec.items||[];
+ const render=()=>{output.textContent=selected.map(i=>items[i]).join(' ');[...choices.children].forEach((b,i)=>b.disabled=selected.includes(i));feedback.textContent=''};
+ items.forEach((s,i)=>choices.append(btn(s,()=>{selected.push(i);render()})));
+ root.append(choices,output,btn('تراجع',()=>{selected.pop();render()}),btn('إعادة',()=>{selected=[];render()}),btn('تحقق',()=>check(selected.map(i=>items[i]).join(' '))));
+ }else if(spec.type==='dictation'){
+ const a=el('audio');a.controls=true;if(spec.audio)a.src=spec.audio;const input=el('textarea');input.setAttribute('aria-label','اكتب ما سمعت');root.append(a,input,btn('تحقق',()=>check(input.value)));
+ }else if(['imageMatch','dialogue','quiz'].includes(spec.type)){
+ if(spec.image){const img=el('img');img.src=spec.image;img.alt=spec.alt||'';img.style.maxWidth='100%';root.append(img)}
+ for(const choice of spec.items||[])root.append(btn(choice,()=>check(choice)));
+ }else if(["parsing","conjugation","morphologyScale","derivation","vocalization","wordClass","spelling","sentenceAnalysis"].includes(spec.type)){if(spec.items?.length){for(const choice of spec.items)root.append(btn(choice,()=>check(choice)))}else{const input=el('textarea');input.setAttribute('aria-label','الإجابة');root.append(input,btn('تحقق',()=>check(input.value)))}}else{root.append(el('p','هذا النوع غير متاح بعد'))}
+ root.append(feedback);
+}

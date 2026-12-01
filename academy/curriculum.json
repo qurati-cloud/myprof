@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "status": "draft",
+  "tracks": [
+    {
+      "id": "adult",
+      "levels": [
+        "الحروف والقراءة",
+        "الكلمات والجمل",
+        "المحادثة الأساسية",
+        "بناء اللغة",
+        "تنمية اللغة",
+        "التمكن من اللغة",
+        "متن الآجرومية",
+        "شرح الآجرومية ومتن العزي",
+        "التأهيل الجامعي"
+      ]
+    },
+    {
+      "id": "child",
+      "levels": [
+        "تمهيدي ١",
+        "تمهيدي ٢",
+        "تمهيدي ٣",
+        "الصف 1",
+        "الصف 2",
+        "الصف 3",
+        "الصف 4",
+        "الصف 5",
+        "الصف 6",
+        "الصف 7",
+        "الصف 8",
+        "الصف 9",
+        "الصف 10",
+        "الصف 11",
+        "الصف 12"
+      ]
+    }
+  ],
+  "skills": [
+    "القراءة",
+    "الاستماع",
+    "التعبير الشفهي",
+    "التعبير الكتابي",
+    "النحو",
+    "الصرف",
+    "الإملاء",
+    "المفردات"
+  ],
+  "policy": {
+    "publishOnlyApproved": true,
+    "religiousAnswers": false,
+    "unapprovedScientificAnswers": false,
+    "paidServices": false,
+    "oralAndWrittenExpressionRequired": true
+  },
+  "lessonFields": [
+    "id",
+    "track",
+    "level",
+    "title",
+    "objectives",
+    "prerequisites",
+    "sources",
+    "blocks",
+    "acceptedAnswers",
+    "rubric",
+    "reviewStatus",
+    "revision"
+  ],
+  "blockTypes": [
+    "animatedBoard",
+    "audio",
+    "image",
+    "video",
+    "reading",
+    "dialogue",
+    "handwriting",
+    "dictation",
+    "sentenceComposition",
+    "freeExpression",
+    "quiz",
+    "game",
+    "paragraphComposition",
+    "storyOrder",
+    "imageMatch",
+    "parsing",
+    "conjugation",
+    "morphologyScale",
+    "derivation",
+    "vocalization",
+    "wordClass",
+    "spelling",
+    "sentenceAnalysis"
+  ],
+  "lessons": []
+}
