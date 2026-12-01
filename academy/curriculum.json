@@ -231,7 +231,34 @@
           "الحركات والمدود",
           "قراءة الكلمات",
           "فهم المسموع"
-        ]
+        ],
+        "foundation": {
+          "status": "draft",
+          "units": [
+            "أصوات الحروف",
+            "أشكال الحروف",
+            "الحروف المتشابهة",
+            "كتابة الحروف",
+            "الحركات القصيرة",
+            "قراءة الحروف بالحركات",
+            "اتصال الحروف وانفصالها",
+            "تأليف الكلمات من الحروف المدروسة",
+            "المدود",
+            "السكون",
+            "الشدة",
+            "التنوين",
+            "قراءة الكلمات وفهمها",
+            "قراءة الجمل القصيرة",
+            "اختبار القراءة الأولية"
+          ],
+          "instructionModes": [
+            "audio",
+            "image",
+            "supportLanguage",
+            "animatedBoard"
+          ],
+          "noReadingPrerequisite": true
+        }
       },
       {
         "level": 2,
@@ -587,5 +614,16 @@
       }
     ],
     "note": "هيكل تخطيطي غير مستخرج من الكتب؛ يحتاج إلى مراجعة المصادر واعتماد المدير قبل النشر."
+  },
+  "entryPolicy": {
+    "assumeNoArabicLiteracy": true,
+    "assumeNoArabicVocabulary": true,
+    "adultAndChild": true,
+    "spokenInstructions": true,
+    "supportLanguageInstructions": true,
+    "noArabicReadingRequiredForInitialNavigation": true,
+    "knownLettersOnlyInEarlyWords": true,
+    "readingMasteryBeforeMandatoryTextMemorization": true,
+    "placementOptional": true
   }
 }
