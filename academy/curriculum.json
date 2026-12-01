@@ -125,5 +125,36 @@
       "report"
     ],
     "revealAnswersDuringAssessment": false
+  },
+  "memorization": {
+    "requiredAfterReadingMastery": true,
+    "requiredForAdvancement": true,
+    "types": [
+      "vocabulary",
+      "sentences",
+      "dialogues",
+      "paragraphs",
+      "rules",
+      "definitions",
+      "matn",
+      "literaryTexts"
+    ],
+    "assessment": [
+      "recallWithoutText",
+      "oralRecitation",
+      "writtenRecall",
+      "meaning",
+      "application"
+    ],
+    "humanReviewForOral": true,
+    "approvedContentOnly": true,
+    "reviewIntervalsDays": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      30
+    ]
   }
 }
