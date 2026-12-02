@@ -150,3 +150,9 @@ Implementation, tests, security checks, deployment verification, human approval 
 - Studio local saves preserve original lesson metadata, normalize objective and prerequisite lists, and explicitly remain unpublished drafts.
 - Recording IDs are editable in audio blocks; opening a different draft clears stale preview audio.
 - Changes committed to main; browser and CI verification pending. No new expenses or curriculum publication.
+
+### Arabic reading — tanwīn, shadda and applied practice
+
+- Added 18 introductory lessons in six units with comparable visual checks. Adults cover tanwīn, shadda and applied reading, writing and speaking. Children cover long vowels, tanwīn and shadda separately through short dialogues and writing activities.
+- Reviewed file pages 31–35, 37–38 and 40–47 of Khulāṣat al-Qāʿida al-Baghdādiyya for reading models and sequence. Exercises and dialogues are original.
+- Added a recording manifest for both voices, reusing identical existing prompts. Human recordings and physical phone verification remain pending. No additional expenses.

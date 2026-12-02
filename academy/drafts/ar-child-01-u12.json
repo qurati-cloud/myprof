@@ -1,0 +1,244 @@
+{
+  "id": "ar-child-01-u12",
+  "title": "أمدّ صوت الحرف",
+  "track": "child",
+  "level": 1,
+  "reviewStatus": "draft",
+  "source": "خلاصة القاعدة البغدادية لفهد بن عبد الله بن فهد العمر، صفحات الملف ٣٤–٣٥، ٣٨، ٤٠، ٤٣. استفادة منهجية مع تدريبات مؤلَّفة.",
+  "lessons": [
+    {
+      "id": "ar-child-01-u12-l01",
+      "track": "child",
+      "level": 1,
+      "title": "ألف المدّ",
+      "objectives": [
+        "قراءة النماذج ومقارنة الضبط، ثم تطبيق ما تعلّمه الطالب في الكتابة والتعبير."
+      ],
+      "sources": "خلاصة القاعدة البغدادية لفهد بن عبد الله بن فهد العمر، صفحات الملف ٣٤–٣٥، ٣٨، ٤٠، ٤٣. استفادة منهجية مع تدريبات مؤلَّفة.",
+      "prerequisites": [
+        "ar-child-01-u11-l03"
+      ],
+      "blocks": [
+        {
+          "id": "model",
+          "type": "animatedBoard",
+          "content": "بَ   بَا   بَاب   نَار"
+        },
+        {
+          "id": "read",
+          "type": "reading",
+          "content": "اِقْرَأْ بَ بِصَوْتٍ قَصِيرٍ. ثُمَّ اُقْرَأْ بَا بِصَوْتٍ أَطْوَلَ. أَشِرْ إِلَى الْأَلِفِ فِي بَاب."
+        },
+        {
+          "id": "a101",
+          "type": "audio",
+          "content": "بَ",
+          "audioId": "a101"
+        },
+        {
+          "id": "a281",
+          "type": "audio",
+          "content": "بَا",
+          "audioId": "a281"
+        },
+        {
+          "id": "a344",
+          "type": "audio",
+          "content": "بَاب",
+          "audioId": "a344"
+        },
+        {
+          "id": "a345",
+          "type": "audio",
+          "content": "نَار",
+          "audioId": "a345"
+        },
+        {
+          "id": "match",
+          "type": "vocalization",
+          "skill": "القراءة",
+          "spec": {
+            "type": "vocalization",
+            "prompt": "أَيْنَ الْمَدُّ بِالْأَلِفِ؟",
+            "items": [
+              "بَ",
+              "بَا",
+              "بُو"
+            ],
+            "answers": [
+              "بَا"
+            ]
+          }
+        },
+        {
+          "id": "write",
+          "type": "handwriting",
+          "content": "اُكْتُبْ بَ وَبَا. لَوِّنِ الْأَلِفَ."
+        },
+        {
+          "id": "oral",
+          "type": "freeExpression",
+          "content": "مُحَمَّدٌ: أَيْنَ الْبَابُ؟ حَبِيبَةُ: الْبَابُ هُنَا. أَشِرْ إِلَى بَابِ غُرْفَتِكَ."
+        }
+      ],
+      "rubric": "يسجّل المدرّس مهارات القراءة والكتابة والتعبير الشفهي كلًّا على حدة، دون توقيت.",
+      "reviewStatus": "draft",
+      "published": false,
+      "revision": 1
+    },
+    {
+      "id": "ar-child-01-u12-l02",
+      "track": "child",
+      "level": 1,
+      "title": "واو المدّ",
+      "objectives": [
+        "قراءة النماذج ومقارنة الضبط، ثم تطبيق ما تعلّمه الطالب في الكتابة والتعبير."
+      ],
+      "sources": "خلاصة القاعدة البغدادية لفهد بن عبد الله بن فهد العمر، صفحات الملف ٣٤–٣٥، ٣٨، ٤٠، ٤٣. استفادة منهجية مع تدريبات مؤلَّفة.",
+      "prerequisites": [
+        "ar-child-01-u12-l01"
+      ],
+      "blocks": [
+        {
+          "id": "model",
+          "type": "animatedBoard",
+          "content": "نُ   نُو   نُور   فُول"
+        },
+        {
+          "id": "read",
+          "type": "reading",
+          "content": "قُلْ نُ ثُمَّ نُو. فِي نُو نَرَى ضَمَّةً ثُمَّ وَاوَ الْمَدِّ."
+        },
+        {
+          "id": "a236",
+          "type": "audio",
+          "content": "نُ",
+          "audioId": "a236"
+        },
+        {
+          "id": "a346",
+          "type": "audio",
+          "content": "نُو",
+          "audioId": "a346"
+        },
+        {
+          "id": "a347",
+          "type": "audio",
+          "content": "نُور",
+          "audioId": "a347"
+        },
+        {
+          "id": "a348",
+          "type": "audio",
+          "content": "فُول",
+          "audioId": "a348"
+        },
+        {
+          "id": "match",
+          "type": "vocalization",
+          "skill": "القراءة",
+          "spec": {
+            "type": "vocalization",
+            "prompt": "أَيُّ مَقْطَعٍ فِيهِ وَاوُ الْمَدِّ؟",
+            "items": [
+              "نُ",
+              "نَا",
+              "نُو"
+            ],
+            "answers": [
+              "نُو"
+            ]
+          }
+        },
+        {
+          "id": "write",
+          "type": "handwriting",
+          "content": "اُكْتُبْ نُو وَنُور. ضَعْ خَطًّا تَحْتَ الْوَاوِ."
+        },
+        {
+          "id": "oral",
+          "type": "freeExpression",
+          "content": "حَبِيبَةُ: مَاذَا تَأْكُلُ؟ مُحَمَّدٌ: آكُلُ فُولًا. أَجِبْ بِجُمْلَةٍ مِنْ عِنْدِكَ."
+        }
+      ],
+      "rubric": "يسجّل المدرّس مهارات القراءة والكتابة والتعبير الشفهي كلًّا على حدة، دون توقيت.",
+      "reviewStatus": "draft",
+      "published": false,
+      "revision": 1
+    },
+    {
+      "id": "ar-child-01-u12-l03",
+      "track": "child",
+      "level": 1,
+      "title": "ياء المدّ",
+      "objectives": [
+        "قراءة النماذج ومقارنة الضبط، ثم تطبيق ما تعلّمه الطالب في الكتابة والتعبير."
+      ],
+      "sources": "خلاصة القاعدة البغدادية لفهد بن عبد الله بن فهد العمر، صفحات الملف ٣٤–٣٥، ٣٨، ٤٠، ٤٣. استفادة منهجية مع تدريبات مؤلَّفة.",
+      "prerequisites": [
+        "ar-child-01-u12-l02"
+      ],
+      "blocks": [
+        {
+          "id": "model",
+          "type": "animatedBoard",
+          "content": "فِ   فِي   فِيل"
+        },
+        {
+          "id": "read",
+          "type": "reading",
+          "content": "قُلْ فِ ثُمَّ فِي. فِي فِيل نَرَى كَسْرَةً قَبْلَ يَاءِ الْمَدِّ."
+        },
+        {
+          "id": "a349",
+          "type": "audio",
+          "content": "فِ",
+          "audioId": "a349"
+        },
+        {
+          "id": "a350",
+          "type": "audio",
+          "content": "فِي",
+          "audioId": "a350"
+        },
+        {
+          "id": "a351",
+          "type": "audio",
+          "content": "فِيل",
+          "audioId": "a351"
+        },
+        {
+          "id": "match",
+          "type": "vocalization",
+          "skill": "القراءة",
+          "spec": {
+            "type": "vocalization",
+            "prompt": "اِخْتَرْ مَا فِيهِ يَاءُ الْمَدِّ.",
+            "items": [
+              "فُو",
+              "فِ",
+              "فِي"
+            ],
+            "answers": [
+              "فِي"
+            ]
+          }
+        },
+        {
+          "id": "write",
+          "type": "handwriting",
+          "content": "اُكْتُبْ فِ وَفِي. لَوِّنِ الْيَاءَ."
+        },
+        {
+          "id": "oral",
+          "type": "freeExpression",
+          "content": "مُحَمَّدٌ: مَاذَا تَرَى؟ حَبِيبَةُ: أَرَى فِيلًا. صِفِ الْفِيلَ لِمُعَلِّمِكَ بِجُمْلَةٍ."
+        }
+      ],
+      "rubric": "يسجّل المدرّس مهارات القراءة والكتابة والتعبير الشفهي كلًّا على حدة، دون توقيت.",
+      "reviewStatus": "draft",
+      "published": false,
+      "revision": 1
+    }
+  ]
+}

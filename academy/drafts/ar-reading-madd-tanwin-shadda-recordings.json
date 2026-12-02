@@ -1,0 +1,267 @@
+{
+  "reviewStatus": "draft",
+  "voiceKinds": [
+    "m",
+    "f"
+  ],
+  "entries": [
+    {
+      "id": "a321",
+      "text": "قَلَمُ",
+      "category": "قراءة",
+      "usage": "ar-adult-01-u11-l01، ar-child-01-u13-l01"
+    },
+    {
+      "id": "a322",
+      "text": "قَلَمٌ",
+      "category": "قراءة",
+      "usage": "ar-adult-01-u11-l01، ar-child-01-u13-l01"
+    },
+    {
+      "id": "a323",
+      "text": "هَذَا قَلَمٌ",
+      "category": "قراءة",
+      "usage": "ar-adult-01-u11-l01، ar-adult-01-u13-l02"
+    },
+    {
+      "id": "a324",
+      "text": "بَابِ",
+      "category": "قراءة",
+      "usage": "ar-adult-01-u11-l02، ar-child-01-u13-l02"
+    },
+    {
+      "id": "a325",
+      "text": "بَابٍ",
+      "category": "قراءة",
+      "usage": "ar-adult-01-u11-l02، ar-child-01-u13-l02"
+    },
+    {
+      "id": "a326",
+      "text": "عِنْدَ بَابٍ كَبِيرٍ",
+      "category": "قراءة",
+      "usage": "ar-adult-01-u11-l02"
+    },
+    {
+      "id": "a327",
+      "text": "دَفْتَرٌ",
+      "category": "قراءة",
+      "usage": "ar-adult-01-u11-l03"
+    },
+    {
+      "id": "a328",
+      "text": "دَفْتَرًا",
+      "category": "قراءة",
+      "usage": "ar-adult-01-u11-l03"
+    },
+    {
+      "id": "a329",
+      "text": "حَمَلْتُ دَفْتَرًا صَغِيرًا",
+      "category": "قراءة",
+      "usage": "ar-adult-01-u11-l03"
+    },
+    {
+      "id": "a330",
+      "text": "مَدَّ",
+      "category": "قراءة",
+      "usage": "ar-adult-01-u12-l01"
+    },
+    {
+      "id": "a331",
+      "text": "عَدَّ",
+      "category": "قراءة",
+      "usage": "ar-adult-01-u12-l01، ar-child-01-u14-l01"
+    },
+    {
+      "id": "a332",
+      "text": "عَدَّ سَامِرٌ",
+      "category": "قراءة",
+      "usage": "ar-adult-01-u12-l01"
+    },
+    {
+      "id": "a333",
+      "text": "مُعَلِّمٌ",
+      "category": "قراءة",
+      "usage": "ar-adult-01-u12-l02"
+    },
+    {
+      "id": "a334",
+      "text": "مُرَتِّبٌ",
+      "category": "قراءة",
+      "usage": "ar-adult-01-u12-l02"
+    },
+    {
+      "id": "a335",
+      "text": "هَذَا مُعَلِّمٌ",
+      "category": "قراءة",
+      "usage": "ar-adult-01-u12-l02"
+    },
+    {
+      "id": "a336",
+      "text": "أَعُدُّ",
+      "category": "قراءة",
+      "usage": "ar-adult-01-u12-l03"
+    },
+    {
+      "id": "a337",
+      "text": "أَرُدُّ",
+      "category": "قراءة",
+      "usage": "ar-adult-01-u12-l03"
+    },
+    {
+      "id": "a338",
+      "text": "أَعُدُّ الْأَقْلَامَ",
+      "category": "قراءة",
+      "usage": "ar-adult-01-u12-l03، ar-adult-01-u13-l03"
+    },
+    {
+      "id": "a339",
+      "text": "هَذَا دَفْتَرٌ",
+      "category": "قراءة",
+      "usage": "ar-adult-01-u13-l01"
+    },
+    {
+      "id": "a340",
+      "text": "فَتَحْتُ الدَّفْتَرَ",
+      "category": "قراءة",
+      "usage": "ar-adult-01-u13-l01"
+    },
+    {
+      "id": "a341",
+      "text": "كَتَبْتُ كَلِمَةً",
+      "category": "قراءة",
+      "usage": "ar-adult-01-u13-l01"
+    },
+    {
+      "id": "a342",
+      "text": "وَضَعْتُ قَلَمًا عَلَى الطَّاوِلَةِ",
+      "category": "قراءة",
+      "usage": "ar-adult-01-u13-l02"
+    },
+    {
+      "id": "a343",
+      "text": "أُرَتِّبُ الْكُتُبَ",
+      "category": "قراءة",
+      "usage": "ar-adult-01-u13-l03"
+    },
+    {
+      "id": "a344",
+      "text": "بَاب",
+      "category": "قراءة",
+      "usage": "ar-child-01-u12-l01"
+    },
+    {
+      "id": "a345",
+      "text": "نَار",
+      "category": "قراءة",
+      "usage": "ar-child-01-u12-l01"
+    },
+    {
+      "id": "a346",
+      "text": "نُو",
+      "category": "قراءة",
+      "usage": "ar-child-01-u12-l02"
+    },
+    {
+      "id": "a347",
+      "text": "نُور",
+      "category": "قراءة",
+      "usage": "ar-child-01-u12-l02"
+    },
+    {
+      "id": "a348",
+      "text": "فُول",
+      "category": "قراءة",
+      "usage": "ar-child-01-u12-l02"
+    },
+    {
+      "id": "a349",
+      "text": "فِ",
+      "category": "قراءة",
+      "usage": "ar-child-01-u12-l03"
+    },
+    {
+      "id": "a350",
+      "text": "فِي",
+      "category": "قراءة",
+      "usage": "ar-child-01-u12-l03"
+    },
+    {
+      "id": "a351",
+      "text": "فِيل",
+      "category": "قراءة",
+      "usage": "ar-child-01-u12-l03"
+    },
+    {
+      "id": "a352",
+      "text": "هَذَا قَلَمٌ أَزْرَقُ",
+      "category": "قراءة",
+      "usage": "ar-child-01-u13-l01"
+    },
+    {
+      "id": "a353",
+      "text": "عِنْدَ بَابٍ أَخْضَرَ",
+      "category": "قراءة",
+      "usage": "ar-child-01-u13-l02"
+    },
+    {
+      "id": "a354",
+      "text": "كِتَابٌ",
+      "category": "قراءة",
+      "usage": "ar-child-01-u13-l03"
+    },
+    {
+      "id": "a355",
+      "text": "كِتَابًا",
+      "category": "قراءة",
+      "usage": "ar-child-01-u13-l03"
+    },
+    {
+      "id": "a356",
+      "text": "حَمَلْتُ كِتَابًا صَغِيرًا",
+      "category": "قراءة",
+      "usage": "ar-child-01-u13-l03"
+    },
+    {
+      "id": "a357",
+      "text": "دَّ",
+      "category": "قراءة",
+      "usage": "ar-child-01-u14-l01"
+    },
+    {
+      "id": "a358",
+      "text": "رَتِّبْ",
+      "category": "قراءة",
+      "usage": "ar-child-01-u14-l02"
+    },
+    {
+      "id": "a359",
+      "text": "أُرَتِّبُ",
+      "category": "قراءة",
+      "usage": "ar-child-01-u14-l02"
+    },
+    {
+      "id": "a360",
+      "text": "أُرَتِّبُ كُتُبِي",
+      "category": "قراءة",
+      "usage": "ar-child-01-u14-l02"
+    },
+    {
+      "id": "a361",
+      "text": "دُ",
+      "category": "قراءة",
+      "usage": "ar-child-01-u14-l03"
+    },
+    {
+      "id": "a362",
+      "text": "دُّ",
+      "category": "قراءة",
+      "usage": "ar-child-01-u14-l03"
+    },
+    {
+      "id": "a363",
+      "text": "أَعُدُّ الْكُتُبَ",
+      "category": "قراءة",
+      "usage": "ar-child-01-u14-l03"
+    }
+  ]
+}
