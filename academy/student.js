@@ -1,6 +1,7 @@
+import { beginnerUi, beginnerBlocks } from './beginner-help.js';
 import { mountUnitAssessment } from './unit-assessment.js?v=20261202-unit-search';
 import { renderLessonBlock, mountRecordingPlayer } from './studio-lesson.js?v=20261202-audio';
-import{mountExercise}from './exercises.js';import{dueReviews,skillReport,recordAttempt}from './progress.mjs';const $=id=>document.getElementById(id);const cfg=await fetch('./curriculum.json?v=20261202-unit-search',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('تعذر تحميل المنهج');return r.json()});const published=cfg.lessons.filter(l=>l.reviewStatus==='approved'&&l.published===true);
+import{mountExercise}from './exercises.js?v=beginner-help';import{dueReviews,skillReport,recordAttempt}from './progress.mjs';const $=id=>document.getElementById(id);const cfg=await fetch('./curriculum.json?v=20261202-unit-search',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('تعذر تحميل المنهج');return r.json()});const published=cfg.lessons.filter(l=>l.reviewStatus==='approved'&&l.published===true);
 const audioOrigin = 'https://myprof-ai-api.quraaty.workers.dev';
 const recordingsPromise = (async () => {
   try {
@@ -22,6 +23,39 @@ try {
   // A network problem leaves the last GitHub Pages edition available.
 }
 const liveRecordings = await recordingsPromise;
+const supportedHelp = {ar:'العربية',en:'English',fr:'Français'};
+const help = $('help-language');
+const browserLanguage = navigator.language.split('-')[0];
+let preferredHelp;
+try { preferredHelp = localStorage.getItem('academy-language'); } catch {}
+for (const [key,label] of Object.entries(supportedHelp)) help.add(new Option(label,key));
+help.value = Object.hasOwn(supportedHelp,preferredHelp) ? preferredHelp
+  : Object.hasOwn(supportedHelp,browserLanguage) ? browserLanguage : 'en';
+function translatedHelp(pair) {
+  return help.value === 'en' ? pair?.[0] : help.value === 'fr' ? pair?.[1] : '';
+}
+function bilingual(ar) {
+  const translation = translatedHelp(beginnerUi[ar]);
+  return translation ? ar + ' · ' + translation : ar;
+}
+function helpText(root,pair) {
+  const translation = translatedHelp(pair);
+  if (!translation) return;
+  const line = document.createElement('p');
+  line.className = 'translated-help';
+  line.lang = help.value;
+  line.dir = 'ltr';
+  line.textContent = translation;
+  root.append(line);
+}
+let activeLesson;
+help.addEventListener('change',()=>{
+  try { localStorage.setItem('academy-language',help.value); } catch {}
+  const current = activeLesson;
+  render();
+  if (current) open(current,false);
+});
+
 const approved=published.map(lesson=>{
   const edit=overrides.get(lesson.id);
   if (!edit) return lesson;
@@ -35,16 +69,20 @@ const approved=published.map(lesson=>{
       ...(update.prompt===block.spec.prompt && translations ? {translations} : {})
     }};
   })};
-});let level=1;let state={};try{state=JSON.parse(localStorage.getItem('academy-student-progress')||'{}')}catch{};function button(t,fn){const b=document.createElement('button');b.textContent=t;b.onclick=fn;return b}function p(root,t){const e=document.createElement('p');e.textContent=t;root.append(e)}function open(l){const root=$('lesson');root.hidden=false;root.replaceChildren();const heading=document.createElement('h2');heading.textContent=l.title;root.append(heading);
+});let level=1;let state={};try{state=JSON.parse(localStorage.getItem('academy-student-progress')||'{}')}catch{};function button(t,fn){const b=document.createElement('button');b.textContent=t;b.onclick=fn;return b}function p(root,t){const e=document.createElement('p');e.textContent=t;root.append(e)}function open(l,scroll=true){activeLesson=l;const root=$('lesson');root.hidden=false;root.replaceChildren();const heading=document.createElement('h2');heading.textContent=bilingual(l.title);root.append(heading);
 if(l.image){const image=document.createElement('img');image.src=l.image;image.alt=l.imageAlt;image.className='lesson-image';root.append(image)}
-for(const [i,b] of (l.blocks||[]).entries()){const s=document.createElement('section');root.append(s);if(b.spec){mountExercise(s,b.spec,correct=>{state=recordAttempt(state,{lessonId:l.id,exerciseId:b.id||String(i),skill:b.skill||'تدريبات عامة',correct});try{localStorage.setItem('academy-student-progress',JSON.stringify(state))}catch{}renderReport()});if(b.hint){const hint=document.createElement('details'),summary=document.createElement('summary');summary.textContent='أظهر التلميح';hint.append(summary);p(hint,b.hint);s.append(hint)}}else if(b.type==='audio'){p(s,b.content||b.text||'');
+const original=published.find(item=>item.id===l.id);
+const translations=beginnerBlocks[l.id];
+for(const [i,b] of (l.blocks||[]).entries()){const originalBlock=original?.blocks.find(item=>item.id===b.id);const s=document.createElement('section');root.append(s);if(b.spec){const wording=b.spec.prompt===originalBlock?.spec?.prompt && translations?.[b.id];
+const spec=wording ? {...b.spec,translations:{...b.spec.translations,prompt:{...b.spec.translations?.prompt,en:wording[0],fr:wording[1]}}} : b.spec;
+mountExercise(s,spec,correct=>{state=recordAttempt(state,{lessonId:l.id,exerciseId:b.id||String(i),skill:b.skill||'تدريبات عامة',correct});try{localStorage.setItem('academy-student-progress',JSON.stringify(state))}catch{}renderReport()},help.value);if(b.hint){const hint=document.createElement('details'),summary=document.createElement('summary');summary.textContent=bilingual('أظهر التلميح');hint.append(summary);p(hint,b.hint);if(b.hint===originalBlock?.hint)helpText(hint,translations?.[b.id+':hint']);s.append(hint)}}else if(b.type==='audio'){p(s,b.content||b.text||'');
 const sources = [['m','صوت الرجل'],['f','صوت المرأة']]
-  .map(([voice,label]) => ({label,filename:b.audioId + '-' + voice + '.mp3'}))
+  .map(([voice,label]) => ({label:bilingual(label),filename:b.audioId + '-' + voice + '.mp3'}))
   .filter(source => liveRecordings.has(source.filename))
   .map(source => ({label:source.label,url:audioOrigin + '/academy/audio/' + source.filename}));
 if (sources.length) mountRecordingPlayer(s,sources);
-else p(s,'نموذج للقراءة مع المدرّس. التسجيل قيد التجهيز.');}
-else renderLessonBlock(s,b,{reading:'اقرأ',freeExpression:'تدرّب مع المدرّس',animatedBoard:'انظر إلى المثال',handwriting:'تدرّب على الكتابة'}[b.type])}root.scrollIntoView()}
+else p(s,bilingual('نموذج للقراءة مع المدرّس. التسجيل قيد التجهيز.'));}
+else {const label={reading:'اقرأ',freeExpression:'تدرّب مع المدرّس',animatedBoard:'انظر إلى المثال',handwriting:'تدرّب على الكتابة'}[b.type];renderLessonBlock(s,b,label ? bilingual(label) : undefined);if(b.content===originalBlock?.content)helpText(s,translations?.[b.id]);}}if(scroll)root.scrollIntoView()}
 function renderLevelOutline(track) {
   const root = $('level-outline');
   const outline = track.levelOutlines?.find(item => item.level === level);
@@ -110,7 +148,7 @@ function renderLessonList(root, lessons) {
   const unitGroups = new Map();
   for (const lesson of lessons) {
     if (!lesson.unitNumber) {
-      root.append(button(lesson.title,()=>open(lesson)));
+      root.append(button(bilingual(lesson.title),()=>open(lesson)));
       continue;
     }
     if (!unitGroups.has(lesson.unitNumber)) {
@@ -123,7 +161,7 @@ function renderLessonList(root, lessons) {
       root.append(unit);
       unitGroups.set(lesson.unitNumber,unit);
     }
-    unitGroups.get(lesson.unitNumber).append(button(lesson.title,()=>open(lesson)));
+    unitGroups.get(lesson.unitNumber).append(button(bilingual(lesson.title),()=>open(lesson)));
   }
   for (const [unitNumber,group] of unitGroups) {
     const firstLesson = lessons.find(lesson => lesson.unitNumber === unitNumber);
@@ -140,4 +178,4 @@ function renderLessonList(root, lessons) {
     group.append(panel);
   }
 }
-function render(){const track=$('track').value;const program=cfg.tracks.find(t=>t.id===track);const levels=program.levels;renderLevelOutline(program);$('levels').replaceChildren(...levels.map((t,i)=>{const b=button(t,()=>{level=i+1;render()});b.setAttribute('aria-pressed',String(level===i+1));return b}));$('heading').textContent=levels[level-1];$('lessons').replaceChildren();$('lesson').hidden=true;const list=approved.filter(l=>l.track===track&&l.level===level);renderLessonList($('lessons'),list);renderReport()}function renderReport(){$('report').replaceChildren();const report=skillReport(state);if(!report.length)p($('report'),'لا توجد نتائج مسجلة بعد.');for(const s of report)p($('report'),s.skill+': '+Math.round(s.accuracy*100)+'٪');$('reviews').replaceChildren();const due=dueReviews(state,approved.map(l=>l.id));p($('reviews'),'المراجعات المستحقة: '+due.length);for(const lessonId of new Set(due.map(x=>x.lessonId))){const l=approved.find(x=>x.id===lessonId);if(l)$('reviews').append(button('راجع: '+l.title,()=>open(l)))}}$('track').onchange=()=>{level=1;render()};render();
+function render(){activeLesson=null;for(const element of document.querySelectorAll('[data-help-label]'))element.textContent=bilingual(element.dataset.helpLabel);const track=$('track').value;const program=cfg.tracks.find(t=>t.id===track);const levels=program.levels;renderLevelOutline(program);$('levels').replaceChildren(...levels.map((t,i)=>{const b=button(t,()=>{level=i+1;render()});b.setAttribute('aria-pressed',String(level===i+1));return b}));$('heading').textContent=levels[level-1];$('lessons').replaceChildren();$('lesson').hidden=true;const list=approved.filter(l=>l.track===track&&l.level===level);renderLessonList($('lessons'),list);renderReport()}function renderReport(){$('report').replaceChildren();const report=skillReport(state);if(!report.length)p($('report'),'لا توجد نتائج مسجلة بعد.');for(const s of report)p($('report'),s.skill+': '+Math.round(s.accuracy*100)+'٪');$('reviews').replaceChildren();const due=dueReviews(state,approved.map(l=>l.id));p($('reviews'),'المراجعات المستحقة: '+due.length);for(const lessonId of new Set(due.map(x=>x.lessonId))){const l=approved.find(x=>x.id===lessonId);if(l)$('reviews').append(button('راجع: '+l.title,()=>open(l)))}}$('track').onchange=()=>{level=1;render()};render();

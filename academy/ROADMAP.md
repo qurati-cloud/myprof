@@ -179,3 +179,8 @@ Implementation, tests, security checks, deployment verification, human approval 
 - Added Arabic lesson and unit search within the selected track and level, with diacritic-tolerant matching and accessible result feedback.
 - Added separate recording CSV downloads for adults and children alongside the full list. Shared cues keep the same filenames and include only the references applicable to each download.
 - Added automated curriculum checks for selectable assessment answers and recording filename coverage. No additional expenses.
+
+### Beginner lesson support language
+
+- Added a separate support-language selector in the Arabic student page. Arabic letters and examples remain visible. The first adult and child units have English and French explanations, question prompts, hints and practice instructions, including the bāʾ/tāʾ lesson.
+- Support language persists locally and updates the open lesson. Later lesson translations, additional languages and full translation coverage of assessment and navigation remain pending.
