@@ -73,6 +73,7 @@ const approved=published.map(lesson=>{
 if(l.image){const image=document.createElement('img');image.src=l.image;image.alt=l.imageAlt;image.className='lesson-image';root.append(image)}
 const original=published.find(item=>item.id===l.id);
 const translations=beginnerBlocks[l.id];
+const liveIntro = 'للباء نقطة تحت الحرف، وللتاء نقطتان فوقه. العلامة الصغيرة المائلة فوق الحرف اسمها الفتحة. اقرأ بَ وتَ بصوت قصير.';
 for(const [i,b] of (l.blocks||[]).entries()){const originalBlock=original?.blocks.find(item=>item.id===b.id);const s=document.createElement('section');root.append(s);if(b.spec){const wording=b.spec.prompt===originalBlock?.spec?.prompt && translations?.[b.id];
 const spec=wording ? {...b.spec,translations:{...b.spec.translations,prompt:{...b.spec.translations?.prompt,en:wording[0],fr:wording[1]}}} : b.spec;
 mountExercise(s,spec,correct=>{state=recordAttempt(state,{lessonId:l.id,exerciseId:b.id||String(i),skill:b.skill||'تدريبات عامة',correct});try{localStorage.setItem('academy-student-progress',JSON.stringify(state))}catch{}renderReport()},help.value);if(b.hint){const hint=document.createElement('details'),summary=document.createElement('summary');summary.textContent=bilingual('أظهر التلميح');hint.append(summary);p(hint,b.hint);if(b.hint===originalBlock?.hint)helpText(hint,translations?.[b.id+':hint']);s.append(hint)}}else if(b.type==='audio'){p(s,b.content||b.text||'');
@@ -82,7 +83,7 @@ const sources = [['m','صوت الرجل'],['f','صوت المرأة']]
   .map(source => ({label:source.label,url:audioOrigin + '/academy/audio/' + source.filename}));
 if (sources.length) mountRecordingPlayer(s,sources);
 else p(s,bilingual('نموذج للقراءة مع المدرّس. التسجيل قيد التجهيز.'));}
-else {const label={reading:'اقرأ',freeExpression:'تدرّب مع المدرّس',animatedBoard:'انظر إلى المثال',handwriting:'تدرّب على الكتابة'}[b.type];renderLessonBlock(s,b,label ? bilingual(label) : undefined);if(b.content===originalBlock?.content)helpText(s,translations?.[b.id]);}}if(scroll)root.scrollIntoView()}
+else {const label={reading:'اقرأ',freeExpression:'تدرّب مع المدرّس',animatedBoard:'انظر إلى المثال',handwriting:'تدرّب على الكتابة'}[b.type];renderLessonBlock(s,b,label ? bilingual(label) : undefined);if(b.content===originalBlock?.content || (l.id==='ar-adult-01-u01-l01' && b.id==='explain' && b.content===liveIntro))helpText(s,translations?.[b.id]);}}if(scroll)root.scrollIntoView()}
 function renderLevelOutline(track) {
   const root = $('level-outline');
   const outline = track.levelOutlines?.find(item => item.level === level);
