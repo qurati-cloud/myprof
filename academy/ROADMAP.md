@@ -92,3 +92,9 @@ Implementation, tests, security checks, deployment verification, human approval 
 
 - Added a catalog of the eight prepared Arabic reading units to the top of the studio. Selecting a unit imports its lessons from the pinned repository revision, loads the first lesson into the editor, and displays the unit assessments. Existing local edits are retained. Student publication still follows the approval workflow.
 - Fixed Worker bundling by moving JSON config imports to the Worker entry point without import attributes. The previous Wrangler build rejected the import-attribute syntax.
+
+### Published introductory lessons and editing
+
+- Published the first three adult and three child reading lessons, with the checked questions, hints and handwriting surface. Audio examples awaiting recordings are marked for teacher-led reading.
+- The MyProf administrator dashboard includes an editor for these published lesson titles, instructional text, questions, accepted options, hints and a cover image with alternative text. Edits persist in existing D1 site_content and are visible to the student website through the Worker. Writes require the existing same-origin administrator session and record an audit event.
+- The remaining reading units are in the studio catalog for review. The protected trial remains gated on its dedicated approved content, and the wider site-wide editing system remains incomplete.

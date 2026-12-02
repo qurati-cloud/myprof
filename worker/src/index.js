@@ -1,3 +1,4 @@
+import { academyLessons } from "./academy-lessons.js";
 import trialPlan from "../../academy/trial-plan.json";
 import curriculum from "../../academy/curriculum.json";
 import { academyIdentity, issueAcademyInvitation } from "./academy-identity.js";
@@ -201,6 +202,9 @@ export default {
     }
 
     try {
+      if (path === "/api/academy/lesson-edits" && method === "GET") {
+        return await academyLessons(request, env, curriculum, { json, readJson, isFirstParty });
+      }
       if (path.startsWith("/api/academy/")) {
         return await academyIdentity(request, env, { json, readJson, isFirstParty, getCookie, randomToken, sha256, hashPassword, trialPlan, curriculum });
       }
@@ -270,6 +274,9 @@ export default {
         const admin = await currentAdmin(request, env);
         if (!admin) return json(request, env, { success: false, message: "Authentication required" }, 401);
 
+        if (path === "/api/admin/academy/lessons") {
+          return await academyLessons(request, env, curriculum, { json, readJson, isFirstParty }, admin);
+        }
         if (path === "/api/admin/academy/invitations" && method === "POST") {
           return await issueAcademyInvitation(request, env, admin, { json, readJson, isFirstParty, randomToken, sha256 });
         }
