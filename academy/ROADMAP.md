@@ -37,3 +37,10 @@ Implementation, tests, security checks, deployment verification, human approval 
 - GitHub Actions passed the Academy suite and published the Worker and Pages at `b7cbfab`. The deployed Academy readiness endpoint returned `unavailable`.
 - Run 46747300945 attempted the existing additive D1 migration through the configured deploy token. Cloudflare rejected the D1 import with authentication error 10000. Restored the existing Worker deployment workflow so the D1 permission gap does not block unrelated deployments. Next use the authorized dashboard to apply the existing SQL and check readiness again.
 - Source review started with the 28-session Ajurrumiyyah worksheet and opening extracts of Takallam al-Arabiyya volumes 2 and 3. The Baghdad primer extract's text encoding was unreadable and needs visual review. Only the cover returned for the Arabic for Youth student book. No curriculum was approved or released from these partial reads.
+
+### Academy dashboard verification
+
+- Added member creation and role updates in the existing MyProf administrator dashboard. A production browser session created a test member, changed its role, confirmed persistence across reload, and restored its student role.
+- Added free grant creation, history and revocation to the member view. In production, created an Arabic grant for level 1 and the test course, confirmed it appeared as active, revoked it and confirmed the revoked status after reload. The test member and revoked grant remain as an audit record.
+- The 15-test Academy suite and site build passed locally. Academy member sign-in and its connection to effective role and grant enforcement still require implementation. The existing MyProf administrator login was used for production dashboard verification.
+- No paid services were enabled.
