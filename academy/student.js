@@ -1,5 +1,18 @@
-import { renderLessonBlock } from './studio-lesson.js';
+import { renderLessonBlock, mountRecordingPlayer } from './studio-lesson.js?v=20261202-audio';
 import{mountExercise}from './exercises.js';import{dueReviews,skillReport,recordAttempt}from './progress.mjs';const $=id=>document.getElementById(id);const cfg=await fetch('./curriculum.json?v=20261202-units',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('تعذر تحميل المنهج');return r.json()});const published=cfg.lessons.filter(l=>l.reviewStatus==='approved'&&l.published===true);
+const audioOrigin = 'https://myprof-ai-api.quraaty.workers.dev';
+const recordingsPromise = (async () => {
+  try {
+    const response = await fetch(audioOrigin + '/api/academy/audio',{signal:AbortSignal.timeout(2500)});
+    if (response.ok) {
+      const {files} = await response.json();
+      if (Array.isArray(files)) return new Set(files);
+    }
+  } catch {
+    // Readable lessons remain available when audio storage is unreachable.
+  }
+  return new Set();
+})();
 const overrides=new Map();
 try {
   const response=await fetch('https://myprof-ai-api.quraaty.workers.dev/api/academy/lesson-edits',{signal:AbortSignal.timeout(3000)});
@@ -7,6 +20,7 @@ try {
 } catch {
   // A network problem leaves the last GitHub Pages edition available.
 }
+const liveRecordings = await recordingsPromise;
 const approved=published.map(lesson=>{
   const edit=overrides.get(lesson.id);
   if (!edit) return lesson;
@@ -22,7 +36,13 @@ const approved=published.map(lesson=>{
   })};
 });let level=1;let state={};try{state=JSON.parse(localStorage.getItem('academy-student-progress')||'{}')}catch{};function button(t,fn){const b=document.createElement('button');b.textContent=t;b.onclick=fn;return b}function p(root,t){const e=document.createElement('p');e.textContent=t;root.append(e)}function open(l){const root=$('lesson');root.hidden=false;root.replaceChildren();const heading=document.createElement('h2');heading.textContent=l.title;root.append(heading);
 if(l.image){const image=document.createElement('img');image.src=l.image;image.alt=l.imageAlt;image.className='lesson-image';root.append(image)}
-for(const [i,b] of (l.blocks||[]).entries()){const s=document.createElement('section');root.append(s);if(b.spec){mountExercise(s,b.spec,correct=>{state=recordAttempt(state,{lessonId:l.id,exerciseId:b.id||String(i),skill:b.skill||'تدريبات عامة',correct});try{localStorage.setItem('academy-student-progress',JSON.stringify(state))}catch{}renderReport()});if(b.hint){const hint=document.createElement('details'),summary=document.createElement('summary');summary.textContent='أظهر التلميح';hint.append(summary);p(hint,b.hint);s.append(hint)}}else if(b.type==='audio'){p(s,b.content||b.text||'');p(s,'نموذج للقراءة مع المدرّس. التسجيل قيد التجهيز.')}
+for(const [i,b] of (l.blocks||[]).entries()){const s=document.createElement('section');root.append(s);if(b.spec){mountExercise(s,b.spec,correct=>{state=recordAttempt(state,{lessonId:l.id,exerciseId:b.id||String(i),skill:b.skill||'تدريبات عامة',correct});try{localStorage.setItem('academy-student-progress',JSON.stringify(state))}catch{}renderReport()});if(b.hint){const hint=document.createElement('details'),summary=document.createElement('summary');summary.textContent='أظهر التلميح';hint.append(summary);p(hint,b.hint);s.append(hint)}}else if(b.type==='audio'){p(s,b.content||b.text||'');
+const sources = [['m','صوت الرجل'],['f','صوت المرأة']]
+  .map(([voice,label]) => ({label,filename:b.audioId + '-' + voice + '.mp3'}))
+  .filter(source => liveRecordings.has(source.filename))
+  .map(source => ({label:source.label,url:audioOrigin + '/academy/audio/' + source.filename}));
+if (sources.length) mountRecordingPlayer(s,sources);
+else p(s,'نموذج للقراءة مع المدرّس. التسجيل قيد التجهيز.');}
 else renderLessonBlock(s,b,{reading:'اقرأ',freeExpression:'تدرّب مع المدرّس',animatedBoard:'انظر إلى المثال',handwriting:'تدرّب على الكتابة'}[b.type])}root.scrollIntoView()}
 function renderLevelOutline(track) {
   const root = $('level-outline');

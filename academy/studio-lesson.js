@@ -68,6 +68,19 @@ function recordingPlayer(root, id, recordingFile, previewUrls) {
     root.append(link);
     return;
   }
+  let url;
+  mountRecordingPlayer(root,sources,source => {
+    if (url) {
+      URL.revokeObjectURL(url);
+      previewUrls.delete(url);
+    }
+    url = URL.createObjectURL(source.file);
+    previewUrls.add(url);
+    return url;
+  });
+}
+
+export function mountRecordingPlayer(root, sources, sourceUrl = source => source.url) {
   const controls = document.createElement('div');
   controls.className = 'lesson-audio-controls';
   const voice = document.createElement('select');
@@ -86,15 +99,8 @@ function recordingPlayer(root, id, recordingFile, previewUrls) {
   player.preload = 'none';
   const status = text('p', '');
   status.setAttribute('role', 'status');
-  let url;
   function selectVoice() {
-    if (url) {
-      URL.revokeObjectURL(url);
-      previewUrls.delete(url);
-    }
-    url = URL.createObjectURL(sources[Number(voice.value)].file);
-    previewUrls.add(url);
-    player.src = url;
+    player.src = sourceUrl(sources[Number(voice.value)]);
     player.playbackRate = Number(speed.value);
     status.textContent = '';
   }

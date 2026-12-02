@@ -115,3 +115,9 @@ Implementation, tests, security checks, deployment verification, human approval 
 
 - The MyProf dashboard can edit existing published books and courses in Arabic, English and French. It supports the title, summary, detail text, button label and localized cover, with a picker connected to the media library.
 - Public home cards, catalog listings and detail screens use the same live catalog. Base catalog data and checkout links are retained. Site administrator writes are same-origin authenticated and audited.
+
+### Arabic recordings in the published lessons
+
+- The dashboard now lists the 58 expected filenames for the 29 published cues, including voice, text and lesson. An administrator can select multiple MP3 files, upload matches, and intentionally replace an existing recording. Unknown, invalid and duplicate files receive per-file feedback.
+- The Worker uses the site's existing R2 binding. Students see only recordings linked to published lessons, with both available voices and four listening speeds. The readable lesson and teacher prompt remain available for missing recordings.
+- The upload and retrieval flow was verified locally, alongside the Academy regression suite. No voice files were generated for or uploaded to the live Academy.

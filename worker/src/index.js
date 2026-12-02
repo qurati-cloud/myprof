@@ -1,3 +1,4 @@
+import { academyAudio, publishedRecordings } from "./academy-audio.js";
 import { adminPublishedCatalog, readCatalogEdits } from "./catalog-editor.js";
 import { editPublicSite } from "./site-editor.js";
 import arTexts from "../../content/texts/ar.json";
@@ -16,6 +17,8 @@ const siteDefaults = {
   texts: {ar:arTexts,en:enTexts,fr:frTexts},
   settings: {logo:siteSettings.logo,hero_image:siteSettings.hero_image}
 };
+
+const recordings = publishedRecordings(curriculum);
 
 const JSON_HEADERS = {
   "content-type": "application/json; charset=utf-8",
@@ -219,6 +222,9 @@ export default {
       if (path === "/api/site-edits" && method === "GET") {
         return await editPublicSite(request, env, siteDefaults, { json, readJson, isFirstParty });
       }
+      if (method === "GET" && (path === "/api/academy/audio" || path.startsWith("/academy/audio/"))) {
+        return await academyAudio(request, env, recordings, { json, isFirstParty });
+      }
       if (path === "/api/academy/lesson-edits" && method === "GET") {
         return await academyLessons(request, env, curriculum, { json, readJson, isFirstParty });
       }
@@ -293,6 +299,9 @@ export default {
 
         if (path === "/api/admin/site-content") {
           return await editPublicSite(request, env, siteDefaults, { json, readJson, isFirstParty }, admin);
+        }
+        if (path === "/api/admin/academy/audio") {
+          return await academyAudio(request, env, recordings, { json, isFirstParty }, admin);
         }
         if (path === "/api/admin/academy/lessons") {
           return await academyLessons(request, env, curriculum, { json, readJson, isFirstParty }, admin);
