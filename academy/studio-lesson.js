@@ -58,7 +58,57 @@ function drawingPad(root) {
   root.append(canvas, clear);
 }
 
-export function renderLessonBlock(root, block, label) {
+function recordingPlayer(root, id, recordingFile, previewUrls) {
+  const sources = [['m','صوت الرجل'],['f','صوت المرأة']]
+    .map(([voice, label]) => ({label, file:recordingFile(id + '-' + voice + '.mp3')}))
+    .filter(source => source.file);
+  if (!sources.length) {
+    const link = text('a', 'اختر ملفات التسجيلات لمعاينة هذا المقطع');
+    link.href = '#recording-review';
+    root.append(link);
+    return;
+  }
+  const controls = document.createElement('div');
+  controls.className = 'lesson-audio-controls';
+  const voice = document.createElement('select');
+  sources.forEach((source, index) => voice.add(new Option(source.label, String(index))));
+  const voiceLabel = text('label', 'الصوت');
+  voiceLabel.append(voice);
+
+  const speed = document.createElement('select');
+  for (const [label, rate] of [['متوسطة',1],['بطيئة',0.85],['بطيئة جدًا',0.7],['الأبطأ',0.55]]) {
+    speed.add(new Option(label, String(rate)));
+  }
+  const speedLabel = text('label', 'سرعة الاستماع');
+  speedLabel.append(speed);
+  const player = document.createElement('audio');
+  player.controls = true;
+  player.preload = 'none';
+  const status = text('p', '');
+  status.setAttribute('role', 'status');
+  let url;
+  function selectVoice() {
+    if (url) {
+      URL.revokeObjectURL(url);
+      previewUrls.delete(url);
+    }
+    url = URL.createObjectURL(sources[Number(voice.value)].file);
+    previewUrls.add(url);
+    player.src = url;
+    player.playbackRate = Number(speed.value);
+    status.textContent = '';
+  }
+  voice.addEventListener('change', selectVoice);
+  speed.addEventListener('change', () => { player.playbackRate = Number(speed.value); });
+  player.addEventListener('error', () => {
+    status.textContent = 'تعذر تشغيل الملف. تحقق من أنه تسجيل MP3 صالح.';
+  });
+  controls.append(voiceLabel, speedLabel, player, status);
+  root.append(controls);
+  selectVoice();
+}
+
+export function renderLessonBlock(root, block, label, recordingFile, previewUrls) {
   if (block.spec) {
     mountExercise(root, block.spec);
     if (typeof block.hint === 'string' && block.hint.trim()) {
@@ -70,4 +120,7 @@ export function renderLessonBlock(root, block, label) {
   }
   root.append(text('h4', label || 'نشاط'), text('p', block.content || block.text || ''));
   if (block.type === 'handwriting') drawingPad(root);
+  if (block.type === 'audio' && typeof block.audioId === 'string') {
+    recordingPlayer(root, block.audioId, recordingFile, previewUrls);
+  }
 }

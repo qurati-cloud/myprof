@@ -75,3 +75,9 @@ Implementation, tests, security checks, deployment verification, human approval 
 - Adult level 1 adds د، ذ، ر، ز and a connected-word lesson on بَرَدَ. Child preparatory level 1 adds ج، ح، خ through illustrated-by-text dialogues, listening, card choice and handwriting. Both units include entrance and final card checks, teacher review criteria and recording manifests. The sequences use the reviewed third and fourth PDF pages of the Baghdad primer as methodological references.
 - Studio lesson previews now render an editable hint for each exercise and a local pointer-enabled writing pad for handwriting blocks. The handwriting pad is for practice and human review.
 - The new unit drafts and recording manifest remain out of the public student build.
+
+### Fourth Arabic reading units and audio review
+
+- Added six drafts following the reviewed progression on pages 4–5 of the Baghdad primer PDF. Adult level 1 now includes س، ش، ص، ض and connected examples. Child preparatory level 1 now includes د، ذ، ر، ز with paired comparisons and spoken card activities.
+- The studio reconciles multiple recording manifests at once, detects conflicting IDs and matches local MP3 files. Audio blocks can play either matching voice at four speeds during lesson preview. Audio files are selected locally and are not uploaded.
+- The units remain outside the student build pending instructional review. The manifest lists ten cues for the two voices.

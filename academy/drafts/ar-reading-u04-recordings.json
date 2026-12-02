@@ -1,0 +1,69 @@
+{
+  "reviewStatus": "draft",
+  "voiceKinds": [
+    "m",
+    "f"
+  ],
+  "entries": [
+    {
+      "id": "a161",
+      "text": "سَ",
+      "category": "قراءة",
+      "usage": "ar-adult-01-u04-l01"
+    },
+    {
+      "id": "a162",
+      "text": "شَ",
+      "category": "قراءة",
+      "usage": "ar-adult-01-u04-l01"
+    },
+    {
+      "id": "a163",
+      "text": "صَ",
+      "category": "قراءة",
+      "usage": "ar-adult-01-u04-l02"
+    },
+    {
+      "id": "a164",
+      "text": "ضَ",
+      "category": "قراءة",
+      "usage": "ar-adult-01-u04-l02"
+    },
+    {
+      "id": "w161",
+      "text": "سَبَحَ",
+      "category": "قراءة",
+      "usage": "ar-adult-01-u04-l03"
+    },
+    {
+      "id": "w162",
+      "text": "صَبَرَ",
+      "category": "قراءة",
+      "usage": "ar-adult-01-u04-l03"
+    },
+    {
+      "id": "a171",
+      "text": "دَ",
+      "category": "قراءة",
+      "usage": "ar-child-01-u04-l01"
+    },
+    {
+      "id": "a172",
+      "text": "ذَ",
+      "category": "قراءة",
+      "usage": "ar-child-01-u04-l01"
+    },
+    {
+      "id": "a173",
+      "text": "رَ",
+      "category": "قراءة",
+      "usage": "ar-child-01-u04-l02"
+    },
+    {
+      "id": "a174",
+      "text": "زَ",
+      "category": "قراءة",
+      "usage": "ar-child-01-u04-l02"
+    }
+  ]
+}

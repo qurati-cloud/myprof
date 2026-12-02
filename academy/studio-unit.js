@@ -64,9 +64,12 @@ export function mountRecordingReview(root) {
   const list = root.querySelector('ul');
   const exportButton = root.querySelector('button');
   let entries = [];
+  let matched = new Map();
+  let revision = 0;
   function update() {
     const files = [...audio.files];
     const result = matchRecordings(entries, files);
+    matched = new Map(result.matched.map(row => [row.filename, row.file]));
     const filenames = (...groups) => groups.flat().map(item => typeof item === 'string' ? item : item.filename);
     output.textContent = 'مطابق: ' + arabicNumber.format(result.matched.length) +
       '، ناقص: ' + arabicNumber.format(result.missing.length) +
@@ -75,22 +78,28 @@ export function mountRecordingReview(root) {
     list.replaceChildren(...filenames(result.missing, result.duplicates, result.unknown).map(name => element('li', name)));
   }
   manifest.addEventListener('change', async () => {
-    const file = manifest.files[0];
+    const selection = ++revision;
+    const files = [...manifest.files];
     entries = [];
+    matched.clear();
     output.textContent = '';
     audio.value = '';
     exportButton.disabled = audio.disabled = true;
     list.replaceChildren();
-    if (!file) return;
+    if (!files.length) return;
     try {
-      const data = JSON.parse(await file.text());
-      if (!Array.isArray(data?.entries) || !data.entries.length) throw Error('ملف التسجيلات فارغ أو غير صالح.');
-      recordingRows(data.entries);
-      entries = data.entries;
+      const data = await Promise.all(files.map(async file => JSON.parse(await file.text())));
+      if (selection !== revision) return;
+      if (data.some(manifest => !Array.isArray(manifest?.entries) || !manifest.entries.length)) {
+        throw Error('أحد ملفات التسجيلات فارغ أو غير صالح.');
+      }
+      const cues = data.flatMap(manifest => manifest.entries);
+      recordingRows(cues);
+      entries = cues;
       exportButton.disabled = audio.disabled = false;
       update();
     } catch (error) {
-      output.textContent = error.message;
+      if (selection === revision) output.textContent = error.message;
     }
   });
   audio.addEventListener('change', update);
@@ -112,4 +121,5 @@ export function mountRecordingReview(root) {
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
+  return filename => matched.get(filename);
 }
