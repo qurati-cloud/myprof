@@ -1,0 +1,377 @@
+{
+  "id": "ar-adult-01-u01",
+  "title": "الباء والتاء والثاء من الصوت إلى القراءة",
+  "track": "adult",
+  "level": 1,
+  "reviewStatus": "draft",
+  "source": "خلاصة القاعدة البغدادية في تعليم أسس القراءة العربية، فهد بن عبد الله بن فهد العمر، صفحات الملف ٢–٦ (المطبوعة ٥–٩). استفادة منهجية من التدرّج، مع أمثلة وأنشطة مؤلفة للأكاديمية.",
+  "lessons": [
+    {
+      "id": "ar-adult-01-u01-l01",
+      "track": "adult",
+      "level": 1,
+      "title": "الباء والتاء مع الفتحة",
+      "objectives": [
+        "تمييز الباء والتاء بحسب موضع النقط وعددها",
+        "قراءة بَ وتَ بالفتحة دون مدّ"
+      ],
+      "sources": "خلاصة القاعدة البغدادية في تعليم أسس القراءة العربية، فهد بن عبد الله بن فهد العمر، صفحات الملف ٢–٦ (المطبوعة ٥–٩). استفادة منهجية من التدرّج، مع أمثلة وأنشطة مؤلفة للأكاديمية.",
+      "prerequisites": [],
+      "blocks": [
+        {
+          "id": "show",
+          "type": "animatedBoard",
+          "content": "بَ   تَ"
+        },
+        {
+          "id": "explain",
+          "type": "reading",
+          "content": "الباء نقطة تحت الحرف. التاء نقطتان فوق الحرف. العلامة الصغيرة المائلة فوق الحرف اسمها الفتحة. اقرأ بَ وتَ بصوت قصير."
+        },
+        {
+          "id": "listen-ba",
+          "type": "audio",
+          "content": "بَ",
+          "audioId": "a101"
+        },
+        {
+          "id": "listen-ta",
+          "type": "audio",
+          "content": "تَ",
+          "audioId": "a102"
+        },
+        {
+          "id": "dots",
+          "type": "quiz",
+          "skill": "القراءة",
+          "hint": "انظر تحت الحرف.",
+          "spec": {
+            "type": "quiz",
+            "prompt": "أيُّ حرفٍ تحته نقطة واحدة؟",
+            "items": [
+              "تَ",
+              "بَ"
+            ],
+            "answers": [
+              "بَ"
+            ],
+            "translations": {
+              "prompt": {
+                "en": "Which letter has one dot below?",
+                "fr": "Quelle lettre a un point en dessous ?"
+              }
+            }
+          }
+        },
+        {
+          "id": "above",
+          "type": "quiz",
+          "skill": "القراءة",
+          "hint": "انظر إلى عدد النقط فوق الحرف.",
+          "spec": {
+            "type": "quiz",
+            "prompt": "أيُّ حرفٍ فوقه نقطتان؟",
+            "items": [
+              "بَ",
+              "تَ"
+            ],
+            "answers": [
+              "تَ"
+            ],
+            "translations": {
+              "prompt": {
+                "en": "Which letter has two dots above?",
+                "fr": "Quelle lettre a deux points au-dessus ?"
+              }
+            }
+          }
+        },
+        {
+          "id": "trace",
+          "type": "handwriting",
+          "content": "اكتب بَ وتَ، وضع النقط ثم الفتحة. قارن كتابتك بالمثال."
+        },
+        {
+          "id": "say",
+          "type": "freeExpression",
+          "content": "اقرأ تَ، بَ، تَ لمعلّمك. ثم أشر إلى الباء وقل مع معلّمك: هَذِهِ بَاءٌ."
+        }
+      ],
+      "rubric": "القراءة الشفهية: يميّز صوتي بَ وتَ دون مد في ثلاث محاولات. الكتابة: يحافظ على عدد النقط وموضعها وعلامة الفتحة عند النسخ.",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "published": false
+    },
+    {
+      "id": "ar-adult-01-u01-l02",
+      "track": "adult",
+      "level": 1,
+      "title": "الثاء بين الباء والتاء",
+      "objectives": [
+        "تمييز الثاء بموضع نقطها وعددها",
+        "قراءة سلسلة من بَ وتَ وثَ"
+      ],
+      "sources": "خلاصة القاعدة البغدادية في تعليم أسس القراءة العربية، فهد بن عبد الله بن فهد العمر، صفحات الملف ٢–٦ (المطبوعة ٥–٩). استفادة منهجية من التدرّج، مع أمثلة وأنشطة مؤلفة للأكاديمية.",
+      "prerequisites": [
+        "ar-adult-01-u01-l01"
+      ],
+      "blocks": [
+        {
+          "id": "show",
+          "type": "animatedBoard",
+          "content": "بَ   تَ   ثَ"
+        },
+        {
+          "id": "rule",
+          "type": "reading",
+          "content": "الثاء فوقها ثلاث نقاط. انظر إلى النقط أولًا، ثم اقرأ الحرف بالفتحة."
+        },
+        {
+          "id": "listen",
+          "type": "audio",
+          "content": "ثَ",
+          "audioId": "a103"
+        },
+        {
+          "id": "identify",
+          "type": "quiz",
+          "skill": "القراءة",
+          "hint": "عدّ النقط فوق الحرف.",
+          "spec": {
+            "type": "quiz",
+            "prompt": "أيُّ حرفٍ فوقه ثلاث نقاط؟",
+            "items": [
+              "تَ",
+              "ثَ",
+              "بَ"
+            ],
+            "answers": [
+              "ثَ"
+            ],
+            "translations": {
+              "prompt": {
+                "en": "Which letter has three dots above?",
+                "fr": "Quelle lettre a trois points au-dessus ?"
+              }
+            }
+          }
+        },
+        {
+          "id": "compare",
+          "type": "quiz",
+          "skill": "القراءة",
+          "hint": "التاء فوقها نقطتان.",
+          "spec": {
+            "type": "quiz",
+            "prompt": "اختر التاء مع الفتحة.",
+            "items": [
+              "ثَ",
+              "بَ",
+              "تَ"
+            ],
+            "answers": [
+              "تَ"
+            ],
+            "translations": {
+              "prompt": {
+                "en": "Choose tā’ with fatḥa.",
+                "fr": "Choisissez le tā’ avec la fatḥa."
+              }
+            }
+          }
+        },
+        {
+          "id": "trace",
+          "type": "handwriting",
+          "content": "انسخ من اليمين إلى اليسار: ثَ، بَ، تَ. راجع موضع كل نقطة."
+        },
+        {
+          "id": "say",
+          "type": "freeExpression",
+          "content": "اقرأ بَ، ثَ، تَ ثم قل مع معلّمك: هَذِهِ ثَاءٌ."
+        }
+      ],
+      "rubric": "التعبير الشفهي: يسمي حرفًا مختارًا بمساعدة عند الحاجة. الكتابة: ينسخ الحروف الثلاثة بتمييز نقاطها. يراجع المعلم النطق.",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "published": false
+    },
+    {
+      "id": "ar-adult-01-u01-l03",
+      "track": "adult",
+      "level": 1,
+      "title": "من الحروف المفصولة إلى القراءة المتصلة",
+      "objectives": [
+        "تمييز الحرف في صورتين متصلتين",
+        "قراءة كلمة مركّبة من أصوات تعلّمها الطالب"
+      ],
+      "sources": "خلاصة القاعدة البغدادية في تعليم أسس القراءة العربية، فهد بن عبد الله بن فهد العمر، صفحات الملف ٢–٦ (المطبوعة ٥–٩). استفادة منهجية من التدرّج، مع أمثلة وأنشطة مؤلفة للأكاديمية.",
+      "prerequisites": [
+        "ar-adult-01-u01-l02"
+      ],
+      "blocks": [
+        {
+          "id": "compare",
+          "type": "reading",
+          "content": "قارن بَ وبَـ، ثم تَ وتَـ، ثم ثَ وثَـ. قد يتغيّر رسم جسم الحرف عند الوصل، وتبقى نقطه التي تميّزه."
+        },
+        {
+          "id": "demo",
+          "type": "animatedBoard",
+          "content": "ثَ + بَ + تَ ← ثَبَتَ"
+        },
+        {
+          "id": "listen",
+          "type": "audio",
+          "content": "ثَبَتَ",
+          "audioId": "w101"
+        },
+        {
+          "id": "start",
+          "type": "quiz",
+          "skill": "القراءة",
+          "hint": "ابدأ من أقصى اليمين وعدّ النقط.",
+          "spec": {
+            "type": "quiz",
+            "prompt": "ما الحرف الأول في ثَبَتَ؟",
+            "items": [
+              "بَ",
+              "تَ",
+              "ثَ"
+            ],
+            "answers": [
+              "ثَ"
+            ],
+            "translations": {
+              "prompt": {
+                "en": "Which letter comes first in ثَبَتَ?",
+                "fr": "Quelle lettre est la première dans ثَبَتَ ?"
+              }
+            }
+          }
+        },
+        {
+          "id": "middle",
+          "type": "quiz",
+          "skill": "القراءة",
+          "hint": "ابحث عن النقطة تحت الحرف.",
+          "spec": {
+            "type": "quiz",
+            "prompt": "ما الحرف الأوسط في ثَبَتَ؟",
+            "items": [
+              "ثَ",
+              "بَ",
+              "تَ"
+            ],
+            "answers": [
+              "بَ"
+            ],
+            "translations": {
+              "prompt": {
+                "en": "Which letter is in the middle of ثَبَتَ?",
+                "fr": "Quelle lettre est au milieu de ثَبَتَ ?"
+              }
+            }
+          }
+        },
+        {
+          "id": "read",
+          "type": "freeExpression",
+          "content": "اقرأ الأصوات متتابعة ثم اقرأ الكلمة كلها، مع الوقف بين الأصوات إن احتجت. استمع إلى معلّمك وهو يستعملها في جملة."
+        },
+        {
+          "id": "write",
+          "type": "handwriting",
+          "content": "انسخ ثَبَتَ، ثم ضع خطًا تحت الباء المتصلة. اكتب تَ وحدها لتقارن الرسم."
+        }
+      ],
+      "rubric": "القراءة: يحدد مواقع الحروف ويقرأ الكلمة بمساعدة نموذج صوتي عند الحاجة. الكتابة: ينسخ الشكل المتصل مع محافظة على ترتيب الحروف والنقط.",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "published": false
+    }
+  ],
+  "assessment": {
+    "baseline": {
+      "order": [
+        "بَ",
+        "تَ",
+        "ثَ"
+      ],
+      "instruction": "أشر إلى الحرف المطلوب من بين البطاقات. يقرأ المعلم المطلوب مرة ويكرره عند الحاجة.",
+      "items": [
+        {
+          "id": "b1",
+          "answer": "بَ",
+          "choices": [
+            "تَ",
+            "ثَ",
+            "بَ"
+          ]
+        },
+        {
+          "id": "b2",
+          "answer": "تَ",
+          "choices": [
+            "ثَ",
+            "بَ",
+            "تَ"
+          ]
+        },
+        {
+          "id": "b3",
+          "answer": "ثَ",
+          "choices": [
+            "بَ",
+            "تَ",
+            "ثَ"
+          ]
+        }
+      ]
+    },
+    "exit": {
+      "instruction": "أشر إلى الحرف المطلوب من بين البطاقات مرتبة ترتيبًا جديدًا، ثم اقرأ الرموز لمعلمك.",
+      "items": [
+        {
+          "id": "e1",
+          "answer": "ثَ",
+          "choices": [
+            "بَ",
+            "تَ",
+            "ثَ"
+          ]
+        },
+        {
+          "id": "e2",
+          "answer": "تَ",
+          "choices": [
+            "تَ",
+            "ثَ",
+            "بَ"
+          ]
+        },
+        {
+          "id": "e3",
+          "answer": "بَ",
+          "choices": [
+            "ثَ",
+            "بَ",
+            "تَ"
+          ]
+        }
+      ]
+    },
+    "mastery": {
+      "recognitionCorrect": 3,
+      "oralTeacherReview": true,
+      "writingTeacherReview": true,
+      "timed": false
+    },
+    "reviewDays": [
+      1,
+      2,
+      4,
+      8
+    ]
+  }
+}

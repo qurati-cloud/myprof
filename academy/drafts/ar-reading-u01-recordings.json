@@ -1,0 +1,45 @@
+{
+  "reviewStatus": "draft",
+  "voiceKinds": [
+    "m",
+    "f"
+  ],
+  "entries": [
+    {
+      "id": "a101",
+      "text": "بَ",
+      "category": "صوت الباء للكبار",
+      "usage": "ar-adult-01-u01-l01"
+    },
+    {
+      "id": "a102",
+      "text": "تَ",
+      "category": "صوت التاء للكبار",
+      "usage": "ar-adult-01-u01-l01"
+    },
+    {
+      "id": "a103",
+      "text": "ثَ",
+      "category": "صوت الثاء للكبار",
+      "usage": "ar-adult-01-u01-l02"
+    },
+    {
+      "id": "w101",
+      "text": "ثَبَتَ",
+      "category": "كلمة القراءة المتصلة",
+      "usage": "ar-adult-01-u01-l03"
+    },
+    {
+      "id": "a111",
+      "text": "بَ",
+      "category": "صوت الباء للصغار",
+      "usage": "ar-child-01-u01-l03"
+    },
+    {
+      "id": "a112",
+      "text": "تَ",
+      "category": "صوت التاء للصغار",
+      "usage": "ar-child-01-u01-l03"
+    }
+  ]
+}

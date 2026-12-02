@@ -57,3 +57,9 @@ Implementation, tests, security checks, deployment verification, human approval 
 - The opening exercises from Takallam al-Arabiyya volume 2 support later word classification and extraction practice. Volume 3 introduces exposition and narration and supports later reading-to-writing work. These observations are from partial extracts and require full chapter review before assigning chapter-level outcomes.
 - The Baghdad primer PDF returned garbled text and requires visual review before aligning adult level 1 or child preparation. Arabic for Youth has only been identified by its cover so far. Keep adult and child lesson drafts separate until their source mapping and review are complete.
 - Added access to the existing MyProf Meet teaching tools from the Academy preview. Shared rooms, call transport, and cross-network tests remain pending.
+
+### First Arabic reading units
+
+- Visually reviewed PDF pages 1–6 of the supplied Baghdad reading primer. The study units adapt its progression from a recognizable reminder to a short vowel sound, the isolated and joined shapes, and decoding. The examples, activities and assessment criteria are authored for the Academy.
+- Two separately authored draft units contain three lessons each: adult level 1 (ب، ت، ث and connected reading) and child preparatory level 1 (recognizing and listening to ب and ت). They include comparable baseline and exit items, teacher-reviewed oral and handwriting criteria, and scheduled review. Six initial audio cues have stable identifiers for both voices.
+- The Academy studio can import lesson JSON for local review and practice without replacing existing drafts. The two unit files remain in the draft directory and outside the public build until approved. The recording file covers only the referenced audio blocks; more recording scripts and validated audio remain to be prepared.
