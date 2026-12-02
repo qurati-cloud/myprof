@@ -69,3 +69,9 @@ Implementation, tests, security checks, deployment verification, human approval 
 - The adult reading sequence adds ج، ح، خ and connected-word practice. The child sequence adds ث, guided listening and card-based recall of ب، ت، ث. Six new lessons, both unit assessments and five referenced audio cues remain in draft for instructional review.
 - Adult and child unit JSON can be imported into the studio to rehearse separate baseline and exit assessments. The studio scores the card selections only. Oral reading and handwriting still need teacher review.
 - The studio can export recording scripts for both voices as CSV and reconcile selected MP3 filenames. This is a local review tool. Upload, publication and live classroom integration remain pending.
+
+### Third Arabic reading units and interactive lesson review
+
+- Adult level 1 adds د، ذ، ر، ز and a connected-word lesson on بَرَدَ. Child preparatory level 1 adds ج، ح، خ through illustrated-by-text dialogues, listening, card choice and handwriting. Both units include entrance and final card checks, teacher review criteria and recording manifests. The sequences use the reviewed third and fourth PDF pages of the Baghdad primer as methodological references.
+- Studio lesson previews now render an editable hint for each exercise and a local pointer-enabled writing pad for handwriting blocks. The handwriting pad is for practice and human review.
+- The new unit drafts and recording manifest remain out of the public student build.
