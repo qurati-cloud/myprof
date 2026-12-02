@@ -156,3 +156,9 @@ Implementation, tests, security checks, deployment verification, human approval 
 - Added 18 introductory lessons in six units with comparable visual checks. Adults cover tanwīn, shadda and applied reading, writing and speaking. Children cover long vowels, tanwīn and shadda separately through short dialogues and writing activities.
 - Reviewed file pages 31–35, 37–38 and 40–47 of Khulāṣat al-Qāʿida al-Baghdādiyya for reading models and sequence. Exercises and dialogues are original.
 - Added a recording manifest for both voices, reusing identical existing prompts. Human recordings and physical phone verification remain pending. No additional expenses.
+
+### From decoding to short reading passages
+
+- Added 12 original reading lessons in four units for both tracks. Each includes a short passage, an explicit comprehension question, an interactive word-order exercise, a written prompt and a separate speaking prompt.
+- Added a recording manifest for the 12 passages and linked both voices to the lessons. These units practice comprehension in each lesson. The existing 27 before-and-after checks continue to report visual recognition separately.
+- No new expense. Human recordings and physical-phone testing are pending.
