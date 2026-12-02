@@ -23,6 +23,11 @@ export const ACCOUNT_HTML = `<!doctype html>
     </form>
     <div id="account" hidden>
       <p id="member"></p>
+      <section id="trial" aria-labelledby="trial-title">
+        <h2 id="trial-title">التجربة المجانية</h2>
+        <p id="trial-status" role="status"></p>
+        <button class="button primary" type="button" id="start-trial" hidden>ابدأ التجربة المجانية</button>
+      </section>
       <h2>المنح والاشتراكات السارية</h2>
       <ul id="grants"></ul>
       <p id="no-grants" hidden>لا توجد منح أو اشتراكات سارية.</p>
@@ -38,6 +43,7 @@ const status = select('account-status');
 const login = select('sign-in');
 const activate = select('activate');
 const account = select('account');
+const startTrial = select('start-trial');
 const token = location.hash.slice(1);
 if (token) history.replaceState(null, '', location.pathname);
 const roles = {owner:'مالك',admin:'مدير الأكاديمية',editor:'محرر',student:'طالب',teacher:'مدرّس',parent:'ولي أمر'};
@@ -46,7 +52,9 @@ const errors = {
   invalid_activation:'تحقق من رابط الدعوة واختر كلمة مرور من ١٤ حرفًا على الأقل.',
   invitation_unavailable:'رابط الدعوة منتهي أو استُخدم من قبل. تواصل مع المدير إذا احتجت دعوة جديدة.',
   invalid_login:'البريد الإلكتروني أو كلمة المرور غير صحيحة.',
-  try_later:'محاولات دخول كثيرة. أعد المحاولة بعد دقائق.'
+  try_later:'محاولات دخول كثيرة. أعد المحاولة بعد دقائق.',
+  trial_not_published:'ستتاح التجربة المجانية بعد اعتماد دروسها.',
+  trial_already_used:'التجربة غير متاحة لهذا الحساب أو سبق تفعيلها.'
 };
 async function api(path, data) {
   const response = await fetch('/api/academy/' + path, data === undefined ? {} : {
@@ -62,7 +70,7 @@ async function api(path, data) {
 }
 async function showAccount() {
   try {
-    const {member, grants} = await api('me');
+    const {member, grants, trial} = await api('me');
     select('member').textContent = member.id + ' · ' + roles[member.role];
     const rows = grants.map(grant => {
       const row = document.createElement('li');
@@ -72,6 +80,15 @@ async function showAccount() {
     });
     select('grants').replaceChildren(...rows);
     select('no-grants').hidden = rows.length > 0;
+    startTrial.hidden = trial.state !== 'eligible';
+    const expiry = trial.endsAt ? new Date(trial.endsAt).toLocaleString('ar') : '';
+    const messages = {
+      eligible:'مدة التجربة ' + new Intl.NumberFormat('ar').format(trial.days) + ' أيام من وقت بدء التجربة، دون بطاقة مصرفية.',
+      active:'التجربة سارية حتى ' + expiry,
+      ended:'انتهت التجربة المجانية لهذا الحساب.',
+      unavailable:'التجربة المجانية غير متاحة حاليًا.'
+    };
+    select('trial-status').textContent = messages[trial.state];
     login.hidden = true;
     account.hidden = false;
   } catch (error) {
@@ -105,6 +122,18 @@ for (const [form, path] of [[login,'login'],[activate,'activate']]) {
     }
   });
 }
+startTrial.addEventListener('click', async () => {
+  startTrial.disabled = true;
+  status.textContent = '';
+  try {
+    await api('trial', {});
+    await showAccount();
+  } catch (error) {
+    status.textContent = error.message;
+  } finally {
+    startTrial.disabled = false;
+  }
+});
 select('sign-out').addEventListener('click', async () => {
   try {
     await api('logout', {});

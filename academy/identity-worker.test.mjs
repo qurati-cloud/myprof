@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import { createHash } from 'node:crypto';
 import { academyIdentity, issueAcademyInvitation } from '../worker/src/academy-identity.js';
+import { startAcademyTrial, trialIsPublished, trialStatus } from '../worker/src/academy-trial.js';
 
 test('invited member activates once, signs in, and sees current role and grants', async () => {
   const sqlite = new DatabaseSync(':memory:');
@@ -75,6 +76,28 @@ test('invited member activates once, signs in, and sees current role and grants'
     assert.equal(account.grants[0].language, 'ar');
     sqlite.prepare("UPDATE academy_grants SET status='revoked' WHERE id='grant'").run();
     assert.deepEqual((await (await call('me',undefined,cookie)).json()).grants, []);
+    assert.equal((await call('trial',{},cookie)).status, 409);
+    assert.equal((await call('trial',{})).status, 401);
+    assert.equal((await call('trial',{},cookie,false)).status, 403);
+    assert.equal(account.trial.state, 'unavailable');
+
+    const plan = {status:'approved', tracks:['adult','child'], targetLanguage:'ar', days:3};
+    const approved = {reviewStatus:'approved',published:true,trialEligible:true,level:1};
+    assert.equal(trialIsPublished(plan,{lessons:[{...approved,track:'adult'}]}),false);
+    assert.equal(trialIsPublished(plan,{lessons:[{...approved,track:'adult'},{...approved,track:'child'}]}),true);
+    const sessionHash = sha256(cookie.split('=')[1]);
+    const now = Date.now();
+    assert.equal(await startAcademyTrial(db,sessionHash,now,plan),null);
+    sqlite.prepare("UPDATE academy_users SET role='student' WHERE id=?").run(userId);
+    const trial = await startAcademyTrial(db,sessionHash,now,plan);
+    assert.equal(trial.endsAt,now + 3 * 86400000);
+    assert.equal(await startAcademyTrial(db,sessionHash,now + 1,plan),null);
+    const loggedIn = await (await call('me',undefined,cookie)).json();
+    assert.equal(loggedIn.trial.state,'active');
+    assert.equal(loggedIn.grants[0].level,1);
+    assert.equal(loggedIn.grants[0].language,'ar');
+    assert.equal((await trialStatus(db,{id:userId,role:'student'},trial.endsAt,plan,true)).state,'ended');
+    assert.equal(sqlite.prepare("SELECT count(*) AS n FROM academy_audit WHERE action='startTrial'").get().n,1);
     assert.equal((await call('logout',{},cookie)).status, 200);
     assert.equal((await call('me',undefined,cookie)).status, 401);
   } finally {

@@ -1,3 +1,8 @@
+import trialPlan from '../../academy/trial-plan.json' with { type: 'json' };
+import curriculum from '../../academy/curriculum.json' with { type: 'json' };
+import { trialIsPublished, trialStatus, startAcademyTrial } from './academy-trial.js';
+
+const trialAvailable = trialIsPublished(trialPlan, curriculum);
 const hour = 3600000;
 const memberCookie = 'mp_academy';
 
@@ -74,16 +79,24 @@ export async function academyIdentity(request, env, helpers) {
     if (tokenHash) await env.DB.prepare('DELETE FROM academy_sessions WHERE token_hash=?').bind(tokenHash).run();
     return reply({ok:true}, 200, cookie('', 0));
   }
-  if (request.method === 'GET' && path === '/api/academy/me') {
+  const readAccount = request.method === 'GET' && path === '/api/academy/me';
+  const startTrial = request.method === 'POST' && path === '/api/academy/trial';
+  if (readAccount || startTrial) {
     if (!tokenHash) return reply({error:'unauthenticated'}, 401);
-    const member = await env.DB.prepare(`SELECT u.id,u.role FROM academy_sessions s
+    const member = await env.DB.prepare(`SELECT u.id,u.role,u.trial_started_at FROM academy_sessions s
       JOIN academy_users u ON u.id=s.user_id WHERE s.token_hash=? AND s.expires_at>? AND u.disabled=0 AND u.verified=1`)
       .bind(tokenHash, now).first();
     if (!member) return reply({error:'unauthenticated'}, 401);
+    if (startTrial) {
+      if (!trialAvailable) return reply({error:'trial_not_published'}, 409);
+      const trial = await startAcademyTrial(env.DB, tokenHash, now, trialPlan);
+      return trial ? reply({trial}, 201) : reply({error:'trial_already_used'}, 409);
+    }
     const { results: grants } = await env.DB.prepare(`SELECT kind,language,level,course,starts_at,ends_at
       FROM academy_grants WHERE user_id=? AND status='active' AND starts_at<=?
       AND (ends_at>? OR (ends_at IS NULL AND kind='free'))`).bind(member.id, now, now).all();
-    return reply({member, grants}, 200);
+    const trial = await trialStatus(env.DB, member, now, trialPlan, trialAvailable);
+    return reply({member:{id:member.id, role:member.role}, grants, trial}, 200);
   }
   return reply({error:'not_found'}, 404);
 }

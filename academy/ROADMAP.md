@@ -81,3 +81,9 @@ Implementation, tests, security checks, deployment verification, human approval 
 - Added six drafts following the reviewed progression on pages 4–5 of the Baghdad primer PDF. Adult level 1 now includes س، ش، ص، ض and connected examples. Child preparatory level 1 now includes د، ذ، ر، ز with paired comparisons and spoken card activities.
 - The studio reconciles multiple recording manifests at once, detects conflicting IDs and matches local MP3 files. Audio blocks can play either matching voice at four speeds during lesson preview. Audio files are selected locally and are not uploaded.
 - The units remain outside the student build pending instructional review. The manifest lists ten cues for the two voices.
+
+### Server-backed Academy trial
+
+- The signed-in account page reads trial status from D1. When the trial is published, eligible accounts can start it without payment details. Trial creation, the account start marker and audit event commit together. The existing unique trial index prevents repeats, and the grant is limited to Arabic level 1.
+- Kept the start action unavailable while the trial plan is a draft and its adult and child learning resources have not been approved. This avoids consuming a member's only trial before its lessons are available.
+- Locally verified duplicate-start protection, role eligibility, signed-in status, expiration boundary, origin checks and audit recording. Production member authentication still needs the identity migration before browser verification.
