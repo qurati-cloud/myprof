@@ -2,14 +2,13 @@
 // Never trust roles, grants or timestamps supplied by a browser.
 export function canManage(actor, target, action) {
   if (!actor || actor.disabled || !target || target.role === 'owner') return false;
-  if (actor.role === 'owner') return ['invite','edit','suspend','grant','revoke','assignRole'].includes(action);
-  return actor.role === 'admin' && actor.permissions?.includes(action) &&
-    ['student','parent','teacher'].includes(target.role) && action !== 'assignRole';
+  return ['owner','admin'].includes(actor.role) &&
+    ['invite','edit','suspend','grant','revoke','assignRole'].includes(action);
 }
 export function canEdit(actor, language, section, action='edit') {
   if (!actor || actor.disabled) return false;
-  if (actor.role === 'owner') return true;
-  return ['admin','editor'].includes(actor.role) && (actor.scopes||[]).some(s=>
+  if (['owner','admin'].includes(actor.role)) return true;
+  return actor.role === 'editor' && (actor.scopes||[]).some(s=>
     (s.language==='*'||s.language===language) && (s.section==='*'||s.section===section) &&
     Array.isArray(s.actions) && s.actions.includes(action));
 }
