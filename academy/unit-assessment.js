@@ -18,18 +18,29 @@ function validScore(value, total) {
   return Number.isInteger(value) && value >= 0 && value <= total;
 }
 
+let formSequence = 0;
+
 function makeForm(questions, title, includeDiacritics, visualSkill, onSave) {
   const form = el('form','');
+  const formId = ++formSequence;
   const status = el('p','');
   status.setAttribute('role','status');
   form.append(el('h4',title));
-  questions.forEach(({answer,choices},index) => {
+  questions.forEach(({answer,choices,passage,prompt:questionPrompt},index) => {
     const group = el('fieldset','');
     const prompt = el('legend',visualSkill ? 'النموذج المطلوب: ' : includeDiacritics ? 'الحرف بحركته: ' : 'الحرف المطلوب: ');
     const model = el('span',includeDiacritics ? answer : answer.replace(/[\u064B-\u0652]/gu,''));
     model.className = 'assessment-letter';
-    prompt.append(model);
-    group.append(prompt);
+    if (passage && questionPrompt) {
+      prompt.textContent = questionPrompt;
+      const text = el('p', passage);
+      text.id = 'reading-passage-' + formId + '-' + index;
+      group.setAttribute('aria-describedby', text.id);
+      group.append(prompt, text);
+    } else {
+      prompt.append(model);
+      group.append(prompt);
+    }
     for (const choice of choices) {
       const label = el('label','');
       const input = document.createElement('input');
@@ -54,12 +65,13 @@ function makeForm(questions, title, includeDiacritics, visualSkill, onSave) {
 
 export function mountUnitAssessment(root, unit) {
   const includeDiacritics = unit.includeDiacritics === true;
-  const skill = unit.visualSkill || (includeDiacritics ? 'تمييز الحركات القصيرة بصريًا' : 'تمييز الحروف بصريًا');
+  const comprehension = unit.kind === 'comprehension';
+  const skill = comprehension ? 'فهم المقروء' : unit.visualSkill || (includeDiacritics ? 'تمييز الحركات القصيرة بصريًا' : 'تمييز الحروف بصريًا');
   const key = unit.id + ':' + unit.revision;
   const total = unit.baseline.length;
   const hasParallelForm = total > 0 && total === unit.exit.length;
   if (!hasParallelForm) return;
-  const scaleId = key + ':visual';
+  const scaleId = key + (comprehension ? ':comprehension' : ':visual');
   const labelResult = score => digits.format(score) + ' من ' + digits.format(total);
   const memoryScore = value => ({skill,scaleId,score:value / total,reviewed:true});
   let statusMessage = '';
@@ -80,7 +92,9 @@ export function mountUnitAssessment(root, unit) {
     const hasBaseline = validScore(baseline,total);
     const hasExit = validScore(exit,total) && hasBaseline;
     root.replaceChildren(el('h3','قياس تقدّم الوحدة'),
-      el('p',unit.visualSkill
+      el('p',comprehension
+        ? 'اقرأ كل نص قصير ثم اختر إجابة السؤال عنه. يراجع المدرّس التعبير والنطق والكتابة بصورة منفصلة.'
+        : unit.visualSkill
         ? 'اختر البطاقة المطابقة للنموذج المعروض. يراجع المدرّس النطق والكتابة بصورة منفصلة.'
         : includeDiacritics
         ? 'اختر البطاقة المطابقة للحرف وحركته. يراجع المدرّس النطق والكتابة بصورة منفصلة.'

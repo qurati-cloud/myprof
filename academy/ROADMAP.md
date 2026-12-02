@@ -162,3 +162,8 @@ Implementation, tests, security checks, deployment verification, human approval 
 - Added 12 original reading lessons in four units for both tracks. Each includes a short passage, an explicit comprehension question, an interactive word-order exercise, a written prompt and a separate speaking prompt.
 - Added a recording manifest for the 12 passages and linked both voices to the lessons. These units practice comprehension in each lesson. The existing 27 before-and-after checks continue to report visual recognition separately.
 - No new expense. Human recordings and physical-phone testing are pending.
+
+### Comprehension assessment for short reading passages
+
+- Added paired three-question comprehension forms to the four short-passage units. The two forms use distinct texts and assess corresponding skills. Each question presents a text and choices without displaying the answer.
+- Existing visual recognition scales retain their original identifiers. The studio now lists all 31 published reading units. Scores remain local to the browser.
