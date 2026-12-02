@@ -45,4 +45,28 @@ function renderLevelOutline(track) {
   }
   root.append(list);
 }
-function render(){const track=$('track').value;const program=cfg.tracks.find(t=>t.id===track);const levels=program.levels;renderLevelOutline(program);$('levels').replaceChildren(...levels.map((t,i)=>{const b=button(t,()=>{level=i+1;render()});b.setAttribute('aria-pressed',String(level===i+1));return b}));$('heading').textContent=levels[level-1];$('lessons').replaceChildren();$('lesson').hidden=true;const list=approved.filter(l=>l.track===track&&l.level===level);if(!list.length)p($('lessons'),'لا توجد دروس منشورة ومعتمدة بعد.');for(const l of list)$('lessons').append(button(l.title,()=>open(l)));renderReport()}function renderReport(){$('report').replaceChildren();const report=skillReport(state);if(!report.length)p($('report'),'لا توجد نتائج مسجلة بعد.');for(const s of report)p($('report'),s.skill+': '+Math.round(s.accuracy*100)+'٪');$('reviews').replaceChildren();const due=dueReviews(state,approved.map(l=>l.id));p($('reviews'),'المراجعات المستحقة: '+due.length);for(const lessonId of new Set(due.map(x=>x.lessonId))){const l=approved.find(x=>x.id===lessonId);if(l)$('reviews').append(button('راجع: '+l.title,()=>open(l)))}}$('track').onchange=()=>{level=1;render()};render();
+function renderLessonList(root, lessons) {
+  root.replaceChildren();
+  if (!lessons.length) {
+    p(root,'لا توجد دروس منشورة ومعتمدة بعد.');
+    return;
+  }
+  const unitGroups = new Map();
+  for (const lesson of lessons) {
+    if (!lesson.unitNumber) {
+      root.append(button(lesson.title,()=>open(lesson)));
+      continue;
+    }
+    if (!unitGroups.has(lesson.unitNumber)) {
+      const unit = document.createElement('details');
+      const summary = document.createElement('summary');
+      summary.textContent = 'الوحدة ' + lesson.unitNumber.toLocaleString('ar') + ' · ' + lesson.unitTitle;
+      unit.append(summary);
+      unit.open = unitGroups.size === 0;
+      root.append(unit);
+      unitGroups.set(lesson.unitNumber,unit);
+    }
+    unitGroups.get(lesson.unitNumber).append(button(lesson.title,()=>open(lesson)));
+  }
+}
+function render(){const track=$('track').value;const program=cfg.tracks.find(t=>t.id===track);const levels=program.levels;renderLevelOutline(program);$('levels').replaceChildren(...levels.map((t,i)=>{const b=button(t,()=>{level=i+1;render()});b.setAttribute('aria-pressed',String(level===i+1));return b}));$('heading').textContent=levels[level-1];$('lessons').replaceChildren();$('lesson').hidden=true;const list=approved.filter(l=>l.track===track&&l.level===level);renderLessonList($('lessons'),list);renderReport()}function renderReport(){$('report').replaceChildren();const report=skillReport(state);if(!report.length)p($('report'),'لا توجد نتائج مسجلة بعد.');for(const s of report)p($('report'),s.skill+': '+Math.round(s.accuracy*100)+'٪');$('reviews').replaceChildren();const due=dueReviews(state,approved.map(l=>l.id));p($('reviews'),'المراجعات المستحقة: '+due.length);for(const lessonId of new Set(due.map(x=>x.lessonId))){const l=approved.find(x=>x.id===lessonId);if(l)$('reviews').append(button('راجع: '+l.title,()=>open(l)))}}$('track').onchange=()=>{level=1;render()};render();

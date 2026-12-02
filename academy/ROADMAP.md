@@ -98,3 +98,9 @@ Implementation, tests, security checks, deployment verification, human approval 
 - Published the first three adult and three child reading lessons, with the checked questions, hints and handwriting surface. Audio examples awaiting recordings are marked for teacher-led reading.
 - The MyProf administrator dashboard includes an editor for these published lesson titles, instructional text, questions, accepted options, hints and a cover image with alternative text. Edits persist in existing D1 site_content and are visible to the student website through the Worker. Writes require the existing same-origin administrator session and record an audit event.
 - The remaining reading units are in the studio catalog for review. The protected trial remains gated on its dedicated approved content, and the wider site-wide editing system remains incomplete.
+
+### Publish the first four reading units in both tracks
+
+- Reviewed and published the additional 18 Arabic reading lessons, bringing the total to 24. The student view groups each track by its four units. Existing lesson IDs are stable so local progress and saved administrator edits still attach to the same lessons.
+- The published-lesson editor can choose a cover directly from the site's media library; it retains URL input and requires a descriptive alternative for a selected image.
+- Audio recordings and a site-wide editor for other content remain pending.

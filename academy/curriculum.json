@@ -338,7 +338,9 @@
       "reviewStatus": "approved",
       "revision": 1,
       "published": true,
-      "publication": "introductory"
+      "publication": "introductory",
+      "unitNumber": 1,
+      "unitTitle": "الباء والتاء والثاء من الصوت إلى القراءة"
     },
     {
       "id": "ar-adult-01-u01-l02",
@@ -433,7 +435,9 @@
       "reviewStatus": "approved",
       "revision": 1,
       "published": true,
-      "publication": "introductory"
+      "publication": "introductory",
+      "unitNumber": 1,
+      "unitTitle": "الباء والتاء والثاء من الصوت إلى القراءة"
     },
     {
       "id": "ar-adult-01-u01-l03",
@@ -528,7 +532,672 @@
       "reviewStatus": "approved",
       "revision": 1,
       "published": true,
-      "publication": "introductory"
+      "publication": "introductory",
+      "unitNumber": 1,
+      "unitTitle": "الباء والتاء والثاء من الصوت إلى القراءة"
+    },
+    {
+      "id": "ar-adult-01-u02-l01",
+      "track": "adult",
+      "level": 1,
+      "title": "الجيم والحاء مع الفتحة",
+      "objectives": [
+        "تمييز الجيم من الحاء في الشكلين المفرد والمتصل وقراءة الصوتين بفتحة قصيرة."
+      ],
+      "sources": "خلاصة القاعدة البغدادية، فهد بن عبد الله بن فهد العمر، صفحة الملف ٣ (المطبوعة ٦). اقتباس طريقة الموازنة بين الرسم المفرد والمتصل وبين الحروف المشابهة. الأمثلة والأنشطة مؤلفة للأكاديمية.",
+      "prerequisites": [
+        "ar-adult-01-u01-l03"
+      ],
+      "blocks": [
+        {
+          "id": "board",
+          "type": "animatedBoard",
+          "content": "جَ  حَ  |  جَـ  حَـ"
+        },
+        {
+          "id": "rule",
+          "type": "reading",
+          "content": "للجيم نقطة أسفل جسم الحرف، والحاء بلا نقطة. تتغيّر هيئة الرسم في بعض المواضع عند الوصل. اقرأ الحرف مع الفتحة دون مدّ."
+        },
+        {
+          "id": "j",
+          "type": "audio",
+          "content": "جَ",
+          "audioId": "a121"
+        },
+        {
+          "id": "h",
+          "type": "audio",
+          "content": "حَ",
+          "audioId": "a122"
+        },
+        {
+          "id": "choose",
+          "type": "quiz",
+          "content": "",
+          "hint": "الحاء لا نقطة لها.",
+          "skill": "القراءة",
+          "spec": {
+            "type": "quiz",
+            "prompt": "اختر الحاء مع الفتحة.",
+            "items": [
+              "جَ",
+              "حَ",
+              "بَ"
+            ],
+            "answers": [
+              "حَ"
+            ],
+            "translations": {
+              "prompt": {
+                "en": "Choose ḥā’ with fatḥa.",
+                "fr": "Choisissez le ḥā’ avec la fatḥa."
+              }
+            }
+          }
+        },
+        {
+          "id": "write",
+          "type": "handwriting",
+          "content": "انسخ جَ وحَ، ثم أعد رسمهما متصلين كما في المثال."
+        },
+        {
+          "id": "oral",
+          "type": "freeExpression",
+          "content": "اقرأ جَ، حَ، جَ لمعلمك. ثم قارن بين شكلَي الجيم والحاء في جملة قصيرة بمساعدته."
+        }
+      ],
+      "rubric": "يميز الطالب الرسمين ويضع نقطة الجيم في موضعها. يراجع المعلم النطق دون احتساب التوقف خطأً.",
+      "reviewStatus": "approved",
+      "revision": 1,
+      "published": true,
+      "publication": "introductory",
+      "unitNumber": 2,
+      "unitTitle": "الجيم والحاء والخاء والقراءة المتصلة"
+    },
+    {
+      "id": "ar-adult-01-u02-l02",
+      "track": "adult",
+      "level": 1,
+      "title": "الخاء إلى جانب الجيم والحاء",
+      "objectives": [
+        "تمييز الخاء بحسب موضع النقطة وقراءة أصوات المجموعة."
+      ],
+      "sources": "خلاصة القاعدة البغدادية، فهد بن عبد الله بن فهد العمر، صفحة الملف ٣ (المطبوعة ٦). اقتباس طريقة الموازنة بين الرسم المفرد والمتصل وبين الحروف المشابهة. الأمثلة والأنشطة مؤلفة للأكاديمية.",
+      "prerequisites": [
+        "ar-adult-01-u02-l01"
+      ],
+      "blocks": [
+        {
+          "id": "board",
+          "type": "animatedBoard",
+          "content": "جَ  حَ  خَ"
+        },
+        {
+          "id": "kh",
+          "type": "audio",
+          "content": "خَ",
+          "audioId": "a123"
+        },
+        {
+          "id": "look",
+          "type": "reading",
+          "content": "انظر إلى جسم الحرف، ثم ابحث عن النقطة. الجيم نقطتها أسفل، والحاء بلا نقطة، والخاء نقطتها فوق."
+        },
+        {
+          "id": "dots",
+          "type": "quiz",
+          "content": "",
+          "hint": "انظر أعلى جسم الحرف.",
+          "skill": "القراءة",
+          "spec": {
+            "type": "quiz",
+            "prompt": "أيُّ حرفٍ من هذه المجموعة نقطته فوق؟",
+            "items": [
+              "حَ",
+              "جَ",
+              "خَ"
+            ],
+            "answers": [
+              "خَ"
+            ],
+            "translations": {
+              "prompt": {
+                "en": "Which letter in this group has a dot above?",
+                "fr": "Quelle lettre de ce groupe porte un point au-dessus ?"
+              }
+            }
+          }
+        },
+        {
+          "id": "plain",
+          "type": "quiz",
+          "content": "",
+          "hint": "قارن الحروف الثلاثة.",
+          "skill": "القراءة",
+          "spec": {
+            "type": "quiz",
+            "prompt": "أيُّ حرفٍ من هذه المجموعة بلا نقطة؟",
+            "items": [
+              "جَ",
+              "حَ",
+              "خَ"
+            ],
+            "answers": [
+              "حَ"
+            ],
+            "translations": {
+              "prompt": {
+                "en": "Which letter has no dot?",
+                "fr": "Quelle lettre n’a pas de point ?"
+              }
+            }
+          }
+        },
+        {
+          "id": "write",
+          "type": "handwriting",
+          "content": "انسخ خَ، جَ، حَ. صحّح مكان النقطة قبل مقارنة الفتحة."
+        },
+        {
+          "id": "oral",
+          "type": "freeExpression",
+          "content": "اقرأ خَ، حَ، جَ، ثم اشرح الفرق بين حرفين يختارهما المدرس."
+        }
+      ],
+      "rubric": "يميز الأنواع الثلاثة بصريًا. يقيّم المعلم النطق والتفسير الشفهي والنسخ كلًّا على حدة.",
+      "reviewStatus": "approved",
+      "revision": 1,
+      "published": true,
+      "publication": "introductory",
+      "unitNumber": 2,
+      "unitTitle": "الجيم والحاء والخاء والقراءة المتصلة"
+    },
+    {
+      "id": "ar-adult-01-u02-l03",
+      "track": "adult",
+      "level": 1,
+      "title": "قراءة بَحَثَ وثَبَتَ",
+      "objectives": [
+        "قراءة كلمات من الحروف التي دُرست ومراجعة الفتحة عند الوصل."
+      ],
+      "sources": "خلاصة القاعدة البغدادية، فهد بن عبد الله بن فهد العمر، صفحة الملف ٣ (المطبوعة ٦). اقتباس طريقة الموازنة بين الرسم المفرد والمتصل وبين الحروف المشابهة. الأمثلة والأنشطة مؤلفة للأكاديمية.",
+      "prerequisites": [
+        "ar-adult-01-u02-l02"
+      ],
+      "blocks": [
+        {
+          "id": "board",
+          "type": "animatedBoard",
+          "content": "بَ + حَ + ثَ ← بَحَثَ"
+        },
+        {
+          "id": "word",
+          "type": "audio",
+          "content": "بَحَثَ",
+          "audioId": "w121"
+        },
+        {
+          "id": "meaning",
+          "type": "reading",
+          "content": "بَحَثَ مَعْنَاهُ طَلَبَ أَنْ يَجِدَ شَيْئًا. استمع إلى المثال: بَحَثَ الطَّالِبُ عَنِ الْكِتَابِ. المطلوب قراءة بَحَثَ وحدها."
+        },
+        {
+          "id": "middle",
+          "type": "quiz",
+          "content": "",
+          "hint": "ابدأ من اليمين وحدد الحرف الذي لا نقطة له.",
+          "skill": "القراءة",
+          "spec": {
+            "type": "quiz",
+            "prompt": "ما الحرف الأوسط في بَحَثَ؟",
+            "items": [
+              "ثَ",
+              "حَ",
+              "بَ"
+            ],
+            "answers": [
+              "حَ"
+            ],
+            "translations": {
+              "prompt": {
+                "en": "Which letter is in the middle of بَحَثَ?",
+                "fr": "Quelle lettre est au milieu de بَحَثَ ?"
+              }
+            }
+          }
+        },
+        {
+          "id": "practice",
+          "type": "freeExpression",
+          "content": "اقرأ بَحَثَ وثَبَتَ، ثم استعمل بَحَثَ في جملة بمساعدة المعلم."
+        },
+        {
+          "id": "write",
+          "type": "handwriting",
+          "content": "انسخ الكلمتين ثم ضع خطًا تحت الحرف الثاني من كل كلمة."
+        }
+      ],
+      "rubric": "يقرأ الكلمتين من غير مؤقت. يتحقق المعلم من تفسير كلمة واحدة ومن النسخ وترتيب الحروف.",
+      "reviewStatus": "approved",
+      "revision": 1,
+      "published": true,
+      "publication": "introductory",
+      "unitNumber": 2,
+      "unitTitle": "الجيم والحاء والخاء والقراءة المتصلة"
+    },
+    {
+      "id": "ar-adult-01-u03-l01",
+      "track": "adult",
+      "level": 1,
+      "title": "الدال والذال مع الفتحة",
+      "objectives": [
+        "تمييز دَ وذَ بالعين وقراءتهما بصوت قصير."
+      ],
+      "sources": "خلاصة القاعدة البغدادية في تعليم أسس القراءة العربية لفهد بن عبد الله بن فهد العمر. الصفحتان ٣–٤ من ملف PDF (٦–٧ في المطبوع). تدرّج التمييز بالنقط والقراءة من المفصول إلى المتصل. أمثلة وأنشطة مؤلفة للأكاديمية.",
+      "prerequisites": [
+        "ar-adult-01-u02-l03"
+      ],
+      "blocks": [
+        {
+          "id": "model",
+          "type": "animatedBoard",
+          "content": "دَ  ذَ"
+        },
+        {
+          "id": "reading",
+          "type": "reading",
+          "content": "الدال بلا نقطة، والذال فوقها نقطة. عند الكتابة قد يتصل كلٌّ منهما بالحرف الذي قبله من جهة اليمين."
+        },
+        {
+          "id": "a141",
+          "type": "audio",
+          "content": "دَ",
+          "audioId": "a141"
+        },
+        {
+          "id": "a142",
+          "type": "audio",
+          "content": "ذَ",
+          "audioId": "a142"
+        },
+        {
+          "id": "check",
+          "type": "quiz",
+          "content": "",
+          "hint": "انظر إلى النقطة فوق الحرف.",
+          "skill": "القراءة",
+          "spec": {
+            "type": "quiz",
+            "prompt": "اختر الذال المفتوحة.",
+            "items": [
+              "ذَ",
+              "دَ",
+              "خَ"
+            ],
+            "answers": [
+              "ذَ"
+            ]
+          }
+        },
+        {
+          "id": "write",
+          "type": "handwriting",
+          "content": "انسخ ذَ ثم دَ، وراجع موضع النقطة والفتحة."
+        },
+        {
+          "id": "oral",
+          "type": "freeExpression",
+          "content": "اقرأ دَ، ذَ، ذَ، دَ، ثم صف علامة التمييز لمعلمك."
+        }
+      ],
+      "rubric": "تمييز الرسمين عند القراءة والنسخ. يراجع المعلم نطق الدال والذال على حدة.",
+      "reviewStatus": "approved",
+      "published": true,
+      "revision": 1,
+      "publication": "introductory",
+      "unitNumber": 3,
+      "unitTitle": "الدال والذال والراء والزاي"
+    },
+    {
+      "id": "ar-adult-01-u03-l02",
+      "track": "adult",
+      "level": 1,
+      "title": "الراء والزاي مع الفتحة",
+      "objectives": [
+        "تمييز رَ وزَ مع مراجعة الدال والذال."
+      ],
+      "sources": "خلاصة القاعدة البغدادية في تعليم أسس القراءة العربية لفهد بن عبد الله بن فهد العمر. الصفحتان ٣–٤ من ملف PDF (٦–٧ في المطبوع). تدرّج التمييز بالنقط والقراءة من المفصول إلى المتصل. أمثلة وأنشطة مؤلفة للأكاديمية.",
+      "prerequisites": [
+        "ar-adult-01-u03-l01"
+      ],
+      "blocks": [
+        {
+          "id": "model",
+          "type": "animatedBoard",
+          "content": "دَ  ذَ  |  رَ  زَ"
+        },
+        {
+          "id": "reading",
+          "type": "reading",
+          "content": "الراء بلا نقطة، والزاي فوقها نقطة. قارن شكل الراء بشكل الدال حتى تميّز مجموعة الحرف قبل عدّ النقاط."
+        },
+        {
+          "id": "a143",
+          "type": "audio",
+          "content": "رَ",
+          "audioId": "a143"
+        },
+        {
+          "id": "a144",
+          "type": "audio",
+          "content": "زَ",
+          "audioId": "a144"
+        },
+        {
+          "id": "check",
+          "type": "quiz",
+          "content": "",
+          "hint": "ابحث عن شكل الراء مع نقطة فوقه.",
+          "skill": "القراءة",
+          "spec": {
+            "type": "quiz",
+            "prompt": "اختر الزاي المفتوحة.",
+            "items": [
+              "رَ",
+              "ذَ",
+              "زَ"
+            ],
+            "answers": [
+              "زَ"
+            ]
+          }
+        },
+        {
+          "id": "write",
+          "type": "handwriting",
+          "content": "انسخ رَ، زَ، ذَ. بيّن أيّ الحروف فيه نقطة."
+        },
+        {
+          "id": "oral",
+          "type": "freeExpression",
+          "content": "يُشير المعلم إلى حرف من المجموعة ويطلب قراءته ثم اسمه."
+        }
+      ],
+      "rubric": "يقرأ الحروف الأربعة بلا مؤقت، ويكتب النقطة حيث يلزم.",
+      "reviewStatus": "approved",
+      "published": true,
+      "revision": 1,
+      "publication": "introductory",
+      "unitNumber": 3,
+      "unitTitle": "الدال والذال والراء والزاي"
+    },
+    {
+      "id": "ar-adult-01-u03-l03",
+      "track": "adult",
+      "level": 1,
+      "title": "القراءة المتصلة مع حروف لا تتصل بما بعدها",
+      "objectives": [
+        "قراءة كلمة بتجزئتها ثم وصل أصواتها، وتمييز الفاصل في رسم الكلمة."
+      ],
+      "sources": "خلاصة القاعدة البغدادية في تعليم أسس القراءة العربية لفهد بن عبد الله بن فهد العمر. الصفحتان ٣–٤ من ملف PDF (٦–٧ في المطبوع). تدرّج التمييز بالنقط والقراءة من المفصول إلى المتصل. أمثلة وأنشطة مؤلفة للأكاديمية.",
+      "prerequisites": [
+        "ar-adult-01-u03-l02"
+      ],
+      "blocks": [
+        {
+          "id": "model",
+          "type": "animatedBoard",
+          "content": "بَ + رَ + دَ ← بَرَدَ"
+        },
+        {
+          "id": "reading",
+          "type": "reading",
+          "content": "تتصل الباء بالراء في بَرَدَ، وتأتي الدال منفصلة في الرسم بعد الراء. انطق الأصوات بالترتيب ثم اقرأ الكلمة كلها."
+        },
+        {
+          "id": "w141",
+          "type": "audio",
+          "content": "بَرَدَ",
+          "audioId": "w141"
+        },
+        {
+          "id": "check",
+          "type": "quiz",
+          "content": "",
+          "hint": "ابدأ من اليمين وابحث عن الحرف الذي يأتي بعد الباء.",
+          "skill": "القراءة",
+          "spec": {
+            "type": "quiz",
+            "prompt": "ما الحرف الثاني في بَرَدَ؟",
+            "items": [
+              "دَ",
+              "رَ",
+              "بَ"
+            ],
+            "answers": [
+              "رَ"
+            ]
+          }
+        },
+        {
+          "id": "write",
+          "type": "handwriting",
+          "content": "انسخ بَرَدَ، ثم ضع خطًا تحت الراء دون وصلها بالدال."
+        },
+        {
+          "id": "oral",
+          "type": "freeExpression",
+          "content": "اقرأ بَرَدَ. استمع إلى قول المعلم بَرَدَ الْمَاءُ، ثم استعمل الجملة في جواب عن سؤال: ماذا حدث للماء؟"
+        }
+      ],
+      "rubric": "يتحقق المعلم من ترتيب الحروف والفتحات في القراءة ومن الرسم المتصل والمنفصل في النسخ.",
+      "reviewStatus": "approved",
+      "published": true,
+      "revision": 1,
+      "publication": "introductory",
+      "unitNumber": 3,
+      "unitTitle": "الدال والذال والراء والزاي"
+    },
+    {
+      "id": "ar-adult-01-u04-l01",
+      "track": "adult",
+      "level": 1,
+      "title": "السين والشين",
+      "objectives": [
+        "تمييز الحروف المعروضة وقراءة الأصوات القصيرة مع الفتحة."
+      ],
+      "sources": "خلاصة القاعدة البغدادية لفهد بن عبد الله بن فهد العمر، صفحتا الملف ٤–٥ (المطبوعتان ٧–٨). استُفيد من ترتيب الحروف المتشابهة ومن قراءة المقاطع مفصولة ثم موصولة.",
+      "prerequisites": [
+        "ar-adult-01-u03-l03"
+      ],
+      "blocks": [
+        {
+          "id": "board",
+          "type": "animatedBoard",
+          "content": "سَ  شَ  |  سَـ  شَـ"
+        },
+        {
+          "id": "read",
+          "type": "reading",
+          "content": "السين بلا نقطة، وفوق الشين ثلاث نقاط. قارن الرسم المفرد بصورة الحرف عند اتصاله بما بعده."
+        },
+        {
+          "id": "a161",
+          "type": "audio",
+          "audioId": "a161",
+          "content": "سَ"
+        },
+        {
+          "id": "a162",
+          "type": "audio",
+          "audioId": "a162",
+          "content": "شَ"
+        },
+        {
+          "id": "quiz",
+          "type": "quiz",
+          "skill": "القراءة",
+          "hint": "قارن السين والشين أولًا.",
+          "spec": {
+            "type": "quiz",
+            "prompt": "أيّ حرف يشبه السين وفوقه ثلاث نقاط؟",
+            "items": [
+              "سَ",
+              "شَ",
+              "ثَ"
+            ],
+            "answers": [
+              "شَ"
+            ]
+          }
+        },
+        {
+          "id": "write",
+          "type": "handwriting",
+          "content": "انسخ سَ وشَ، ثم اقرأهما لمعلمك بالفتحة القصيرة."
+        }
+      ],
+      "rubric": "يراجع المعلّم التعرّف إلى الحرف والنطق والكتابة كلًّا على حدة. لا يُحسب زمن المحاولة في النتيجة.",
+      "reviewStatus": "approved",
+      "published": true,
+      "revision": 1,
+      "publication": "introductory",
+      "unitNumber": 4,
+      "unitTitle": "السين والشين والصاد والضاد"
+    },
+    {
+      "id": "ar-adult-01-u04-l02",
+      "track": "adult",
+      "level": 1,
+      "title": "الصاد والضاد",
+      "objectives": [
+        "تمييز الحروف المعروضة وقراءة الأصوات القصيرة مع الفتحة."
+      ],
+      "sources": "خلاصة القاعدة البغدادية لفهد بن عبد الله بن فهد العمر، صفحتا الملف ٤–٥ (المطبوعتان ٧–٨). استُفيد من ترتيب الحروف المتشابهة ومن قراءة المقاطع مفصولة ثم موصولة.",
+      "prerequisites": [
+        "ar-adult-01-u04-l01"
+      ],
+      "blocks": [
+        {
+          "id": "board",
+          "type": "animatedBoard",
+          "content": "صَ  ضَ  |  صَـ  ضَـ"
+        },
+        {
+          "id": "read",
+          "type": "reading",
+          "content": "الصاد بلا نقطة، وفوق الضاد نقطة واحدة. اقرأ الصاد والضاد مع الفتحة، ثم قارنهما بأصوات الدرس السابق."
+        },
+        {
+          "id": "a163",
+          "type": "audio",
+          "audioId": "a163",
+          "content": "صَ"
+        },
+        {
+          "id": "a164",
+          "type": "audio",
+          "audioId": "a164",
+          "content": "ضَ"
+        },
+        {
+          "id": "quiz",
+          "type": "quiz",
+          "skill": "القراءة",
+          "hint": "انظر إلى شكل الجسم ثم موضع النقطة.",
+          "spec": {
+            "type": "quiz",
+            "prompt": "اختر الحرف الذي يشبه الصاد وله نقطة فوقه.",
+            "items": [
+              "صَ",
+              "ضَ",
+              "زَ"
+            ],
+            "answers": [
+              "ضَ"
+            ]
+          }
+        },
+        {
+          "id": "write",
+          "type": "handwriting",
+          "content": "انسخ صَ وضَ، ثم اقرأ شَ وصَ وضَ بترتيب يختاره المعلم."
+        }
+      ],
+      "rubric": "يراجع المعلّم التعرّف إلى الحرف والنطق والكتابة كلًّا على حدة. لا يُحسب زمن المحاولة في النتيجة.",
+      "reviewStatus": "approved",
+      "published": true,
+      "revision": 1,
+      "publication": "introductory",
+      "unitNumber": 4,
+      "unitTitle": "السين والشين والصاد والضاد"
+    },
+    {
+      "id": "ar-adult-01-u04-l03",
+      "track": "adult",
+      "level": 1,
+      "title": "قراءة سَبَحَ وصَبَرَ",
+      "objectives": [
+        "قراءة كلمتين من الحروف المدروسة وربطهما بالمعنى."
+      ],
+      "sources": "خلاصة القاعدة البغدادية لفهد بن عبد الله بن فهد العمر، صفحتا الملف ٤–٥ (المطبوعتان ٧–٨). استُفيد من ترتيب الحروف المتشابهة ومن قراءة المقاطع مفصولة ثم موصولة.",
+      "prerequisites": [
+        "ar-adult-01-u04-l02"
+      ],
+      "blocks": [
+        {
+          "id": "board",
+          "type": "animatedBoard",
+          "content": "سَ + بَ + حَ ← سَبَحَ  |  صَ + بَ + رَ ← صَبَرَ"
+        },
+        {
+          "id": "read",
+          "type": "reading",
+          "content": "اقرأ حروف كل كلمة ثم اقرأ الكلمة متصلة. في «سَبَحَ» نتحدث عمن تحرك في الماء. وفي «صَبَرَ» نتحدث عمن تحمّل وانتظر."
+        },
+        {
+          "id": "w161",
+          "type": "audio",
+          "audioId": "w161",
+          "content": "سَبَحَ"
+        },
+        {
+          "id": "w162",
+          "type": "audio",
+          "audioId": "w162",
+          "content": "صَبَرَ"
+        },
+        {
+          "id": "quiz",
+          "type": "quiz",
+          "skill": "القراءة",
+          "hint": "ابدأ من يمين كل كلمة.",
+          "spec": {
+            "type": "quiz",
+            "prompt": "أيُّ كلمةٍ تبدأ بالصاد؟",
+            "items": [
+              "سَبَحَ",
+              "صَبَرَ"
+            ],
+            "answers": [
+              "صَبَرَ"
+            ]
+          }
+        },
+        {
+          "id": "write",
+          "type": "handwriting",
+          "content": "انسخ الكلمتين. اقرأهما، ثم صف لمعلمك موقفًا يصلح فيه استعمال كلمة صَبَرَ."
+        }
+      ],
+      "rubric": "يراجع المعلّم التعرّف إلى الحرف والنطق والكتابة كلًّا على حدة. لا يُحسب زمن المحاولة في النتيجة.",
+      "reviewStatus": "approved",
+      "published": true,
+      "revision": 1,
+      "publication": "introductory",
+      "unitNumber": 4,
+      "unitTitle": "السين والشين والصاد والضاد"
     },
     {
       "id": "ar-child-01-u01-l01",
@@ -591,7 +1260,9 @@
       "reviewStatus": "approved",
       "revision": 1,
       "published": true,
-      "publication": "introductory"
+      "publication": "introductory",
+      "unitNumber": 1,
+      "unitTitle": "نلعب مع الباء والتاء"
     },
     {
       "id": "ar-child-01-u01-l02",
@@ -678,7 +1349,9 @@
       "reviewStatus": "approved",
       "revision": 1,
       "published": true,
-      "publication": "introductory"
+      "publication": "introductory",
+      "unitNumber": 1,
+      "unitTitle": "نلعب مع الباء والتاء"
     },
     {
       "id": "ar-child-01-u01-l03",
@@ -749,7 +1422,619 @@
       "reviewStatus": "approved",
       "revision": 1,
       "published": true,
-      "publication": "introductory"
+      "publication": "introductory",
+      "unitNumber": 1,
+      "unitTitle": "نلعب مع الباء والتاء"
+    },
+    {
+      "id": "ar-child-01-u02-l01",
+      "track": "child",
+      "level": 1,
+      "title": "نعدُّ نقاط الثاء مع حبيبة",
+      "objectives": [
+        "الإشارة إلى الثاء والتمييز بين ثلاث نقاط ونقطتين."
+      ],
+      "sources": "خلاصة القاعدة البغدادية، فهد بن عبد الله بن فهد العمر، صفحة الملف ٣ (المطبوعة ٦). اقتباس طريقة الموازنة بين الرسم المفرد والمتصل وبين الحروف المشابهة. الأمثلة والأنشطة مؤلفة للأكاديمية.",
+      "prerequisites": [
+        "ar-child-01-u01-l03"
+      ],
+      "blocks": [
+        {
+          "id": "story",
+          "type": "reading",
+          "content": "قَالَتْ حَبِيبَةُ: فَوْقَ الثَّاءِ ثَلَاثُ نُقَطٍ. عَدَّ مُحَمَّدٌ النُّقَطَ: وَاحِدَةٌ، اثْنَتَانِ، ثَلَاثٌ."
+        },
+        {
+          "id": "cards",
+          "type": "animatedBoard",
+          "content": "ب  ت  ث"
+        },
+        {
+          "id": "count",
+          "type": "quiz",
+          "content": "",
+          "hint": "عُدَّ النُّقَطَ فَوْقَ الْحَرْفِ.",
+          "skill": "القراءة",
+          "spec": {
+            "type": "quiz",
+            "prompt": "أَيْنَ الْحَرْفُ الَّذِي فَوْقَهُ ثَلَاثُ نُقَطٍ؟",
+            "items": [
+              "ت",
+              "ث",
+              "ب"
+            ],
+            "answers": [
+              "ث"
+            ],
+            "translations": {
+              "prompt": {
+                "en": "Find the letter with three dots above.",
+                "fr": "Trouve la lettre à trois points au-dessus."
+              }
+            }
+          }
+        },
+        {
+          "id": "paint",
+          "type": "handwriting",
+          "content": "اِرْسُمْ ثَلَاثَ نُقَطٍ فَوْقَ جِسْمِ الثَّاءِ."
+        },
+        {
+          "id": "say",
+          "type": "freeExpression",
+          "content": "أَشِرْ إِلَى الثَّاءِ وَقُلْ: هَذِهِ ثَاءٌ."
+        }
+      ],
+      "rubric": "يشير الطفل إلى الثاء ويحافظ على موضع النقاط الثلاث عند الرسم.",
+      "reviewStatus": "approved",
+      "revision": 1,
+      "published": true,
+      "publication": "introductory",
+      "unitNumber": 2,
+      "unitTitle": "نلعب مع الثاء ونراجع الحروف الثلاثة"
+    },
+    {
+      "id": "ar-child-01-u02-l02",
+      "track": "child",
+      "level": 1,
+      "title": "نسمع ثَ ونختار البطاقة",
+      "objectives": [
+        "التمييز سمعيًا بين ثَ وتَ ثم نطق الرمز منفردًا."
+      ],
+      "sources": "خلاصة القاعدة البغدادية، فهد بن عبد الله بن فهد العمر، صفحة الملف ٣ (المطبوعة ٦). اقتباس طريقة الموازنة بين الرسم المفرد والمتصل وبين الحروف المشابهة. الأمثلة والأنشطة مؤلفة للأكاديمية.",
+      "prerequisites": [
+        "ar-child-01-u02-l01"
+      ],
+      "blocks": [
+        {
+          "id": "look",
+          "type": "animatedBoard",
+          "content": "تَ   ثَ"
+        },
+        {
+          "id": "th",
+          "type": "audio",
+          "content": "ثَ",
+          "audioId": "a131"
+        },
+        {
+          "id": "task",
+          "type": "freeExpression",
+          "content": "يَقْرَأُ الْمُعَلِّمُ تَ أَوْ ثَ. يَخْتَارُ الطِّفْلُ الْبِطَاقَةَ، ثُمَّ يُعِيدُ الصَّوْتَ."
+        },
+        {
+          "id": "pick",
+          "type": "quiz",
+          "content": "",
+          "hint": "الثَّاءُ فَوْقَهَا ثَلَاثُ نُقَطٍ.",
+          "skill": "القراءة",
+          "spec": {
+            "type": "quiz",
+            "prompt": "أَيْنَ الثَّاءُ الْمَفْتُوحَةُ؟",
+            "items": [
+              "ثَ",
+              "تَ",
+              "بَ"
+            ],
+            "answers": [
+              "ثَ"
+            ],
+            "translations": {
+              "prompt": {
+                "en": "Find thā’ with fatḥa.",
+                "fr": "Trouve le thā’ avec la fatḥa."
+              }
+            }
+          }
+        },
+        {
+          "id": "draw",
+          "type": "handwriting",
+          "content": "ضَعْ فَتْحَةً فَوْقَ ثَاءٍ كَتَبَهَا مُعَلِّمُكَ."
+        }
+      ],
+      "rubric": "يقيّم المعلم المطابقة السمعية والنطق، ثم يتحقق من موضع الفتحة في الرسم.",
+      "reviewStatus": "approved",
+      "revision": 1,
+      "published": true,
+      "publication": "introductory",
+      "unitNumber": 2,
+      "unitTitle": "نلعب مع الثاء ونراجع الحروف الثلاثة"
+    },
+    {
+      "id": "ar-child-01-u02-l03",
+      "track": "child",
+      "level": 1,
+      "title": "لعبة بطاقات الباء والتاء والثاء",
+      "objectives": [
+        "استرجاع الحروف الثلاثة من دون توقيت والربط بينها وبين النقاط."
+      ],
+      "sources": "خلاصة القاعدة البغدادية، فهد بن عبد الله بن فهد العمر، صفحة الملف ٣ (المطبوعة ٦). اقتباس طريقة الموازنة بين الرسم المفرد والمتصل وبين الحروف المشابهة. الأمثلة والأنشطة مؤلفة للأكاديمية.",
+      "prerequisites": [
+        "ar-child-01-u02-l02"
+      ],
+      "blocks": [
+        {
+          "id": "story",
+          "type": "reading",
+          "content": "وَضَعَ مُحَمَّدٌ ثَلَاثَ بِطَاقَاتٍ. قَالَتْ حَبِيبَةُ: أَشِرْ إِلَى الْبَاءِ، ثُمَّ إِلَى الثَّاءِ."
+        },
+        {
+          "id": "ba",
+          "type": "quiz",
+          "content": "",
+          "hint": "تَحْتَ الْبَاءِ نُقْطَةٌ وَاحِدَةٌ.",
+          "skill": "القراءة",
+          "spec": {
+            "type": "quiz",
+            "prompt": "أَيْنَ الْبَاءُ؟",
+            "items": [
+              "ثَ",
+              "بَ",
+              "تَ"
+            ],
+            "answers": [
+              "بَ"
+            ],
+            "translations": {
+              "prompt": {
+                "en": "Find bā’.",
+                "fr": "Trouve le bā’."
+              }
+            }
+          }
+        },
+        {
+          "id": "ta",
+          "type": "quiz",
+          "content": "",
+          "hint": "فَوْقَ التَّاءِ نُقْطَتَانِ.",
+          "skill": "القراءة",
+          "spec": {
+            "type": "quiz",
+            "prompt": "أَيْنَ التَّاءُ؟",
+            "items": [
+              "بَ",
+              "ثَ",
+              "تَ"
+            ],
+            "answers": [
+              "تَ"
+            ],
+            "translations": {
+              "prompt": {
+                "en": "Find tā’.",
+                "fr": "Trouve le tā’."
+              }
+            }
+          }
+        },
+        {
+          "id": "play",
+          "type": "freeExpression",
+          "content": "غَيِّرْ تَرْتِيبَ الْبِطَاقَاتِ. اِسْمَعْ وَاخْتَرْ، ثُمَّ سَمِّ بِطَاقَةً لِمُعَلِّمِكَ."
+        },
+        {
+          "id": "draw",
+          "type": "handwriting",
+          "content": "اُرْسُمْ نُقْطَةً تَحْتَ الْبَاءِ، وَنُقْطَتَيْنِ فَوْقَ التَّاءِ، وَثَلَاثَ نُقَطٍ فَوْقَ الثَّاءِ."
+        }
+      ],
+      "rubric": "يحصل الطفل على نقاط منفصلة للتمييز والمطابقة والرسم. يراجع الحرف الملتبس في حصة قصيرة تالية.",
+      "reviewStatus": "approved",
+      "revision": 1,
+      "published": true,
+      "publication": "introductory",
+      "unitNumber": 2,
+      "unitTitle": "نلعب مع الثاء ونراجع الحروف الثلاثة"
+    },
+    {
+      "id": "ar-child-01-u03-l01",
+      "track": "child",
+      "level": 1,
+      "title": "محمد يجد نقطة الجيم",
+      "objectives": [
+        "تمييز ج من ح في بطاقات اللعب وإضافة نقطة الجيم."
+      ],
+      "sources": "خلاصة القاعدة البغدادية في تعليم أسس القراءة العربية لفهد بن عبد الله بن فهد العمر. الصفحتان ٣–٤ من ملف PDF (٦–٧ في المطبوع). تدرّج التمييز بالنقط والقراءة من المفصول إلى المتصل. أمثلة وأنشطة مؤلفة للأكاديمية.",
+      "prerequisites": [
+        "ar-child-01-u02-l03"
+      ],
+      "blocks": [
+        {
+          "id": "model",
+          "type": "animatedBoard",
+          "content": "ج  ح"
+        },
+        {
+          "id": "reading",
+          "type": "reading",
+          "content": "قَالَ مُحَمَّدٌ: هَذِهِ جِيمٌ، وَفِي أَسْفَلِ جِسْمِهَا نُقْطَةٌ. أَشَارَتْ حَبِيبَةُ إِلَى الْحَاءِ: لَا نُقْطَةَ لَهَا."
+        },
+        {
+          "id": "check",
+          "type": "quiz",
+          "content": "",
+          "hint": "اُنْظُرْ إِلَى شَكْلِ الْحَاءِ، ثُمَّ ابْحَثْ عَنْ نُقْطَةِ الْجِيمِ.",
+          "skill": "القراءة",
+          "spec": {
+            "type": "quiz",
+            "prompt": "أَيْنَ الْجِيمُ؟",
+            "items": [
+              "ح",
+              "ج",
+              "ب"
+            ],
+            "answers": [
+              "ج"
+            ]
+          }
+        },
+        {
+          "id": "write",
+          "type": "handwriting",
+          "content": "اِرْسُمْ جِسْمَ الْجِيمِ، ثُمَّ ضَعْ نُقْطَتَهَا."
+        },
+        {
+          "id": "oral",
+          "type": "freeExpression",
+          "content": "أَشِرْ إِلَى بَطَاقَةِ الْجِيمِ، وَقُلْ: هَذِهِ جِيمٌ."
+        }
+      ],
+      "rubric": "يحدد الطفل الجيم بين ثلاث بطاقات ويضع نقطتها في موضعها.",
+      "reviewStatus": "approved",
+      "published": true,
+      "revision": 1,
+      "publication": "introductory",
+      "unitNumber": 3,
+      "unitTitle": "نتعرّف إلى الجيم والحاء والخاء"
+    },
+    {
+      "id": "ar-child-01-u03-l02",
+      "track": "child",
+      "level": 1,
+      "title": "حبيبة تختار الحاء",
+      "objectives": [
+        "تمييز الحاء التي لا نقطة لها، والاستماع إلى حَ وجَ."
+      ],
+      "sources": "خلاصة القاعدة البغدادية في تعليم أسس القراءة العربية لفهد بن عبد الله بن فهد العمر. الصفحتان ٣–٤ من ملف PDF (٦–٧ في المطبوع). تدرّج التمييز بالنقط والقراءة من المفصول إلى المتصل. أمثلة وأنشطة مؤلفة للأكاديمية.",
+      "prerequisites": [
+        "ar-child-01-u03-l01"
+      ],
+      "blocks": [
+        {
+          "id": "model",
+          "type": "animatedBoard",
+          "content": "جَ  حَ"
+        },
+        {
+          "id": "reading",
+          "type": "reading",
+          "content": "قَالَتْ حَبِيبَةُ: هَذِهِ حَاءٌ. هَلْ تَرَى نُقْطَةً عَلَيْهَا؟ قَالَ مُحَمَّدٌ: لَا، هِيَ بِغَيْرِ نُقْطَةٍ."
+        },
+        {
+          "id": "a151",
+          "type": "audio",
+          "content": "جَ",
+          "audioId": "a151"
+        },
+        {
+          "id": "a152",
+          "type": "audio",
+          "content": "حَ",
+          "audioId": "a152"
+        },
+        {
+          "id": "check",
+          "type": "quiz",
+          "content": "",
+          "hint": "اِخْتَرِ الْحَرْفَ الَّذِي لَا نُقْطَةَ لَهُ.",
+          "skill": "القراءة",
+          "spec": {
+            "type": "quiz",
+            "prompt": "أَيْنَ الْحَاءُ الْمَفْتُوحَةُ؟",
+            "items": [
+              "جَ",
+              "حَ"
+            ],
+            "answers": [
+              "حَ"
+            ]
+          }
+        },
+        {
+          "id": "write",
+          "type": "handwriting",
+          "content": "اِرْسُمْ حَاءً وَضَعْ فَوْقَهَا فَتْحَةً."
+        },
+        {
+          "id": "oral",
+          "type": "freeExpression",
+          "content": "يَقْرَأُ الْمُعَلِّمُ جَ أَوْ حَ. يَخْتَارُ الطِّفْلُ الْبِطَاقَةَ وَيُعِيدُ الصَّوْتَ."
+        }
+      ],
+      "rubric": "تُسجّل المطابقة السمعية والنطق والرسم كلٌّ على حدة.",
+      "reviewStatus": "approved",
+      "published": true,
+      "revision": 1,
+      "publication": "introductory",
+      "unitNumber": 3,
+      "unitTitle": "نتعرّف إلى الجيم والحاء والخاء"
+    },
+    {
+      "id": "ar-child-01-u03-l03",
+      "track": "child",
+      "level": 1,
+      "title": "أين نقطة الخاء؟",
+      "objectives": [
+        "تحديد الخاء في مجموعة الجيم والحاء والخاء."
+      ],
+      "sources": "خلاصة القاعدة البغدادية في تعليم أسس القراءة العربية لفهد بن عبد الله بن فهد العمر. الصفحتان ٣–٤ من ملف PDF (٦–٧ في المطبوع). تدرّج التمييز بالنقط والقراءة من المفصول إلى المتصل. أمثلة وأنشطة مؤلفة للأكاديمية.",
+      "prerequisites": [
+        "ar-child-01-u03-l02"
+      ],
+      "blocks": [
+        {
+          "id": "model",
+          "type": "animatedBoard",
+          "content": "جَ  حَ  خَ"
+        },
+        {
+          "id": "reading",
+          "type": "reading",
+          "content": "قَالَ مُحَمَّدٌ: وَجَدْتُ نُقْطَةً فَوْقَ الْحَرْفِ. قَالَتْ حَبِيبَةُ: هَذِهِ خَاءٌ."
+        },
+        {
+          "id": "a153",
+          "type": "audio",
+          "content": "خَ",
+          "audioId": "a153"
+        },
+        {
+          "id": "check",
+          "type": "quiz",
+          "content": "",
+          "hint": "اُنْظُرْ فَوْقَ جِسْمِ الْحَرْفِ.",
+          "skill": "القراءة",
+          "spec": {
+            "type": "quiz",
+            "prompt": "أَيْنَ الْخَاءُ؟",
+            "items": [
+              "حَ",
+              "خَ",
+              "جَ"
+            ],
+            "answers": [
+              "خَ"
+            ]
+          }
+        },
+        {
+          "id": "write",
+          "type": "handwriting",
+          "content": "اِرْسُمْ جِسْمَ الْحَاءِ، ثُمَّ أَضِفْ نُقْطَةً فَوْقَهُ لِتَكْتُبَ خَاءً."
+        },
+        {
+          "id": "oral",
+          "type": "freeExpression",
+          "content": "اِسْمَعْ جَ أَوْ حَ أَوْ خَ. اِخْتَرِ الْبِطَاقَةَ، ثُمَّ قُلْ مَا قَرَأَهُ الْمُعَلِّمُ."
+        }
+      ],
+      "rubric": "يعيد المعلم تدريب النقطة أو النطق حسب ما احتاجه الطفل في المحاولة الأولى.",
+      "reviewStatus": "approved",
+      "published": true,
+      "revision": 1,
+      "publication": "introductory",
+      "unitNumber": 3,
+      "unitTitle": "نتعرّف إلى الجيم والحاء والخاء"
+    },
+    {
+      "id": "ar-child-01-u04-l01",
+      "track": "child",
+      "level": 1,
+      "title": "الدال والذال في بطاقتين",
+      "objectives": [
+        "تمييز الحروف المعروضة وقراءة الأصوات القصيرة مع الفتحة."
+      ],
+      "sources": "خلاصة القاعدة البغدادية لفهد بن عبد الله بن فهد العمر، صفحتا الملف ٤–٥ (المطبوعتان ٧–٨). استُفيد من ترتيب الحروف المتشابهة ومن قراءة المقاطع مفصولة ثم موصولة.",
+      "prerequisites": [
+        "ar-child-01-u03-l03"
+      ],
+      "blocks": [
+        {
+          "id": "board",
+          "type": "animatedBoard",
+          "content": "دَ  ذَ"
+        },
+        {
+          "id": "read",
+          "type": "reading",
+          "content": "قَالَ مُحَمَّدٌ: هَذِهِ دَالٌ. قَالَتْ حَبِيبَةُ: وَهَذِهِ ذَالٌ، فَوْقَهَا نُقْطَةٌ."
+        },
+        {
+          "id": "a171",
+          "type": "audio",
+          "audioId": "a171",
+          "content": "دَ"
+        },
+        {
+          "id": "a172",
+          "type": "audio",
+          "audioId": "a172",
+          "content": "ذَ"
+        },
+        {
+          "id": "quiz",
+          "type": "quiz",
+          "skill": "القراءة",
+          "hint": "اُنْظُرْ فَوْقَ الْحَرْفِ.",
+          "spec": {
+            "type": "quiz",
+            "prompt": "أَيْنَ الذَّالُ؟",
+            "items": [
+              "دَ",
+              "ذَ"
+            ],
+            "answers": [
+              "ذَ"
+            ]
+          }
+        },
+        {
+          "id": "write",
+          "type": "handwriting",
+          "content": "اُرْسُمْ دَالًا. ضَعْ نُقْطَةً فَوْقَهَا لِتَصِيرَ ذَالًا. أَشِرْ إِلَى الْبِطَاقَةِ الَّتِي يَقْرَؤُهَا مُعَلِّمُكَ."
+        }
+      ],
+      "rubric": "يراجع المعلّم التعرّف إلى الحرف والنطق والكتابة كلًّا على حدة. لا يُحسب زمن المحاولة في النتيجة.",
+      "reviewStatus": "approved",
+      "published": true,
+      "revision": 1,
+      "publication": "introductory",
+      "unitNumber": 4,
+      "unitTitle": "الدال والذال والراء والزاي"
+    },
+    {
+      "id": "ar-child-01-u04-l02",
+      "track": "child",
+      "level": 1,
+      "title": "أين الراء وأين الزاي؟",
+      "objectives": [
+        "تمييز الحروف المعروضة وقراءة الأصوات القصيرة مع الفتحة."
+      ],
+      "sources": "خلاصة القاعدة البغدادية لفهد بن عبد الله بن فهد العمر، صفحتا الملف ٤–٥ (المطبوعتان ٧–٨). استُفيد من ترتيب الحروف المتشابهة ومن قراءة المقاطع مفصولة ثم موصولة.",
+      "prerequisites": [
+        "ar-child-01-u04-l01"
+      ],
+      "blocks": [
+        {
+          "id": "board",
+          "type": "animatedBoard",
+          "content": "رَ  زَ"
+        },
+        {
+          "id": "read",
+          "type": "reading",
+          "content": "وَضَعَتْ حَبِيبَةُ بَطَاقَتَيْنِ. قَالَ مُحَمَّدٌ: الرَّاءُ بِلَا نُقْطَةٍ، وَفَوْقَ الزَّايِ نُقْطَةٌ."
+        },
+        {
+          "id": "a173",
+          "type": "audio",
+          "audioId": "a173",
+          "content": "رَ"
+        },
+        {
+          "id": "a174",
+          "type": "audio",
+          "audioId": "a174",
+          "content": "زَ"
+        },
+        {
+          "id": "quiz",
+          "type": "quiz",
+          "skill": "القراءة",
+          "hint": "اِبْحَثْ عَنْ شَكْلِ الرَّاءِ وَفَوْقَهُ نُقْطَةٌ.",
+          "spec": {
+            "type": "quiz",
+            "prompt": "أَيْنَ الزَّايُ؟",
+            "items": [
+              "رَ",
+              "زَ",
+              "دَ"
+            ],
+            "answers": [
+              "زَ"
+            ]
+          }
+        },
+        {
+          "id": "write",
+          "type": "handwriting",
+          "content": "اِرْسُمْ رَاءً وَزَايًا. اِسْمَعْ أَحَدَ الصَّوْتَيْنِ وَارْفَعِ الْبِطَاقَةَ الْمُلَائِمَةَ."
+        }
+      ],
+      "rubric": "يراجع المعلّم التعرّف إلى الحرف والنطق والكتابة كلًّا على حدة. لا يُحسب زمن المحاولة في النتيجة.",
+      "reviewStatus": "approved",
+      "published": true,
+      "revision": 1,
+      "publication": "introductory",
+      "unitNumber": 4,
+      "unitTitle": "الدال والذال والراء والزاي"
+    },
+    {
+      "id": "ar-child-01-u04-l03",
+      "track": "child",
+      "level": 1,
+      "title": "لعبة الحروف الأربعة",
+      "objectives": [
+        "تمييز الحروف المعروضة وقراءة الأصوات القصيرة مع الفتحة."
+      ],
+      "sources": "خلاصة القاعدة البغدادية لفهد بن عبد الله بن فهد العمر، صفحتا الملف ٤–٥ (المطبوعتان ٧–٨). استُفيد من ترتيب الحروف المتشابهة ومن قراءة المقاطع مفصولة ثم موصولة.",
+      "prerequisites": [
+        "ar-child-01-u04-l02"
+      ],
+      "blocks": [
+        {
+          "id": "board",
+          "type": "animatedBoard",
+          "content": "دَ  ذَ  رَ  زَ"
+        },
+        {
+          "id": "read",
+          "type": "reading",
+          "content": "قَالَتْ حَبِيبَةُ: سَأَقْرَأُ حَرْفًا. اِسْمَعْ ثُمَّ أَشِرْ إِلَى الْبِطَاقَةِ. بَدَّلَ مُحَمَّدٌ تَرْتِيبَ الْبِطَاقَاتِ وَأَعَادَ اللُّعْبَةَ."
+        },
+        {
+          "id": "quiz",
+          "type": "quiz",
+          "skill": "القراءة",
+          "hint": "الرَّاءُ لَا نُقْطَةَ لَهَا، وَشَكْلُهَا كَجِسْمِ الزَّايِ.",
+          "spec": {
+            "type": "quiz",
+            "prompt": "أَيْنَ الرَّاءُ؟",
+            "items": [
+              "ذَ",
+              "زَ",
+              "رَ"
+            ],
+            "answers": [
+              "رَ"
+            ]
+          }
+        },
+        {
+          "id": "write",
+          "type": "handwriting",
+          "content": "رَتِّبْ بَطَاقَاتِكَ، ثُمَّ اُرْسُمْ أَحَدَ الْحُرُوفِ الْأَرْبَعَةِ. سَمِّهِ لِمُعَلِّمِكَ."
+        }
+      ],
+      "rubric": "يراجع المعلّم التعرّف إلى الحرف والنطق والكتابة كلًّا على حدة. لا يُحسب زمن المحاولة في النتيجة.",
+      "reviewStatus": "approved",
+      "published": true,
+      "revision": 1,
+      "publication": "introductory",
+      "unitNumber": 4,
+      "unitTitle": "الدال والذال والراء والزاي"
     }
   ],
   "translation": {
