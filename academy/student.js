@@ -1,5 +1,5 @@
 import { renderLessonBlock } from './studio-lesson.js';
-import{mountExercise}from './exercises.js';import{dueReviews,skillReport,recordAttempt}from './progress.mjs';const $=id=>document.getElementById(id);const cfg=await fetch('./curriculum.json').then(r=>{if(!r.ok)throw Error('تعذر تحميل المنهج');return r.json()});const published=cfg.lessons.filter(l=>l.reviewStatus==='approved'&&l.published===true);
+import{mountExercise}from './exercises.js';import{dueReviews,skillReport,recordAttempt}from './progress.mjs';const $=id=>document.getElementById(id);const cfg=await fetch('./curriculum.json?v=20261202-units',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('تعذر تحميل المنهج');return r.json()});const published=cfg.lessons.filter(l=>l.reviewStatus==='approved'&&l.published===true);
 const overrides=new Map();
 try {
   const response=await fetch('https://myprof-ai-api.quraaty.workers.dev/api/academy/lesson-edits',{signal:AbortSignal.timeout(3000)});
