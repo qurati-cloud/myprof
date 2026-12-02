@@ -17,7 +17,7 @@ const recordingsPromise = (async () => {
 const overrides=new Map();
 try {
   const response=await fetch('https://myprof-ai-api.quraaty.workers.dev/api/academy/lesson-edits',{signal:AbortSignal.timeout(3000)});
-  if (response.ok) for (const edit of (await response.json()).edits) overrides.set(edit.id,edit);
+  if (response.ok) { const data=await response.json(); if(Array.isArray(data.edits)) for (const edit of data.edits) if(edit && typeof edit.id==='string' && Array.isArray(edit.blocks)) overrides.set(edit.id,edit); }
 } catch {
   // A network problem leaves the last GitHub Pages edition available.
 }
@@ -25,8 +25,8 @@ const liveRecordings = await recordingsPromise;
 const approved=published.map(lesson=>{
   const edit=overrides.get(lesson.id);
   if (!edit) return lesson;
-  return {...lesson,title:edit.title,image:edit.image,imageAlt:edit.imageAlt,blocks:lesson.blocks.map((block,index)=>{
-    const update=edit.blocks[index];
+  return {...lesson,title:typeof edit.title==='string'&&edit.title.trim()?edit.title:lesson.title,image:edit.image??lesson.image,imageAlt:edit.imageAlt??lesson.imageAlt,blocks:lesson.blocks.map((block,index)=>{
+    const update=edit.blocks.find(item=>item?.id===block.id);
     if (update?.id!==block.id) return block;
     if (!block.spec) return {...block,content:update.content};
     const {translations,...spec}=block.spec;
