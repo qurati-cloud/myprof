@@ -1,7 +1,6 @@
 import { compareTrial } from './trial-report.mjs';
 
 const digits = new Intl.NumberFormat('ar', {numberingSystem:'arab'});
-const skill = 'تمييز الحروف بصريًا';
 const storageKey = 'myprof-unit-assessments-v1';
 const el = (tag, value) => Object.assign(document.createElement(tag), {textContent:value});
 
@@ -19,15 +18,15 @@ function validScore(value, total) {
   return Number.isInteger(value) && value >= 0 && value <= total;
 }
 
-function makeForm(questions, title, onSave) {
+function makeForm(questions, title, includeDiacritics, onSave) {
   const form = el('form','');
   const status = el('p','');
   status.setAttribute('role','status');
   form.append(el('h4',title));
   questions.forEach(({answer,choices},index) => {
     const group = el('fieldset','');
-    const prompt = el('legend','الحرف المطلوب: ');
-    const model = el('span',answer.replace(/[\u064B-\u0652]/gu,''));
+    const prompt = el('legend',includeDiacritics ? 'الحرف بحركته: ' : 'الحرف المطلوب: ');
+    const model = el('span',includeDiacritics ? answer : answer.replace(/[\u064B-\u0652]/gu,''));
     model.className = 'assessment-letter';
     prompt.append(model);
     group.append(prompt);
@@ -54,6 +53,8 @@ function makeForm(questions, title, onSave) {
 }
 
 export function mountUnitAssessment(root, unit) {
+  const includeDiacritics = unit.includeDiacritics === true;
+  const skill = includeDiacritics ? 'تمييز الحركات القصيرة بصريًا' : 'تمييز الحروف بصريًا';
   const key = unit.id + ':' + unit.revision;
   const total = unit.baseline.length;
   const hasParallelForm = total > 0 && total === unit.exit.length;
@@ -79,15 +80,17 @@ export function mountUnitAssessment(root, unit) {
     const hasBaseline = validScore(baseline,total);
     const hasExit = validScore(exit,total) && hasBaseline;
     root.replaceChildren(el('h3','قياس تقدّم الوحدة'),
-      el('p','اختر البطاقة المطابقة للحرف المعروض. يراجع المدرّس النطق والكتابة بصورة منفصلة.'));
+      el('p',includeDiacritics
+        ? 'اختر البطاقة المطابقة للحرف وحركته. يراجع المدرّس النطق والكتابة بصورة منفصلة.'
+        : 'اختر البطاقة المطابقة للحرف المعروض. يراجع المدرّس النطق والكتابة بصورة منفصلة.'));
     if (!hasBaseline) {
-      root.append(makeForm(unit.baseline,'القياس القبلي',correct => remember('baseline',correct)));
+      root.append(makeForm(unit.baseline,'القياس القبلي',includeDiacritics,correct => remember('baseline',correct)));
     } else {
       root.append(el('p','القياس القبلي: ' + labelResult(baseline)));
       if (!hasExit) {
         const followup = el('details','');
         followup.append(el('summary','افتح القياس الختامي بعد دراسة الوحدة'),
-          makeForm(unit.exit,'القياس الختامي',correct => remember('exit',correct)));
+          makeForm(unit.exit,'القياس الختامي',includeDiacritics,correct => remember('exit',correct)));
         root.append(followup);
       } else {
         root.append(el('p','القياس الختامي: ' + labelResult(exit)));

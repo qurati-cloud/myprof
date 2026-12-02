@@ -131,3 +131,9 @@ Implementation, tests, security checks, deployment verification, human approval 
 
 - Published twelve further reviewed lessons, four matching unit assessments and 28 audio cues. Adult units cover ط، ظ، ع، غ، ف، ق، ك، ل، م، ن. Child units cover س، ش، ص، ض، ط، ظ، ع، غ. Adult decoding examples use previously studied letters and the current letter pair.
 - The studio now derives its ready-to-review list from the current published curriculum. Existing local revisions are preserved when a unit is opened again. Unpublished lessons can still be imported as JSON.
+
+### Alphabet completion and adult short vowels
+
+- Added 15 introductory Arabic lessons and five parallel visual assessments across both tracks. The final alphabet lessons cover the remaining letters with the fatḥa and introduce the initial open hamza. Adult unit eight adds visual and reading practice with all three short vowels.
+- Reviewed file pages 10–20 of Khulāṣat al-Qāʿida al-Baghdādiyya for sequencing and the earlier letter pages used for the children's track. The lesson activities and short dialogues were authored for the two tracks.
+- Added 39 recording cues with separate filenames for both voices. The new units retain written practice and teacher review of oral production. Recorded voices, long vowels, sukūn, and the remaining curriculum are pending. No new expenses.

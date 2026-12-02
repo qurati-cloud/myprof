@@ -1,0 +1,268 @@
+{
+  "id": "ar-adult-01-u08",
+  "title": "الفتحة والكسرة والضمة",
+  "track": "adult",
+  "level": 1,
+  "reviewStatus": "draft",
+  "source": "خلاصة القاعدة البغدادية لفهد بن عبد الله بن فهد العمر، صفحات الملف ١٦–٢٠. استفادة منهجية من تسلسل القراءة والمقارنة.",
+  "lessons": [
+    {
+      "id": "ar-adult-01-u08-l01",
+      "track": "adult",
+      "level": 1,
+      "title": "الفتحة والكسرة",
+      "objectives": [
+        "تمييز نماذج الدرس وقراءتها، وتطبيقها في النسخ والتعبير الشفهي."
+      ],
+      "sources": "خلاصة القاعدة البغدادية لفهد بن عبد الله بن فهد العمر، صفحات الملف ١٦–٢٠. استفادة منهجية من تسلسل القراءة والمقارنة.",
+      "prerequisites": [
+        "ar-adult-01-u07-l03"
+      ],
+      "blocks": [
+        {
+          "id": "model",
+          "type": "animatedBoard",
+          "content": "بَ   بِ   كَ   كِ"
+        },
+        {
+          "id": "read",
+          "type": "reading",
+          "content": "الفتحة فوق الحرف والكسرة تحته. اقرأ بَ ثم بِ من غير إطالة الحركة. جرّب الفتحة والكسرة مع الكاف."
+        },
+        {
+          "id": "a228",
+          "type": "audio",
+          "content": "بَ",
+          "audioId": "a228"
+        },
+        {
+          "id": "a229",
+          "type": "audio",
+          "content": "بِ",
+          "audioId": "a229"
+        },
+        {
+          "id": "a230",
+          "type": "audio",
+          "content": "كَ",
+          "audioId": "a230"
+        },
+        {
+          "id": "a231",
+          "type": "audio",
+          "content": "كِ",
+          "audioId": "a231"
+        },
+        {
+          "id": "a232",
+          "type": "audio",
+          "content": "رَكِبَ",
+          "audioId": "a232"
+        },
+        {
+          "id": "match",
+          "type": "vocalization",
+          "skill": "القراءة",
+          "spec": {
+            "type": "vocalization",
+            "prompt": "اختر الكاف المكسورة.",
+            "items": [
+              "كَ",
+              "كِ",
+              "بَ"
+            ],
+            "answers": [
+              "كِ"
+            ]
+          }
+        },
+        {
+          "id": "write",
+          "type": "handwriting",
+          "content": "انسخ رَكِبَ وارسم خطًّا تحت الكسرة."
+        },
+        {
+          "id": "oral",
+          "type": "freeExpression",
+          "content": "اقرأ رَكِبَ. قل لمعلّمك جملة تبيّن ما ركبه شخص في طريقه."
+        }
+      ],
+      "rubric": "يسجّل المعلّم التعرّف والنطق والكتابة والتعبير الشفهي كلًّا على حدة، دون توقيت.",
+      "reviewStatus": "draft",
+      "published": false,
+      "revision": 1
+    },
+    {
+      "id": "ar-adult-01-u08-l02",
+      "track": "adult",
+      "level": 1,
+      "title": "الفتحة والضمة",
+      "objectives": [
+        "تمييز نماذج الدرس وقراءتها، وتطبيقها في النسخ والتعبير الشفهي."
+      ],
+      "sources": "خلاصة القاعدة البغدادية لفهد بن عبد الله بن فهد العمر، صفحات الملف ١٦–٢٠. استفادة منهجية من تسلسل القراءة والمقارنة.",
+      "prerequisites": [
+        "ar-adult-01-u08-l01"
+      ],
+      "blocks": [
+        {
+          "id": "model",
+          "type": "animatedBoard",
+          "content": "تَ   تُ   نَ   نُ"
+        },
+        {
+          "id": "read",
+          "type": "reading",
+          "content": "الفتحة والضمة كلتاهما فوق الحرف. قارن شكليهما واقرأ الصوتين قصيرين."
+        },
+        {
+          "id": "a233",
+          "type": "audio",
+          "content": "تَ",
+          "audioId": "a233"
+        },
+        {
+          "id": "a234",
+          "type": "audio",
+          "content": "تُ",
+          "audioId": "a234"
+        },
+        {
+          "id": "a235",
+          "type": "audio",
+          "content": "نَ",
+          "audioId": "a235"
+        },
+        {
+          "id": "a236",
+          "type": "audio",
+          "content": "نُ",
+          "audioId": "a236"
+        },
+        {
+          "id": "a237",
+          "type": "audio",
+          "content": "حَسُنَ",
+          "audioId": "a237"
+        },
+        {
+          "id": "match",
+          "type": "vocalization",
+          "skill": "القراءة",
+          "spec": {
+            "type": "vocalization",
+            "prompt": "اختر النون المضمومة.",
+            "items": [
+              "نُ",
+              "نَ",
+              "تُ"
+            ],
+            "answers": [
+              "نُ"
+            ]
+          }
+        },
+        {
+          "id": "write",
+          "type": "handwriting",
+          "content": "انسخ حَسُنَ وضع دائرة حول الضمة."
+        },
+        {
+          "id": "oral",
+          "type": "freeExpression",
+          "content": "اقرأ تَ وتُ ثم نَ ونُ. اطلب من المعلّم أن يختار ترتيبًا آخر واقرأه."
+        }
+      ],
+      "rubric": "يسجّل المعلّم التعرّف والنطق والكتابة والتعبير الشفهي كلًّا على حدة، دون توقيت.",
+      "reviewStatus": "draft",
+      "published": false,
+      "revision": 1
+    },
+    {
+      "id": "ar-adult-01-u08-l03",
+      "track": "adult",
+      "level": 1,
+      "title": "قراءة الحركات الثلاث",
+      "objectives": [
+        "تمييز نماذج الدرس وقراءتها، وتطبيقها في النسخ والتعبير الشفهي."
+      ],
+      "sources": "خلاصة القاعدة البغدادية لفهد بن عبد الله بن فهد العمر، صفحات الملف ١٦–٢٠. استفادة منهجية من تسلسل القراءة والمقارنة.",
+      "prerequisites": [
+        "ar-adult-01-u08-l02"
+      ],
+      "blocks": [
+        {
+          "id": "model",
+          "type": "animatedBoard",
+          "content": "مَ   مِ   مُ   كَتَبَ   كُتِبَ"
+        },
+        {
+          "id": "read",
+          "type": "reading",
+          "content": "اقرأ الحرف بحركته ثم صِل الأصوات. لاحظ أن ترتيب الحروف واحد في كَتَبَ وكُتِبَ، وتختلف الحركات والقراءة."
+        },
+        {
+          "id": "a238",
+          "type": "audio",
+          "content": "مَ",
+          "audioId": "a238"
+        },
+        {
+          "id": "a239",
+          "type": "audio",
+          "content": "مِ",
+          "audioId": "a239"
+        },
+        {
+          "id": "a240",
+          "type": "audio",
+          "content": "مُ",
+          "audioId": "a240"
+        },
+        {
+          "id": "a241",
+          "type": "audio",
+          "content": "كَتَبَ",
+          "audioId": "a241"
+        },
+        {
+          "id": "a242",
+          "type": "audio",
+          "content": "كُتِبَ",
+          "audioId": "a242"
+        },
+        {
+          "id": "match",
+          "type": "vocalization",
+          "skill": "القراءة",
+          "spec": {
+            "type": "vocalization",
+            "prompt": "أي كلمة فيها ضمة على الكاف وكسرة تحت التاء؟",
+            "items": [
+              "كَتَبَ",
+              "كُتِبَ",
+              "رَكِبَ"
+            ],
+            "answers": [
+              "كُتِبَ"
+            ]
+          }
+        },
+        {
+          "id": "write",
+          "type": "handwriting",
+          "content": "انسخ كَتَبَ وكُتِبَ. قارن علامات الكاف والتاء في الكلمتين."
+        },
+        {
+          "id": "oral",
+          "type": "freeExpression",
+          "content": "اقرأ الكلمتين دون توقيت، ثم اختر كلمة رَكِبَ أو كَتَبَ وألّف بها جملة شفهيّة."
+        }
+      ],
+      "rubric": "يسجّل المعلّم التعرّف والنطق والكتابة والتعبير الشفهي كلًّا على حدة، دون توقيت.",
+      "reviewStatus": "draft",
+      "published": false,
+      "revision": 1
+    }
+  ]
+}
