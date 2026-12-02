@@ -167,3 +167,9 @@ Implementation, tests, security checks, deployment verification, human approval 
 
 - Added paired three-question comprehension forms to the four short-passage units. The two forms use distinct texts and assess corresponding skills. Each question presents a text and choices without displaying the answer.
 - Existing visual recognition scales retain their original identifiers. The studio now lists all 31 published reading units. Scores remain local to the browser.
+
+### Daily situations and Arabic recording scripts
+
+- Added eight lessons in four units. Adults practice appointments and shopping. Children practice describing where objects are and recounting events in a garden.
+- Published four pairs of brief pre/post comprehension forms. Oral and written composition remain separate teacher-reviewed skills.
+- Added a downloadable UTF-8 CSV in Studio with the existing MP3 filenames, both voices, exact scripted text and lesson references. The list describes recording needs. Actual uploads retain their existing separate status.

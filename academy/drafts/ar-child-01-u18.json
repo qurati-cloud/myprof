@@ -1,0 +1,158 @@
+{
+  "id": "ar-child-01-u18",
+  "title": "في الحديقة: ماذا حدث؟",
+  "track": "child",
+  "level": 1,
+  "reviewStatus": "draft",
+  "source": "تأليف MyProf Academy.",
+  "lessons": [
+    {
+      "id": "ar-child-01-u18-l01",
+      "track": "child",
+      "level": 1,
+      "title": "الكرة",
+      "objectives": [
+        "استخراج معلومة صريحة من النص وتأليف جملة مكتوبة وأخرى شفهيّة."
+      ],
+      "sources": "تأليف MyProf Academy.",
+      "prerequisites": [
+        "ar-child-01-u17-l02"
+      ],
+      "blocks": [
+        {
+          "id": "read",
+          "type": "reading",
+          "content": "لَعِبَ مُحَمَّدٌ بِالْكُرَةِ. تَدَحْرَجَتِ الْكُرَةُ تَحْتَ الْمَقْعَدِ."
+        },
+        {
+          "id": "a427",
+          "type": "audio",
+          "content": "لَعِبَ مُحَمَّدٌ بِالْكُرَةِ. تَدَحْرَجَتِ الْكُرَةُ تَحْتَ الْمَقْعَدِ.",
+          "audioId": "a427"
+        },
+        {
+          "id": "meaning",
+          "type": "quiz",
+          "skill": "فهم المقروء",
+          "spec": {
+            "type": "quiz",
+            "prompt": "أَيْنَ صَارَتِ الْكُرَةُ؟",
+            "items": [
+              "فَوْقَ الْمَقْعَدِ",
+              "فِي الْحَقِيبَةِ",
+              "تَحْتَ الْمَقْعَدِ"
+            ],
+            "answers": [
+              "تَحْتَ الْمَقْعَدِ"
+            ]
+          }
+        },
+        {
+          "id": "order",
+          "type": "sentenceComposition",
+          "skill": "ترتيب الجمل",
+          "spec": {
+            "type": "sentenceComposition",
+            "prompt": "رَتِّبِ الْكَلِمَاتِ، وَابْدَأْ بِـ «لَعِبَ».",
+            "items": [
+              "بِالْكُرَةِ",
+              "لَعِبَ",
+              "مُحَمَّدٌ"
+            ],
+            "answers": [
+              "لَعِبَ مُحَمَّدٌ بِالْكُرَةِ"
+            ]
+          }
+        },
+        {
+          "id": "write",
+          "type": "handwriting",
+          "content": "اُنْسُخْ لَعِبَ مُحَمَّدٌ بِالْكُرَةِ، ثُمَّ اُكْتُبْ مَاذَا لَعِبْتَ."
+        },
+        {
+          "id": "oral",
+          "type": "freeExpression",
+          "content": "اِحْكِ فِي جُمْلَتَيْنِ عَنْ لُعْبَةٍ لَعِبْتَهَا."
+        }
+      ],
+      "rubric": "يُراجع المدرّس صحّة الفهم ووضوح التعبير الشفهي والكتابي كلًّا على حدة.",
+      "revision": 1,
+      "reviewStatus": "draft",
+      "published": false
+    },
+    {
+      "id": "ar-child-01-u18-l02",
+      "track": "child",
+      "level": 1,
+      "title": "العصفور",
+      "objectives": [
+        "استخراج معلومة صريحة من النص وتأليف جملة مكتوبة وأخرى شفهيّة."
+      ],
+      "sources": "تأليف MyProf Academy.",
+      "prerequisites": [
+        "ar-child-01-u18-l01"
+      ],
+      "blocks": [
+        {
+          "id": "read",
+          "type": "reading",
+          "content": "رَأَتْ حَبِيبَةُ عُصْفُورًا عَلَى غُصْنٍ. ثُمَّ طَارَ الْعُصْفُورُ."
+        },
+        {
+          "id": "a428",
+          "type": "audio",
+          "content": "رَأَتْ حَبِيبَةُ عُصْفُورًا عَلَى غُصْنٍ. ثُمَّ طَارَ الْعُصْفُورُ.",
+          "audioId": "a428"
+        },
+        {
+          "id": "meaning",
+          "type": "quiz",
+          "skill": "فهم المقروء",
+          "spec": {
+            "type": "quiz",
+            "prompt": "مَاذَا حَدَثَ لِلْعُصْفُورِ؟",
+            "items": [
+              "أَكَلَ",
+              "طَارَ",
+              "نَامَ"
+            ],
+            "answers": [
+              "طَارَ"
+            ]
+          }
+        },
+        {
+          "id": "order",
+          "type": "sentenceComposition",
+          "skill": "ترتيب الجمل",
+          "spec": {
+            "type": "sentenceComposition",
+            "prompt": "رَتِّبِ الْكَلِمَاتِ، وَابْدَأْ بِـ «رَأَتْ».",
+            "items": [
+              "عُصْفُورًا",
+              "رَأَتْ",
+              "حَبِيبَةُ"
+            ],
+            "answers": [
+              "رَأَتْ حَبِيبَةُ عُصْفُورًا"
+            ]
+          }
+        },
+        {
+          "id": "write",
+          "type": "handwriting",
+          "content": "اُكْتُبْ جُمْلَةً تَصِفُ فِيهَا عُصْفُورًا."
+        },
+        {
+          "id": "oral",
+          "type": "freeExpression",
+          "content": "قُلْ مَاذَا رَأَتْ حَبِيبَةُ وَمَاذَا فَعَلَ الْعُصْفُورُ."
+        }
+      ],
+      "rubric": "يُراجع المدرّس صحّة الفهم ووضوح التعبير الشفهي والكتابي كلًّا على حدة.",
+      "revision": 1,
+      "reviewStatus": "draft",
+      "published": false
+    }
+  ]
+}
