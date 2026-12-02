@@ -126,3 +126,8 @@ Implementation, tests, security checks, deployment verification, human approval 
 
 - Published the visual letter-recognition checks for all eight reading units. The entrance check is saved before the exit check, and results compare the same skill and number of items per unit.
 - Results remain in the current browser. The page keeps oral reading and handwriting under teacher review. This public practice does not activate the account trial.
+
+### Reading units five and six
+
+- Published twelve further reviewed lessons, four matching unit assessments and 28 audio cues. Adult units cover ط، ظ، ع، غ، ف، ق، ك، ل، م، ن. Child units cover س، ش، ص، ض، ط، ظ، ع، غ. Adult decoding examples use previously studied letters and the current letter pair.
+- The studio now derives its ready-to-review list from the current published curriculum. Existing local revisions are preserved when a unit is opened again. Unpublished lessons can still be imported as JSON.

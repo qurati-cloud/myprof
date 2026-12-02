@@ -1,0 +1,177 @@
+{
+  "reviewStatus": "draft",
+  "voiceKinds": [
+    "m",
+    "f"
+  ],
+  "entries": [
+    {
+      "id": "a181",
+      "text": "طَ",
+      "category": "قراءة",
+      "usage": "ar-adult-01-u05-l01"
+    },
+    {
+      "id": "a182",
+      "text": "ظَ",
+      "category": "قراءة",
+      "usage": "ar-adult-01-u05-l01"
+    },
+    {
+      "id": "w181",
+      "text": "طَرَحَ",
+      "category": "قراءة",
+      "usage": "ar-adult-01-u05-l01"
+    },
+    {
+      "id": "w182",
+      "text": "حَظَرَ",
+      "category": "قراءة",
+      "usage": "ar-adult-01-u05-l01"
+    },
+    {
+      "id": "a183",
+      "text": "عَ",
+      "category": "قراءة",
+      "usage": "ar-adult-01-u05-l02"
+    },
+    {
+      "id": "a184",
+      "text": "غَ",
+      "category": "قراءة",
+      "usage": "ar-adult-01-u05-l02"
+    },
+    {
+      "id": "w183",
+      "text": "عَبَرَ",
+      "category": "قراءة",
+      "usage": "ar-adult-01-u05-l02"
+    },
+    {
+      "id": "w184",
+      "text": "غَرَسَ",
+      "category": "قراءة",
+      "usage": "ar-adult-01-u05-l02"
+    },
+    {
+      "id": "a201",
+      "text": "فَ",
+      "category": "قراءة",
+      "usage": "ar-adult-01-u06-l01"
+    },
+    {
+      "id": "a202",
+      "text": "قَ",
+      "category": "قراءة",
+      "usage": "ar-adult-01-u06-l01"
+    },
+    {
+      "id": "w201",
+      "text": "فَتَحَ",
+      "category": "قراءة",
+      "usage": "ar-adult-01-u06-l01"
+    },
+    {
+      "id": "w202",
+      "text": "قَعَدَ",
+      "category": "قراءة",
+      "usage": "ar-adult-01-u06-l01"
+    },
+    {
+      "id": "a203",
+      "text": "كَ",
+      "category": "قراءة",
+      "usage": "ar-adult-01-u06-l02"
+    },
+    {
+      "id": "a204",
+      "text": "لَ",
+      "category": "قراءة",
+      "usage": "ar-adult-01-u06-l02"
+    },
+    {
+      "id": "w203",
+      "text": "كَتَبَ",
+      "category": "قراءة",
+      "usage": "ar-adult-01-u06-l02"
+    },
+    {
+      "id": "w204",
+      "text": "لَبَثَ",
+      "category": "قراءة",
+      "usage": "ar-adult-01-u06-l02"
+    },
+    {
+      "id": "a205",
+      "text": "مَ",
+      "category": "قراءة",
+      "usage": "ar-adult-01-u06-l03"
+    },
+    {
+      "id": "a206",
+      "text": "نَ",
+      "category": "قراءة",
+      "usage": "ar-adult-01-u06-l03"
+    },
+    {
+      "id": "w205",
+      "text": "مَسَحَ",
+      "category": "قراءة",
+      "usage": "ar-adult-01-u06-l03"
+    },
+    {
+      "id": "w206",
+      "text": "نَزَلَ",
+      "category": "قراءة",
+      "usage": "ar-adult-01-u06-l03"
+    },
+    {
+      "id": "a191",
+      "text": "سَ",
+      "category": "قراءة",
+      "usage": "ar-child-01-u05-l01"
+    },
+    {
+      "id": "a192",
+      "text": "شَ",
+      "category": "قراءة",
+      "usage": "ar-child-01-u05-l01"
+    },
+    {
+      "id": "a193",
+      "text": "صَ",
+      "category": "قراءة",
+      "usage": "ar-child-01-u05-l02"
+    },
+    {
+      "id": "a194",
+      "text": "ضَ",
+      "category": "قراءة",
+      "usage": "ar-child-01-u05-l02"
+    },
+    {
+      "id": "a211",
+      "text": "طَ",
+      "category": "قراءة",
+      "usage": "ar-child-01-u06-l01"
+    },
+    {
+      "id": "a212",
+      "text": "ظَ",
+      "category": "قراءة",
+      "usage": "ar-child-01-u06-l01"
+    },
+    {
+      "id": "a213",
+      "text": "عَ",
+      "category": "قراءة",
+      "usage": "ar-child-01-u06-l02"
+    },
+    {
+      "id": "a214",
+      "text": "غَ",
+      "category": "قراءة",
+      "usage": "ar-child-01-u06-l02"
+    }
+  ]
+}
