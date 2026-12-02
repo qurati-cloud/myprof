@@ -1,0 +1,39 @@
+{
+  "reviewStatus": "draft",
+  "voiceKinds": [
+    "m",
+    "f"
+  ],
+  "entries": [
+    {
+      "id": "a121",
+      "text": "جَ",
+      "category": "قراءة",
+      "usage": "ar-adult-01-u02-l01"
+    },
+    {
+      "id": "a122",
+      "text": "حَ",
+      "category": "قراءة",
+      "usage": "ar-adult-01-u02-l01"
+    },
+    {
+      "id": "a123",
+      "text": "خَ",
+      "category": "قراءة",
+      "usage": "ar-adult-01-u02-l02"
+    },
+    {
+      "id": "w121",
+      "text": "بَحَثَ",
+      "category": "قراءة",
+      "usage": "ar-adult-01-u02-l03"
+    },
+    {
+      "id": "a131",
+      "text": "ثَ",
+      "category": "قراءة",
+      "usage": "ar-child-01-u02-l02"
+    }
+  ]
+}

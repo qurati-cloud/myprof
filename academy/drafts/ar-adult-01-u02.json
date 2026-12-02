@@ -1,0 +1,329 @@
+{
+  "id": "ar-adult-01-u02",
+  "track": "adult",
+  "title": "الجيم والحاء والخاء والقراءة المتصلة",
+  "level": 1,
+  "reviewStatus": "draft",
+  "source": "خلاصة القاعدة البغدادية، فهد بن عبد الله بن فهد العمر، صفحة الملف ٣ (المطبوعة ٦). اقتباس طريقة الموازنة بين الرسم المفرد والمتصل وبين الحروف المشابهة. الأمثلة والأنشطة مؤلفة للأكاديمية.",
+  "lessons": [
+    {
+      "id": "ar-adult-01-u02-l01",
+      "track": "adult",
+      "level": 1,
+      "title": "الجيم والحاء مع الفتحة",
+      "objectives": [
+        "تمييز الجيم من الحاء في الشكلين المفرد والمتصل وقراءة الصوتين بفتحة قصيرة."
+      ],
+      "sources": "خلاصة القاعدة البغدادية، فهد بن عبد الله بن فهد العمر، صفحة الملف ٣ (المطبوعة ٦). اقتباس طريقة الموازنة بين الرسم المفرد والمتصل وبين الحروف المشابهة. الأمثلة والأنشطة مؤلفة للأكاديمية.",
+      "prerequisites": [
+        "ar-adult-01-u01-l03"
+      ],
+      "blocks": [
+        {
+          "id": "board",
+          "type": "animatedBoard",
+          "content": "جَ  حَ  |  جَـ  حَـ"
+        },
+        {
+          "id": "rule",
+          "type": "reading",
+          "content": "للجيم نقطة أسفل جسم الحرف، والحاء بلا نقطة. تتغيّر هيئة الرسم في بعض المواضع عند الوصل. اقرأ الحرف مع الفتحة دون مدّ."
+        },
+        {
+          "id": "j",
+          "type": "audio",
+          "content": "جَ",
+          "audioId": "a121"
+        },
+        {
+          "id": "h",
+          "type": "audio",
+          "content": "حَ",
+          "audioId": "a122"
+        },
+        {
+          "id": "choose",
+          "type": "quiz",
+          "content": "",
+          "hint": "الحاء لا نقطة لها.",
+          "skill": "القراءة",
+          "spec": {
+            "type": "quiz",
+            "prompt": "اختر الحاء مع الفتحة.",
+            "items": [
+              "جَ",
+              "حَ",
+              "بَ"
+            ],
+            "answers": [
+              "حَ"
+            ],
+            "translations": {
+              "prompt": {
+                "en": "Choose ḥā’ with fatḥa.",
+                "fr": "Choisissez le ḥā’ avec la fatḥa."
+              }
+            }
+          }
+        },
+        {
+          "id": "write",
+          "type": "handwriting",
+          "content": "انسخ جَ وحَ، ثم أعد رسمهما متصلين كما في المثال."
+        },
+        {
+          "id": "oral",
+          "type": "freeExpression",
+          "content": "اقرأ جَ، حَ، جَ لمعلمك. ثم قارن بين شكلَي الجيم والحاء في جملة قصيرة بمساعدته."
+        }
+      ],
+      "rubric": "يميز الطالب الرسمين ويضع نقطة الجيم في موضعها. يراجع المعلم النطق دون احتساب التوقف خطأً.",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "published": false
+    },
+    {
+      "id": "ar-adult-01-u02-l02",
+      "track": "adult",
+      "level": 1,
+      "title": "الخاء إلى جانب الجيم والحاء",
+      "objectives": [
+        "تمييز الخاء بحسب موضع النقطة وقراءة أصوات المجموعة."
+      ],
+      "sources": "خلاصة القاعدة البغدادية، فهد بن عبد الله بن فهد العمر، صفحة الملف ٣ (المطبوعة ٦). اقتباس طريقة الموازنة بين الرسم المفرد والمتصل وبين الحروف المشابهة. الأمثلة والأنشطة مؤلفة للأكاديمية.",
+      "prerequisites": [
+        "ar-adult-01-u02-l01"
+      ],
+      "blocks": [
+        {
+          "id": "board",
+          "type": "animatedBoard",
+          "content": "جَ  حَ  خَ"
+        },
+        {
+          "id": "kh",
+          "type": "audio",
+          "content": "خَ",
+          "audioId": "a123"
+        },
+        {
+          "id": "look",
+          "type": "reading",
+          "content": "انظر إلى جسم الحرف، ثم ابحث عن النقطة. الجيم نقطتها أسفل، والحاء بلا نقطة، والخاء نقطتها فوق."
+        },
+        {
+          "id": "dots",
+          "type": "quiz",
+          "content": "",
+          "hint": "انظر أعلى جسم الحرف.",
+          "skill": "القراءة",
+          "spec": {
+            "type": "quiz",
+            "prompt": "أيُّ حرفٍ من هذه المجموعة نقطته فوق؟",
+            "items": [
+              "حَ",
+              "جَ",
+              "خَ"
+            ],
+            "answers": [
+              "خَ"
+            ],
+            "translations": {
+              "prompt": {
+                "en": "Which letter in this group has a dot above?",
+                "fr": "Quelle lettre de ce groupe porte un point au-dessus ?"
+              }
+            }
+          }
+        },
+        {
+          "id": "plain",
+          "type": "quiz",
+          "content": "",
+          "hint": "قارن الحروف الثلاثة.",
+          "skill": "القراءة",
+          "spec": {
+            "type": "quiz",
+            "prompt": "أيُّ حرفٍ من هذه المجموعة بلا نقطة؟",
+            "items": [
+              "جَ",
+              "حَ",
+              "خَ"
+            ],
+            "answers": [
+              "حَ"
+            ],
+            "translations": {
+              "prompt": {
+                "en": "Which letter has no dot?",
+                "fr": "Quelle lettre n’a pas de point ?"
+              }
+            }
+          }
+        },
+        {
+          "id": "write",
+          "type": "handwriting",
+          "content": "انسخ خَ، جَ، حَ. صحّح مكان النقطة قبل مقارنة الفتحة."
+        },
+        {
+          "id": "oral",
+          "type": "freeExpression",
+          "content": "اقرأ خَ، حَ، جَ، ثم اشرح الفرق بين حرفين يختارهما المدرس."
+        }
+      ],
+      "rubric": "يميز الأنواع الثلاثة بصريًا. يقيّم المعلم النطق والتفسير الشفهي والنسخ كلًّا على حدة.",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "published": false
+    },
+    {
+      "id": "ar-adult-01-u02-l03",
+      "track": "adult",
+      "level": 1,
+      "title": "قراءة بَحَثَ وثَبَتَ",
+      "objectives": [
+        "قراءة كلمات من الحروف التي دُرست ومراجعة الفتحة عند الوصل."
+      ],
+      "sources": "خلاصة القاعدة البغدادية، فهد بن عبد الله بن فهد العمر، صفحة الملف ٣ (المطبوعة ٦). اقتباس طريقة الموازنة بين الرسم المفرد والمتصل وبين الحروف المشابهة. الأمثلة والأنشطة مؤلفة للأكاديمية.",
+      "prerequisites": [
+        "ar-adult-01-u02-l02"
+      ],
+      "blocks": [
+        {
+          "id": "board",
+          "type": "animatedBoard",
+          "content": "بَ + حَ + ثَ ← بَحَثَ"
+        },
+        {
+          "id": "word",
+          "type": "audio",
+          "content": "بَحَثَ",
+          "audioId": "w121"
+        },
+        {
+          "id": "meaning",
+          "type": "reading",
+          "content": "بَحَثَ مَعْنَاهُ طَلَبَ أَنْ يَجِدَ شَيْئًا. استمع إلى المثال: بَحَثَ الطَّالِبُ عَنِ الْكِتَابِ. المطلوب قراءة بَحَثَ وحدها."
+        },
+        {
+          "id": "middle",
+          "type": "quiz",
+          "content": "",
+          "hint": "ابدأ من اليمين وحدد الحرف الذي لا نقطة له.",
+          "skill": "القراءة",
+          "spec": {
+            "type": "quiz",
+            "prompt": "ما الحرف الأوسط في بَحَثَ؟",
+            "items": [
+              "ثَ",
+              "حَ",
+              "بَ"
+            ],
+            "answers": [
+              "حَ"
+            ],
+            "translations": {
+              "prompt": {
+                "en": "Which letter is in the middle of بَحَثَ?",
+                "fr": "Quelle lettre est au milieu de بَحَثَ ?"
+              }
+            }
+          }
+        },
+        {
+          "id": "practice",
+          "type": "freeExpression",
+          "content": "اقرأ بَحَثَ وثَبَتَ، ثم استعمل بَحَثَ في جملة بمساعدة المعلم."
+        },
+        {
+          "id": "write",
+          "type": "handwriting",
+          "content": "انسخ الكلمتين ثم ضع خطًا تحت الحرف الثاني من كل كلمة."
+        }
+      ],
+      "rubric": "يقرأ الكلمتين من غير مؤقت. يتحقق المعلم من تفسير كلمة واحدة ومن النسخ وترتيب الحروف.",
+      "reviewStatus": "draft",
+      "revision": 1,
+      "published": false
+    }
+  ],
+  "assessment": {
+    "baseline": {
+      "instruction": "اقرأ للمتعلم الرمز المطلوب قبل أن يختار البطاقة. لا تُظهر الإجابة.",
+      "items": [
+        {
+          "id": "b1",
+          "answer": "جَ",
+          "choices": [
+            "جَ",
+            "حَ",
+            "خَ"
+          ]
+        },
+        {
+          "id": "b2",
+          "answer": "حَ",
+          "choices": [
+            "جَ",
+            "حَ",
+            "خَ"
+          ]
+        },
+        {
+          "id": "b3",
+          "answer": "خَ",
+          "choices": [
+            "جَ",
+            "حَ",
+            "خَ"
+          ]
+        }
+      ]
+    },
+    "exit": {
+      "instruction": "اطلب الرموز نفسها بترتيب جديد، ثم راجع نطقها وكتابتها.",
+      "items": [
+        {
+          "id": "e1",
+          "answer": "خَ",
+          "choices": [
+            "حَ",
+            "خَ",
+            "جَ"
+          ]
+        },
+        {
+          "id": "e2",
+          "answer": "حَ",
+          "choices": [
+            "حَ",
+            "خَ",
+            "جَ"
+          ]
+        },
+        {
+          "id": "e3",
+          "answer": "جَ",
+          "choices": [
+            "حَ",
+            "خَ",
+            "جَ"
+          ]
+        }
+      ]
+    },
+    "mastery": {
+      "recognitionCorrect": 3,
+      "oralTeacherReview": true,
+      "writingTeacherReview": true,
+      "timed": false
+    },
+    "reviewDays": [
+      1,
+      2,
+      4,
+      8
+    ]
+  }
+}
