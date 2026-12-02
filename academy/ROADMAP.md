@@ -143,3 +143,10 @@ Implementation, tests, security checks, deployment verification, human approval 
 - Added four reading units with twelve lessons and four parallel visual assessments. The adult track addresses sukūn and contrasts short and long vowels. The child track introduces short vowels and progresses from a closed syllable to a short sentence.
 - Used the sequence and examples of Khulāṣat al-Qāʿida al-Baghdādiyya, file pages 16–20, 26, 30, 36 and 39. New exercises and child dialogue accompany the readings. Oral and written production remain separate teacher observations.
 - Added an MP3 recording manifest for both voices. Audio files and further reading units remain pending. No additional expenses.
+
+### 2026-12-02 Studio and student integrity
+
+- Student overrides now match blocks by stable ID and reject malformed edit envelopes.
+- Studio local saves preserve original lesson metadata, normalize objective and prerequisite lists, and explicitly remain unpublished drafts.
+- Recording IDs are editable in audio blocks; opening a different draft clears stale preview audio.
+- Changes committed to main; browser and CI verification pending. No new expenses or curriculum publication.
