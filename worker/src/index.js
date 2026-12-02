@@ -1,3 +1,4 @@
+import { adminPublishedCatalog, readCatalogEdits } from "./catalog-editor.js";
 import { editPublicSite } from "./site-editor.js";
 import arTexts from "../../content/texts/ar.json";
 import enTexts from "../../content/texts/en.json";
@@ -212,6 +213,9 @@ export default {
     }
 
     try {
+      if (path === "/api/catalog-edits" && method === "GET") {
+        return json(request, env, { edits: await readCatalogEdits(env.DB) });
+      }
       if (path === "/api/site-edits" && method === "GET") {
         return await editPublicSite(request, env, siteDefaults, { json, readJson, isFirstParty });
       }
@@ -302,14 +306,8 @@ export default {
           return json(request, env, { success: true, user: { email: admin.email } });
         }
 
-        if (path === "/api/admin/public-catalog" && method === "GET") {
-          const source=await fetch("https://myprof.ca/data/catalog.json", {
-            headers: { "Accept": "application/json" },
-            cf: { cacheTtl: 120 }
-          });
-          if (!source.ok) return json(request,env,{success:false,message:"تعذر تحميل كتالوج الموقع."},502);
-          const catalog=await source.json();
-          return json(request,env,{success:true,books:catalog.books||[],courses:catalog.courses||[]});
+        if (path === "/api/admin/public-catalog") {
+          return await adminPublishedCatalog(request, env, { json, readJson, isFirstParty }, admin);
         }
 
         if (path === "/api/admin/products" && method === "GET") {

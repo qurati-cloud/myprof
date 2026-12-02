@@ -145,9 +145,7 @@
   }));
   (async()=>{
     try{
-      const resp=await fetch('data/catalog.json',{cache:'no-store'});
-      if(!resp.ok)throw new Error('Cannot load products');
-      catalog=await resp.json();
+      catalog=await window.loadMyProfCatalog();
       const dynamic=$('#dynamicSections');
       const obs=new MutationObserver(()=>{editHomeCards();improveLinks();route();});
       obs.observe(dynamic,{childList:true});

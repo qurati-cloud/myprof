@@ -110,3 +110,8 @@ Implementation, tests, security checks, deployment verification, human approval 
 - The MyProf administrator dashboard can now edit catalog text keys in Arabic, English and French, plus the site logo and hero image. Images can use the existing media library. Each save applies a single field and records an audit event.
 - The public homepage loads those changes on top of its bundled catalog. The Academy link now points to the published student lessons and has localized editable copy.
 - Product cover editing and other hardcoded interface labels remain outside this editor.
+
+### Published book and course editing
+
+- The MyProf dashboard can edit existing published books and courses in Arabic, English and French. It supports the title, summary, detail text, button label and localized cover, with a picker connected to the media library.
+- Public home cards, catalog listings and detail screens use the same live catalog. Base catalog data and checkout links are retained. Site administrator writes are same-origin authenticated and audited.

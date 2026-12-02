@@ -172,7 +172,7 @@ async function loadPublishedSiteEdits() {
     // The static catalog remains available offline.
   }
 }
-async function start(){try{const r=await fetch('data/catalog.json',{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);app=await r.json();language=localStorage.getItem('myprof-language')||app.settings.default_language||'ar';if(!app.texts[language])language='ar';apply();loadPublishedSiteEdits()}catch(err){console.error('MyProf content could not be loaded',err);if(window.myprofLoadRetries === undefined)
+async function start(){try{app=await window.loadMyProfCatalog();language=localStorage.getItem('myprof-language')||app.settings.default_language||'ar';if(!app.texts[language])language='ar';apply();loadPublishedSiteEdits()}catch(err){console.error('MyProf content could not be loaded',err);if(window.myprofLoadRetries === undefined)
 window.myprofLoadRetries = 0;
 if(window.myprofLoadRetries < 3){
   window.myprofLoadRetries++;
