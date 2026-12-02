@@ -44,3 +44,9 @@ Implementation, tests, security checks, deployment verification, human approval 
 - Added free grant creation, history and revocation to the member view. In production, created an Arabic grant for level 1 and the test course, confirmed it appeared as active, revoked it and confirmed the revoked status after reload. The test member and revoked grant remain as an audit record.
 - The 15-test Academy suite and site build passed locally. Academy member sign-in and its connection to effective role and grant enforcement still require implementation. The existing MyProf administrator login was used for production dashboard verification.
 - No paid services were enabled.
+
+### Academy member identity
+
+- Existing MyProf administrators can issue a 24-hour, one-time link to a member and deliver it privately. The member sets a password, signs in on the Worker, and sees the role and currently active grants read from D1. Sessions expire and are separate from MyProf administrator sessions.
+- The Worker identity test covers replaced or consumed links, origin enforcement, invalid passwords, current role lookup, grant revocation, and logout. Production activation requires applying `worker/academy-identity-migration.sql` and confirming `/api/health/academy-identity`.
+- Public registration, automated email verification and recovery, and member access to actual learning resources or administrative tools remain pending.

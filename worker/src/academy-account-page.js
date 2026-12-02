@@ -1,0 +1,120 @@
+export const ACCOUNT_HTML = `<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>حساب الأكاديمية | MyProf</title>
+<link rel="stylesheet" href="/admin/assets/admin.css">
+<script src="/academy/account.js" defer></script>
+<main class="shell">
+  <section class="panel login">
+    <h1 id="account-title">حساب الأكاديمية</h1>
+    <p id="account-status" role="status"></p>
+    <form id="activate" hidden>
+      <label>اختر كلمة مرور من ١٤ حرفًا على الأقل
+        <input name="password" type="password" autocomplete="new-password" minlength="14" maxlength="256" required>
+      </label>
+      <button class="button primary" type="submit">تفعيل الحساب</button>
+    </form>
+    <form id="sign-in" hidden>
+      <label>البريد الإلكتروني<input name="email" type="email" autocomplete="username" maxlength="254" required></label>
+      <label>كلمة المرور<input name="password" type="password" autocomplete="current-password" maxlength="256" required></label>
+      <button class="button primary" type="submit">تسجيل الدخول</button>
+    </form>
+    <div id="account" hidden>
+      <p id="member"></p>
+      <h2>المنح والاشتراكات السارية</h2>
+      <ul id="grants"></ul>
+      <p id="no-grants" hidden>لا توجد منح أو اشتراكات سارية.</p>
+      <button class="button outline" type="button" id="sign-out">تسجيل الخروج</button>
+    </div>
+  </section>
+</main>
+</html>`;
+
+export const ACCOUNT_JS = `
+const select = id => document.getElementById(id);
+const status = select('account-status');
+const login = select('sign-in');
+const activate = select('activate');
+const account = select('account');
+const token = location.hash.slice(1);
+if (token) history.replaceState(null, '', location.pathname);
+const roles = {owner:'مالك',admin:'مدير الأكاديمية',editor:'محرر',student:'طالب',teacher:'مدرّس',parent:'ولي أمر'};
+const languages = {'*':'كل اللغات',ar:'العربية',en:'الإنجليزية',fr:'الفرنسية',es:'الإسبانية',ms:'الملايو',tr:'التركية'};
+const errors = {
+  invalid_activation:'تحقق من رابط الدعوة واختر كلمة مرور من ١٤ حرفًا على الأقل.',
+  invitation_unavailable:'رابط الدعوة منتهي أو استُخدم من قبل. تواصل مع المدير إذا احتجت دعوة جديدة.',
+  invalid_login:'البريد الإلكتروني أو كلمة المرور غير صحيحة.',
+  try_later:'محاولات دخول كثيرة. أعد المحاولة بعد دقائق.'
+};
+async function api(path, data) {
+  const response = await fetch('/api/academy/' + path, data === undefined ? {} : {
+    method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data)
+  });
+  const body = await response.json();
+  if (!response.ok) {
+    const error = Error(errors[body.error] || 'تعذر إكمال الطلب.');
+    error.status = response.status;
+    throw error;
+  }
+  return body;
+}
+async function showAccount() {
+  try {
+    const {member, grants} = await api('me');
+    select('member').textContent = member.id + ' · ' + roles[member.role];
+    const rows = grants.map(grant => {
+      const row = document.createElement('li');
+      row.textContent = [languages[grant.language], grant.course, grant.level && 'المستوى ' + grant.level,
+        grant.ends_at ? new Date(grant.ends_at).toLocaleString('ar') : 'دائمة'].filter(Boolean).join(' · ');
+      return row;
+    });
+    select('grants').replaceChildren(...rows);
+    select('no-grants').hidden = rows.length > 0;
+    login.hidden = true;
+    account.hidden = false;
+  } catch (error) {
+    account.hidden = true;
+    login.hidden = false;
+    if (error.status !== 401) status.textContent = error.message;
+  }
+}
+for (const [form, path] of [[login,'login'],[activate,'activate']]) {
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    const button = form.querySelector('button');
+    button.disabled = true;
+    status.textContent = '';
+    try {
+      const data = Object.fromEntries(new FormData(form));
+      if (path === 'activate') data.token = token;
+      await api(path, data);
+      form.reset();
+      if (path === 'activate') {
+        activate.hidden = true;
+        login.hidden = false;
+        status.textContent = 'تم تفعيل الحساب. سجّل الدخول بالبريد الذي أرسل إليه المدير الدعوة.';
+      } else {
+        await showAccount();
+      }
+    } catch (error) {
+      status.textContent = error.message;
+    } finally {
+      button.disabled = false;
+    }
+  });
+}
+select('sign-out').addEventListener('click', async () => {
+  try {
+    await api('logout', {});
+    account.hidden = true;
+    login.hidden = false;
+    status.textContent = '';
+  } catch (error) {
+    status.textContent = error.message;
+  }
+});
+if (token) activate.hidden = false;
+else showAccount();
+`;

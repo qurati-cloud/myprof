@@ -1,3 +1,5 @@
+import { academyIdentity, issueAcademyInvitation } from "./academy-identity.js";
+import { ACCOUNT_HTML, ACCOUNT_JS } from "./academy-account-page.js";
 import { academyAdmin } from "./academy-admin.js";
 import { SETUP_HTML, SETUP_JS } from "./admin-page.js";
 import { ADMIN_HTML, ADMIN_JS, ADMIN_CSS } from "./admin-v2.js";
@@ -96,6 +98,23 @@ export default {
       return new Response(null, { status: 204, headers: corsHeaders(request, env) });
     }
 
+    if (method === "GET" && path === "/academy/account") {
+      return new Response(ACCOUNT_HTML, { headers: {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "no-store",
+        "referrer-policy": "no-referrer",
+        "x-content-type-options": "nosniff",
+        "content-security-policy": "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"
+      }});
+    }
+    if (method === "GET" && path === "/academy/account.js") {
+      return new Response(ACCOUNT_JS, { headers: {
+        "content-type": "application/javascript; charset=utf-8",
+        "cache-control": "no-store",
+        "x-content-type-options": "nosniff"
+      }});
+    }
+
     if (method === "GET" && path === "/admin/setup") {
       return new Response(SETUP_HTML, { headers: {
         "content-type": "text/html; charset=utf-8",
@@ -129,6 +148,19 @@ export default {
 
     if (path === "/api/health" && method === "GET") {
       return json(request, env, { success: true, service: "MyProf AI", status: "running", version: "2.2" });
+    }
+
+    if (path === "/api/health/academy-identity" && method === "GET") {
+      try {
+        await env.DB.prepare(`
+          SELECT c.password_hash, i.token_hash, s.expires_at, l.attempts
+          FROM academy_credentials c, academy_invitations i, academy_sessions s, academy_login_limits l
+          LIMIT 0
+        `).all();
+        return json(request, env, { status: "ready" });
+      } catch {
+        return json(request, env, { status: "unavailable" }, 503);
+      }
     }
 
     if (path === "/api/health/academy" && method === "GET") {
@@ -167,6 +199,9 @@ export default {
     }
 
     try {
+      if (path.startsWith("/api/academy/")) {
+        return await academyIdentity(request, env, { json, readJson, isFirstParty, getCookie, randomToken, sha256, hashPassword });
+      }
       if (path === "/api/admin/setup" && method === "POST") {
         if (!env.ADMIN_SETUP_TOKEN) return json(request, env, { success: false, message: "Setup is not configured" }, 503);
         const supplied = request.headers.get("X-Setup-Token") || "";
@@ -233,6 +268,9 @@ export default {
         const admin = await currentAdmin(request, env);
         if (!admin) return json(request, env, { success: false, message: "Authentication required" }, 401);
 
+        if (path === "/api/admin/academy/invitations" && method === "POST") {
+          return await issueAcademyInvitation(request, env, admin, { json, readJson, isFirstParty, randomToken, sha256 });
+        }
         if (path.startsWith("/api/admin/academy/")) return await academyAdmin(request, env, admin, json, readJson, isFirstParty);
 
         if (path === "/api/admin/me" && method === "GET") {
