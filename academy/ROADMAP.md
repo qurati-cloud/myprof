@@ -173,3 +173,9 @@ Implementation, tests, security checks, deployment verification, human approval 
 - Added eight lessons in four units. Adults practice appointments and shopping. Children practice describing where objects are and recounting events in a garden.
 - Published four pairs of brief pre/post comprehension forms. Oral and written composition remain separate teacher-reviewed skills.
 - Added a downloadable UTF-8 CSV in Studio with the existing MP3 filenames, both voices, exact scripted text and lesson references. The list describes recording needs. Actual uploads retain their existing separate status.
+
+### Lesson search, recording downloads and data checks
+
+- Added Arabic lesson and unit search within the selected track and level, with diacritic-tolerant matching and accessible result feedback.
+- Added separate recording CSV downloads for adults and children alongside the full list. Shared cues keep the same filenames and include only the references applicable to each download.
+- Added automated curriculum checks for selectable assessment answers and recording filename coverage. No additional expenses.

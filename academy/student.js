@@ -1,6 +1,6 @@
-import { mountUnitAssessment } from './unit-assessment.js?v=20261202-daily-situations-2';
+import { mountUnitAssessment } from './unit-assessment.js?v=20261202-unit-search';
 import { renderLessonBlock, mountRecordingPlayer } from './studio-lesson.js?v=20261202-audio';
-import{mountExercise}from './exercises.js';import{dueReviews,skillReport,recordAttempt}from './progress.mjs';const $=id=>document.getElementById(id);const cfg=await fetch('./curriculum.json?v=20261202-daily-situations-2',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('تعذر تحميل المنهج');return r.json()});const published=cfg.lessons.filter(l=>l.reviewStatus==='approved'&&l.published===true);
+import{mountExercise}from './exercises.js';import{dueReviews,skillReport,recordAttempt}from './progress.mjs';const $=id=>document.getElementById(id);const cfg=await fetch('./curriculum.json?v=20261202-unit-search',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('تعذر تحميل المنهج');return r.json()});const published=cfg.lessons.filter(l=>l.reviewStatus==='approved'&&l.published===true);
 const audioOrigin = 'https://myprof-ai-api.quraaty.workers.dev';
 const recordingsPromise = (async () => {
   try {
@@ -66,7 +66,42 @@ function renderLevelOutline(track) {
   }
   root.append(list);
 }
+function searchKey(value) {
+  return value.normalize('NFC').toLowerCase()
+    .replace(/[\u064b-\u0652\u0670ـ]/gu,'')
+    .replace(/[أإآٱ]/gu,'ا')
+    .trim();
+}
+
+function filterLessonList() {
+  const query = searchKey($('lesson-search').value);
+  let shown = 0;
+  for (const entry of $('lessons').children) {
+    const matchesTitle = searchKey(entry.dataset.searchTitle || '').includes(query);
+    const buttons = entry.tagName === 'DETAILS'
+      ? [...entry.querySelectorAll(':scope > button')]
+      : [entry];
+    let matchingLessons = 0;
+    for (const lesson of buttons) {
+      const matches = matchesTitle || searchKey(lesson.textContent).includes(query);
+      lesson.hidden = !matches;
+      if (matches) matchingLessons++;
+    }
+    entry.hidden = matchingLessons === 0;
+    if (query && matchingLessons && entry.tagName === 'DETAILS') entry.open = true;
+    shown += matchingLessons;
+  }
+  $('lesson-search-count').textContent = !query ? '' : shown
+    ? 'الدروس المطابقة: ' + new Intl.NumberFormat('ar',{numberingSystem:'arab'}).format(shown)
+    : 'لم نجد درسًا مطابقًا في هذا المستوى.';
+}
+
+$('lesson-search').addEventListener('input',filterLessonList);
+
 function renderLessonList(root, lessons) {
+  $('lesson-search-panel').hidden = !lessons.length;
+  $('lesson-search').value = '';
+  $('lesson-search-count').textContent = '';
   root.replaceChildren();
   if (!lessons.length) {
     p(root,'لا توجد دروس منشورة ومعتمدة بعد.');
@@ -82,6 +117,7 @@ function renderLessonList(root, lessons) {
       const unit = document.createElement('details');
       const summary = document.createElement('summary');
       summary.textContent = 'الوحدة ' + lesson.unitNumber.toLocaleString('ar') + ' · ' + lesson.unitTitle;
+      unit.dataset.searchTitle = summary.textContent;
       unit.append(summary);
       unit.open = unitGroups.size === 0;
       root.append(unit);

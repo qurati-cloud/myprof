@@ -1,5 +1,5 @@
 from pathlib import Path
-import json,shutil
+import csv,json,shutil
 root=Path(__file__).resolve().parent.parent
 out=root/'_site'
 if out.exists(): shutil.rmtree(out)
@@ -13,6 +13,16 @@ academy.mkdir()
 for name in ['preview.html','student.html','student.js','unit-assessment.js','trial-report.mjs','lab.html','lab.js','exercises.html','exercises.js','index.html','studio.js','studio-unit.js','studio-lesson.js','review.js','curriculum.json','progress.mjs','language.js','recall.mjs','recall.html','speech.js','foundation.mjs','recordings.mjs','recording-scripts-ar.csv','ui.css','ui.js','meet.html','meet.js','peer.mjs']:
     shutil.copy2(root/'academy'/name,academy/name)
 assert (academy/'preview.html').is_file()
+with (academy/'recording-scripts-ar.csv').open(encoding='utf-8-sig',newline='') as source:
+    columns, *rows = csv.reader(source)
+for track in ('adult','child'):
+    with (academy/f'recording-scripts-ar-{track}.csv').open('w',encoding='utf-8-sig',newline='') as target:
+        writer=csv.writer(target,lineterminator='\n')
+        writer.writerow(columns)
+        for filename,voice,text,usage in rows:
+            references=[ref for ref in usage.split('؛ ') if ref.startswith(f'ar-{track}-')]
+            if references:
+                writer.writerow([filename,voice,text,'؛ '.join(references)])
 # The public /admin/ path only redirects to the authenticated Worker.
 # No administrator forms or credentials are hosted in GitHub Pages.
 shutil.copytree(root/'admin',out/'admin')
