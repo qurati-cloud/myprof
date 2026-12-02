@@ -50,3 +50,10 @@ Implementation, tests, security checks, deployment verification, human approval 
 - Existing MyProf administrators can issue a 24-hour, one-time link to a member and deliver it privately. The member sets a password, signs in on the Worker, and sees the role and currently active grants read from D1. Sessions expire and are separate from MyProf administrator sessions.
 - The Worker identity test covers replaced or consumed links, origin enforcement, invalid passwords, current role lookup, grant revocation, and logout. Production activation requires applying `worker/academy-identity-migration.sql` and confirming `/api/health/academy-identity`.
 - Public registration, automated email verification and recovery, and member access to actual learning resources or administrative tools remain pending.
+
+### Arabic curriculum source alignment
+
+- The supplied 28-session Ajurrumiyyah workbook was read in full for its session titles and daily outcomes. The source sequence is available as the outline for adult level 7. The workbook assumes Arabic-speaking adults, so the preceding adult levels prepare learners before they reach it. The outline does not unlock lessons or assessments.
+- The opening exercises from Takallam al-Arabiyya volume 2 support later word classification and extraction practice. Volume 3 introduces exposition and narration and supports later reading-to-writing work. These observations are from partial extracts and require full chapter review before assigning chapter-level outcomes.
+- The Baghdad primer PDF returned garbled text and requires visual review before aligning adult level 1 or child preparation. Arabic for Youth has only been identified by its cover so far. Keep adult and child lesson drafts separate until their source mapping and review are complete.
+- Added access to the existing MyProf Meet teaching tools from the Academy preview. Shared rooms, call transport, and cross-network tests remain pending.
