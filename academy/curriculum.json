@@ -4112,6 +4112,966 @@
       "publication": "introductory",
       "unitNumber": 9,
       "unitTitle": "الواو والياء والهمزة المفتوحة"
+    },
+    {
+      "id": "ar-adult-01-u09-l01",
+      "track": "adult",
+      "level": 1,
+      "title": "الحرف الساكن بعد الفتحة",
+      "objectives": [
+        "تمييز نماذج الدرس وقراءتها، وتطبيقها في النسخ والتعبير الشفهي."
+      ],
+      "sources": "خلاصة القاعدة البغدادية لفهد بن عبد الله بن فهد العمر، صفحات الملف ٢٦، ٣٠. استفادة منهجية من تسلسل القراءة والمقارنة.",
+      "prerequisites": [
+        "ar-adult-01-u08-l03"
+      ],
+      "blocks": [
+        {
+          "id": "model",
+          "type": "animatedBoard",
+          "content": "أَ   أَبْ   أَكْ   أَنْ"
+        },
+        {
+          "id": "read",
+          "type": "reading",
+          "content": "دائرة السكون فوق الحرف تعني أنه بلا حركة قصيرة. في أَبْ اقرأ الهمزة المفتوحة ثم الباء الساكنة في مقطع واحد."
+        },
+        {
+          "id": "a271",
+          "type": "audio",
+          "content": "أَبْ",
+          "audioId": "a271"
+        },
+        {
+          "id": "a272",
+          "type": "audio",
+          "content": "أَكْ",
+          "audioId": "a272"
+        },
+        {
+          "id": "a273",
+          "type": "audio",
+          "content": "أَنْ",
+          "audioId": "a273"
+        },
+        {
+          "id": "a274",
+          "type": "audio",
+          "content": "أَكْتُبُ",
+          "audioId": "a274"
+        },
+        {
+          "id": "match",
+          "type": "vocalization",
+          "skill": "القراءة",
+          "spec": {
+            "type": "vocalization",
+            "prompt": "اختر المقطع الذي ينتهي بباء ساكنة.",
+            "items": [
+              "أَبَ",
+              "أَبْ",
+              "أَنْ"
+            ],
+            "answers": [
+              "أَبْ"
+            ]
+          }
+        },
+        {
+          "id": "write",
+          "type": "handwriting",
+          "content": "انسخ أَبْ وأَكْ، وضع السكون على الحرف الأخير."
+        },
+        {
+          "id": "oral",
+          "type": "freeExpression",
+          "content": "اقرأ أَكْ ثم أَكْتُبُ. أخبر معلّمك شفهيًا بشيء تكتبه عادةً."
+        }
+      ],
+      "rubric": "يسجّل المعلّم التعرّف والنطق والكتابة والتعبير الشفهي كلًّا على حدة، دون توقيت.",
+      "reviewStatus": "approved",
+      "published": true,
+      "revision": 1,
+      "publication": "introductory",
+      "unitNumber": 9,
+      "unitTitle": "السكون وقراءة المقاطع"
+    },
+    {
+      "id": "ar-adult-01-u09-l02",
+      "track": "adult",
+      "level": 1,
+      "title": "السكون بعد الكسرة والضمة",
+      "objectives": [
+        "تمييز نماذج الدرس وقراءتها، وتطبيقها في النسخ والتعبير الشفهي."
+      ],
+      "sources": "خلاصة القاعدة البغدادية لفهد بن عبد الله بن فهد العمر، صفحات الملف ٢٦، ٣٠. استفادة منهجية من تسلسل القراءة والمقارنة.",
+      "prerequisites": [
+        "ar-adult-01-u09-l01"
+      ],
+      "blocks": [
+        {
+          "id": "model",
+          "type": "animatedBoard",
+          "content": "تِبْ   تُبْ   يَحْفَظُ   يُكْرِمُ"
+        },
+        {
+          "id": "read",
+          "type": "reading",
+          "content": "غيّر حركة التاء من الكسرة إلى الضمة في تِبْ وتُبْ. تظل الباء ساكنة في المقطعين."
+        },
+        {
+          "id": "a275",
+          "type": "audio",
+          "content": "تِبْ",
+          "audioId": "a275"
+        },
+        {
+          "id": "a276",
+          "type": "audio",
+          "content": "تُبْ",
+          "audioId": "a276"
+        },
+        {
+          "id": "a277",
+          "type": "audio",
+          "content": "يَحْفَظُ",
+          "audioId": "a277"
+        },
+        {
+          "id": "a278",
+          "type": "audio",
+          "content": "يُكْرِمُ",
+          "audioId": "a278"
+        },
+        {
+          "id": "match",
+          "type": "vocalization",
+          "skill": "القراءة",
+          "spec": {
+            "type": "vocalization",
+            "prompt": "اختر المقطع الذي يبدأ بتاء مضمومة وينتهي بباء ساكنة.",
+            "items": [
+              "تِبْ",
+              "تُبْ",
+              "تُبُ"
+            ],
+            "answers": [
+              "تُبْ"
+            ]
+          }
+        },
+        {
+          "id": "write",
+          "type": "handwriting",
+          "content": "انسخ يَحْفَظُ ويُكْرِمُ. ضع دائرة حول الحرف الساكن في كل كلمة."
+        },
+        {
+          "id": "oral",
+          "type": "freeExpression",
+          "content": "اقرأ المقطعين ثم الكلمتين. قل لمعلّمك جملة تبدأ بالفعل أَحْفَظُ."
+        }
+      ],
+      "rubric": "يسجّل المعلّم التعرّف والنطق والكتابة والتعبير الشفهي كلًّا على حدة، دون توقيت.",
+      "reviewStatus": "approved",
+      "published": true,
+      "revision": 1,
+      "publication": "introductory",
+      "unitNumber": 9,
+      "unitTitle": "السكون وقراءة المقاطع"
+    },
+    {
+      "id": "ar-adult-01-u09-l03",
+      "track": "adult",
+      "level": 1,
+      "title": "قراءة كلمات وجملة فيها سكون",
+      "objectives": [
+        "تمييز نماذج الدرس وقراءتها، وتطبيقها في النسخ والتعبير الشفهي."
+      ],
+      "sources": "خلاصة القاعدة البغدادية لفهد بن عبد الله بن فهد العمر، صفحات الملف ٢٦، ٣٠. استفادة منهجية من تسلسل القراءة والمقارنة.",
+      "prerequisites": [
+        "ar-adult-01-u09-l02"
+      ],
+      "blocks": [
+        {
+          "id": "model",
+          "type": "animatedBoard",
+          "content": "أَكْتُبُ   أَرْسُمُ   أَكْتُبُ وَأَرْسُمُ"
+        },
+        {
+          "id": "read",
+          "type": "reading",
+          "content": "اقرأ أَكْ ثم أَكْتُبُ، واقرأ أَرْ ثم أَرْسُمُ. اقرأ الجملة على مهل."
+        },
+        {
+          "id": "a274",
+          "type": "audio",
+          "content": "أَكْتُبُ",
+          "audioId": "a274"
+        },
+        {
+          "id": "a279",
+          "type": "audio",
+          "content": "أَرْسُمُ",
+          "audioId": "a279"
+        },
+        {
+          "id": "a280",
+          "type": "audio",
+          "content": "أَكْتُبُ وَأَرْسُمُ",
+          "audioId": "a280"
+        },
+        {
+          "id": "match",
+          "type": "vocalization",
+          "skill": "القراءة",
+          "spec": {
+            "type": "vocalization",
+            "prompt": "اختر كلمة فيها سكون على الراء.",
+            "items": [
+              "أَكْتُبُ",
+              "أَرْسُمُ",
+              "رَسَمَ"
+            ],
+            "answers": [
+              "أَرْسُمُ"
+            ]
+          }
+        },
+        {
+          "id": "write",
+          "type": "handwriting",
+          "content": "انسخ أَكْتُبُ وَأَرْسُمُ مضبوطتين."
+        },
+        {
+          "id": "oral",
+          "type": "freeExpression",
+          "content": "اقرأ الجملة ثم ألّف جملة قصيرة تبدأ بالفعل أَرْسُمُ."
+        }
+      ],
+      "rubric": "يسجّل المعلّم التعرّف والنطق والكتابة والتعبير الشفهي كلًّا على حدة، دون توقيت.",
+      "reviewStatus": "approved",
+      "published": true,
+      "revision": 1,
+      "publication": "introductory",
+      "unitNumber": 9,
+      "unitTitle": "السكون وقراءة المقاطع"
+    },
+    {
+      "id": "ar-adult-01-u10-l01",
+      "track": "adult",
+      "level": 1,
+      "title": "المدّ بالألف",
+      "objectives": [
+        "تمييز نماذج الدرس وقراءتها، وتطبيقها في النسخ والتعبير الشفهي."
+      ],
+      "sources": "خلاصة القاعدة البغدادية لفهد بن عبد الله بن فهد العمر، صفحات الملف ٣٦، ٣٩. استفادة منهجية من تسلسل القراءة والمقارنة.",
+      "prerequisites": [
+        "ar-adult-01-u09-l03"
+      ],
+      "blocks": [
+        {
+          "id": "model",
+          "type": "animatedBoard",
+          "content": "بَ   بَا   تَ   تَا   بَابٌ"
+        },
+        {
+          "id": "read",
+          "type": "reading",
+          "content": "قارن بين بَ وبَا. الألف هنا حرف مدّ يأتي بعد فتحة. اقرأ بَا بصوت أطول من بَ. استمع إلى كلمة بَابٌ من معلّمك إذا لم تدرس التنوين بعد."
+        },
+        {
+          "id": "a281",
+          "type": "audio",
+          "content": "بَا",
+          "audioId": "a281"
+        },
+        {
+          "id": "a282",
+          "type": "audio",
+          "content": "تَا",
+          "audioId": "a282"
+        },
+        {
+          "id": "a283",
+          "type": "audio",
+          "content": "بَابٌ",
+          "audioId": "a283"
+        },
+        {
+          "id": "match",
+          "type": "vocalization",
+          "skill": "القراءة",
+          "spec": {
+            "type": "vocalization",
+            "prompt": "اختر المقطع الذي فيه مدّ بالألف بعد الباء.",
+            "items": [
+              "بَ",
+              "بَا",
+              "تَا"
+            ],
+            "answers": [
+              "بَا"
+            ]
+          }
+        },
+        {
+          "id": "write",
+          "type": "handwriting",
+          "content": "انسخ بَ وبَا، ثم ضع خطًّا تحت حرف المدّ."
+        },
+        {
+          "id": "oral",
+          "type": "freeExpression",
+          "content": "اقرأ بَ وبَا. صف بابًا تعرفه بجملة واحدة يراجعها معلّمك."
+        }
+      ],
+      "rubric": "يسجّل المعلّم التعرّف والنطق والكتابة والتعبير الشفهي كلًّا على حدة، دون توقيت.",
+      "reviewStatus": "approved",
+      "published": true,
+      "revision": 1,
+      "publication": "introductory",
+      "unitNumber": 10,
+      "unitTitle": "المدّ بالألف والواو والياء"
+    },
+    {
+      "id": "ar-adult-01-u10-l02",
+      "track": "adult",
+      "level": 1,
+      "title": "المدّ بالواو والياء",
+      "objectives": [
+        "تمييز نماذج الدرس وقراءتها، وتطبيقها في النسخ والتعبير الشفهي."
+      ],
+      "sources": "خلاصة القاعدة البغدادية لفهد بن عبد الله بن فهد العمر، صفحات الملف ٣٦، ٣٩. استفادة منهجية من تسلسل القراءة والمقارنة.",
+      "prerequisites": [
+        "ar-adult-01-u10-l01"
+      ],
+      "blocks": [
+        {
+          "id": "model",
+          "type": "animatedBoard",
+          "content": "بُ   بُو   بِي   بِ   نُورٌ   فِيلٌ"
+        },
+        {
+          "id": "read",
+          "type": "reading",
+          "content": "تأتي واو المدّ الساكنة بعد ضمة، وياء المدّ الساكنة بعد كسرة. قارن بُ وبُو، ثم بِ وبِي."
+        },
+        {
+          "id": "a284",
+          "type": "audio",
+          "content": "بُو",
+          "audioId": "a284"
+        },
+        {
+          "id": "a285",
+          "type": "audio",
+          "content": "بِي",
+          "audioId": "a285"
+        },
+        {
+          "id": "a286",
+          "type": "audio",
+          "content": "نُورٌ",
+          "audioId": "a286"
+        },
+        {
+          "id": "a287",
+          "type": "audio",
+          "content": "فِيلٌ",
+          "audioId": "a287"
+        },
+        {
+          "id": "match",
+          "type": "vocalization",
+          "skill": "القراءة",
+          "spec": {
+            "type": "vocalization",
+            "prompt": "اختر المقطع الذي فيه مدّ بالياء.",
+            "items": [
+              "بُو",
+              "بِي",
+              "بِ"
+            ],
+            "answers": [
+              "بِي"
+            ]
+          }
+        },
+        {
+          "id": "write",
+          "type": "handwriting",
+          "content": "انسخ بُو وبِي، ثم صِل كل مقطع بحركته المناسبة: الضمة أو الكسرة."
+        },
+        {
+          "id": "oral",
+          "type": "freeExpression",
+          "content": "اقرأ المقطعين منفصلين ثم اقرأهما بالترتيب الذي يختاره معلّمك."
+        }
+      ],
+      "rubric": "يسجّل المعلّم التعرّف والنطق والكتابة والتعبير الشفهي كلًّا على حدة، دون توقيت.",
+      "reviewStatus": "approved",
+      "published": true,
+      "revision": 1,
+      "publication": "introductory",
+      "unitNumber": 10,
+      "unitTitle": "المدّ بالألف والواو والياء"
+    },
+    {
+      "id": "ar-adult-01-u10-l03",
+      "track": "adult",
+      "level": 1,
+      "title": "التمييز بين الحركات والمدود",
+      "objectives": [
+        "تمييز نماذج الدرس وقراءتها، وتطبيقها في النسخ والتعبير الشفهي."
+      ],
+      "sources": "خلاصة القاعدة البغدادية لفهد بن عبد الله بن فهد العمر، صفحات الملف ٣٦، ٣٩. استفادة منهجية من تسلسل القراءة والمقارنة.",
+      "prerequisites": [
+        "ar-adult-01-u10-l02"
+      ],
+      "blocks": [
+        {
+          "id": "model",
+          "type": "animatedBoard",
+          "content": "سَ   سَا   سُ   سُو   سِ   سِي"
+        },
+        {
+          "id": "read",
+          "type": "reading",
+          "content": "في كل زوج اقرأ الصوت القصير ثم المدّ. حدّد حرف المدّ قبل قراءة المقطع الطويل."
+        },
+        {
+          "id": "a288",
+          "type": "audio",
+          "content": "سَ",
+          "audioId": "a288"
+        },
+        {
+          "id": "a289",
+          "type": "audio",
+          "content": "سَا",
+          "audioId": "a289"
+        },
+        {
+          "id": "a290",
+          "type": "audio",
+          "content": "سُ",
+          "audioId": "a290"
+        },
+        {
+          "id": "a291",
+          "type": "audio",
+          "content": "سُو",
+          "audioId": "a291"
+        },
+        {
+          "id": "a292",
+          "type": "audio",
+          "content": "سِ",
+          "audioId": "a292"
+        },
+        {
+          "id": "a293",
+          "type": "audio",
+          "content": "سِي",
+          "audioId": "a293"
+        },
+        {
+          "id": "match",
+          "type": "vocalization",
+          "skill": "القراءة",
+          "spec": {
+            "type": "vocalization",
+            "prompt": "اختر المقطع الممدود بالواو.",
+            "items": [
+              "سُ",
+              "سُو",
+              "سِي"
+            ],
+            "answers": [
+              "سُو"
+            ]
+          }
+        },
+        {
+          "id": "write",
+          "type": "handwriting",
+          "content": "اكتب سَ، سُ، سِ، ثم اكتب كل مقطع بصوت طويل."
+        },
+        {
+          "id": "oral",
+          "type": "freeExpression",
+          "content": "اقرأ الأزواج الثلاثة. أملِ على معلّمك مقطعًا قصيرًا وآخر طويلًا، ثم قارن ما كتبه بما قصدته."
+        }
+      ],
+      "rubric": "يسجّل المعلّم التعرّف والنطق والكتابة والتعبير الشفهي كلًّا على حدة، دون توقيت.",
+      "reviewStatus": "approved",
+      "published": true,
+      "revision": 1,
+      "publication": "introductory",
+      "unitNumber": 10,
+      "unitTitle": "المدّ بالألف والواو والياء"
+    },
+    {
+      "id": "ar-child-01-u10-l01",
+      "track": "child",
+      "level": 1,
+      "title": "فتحة فوق الحرف وكسرة تحته",
+      "objectives": [
+        "تمييز نماذج الدرس وقراءتها، وتطبيقها في النسخ والتعبير الشفهي."
+      ],
+      "sources": "خلاصة القاعدة البغدادية لفهد بن عبد الله بن فهد العمر، صفحات الملف ١٦–٢٠. استفادة منهجية من تسلسل القراءة والمقارنة.",
+      "prerequisites": [
+        "ar-child-01-u09-l03"
+      ],
+      "blocks": [
+        {
+          "id": "model",
+          "type": "animatedBoard",
+          "content": "بَ   بِ   لَ   لِ"
+        },
+        {
+          "id": "read",
+          "type": "reading",
+          "content": "ضَعْ إِصْبَعَكَ فَوْقَ الْبَاءِ عِنْدَ الْفَتْحَةِ، وَتَحْتَهَا عِنْدَ الْكَسْرَةِ. اِقْرَأْ بَ ثُمَّ بِ."
+        },
+        {
+          "id": "a294",
+          "type": "audio",
+          "content": "بَ",
+          "audioId": "a294"
+        },
+        {
+          "id": "a295",
+          "type": "audio",
+          "content": "بِ",
+          "audioId": "a295"
+        },
+        {
+          "id": "a296",
+          "type": "audio",
+          "content": "لَ",
+          "audioId": "a296"
+        },
+        {
+          "id": "a297",
+          "type": "audio",
+          "content": "لِ",
+          "audioId": "a297"
+        },
+        {
+          "id": "match",
+          "type": "vocalization",
+          "skill": "القراءة",
+          "spec": {
+            "type": "vocalization",
+            "prompt": "أَيْنَ الْبَاءُ الَّتِي تَحْتَهَا كَسْرَةٌ؟",
+            "items": [
+              "بَ",
+              "بِ",
+              "لِ"
+            ],
+            "answers": [
+              "بِ"
+            ]
+          }
+        },
+        {
+          "id": "write",
+          "type": "handwriting",
+          "content": "اُكْتُبْ بَ وَبِ، ثُمَّ لَوِّنِ الْكَسْرَةَ."
+        },
+        {
+          "id": "oral",
+          "type": "freeExpression",
+          "content": "مُحَمَّدٌ: أَيْنَ الْكَسْرَةُ؟ حَبِيبَةُ: تَحْتَ الْحَرْفِ. قُلْ: تَحْتَ الْحَرْفِ."
+        }
+      ],
+      "rubric": "يسجّل المعلّم التعرّف والنطق والكتابة والتعبير الشفهي كلًّا على حدة، دون توقيت.",
+      "reviewStatus": "approved",
+      "published": true,
+      "revision": 1,
+      "publication": "introductory",
+      "unitNumber": 10,
+      "unitTitle": "نقرأ الحركات القصيرة"
+    },
+    {
+      "id": "ar-child-01-u10-l02",
+      "track": "child",
+      "level": 1,
+      "title": "الضمة",
+      "objectives": [
+        "تمييز نماذج الدرس وقراءتها، وتطبيقها في النسخ والتعبير الشفهي."
+      ],
+      "sources": "خلاصة القاعدة البغدادية لفهد بن عبد الله بن فهد العمر، صفحات الملف ١٦–٢٠. استفادة منهجية من تسلسل القراءة والمقارنة.",
+      "prerequisites": [
+        "ar-child-01-u10-l01"
+      ],
+      "blocks": [
+        {
+          "id": "model",
+          "type": "animatedBoard",
+          "content": "نَ   نُ   رَ   رُ"
+        },
+        {
+          "id": "read",
+          "type": "reading",
+          "content": "شَاهِدِ الضَّمَّةَ فَوْقَ النُّونِ. قَارِنْ نَ وَنُ. اِقْرَأْ رَ وَرُ."
+        },
+        {
+          "id": "a298",
+          "type": "audio",
+          "content": "نَ",
+          "audioId": "a298"
+        },
+        {
+          "id": "a299",
+          "type": "audio",
+          "content": "نُ",
+          "audioId": "a299"
+        },
+        {
+          "id": "a300",
+          "type": "audio",
+          "content": "رَ",
+          "audioId": "a300"
+        },
+        {
+          "id": "a301",
+          "type": "audio",
+          "content": "رُ",
+          "audioId": "a301"
+        },
+        {
+          "id": "match",
+          "type": "vocalization",
+          "skill": "القراءة",
+          "spec": {
+            "type": "vocalization",
+            "prompt": "اِخْتَرِ النُّونَ الَّتِي فَوْقَهَا ضَمَّةٌ.",
+            "items": [
+              "نُ",
+              "نَ",
+              "رُ"
+            ],
+            "answers": [
+              "نُ"
+            ]
+          }
+        },
+        {
+          "id": "write",
+          "type": "handwriting",
+          "content": "اُكْتُبْ نَ وَنُ، ثُمَّ لَوِّنِ الضَّمَّةَ."
+        },
+        {
+          "id": "oral",
+          "type": "freeExpression",
+          "content": "حَبِيبَةُ: مَا اسْمُ هَذِهِ الْحَرَكَةِ؟ مُحَمَّدٌ: هَذِهِ ضَمَّةٌ. أَشِرْ إِلَى الضَّمَّةِ وَقُلِ اسْمَهَا."
+        }
+      ],
+      "rubric": "يسجّل المعلّم التعرّف والنطق والكتابة والتعبير الشفهي كلًّا على حدة، دون توقيت.",
+      "reviewStatus": "approved",
+      "published": true,
+      "revision": 1,
+      "publication": "introductory",
+      "unitNumber": 10,
+      "unitTitle": "نقرأ الحركات القصيرة"
+    },
+    {
+      "id": "ar-child-01-u10-l03",
+      "track": "child",
+      "level": 1,
+      "title": "من الحركة إلى الكلمة",
+      "objectives": [
+        "تمييز نماذج الدرس وقراءتها، وتطبيقها في النسخ والتعبير الشفهي."
+      ],
+      "sources": "خلاصة القاعدة البغدادية لفهد بن عبد الله بن فهد العمر، صفحات الملف ١٦–٢٠. استفادة منهجية من تسلسل القراءة والمقارنة.",
+      "prerequisites": [
+        "ar-child-01-u10-l02"
+      ],
+      "blocks": [
+        {
+          "id": "model",
+          "type": "animatedBoard",
+          "content": "رَكِبَ   شَرِبَ   كُتِبَ"
+        },
+        {
+          "id": "read",
+          "type": "reading",
+          "content": "اِقْرَأْ رَ، كِ، بَ. ثُمَّ اِقْرَأِ الْكَلِمَةَ كُلَّهَا: رَكِبَ."
+        },
+        {
+          "id": "a302",
+          "type": "audio",
+          "content": "رَكِبَ",
+          "audioId": "a302"
+        },
+        {
+          "id": "a303",
+          "type": "audio",
+          "content": "شَرِبَ",
+          "audioId": "a303"
+        },
+        {
+          "id": "a304",
+          "type": "audio",
+          "content": "كُتِبَ",
+          "audioId": "a304"
+        },
+        {
+          "id": "match",
+          "type": "vocalization",
+          "skill": "القراءة",
+          "spec": {
+            "type": "vocalization",
+            "prompt": "أَيُّ كَلِمَةٍ تَبْدَأُ بِكَافٍ مَضْمُومَةٍ؟",
+            "items": [
+              "رَكِبَ",
+              "شَرِبَ",
+              "كُتِبَ"
+            ],
+            "answers": [
+              "كُتِبَ"
+            ]
+          }
+        },
+        {
+          "id": "write",
+          "type": "handwriting",
+          "content": "اُنْسُخْ رَكِبَ وَضَعْ خَطًّا تَحْتَ الْكَسْرَةِ."
+        },
+        {
+          "id": "oral",
+          "type": "freeExpression",
+          "content": "مُحَمَّدٌ: مَاذَا شَرِبْتِ؟ حَبِيبَةُ: شَرِبْتُ مَاءً. أَجِبْ عَنِ السُّؤَالِ بِجُمْلَةٍ مِنْ عِنْدِكَ."
+        }
+      ],
+      "rubric": "يسجّل المعلّم التعرّف والنطق والكتابة والتعبير الشفهي كلًّا على حدة، دون توقيت.",
+      "reviewStatus": "approved",
+      "published": true,
+      "revision": 1,
+      "publication": "introductory",
+      "unitNumber": 10,
+      "unitTitle": "نقرأ الحركات القصيرة"
+    },
+    {
+      "id": "ar-child-01-u11-l01",
+      "track": "child",
+      "level": 1,
+      "title": "علامة السكون",
+      "objectives": [
+        "تمييز نماذج الدرس وقراءتها، وتطبيقها في النسخ والتعبير الشفهي."
+      ],
+      "sources": "خلاصة القاعدة البغدادية لفهد بن عبد الله بن فهد العمر، صفحات الملف ٢٦، ٣٠. استفادة منهجية من تسلسل القراءة والمقارنة.",
+      "prerequisites": [
+        "ar-child-01-u10-l03"
+      ],
+      "blocks": [
+        {
+          "id": "model",
+          "type": "animatedBoard",
+          "content": "أَ   أَبْ   أَنْ"
+        },
+        {
+          "id": "read",
+          "type": "reading",
+          "content": "هَذِهِ دَائِرَةُ السُّكُونِ. اِقْرَأْ أَ، ثُمَّ صِلِ الصَّوْتَ بِالْبَاءِ السَّاكِنَةِ: أَبْ."
+        },
+        {
+          "id": "a271",
+          "type": "audio",
+          "content": "أَبْ",
+          "audioId": "a271"
+        },
+        {
+          "id": "a273",
+          "type": "audio",
+          "content": "أَنْ",
+          "audioId": "a273"
+        },
+        {
+          "id": "match",
+          "type": "vocalization",
+          "skill": "القراءة",
+          "spec": {
+            "type": "vocalization",
+            "prompt": "اِخْتَرِ الْبَطَاقَةَ الَّتِي فِيهَا بَاءٌ سَاكِنَةٌ.",
+            "items": [
+              "أَبَ",
+              "أَبْ",
+              "أَنْ"
+            ],
+            "answers": [
+              "أَبْ"
+            ]
+          }
+        },
+        {
+          "id": "write",
+          "type": "handwriting",
+          "content": "اُكْتُبْ أَبْ، ثُمَّ لَوِّنْ عَلَامَةَ السُّكُونِ."
+        },
+        {
+          "id": "oral",
+          "type": "freeExpression",
+          "content": "أَشِرْ إِلَى السُّكُونِ وَقُلْ لِمُعَلِّمِكَ عَلَى أَيِّ حَرْفٍ تَرَاهُ."
+        }
+      ],
+      "rubric": "يسجّل المعلّم التعرّف والنطق والكتابة والتعبير الشفهي كلًّا على حدة، دون توقيت.",
+      "reviewStatus": "approved",
+      "published": true,
+      "revision": 1,
+      "publication": "introductory",
+      "unitNumber": 11,
+      "unitTitle": "نقرأ الحرف الساكن"
+    },
+    {
+      "id": "ar-child-01-u11-l02",
+      "track": "child",
+      "level": 1,
+      "title": "أقرأ المقطع داخل الكلمة",
+      "objectives": [
+        "تمييز نماذج الدرس وقراءتها، وتطبيقها في النسخ والتعبير الشفهي."
+      ],
+      "sources": "خلاصة القاعدة البغدادية لفهد بن عبد الله بن فهد العمر، صفحات الملف ٢٦، ٣٠. استفادة منهجية من تسلسل القراءة والمقارنة.",
+      "prerequisites": [
+        "ar-child-01-u11-l01"
+      ],
+      "blocks": [
+        {
+          "id": "model",
+          "type": "animatedBoard",
+          "content": "أَرْ   أَرْسُمُ   أَكْ   أَكْتُبُ"
+        },
+        {
+          "id": "read",
+          "type": "reading",
+          "content": "اِقْرَأْ أَرْ، ثُمَّ أَكْمِلِ الْكَلِمَةَ: أَرْسُمُ. اِبْدَأْ بِأَكْ، ثُمَّ اُقْرَأْ أَكْتُبُ."
+        },
+        {
+          "id": "a305",
+          "type": "audio",
+          "content": "أَرْ",
+          "audioId": "a305"
+        },
+        {
+          "id": "a279",
+          "type": "audio",
+          "content": "أَرْسُمُ",
+          "audioId": "a279"
+        },
+        {
+          "id": "a272",
+          "type": "audio",
+          "content": "أَكْ",
+          "audioId": "a272"
+        },
+        {
+          "id": "a274",
+          "type": "audio",
+          "content": "أَكْتُبُ",
+          "audioId": "a274"
+        },
+        {
+          "id": "match",
+          "type": "vocalization",
+          "skill": "القراءة",
+          "spec": {
+            "type": "vocalization",
+            "prompt": "أَيُّ كَلِمَةٍ فِيهَا رَاءٌ سَاكِنَةٌ؟",
+            "items": [
+              "أَكْتُبُ",
+              "أَرْسُمُ",
+              "رَسَمَ"
+            ],
+            "answers": [
+              "أَرْسُمُ"
+            ]
+          }
+        },
+        {
+          "id": "write",
+          "type": "handwriting",
+          "content": "اُنْسُخْ أَرْسُمُ وَأَكْتُبُ. ضَعْ دَائِرَةً حَوْلَ السُّكُونِ فِي كُلِّ كَلِمَةٍ."
+        },
+        {
+          "id": "oral",
+          "type": "freeExpression",
+          "content": "حَبِيبَةُ: مَاذَا تَفْعَلُ؟ مُحَمَّدٌ: أَرْسُمُ. اِرْسُمْ شَيْئًا وَأَخْبِرْ مُعَلِّمَكَ بِمَا تَرْسُمُ."
+        }
+      ],
+      "rubric": "يسجّل المعلّم التعرّف والنطق والكتابة والتعبير الشفهي كلًّا على حدة، دون توقيت.",
+      "reviewStatus": "approved",
+      "published": true,
+      "revision": 1,
+      "publication": "introductory",
+      "unitNumber": 11,
+      "unitTitle": "نقرأ الحرف الساكن"
+    },
+    {
+      "id": "ar-child-01-u11-l03",
+      "track": "child",
+      "level": 1,
+      "title": "أقرأ جملة قصيرة",
+      "objectives": [
+        "تمييز نماذج الدرس وقراءتها، وتطبيقها في النسخ والتعبير الشفهي."
+      ],
+      "sources": "خلاصة القاعدة البغدادية لفهد بن عبد الله بن فهد العمر، صفحات الملف ٢٦، ٣٠. استفادة منهجية من تسلسل القراءة والمقارنة.",
+      "prerequisites": [
+        "ar-child-01-u11-l02"
+      ],
+      "blocks": [
+        {
+          "id": "model",
+          "type": "animatedBoard",
+          "content": "أَكْتُبُ وَأَرْسُمُ"
+        },
+        {
+          "id": "read",
+          "type": "reading",
+          "content": "اِقْرَأِ الْكَلِمَةَ الْأُولَى. ثُمَّ اِقْرَأْ وَأَرْسُمُ. بَعْدَ ذَلِكَ اِقْرَأِ الْجُمْلَةَ كُلَّهَا."
+        },
+        {
+          "id": "a280",
+          "type": "audio",
+          "content": "أَكْتُبُ وَأَرْسُمُ",
+          "audioId": "a280"
+        },
+        {
+          "id": "match",
+          "type": "vocalization",
+          "skill": "القراءة",
+          "spec": {
+            "type": "vocalization",
+            "prompt": "أَيُّ كَلِمَةٍ فِيهَا كَافٌ سَاكِنَةٌ؟",
+            "items": [
+              "أَكْتُبُ",
+              "أَرْسُمُ",
+              "كَتَبَ"
+            ],
+            "answers": [
+              "أَكْتُبُ"
+            ]
+          }
+        },
+        {
+          "id": "write",
+          "type": "handwriting",
+          "content": "اُنْسُخْ أَكْتُبُ. أَشِرْ إِلَى الْكَافِ وَالْحَرْفِ الَّذِي قَبْلَهَا."
+        },
+        {
+          "id": "oral",
+          "type": "freeExpression",
+          "content": "حَبِيبَةُ: مَاذَا تَفْعَلُ فِي دَفْتَرِكَ؟ مُحَمَّدٌ: أَكْتُبُ وَأَرْسُمُ. أَجِبْ بِجُمْلَةٍ مِنْ عِنْدِكَ."
+        }
+      ],
+      "rubric": "يسجّل المعلّم التعرّف والنطق والكتابة والتعبير الشفهي كلًّا على حدة، دون توقيت.",
+      "reviewStatus": "approved",
+      "published": true,
+      "revision": 1,
+      "publication": "introductory",
+      "unitNumber": 11,
+      "unitTitle": "نقرأ الحرف الساكن"
     }
   ],
   "translation": {
@@ -6160,6 +7120,346 @@
           ]
         }
       ]
+    },
+    {
+      "id": "ar-adult-01-u09",
+      "revision": 1,
+      "track": "adult",
+      "level": 1,
+      "unitNumber": 9,
+      "baseline": [
+        {
+          "answer": "أَبْ",
+          "choices": [
+            "أَبْ",
+            "أَبَ",
+            "تُبْ"
+          ]
+        },
+        {
+          "answer": "أَبَ",
+          "choices": [
+            "تُبْ",
+            "تِبْ",
+            "أَبَ"
+          ]
+        },
+        {
+          "answer": "تُبْ",
+          "choices": [
+            "أَبْ",
+            "تُبْ",
+            "تِبْ"
+          ]
+        },
+        {
+          "answer": "تِبْ",
+          "choices": [
+            "تِبْ",
+            "أَبْ",
+            "أَبَ"
+          ]
+        }
+      ],
+      "exit": [
+        {
+          "answer": "تِبْ",
+          "choices": [
+            "أَبْ",
+            "أَبَ",
+            "تِبْ"
+          ]
+        },
+        {
+          "answer": "تُبْ",
+          "choices": [
+            "تُبْ",
+            "تِبْ",
+            "أَبْ"
+          ]
+        },
+        {
+          "answer": "أَبَ",
+          "choices": [
+            "تِبْ",
+            "أَبَ",
+            "تُبْ"
+          ]
+        },
+        {
+          "answer": "أَبْ",
+          "choices": [
+            "أَبَ",
+            "تُبْ",
+            "أَبْ"
+          ]
+        }
+      ],
+      "includeDiacritics": true,
+      "visualSkill": "تمييز النماذج المكتوبة"
+    },
+    {
+      "id": "ar-adult-01-u10",
+      "revision": 1,
+      "track": "adult",
+      "level": 1,
+      "unitNumber": 10,
+      "baseline": [
+        {
+          "answer": "بَ",
+          "choices": [
+            "بَ",
+            "بَا",
+            "بُو"
+          ]
+        },
+        {
+          "answer": "بَا",
+          "choices": [
+            "بُو",
+            "بِي",
+            "بَا"
+          ]
+        },
+        {
+          "answer": "بُو",
+          "choices": [
+            "سُو",
+            "بُو",
+            "بِي"
+          ]
+        },
+        {
+          "answer": "بِي",
+          "choices": [
+            "بِي",
+            "سُو",
+            "سِي"
+          ]
+        },
+        {
+          "answer": "سُو",
+          "choices": [
+            "سِي",
+            "بَ",
+            "سُو"
+          ]
+        },
+        {
+          "answer": "سِي",
+          "choices": [
+            "بَا",
+            "سِي",
+            "بَ"
+          ]
+        }
+      ],
+      "exit": [
+        {
+          "answer": "سِي",
+          "choices": [
+            "سِي",
+            "بَ",
+            "بَا"
+          ]
+        },
+        {
+          "answer": "سُو",
+          "choices": [
+            "بَ",
+            "سُو",
+            "سِي"
+          ]
+        },
+        {
+          "answer": "بِي",
+          "choices": [
+            "سُو",
+            "سِي",
+            "بِي"
+          ]
+        },
+        {
+          "answer": "بُو",
+          "choices": [
+            "بُو",
+            "بِي",
+            "سُو"
+          ]
+        },
+        {
+          "answer": "بَا",
+          "choices": [
+            "بِي",
+            "بَا",
+            "بُو"
+          ]
+        },
+        {
+          "answer": "بَ",
+          "choices": [
+            "بَا",
+            "بُو",
+            "بَ"
+          ]
+        }
+      ],
+      "includeDiacritics": true,
+      "visualSkill": "تمييز النماذج المكتوبة"
+    },
+    {
+      "id": "ar-child-01-u10",
+      "revision": 1,
+      "track": "child",
+      "level": 1,
+      "unitNumber": 10,
+      "baseline": [
+        {
+          "answer": "بَ",
+          "choices": [
+            "بَ",
+            "بِ",
+            "نَ"
+          ]
+        },
+        {
+          "answer": "بِ",
+          "choices": [
+            "نَ",
+            "نُ",
+            "بِ"
+          ]
+        },
+        {
+          "answer": "نَ",
+          "choices": [
+            "بَ",
+            "نَ",
+            "نُ"
+          ]
+        },
+        {
+          "answer": "نُ",
+          "choices": [
+            "نُ",
+            "بَ",
+            "بِ"
+          ]
+        }
+      ],
+      "exit": [
+        {
+          "answer": "نُ",
+          "choices": [
+            "بَ",
+            "بِ",
+            "نُ"
+          ]
+        },
+        {
+          "answer": "نَ",
+          "choices": [
+            "نَ",
+            "نُ",
+            "بَ"
+          ]
+        },
+        {
+          "answer": "بِ",
+          "choices": [
+            "نُ",
+            "بِ",
+            "نَ"
+          ]
+        },
+        {
+          "answer": "بَ",
+          "choices": [
+            "بِ",
+            "نَ",
+            "بَ"
+          ]
+        }
+      ],
+      "includeDiacritics": true,
+      "visualSkill": "تمييز النماذج المكتوبة"
+    },
+    {
+      "id": "ar-child-01-u11",
+      "revision": 1,
+      "track": "child",
+      "level": 1,
+      "unitNumber": 11,
+      "baseline": [
+        {
+          "answer": "أَبْ",
+          "choices": [
+            "أَبْ",
+            "أَبَ",
+            "أَرْ"
+          ]
+        },
+        {
+          "answer": "أَبَ",
+          "choices": [
+            "أَرْ",
+            "أَرَ",
+            "أَبَ"
+          ]
+        },
+        {
+          "answer": "أَرْ",
+          "choices": [
+            "أَبْ",
+            "أَرْ",
+            "أَرَ"
+          ]
+        },
+        {
+          "answer": "أَرَ",
+          "choices": [
+            "أَرَ",
+            "أَبْ",
+            "أَبَ"
+          ]
+        }
+      ],
+      "exit": [
+        {
+          "answer": "أَرَ",
+          "choices": [
+            "أَبْ",
+            "أَبَ",
+            "أَرَ"
+          ]
+        },
+        {
+          "answer": "أَرْ",
+          "choices": [
+            "أَرْ",
+            "أَرَ",
+            "أَبْ"
+          ]
+        },
+        {
+          "answer": "أَبَ",
+          "choices": [
+            "أَرَ",
+            "أَبَ",
+            "أَرْ"
+          ]
+        },
+        {
+          "answer": "أَبْ",
+          "choices": [
+            "أَبَ",
+            "أَرْ",
+            "أَبْ"
+          ]
+        }
+      ],
+      "includeDiacritics": true,
+      "visualSkill": "تمييز النماذج المكتوبة"
     }
   ]
 }

@@ -137,3 +137,9 @@ Implementation, tests, security checks, deployment verification, human approval 
 - Added 15 introductory Arabic lessons and five parallel visual assessments across both tracks. The final alphabet lessons cover the remaining letters with the fatḥa and introduce the initial open hamza. Adult unit eight adds visual and reading practice with all three short vowels.
 - Reviewed file pages 10–20 of Khulāṣat al-Qāʿida al-Baghdādiyya for sequencing and the earlier letter pages used for the children's track. The lesson activities and short dialogues were authored for the two tracks.
 - Added 39 recording cues with separate filenames for both voices. The new units retain written practice and teacher review of oral production. Recorded voices, long vowels, sukūn, and the remaining curriculum are pending. No new expenses.
+
+### Short vowels, sukūn and long vowels
+
+- Added four reading units with twelve lessons and four parallel visual assessments. The adult track addresses sukūn and contrasts short and long vowels. The child track introduces short vowels and progresses from a closed syllable to a short sentence.
+- Used the sequence and examples of Khulāṣat al-Qāʿida al-Baghdādiyya, file pages 16–20, 26, 30, 36 and 39. New exercises and child dialogue accompany the readings. Oral and written production remain separate teacher observations.
+- Added an MP3 recording manifest for both voices. Audio files and further reading units remain pending. No additional expenses.
