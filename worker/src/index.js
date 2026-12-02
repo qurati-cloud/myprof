@@ -1,3 +1,8 @@
+import { editPublicSite } from "./site-editor.js";
+import arTexts from "../../content/texts/ar.json";
+import enTexts from "../../content/texts/en.json";
+import frTexts from "../../content/texts/fr.json";
+import siteSettings from "../../content/site.json";
 import { academyLessons } from "./academy-lessons.js";
 import trialPlan from "../../academy/trial-plan.json";
 import curriculum from "../../academy/curriculum.json";
@@ -6,6 +11,11 @@ import { ACCOUNT_HTML, ACCOUNT_JS } from "./academy-account-page.js";
 import { academyAdmin } from "./academy-admin.js";
 import { SETUP_HTML, SETUP_JS } from "./admin-page.js";
 import { ADMIN_HTML, ADMIN_JS, ADMIN_CSS } from "./admin-v2.js";
+const siteDefaults = {
+  texts: {ar:arTexts,en:enTexts,fr:frTexts},
+  settings: {logo:siteSettings.logo,hero_image:siteSettings.hero_image}
+};
+
 const JSON_HEADERS = {
   "content-type": "application/json; charset=utf-8",
   "cache-control": "no-store",
@@ -202,6 +212,9 @@ export default {
     }
 
     try {
+      if (path === "/api/site-edits" && method === "GET") {
+        return await editPublicSite(request, env, siteDefaults, { json, readJson, isFirstParty });
+      }
       if (path === "/api/academy/lesson-edits" && method === "GET") {
         return await academyLessons(request, env, curriculum, { json, readJson, isFirstParty });
       }
@@ -274,6 +287,9 @@ export default {
         const admin = await currentAdmin(request, env);
         if (!admin) return json(request, env, { success: false, message: "Authentication required" }, 401);
 
+        if (path === "/api/admin/site-content") {
+          return await editPublicSite(request, env, siteDefaults, { json, readJson, isFirstParty }, admin);
+        }
         if (path === "/api/admin/academy/lessons") {
           return await academyLessons(request, env, curriculum, { json, readJson, isFirstParty }, admin);
         }

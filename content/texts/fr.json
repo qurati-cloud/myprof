@@ -68,5 +68,7 @@
   "contact_message": "Votre message",
   "contact_mail_notice": "",
   "contact_send": "Envoyer le message",
-  "contact_mail_missing": "Le contact n’est pas encore configuré. Réessayez plus tard."
+  "contact_mail_missing": "Le contact n’est pas encore configuré. Réessayez plus tard.",
+  "academy_description": "Cours d’arabe pour adultes et enfants",
+  "academy_cta": "Commencer à apprendre"
 }

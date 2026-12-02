@@ -68,5 +68,7 @@
   "contact_message": "رسالتك",
   "contact_mail_notice": "",
   "contact_send": "إرسال الرسالة",
-  "contact_mail_missing": "خدمة التواصل غير مهيأة حاليًا. حاول لاحقًا."
+  "contact_mail_missing": "خدمة التواصل غير مهيأة حاليًا. حاول لاحقًا.",
+  "academy_description": "دروس العربية للكبار والصغار",
+  "academy_cta": "ابدأ التعلّم"
 }

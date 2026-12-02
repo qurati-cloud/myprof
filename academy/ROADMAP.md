@@ -104,3 +104,9 @@ Implementation, tests, security checks, deployment verification, human approval 
 - Reviewed and published the additional 18 Arabic reading lessons, bringing the total to 24. The student view groups each track by its four units. Existing lesson IDs are stable so local progress and saved administrator edits still attach to the same lessons.
 - The published-lesson editor can choose a cover directly from the site's media library; it retains URL input and requires a descriptive alternative for a selected image.
 - Audio recordings and a site-wide editor for other content remain pending.
+
+### Main site text and imagery editing
+
+- The MyProf administrator dashboard can now edit catalog text keys in Arabic, English and French, plus the site logo and hero image. Images can use the existing media library. Each save applies a single field and records an audit event.
+- The public homepage loads those changes on top of its bundled catalog. The Academy link now points to the published student lessons and has localized editable copy.
+- Product cover editing and other hardcoded interface labels remain outside this editor.

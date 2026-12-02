@@ -149,7 +149,30 @@ function contact(s){
 }
 function nav(){const desktop=$('#desktopNav'),bottom=$('#bottomNav'),footer=$('#footerLinks');desktop.replaceChildren();bottom.replaceChildren();footer.replaceChildren();const all=[['home','#home'],['courses','#courses'],['books','#books'],['private','#private'],['institutions','#institutions'],['contact','#contact']];all.forEach(([key,target])=>{if(key!=='home'&&app.settings['show_'+key]===false)return;desktop.append(link(txt(key),target,''));footer.append(link(txt(key),target,''))});footer.className='footer-links';NAV.forEach(([key,icon,target])=>{if(key!=='home'&&app.settings['show_'+key]===false)return;const a=link('',target,'');a.append(E('span','',icon),E('small','',txt(key)));bottom.append(a)});const privacy=E('button','',txt('privacy'));privacy.addEventListener('click',()=>$('#privacyDialog').showModal());footer.append(privacy);footer.append(socialLinks('footer-social social-icons'))}
 function apply(){const settings=app.settings,root=document.documentElement;root.lang=language;root.dir=language==='ar'?'rtl':'ltr';const colors=[['color_navy','--navy'],['color_blue','--blue'],['color_orange','--orange'],['color_background','--surface']];colors.forEach(([key,variable])=>{if(/^#[0-9a-f]{6}$/i.test(settings[key]||''))root.style.setProperty(variable,settings[key])});const radius=Number(settings.corner_radius);if(Number.isFinite(radius)&&radius>=0&&radius<=70)root.style.setProperty('--radius',radius+'px');const logo=img(settings.logo);if(logo){$('#brandLogo').src=logo;$('#footerLogo').src=logo}const hero=img(settings.hero_image||settings.logo);if(hero)$('#heroImage').src=hero;document.title=(settings.brand||'My Prof')+' | '+(settings.tagline||'');setText();document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('active',b.dataset.lang===language));nav();const container=$('#dynamicSections');container.replaceChildren();const order=[...new Set([...(Array.isArray(settings.section_order)?settings.section_order:[]),...SECTIONS])].filter(k=>SECTIONS.includes(k));order.forEach((key,index)=>{if(settings['show_'+key]===false)return;const s=section(key,index%2===0);if(key==='services')services(s);if(key==='about')about(s);if(key==='courses'||key==='books')products(s,key);if(key==='private'||key==='institutions')form(s,key);if(key==='contact')contact(s);container.append(s)});renderItemRoute();const yearNode=$('#year');if(yearNode)yearNode.textContent=new Date().getFullYear()}
-async function start(){try{const r=await fetch('data/catalog.json',{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);app=await r.json();language=localStorage.getItem('myprof-language')||app.settings.default_language||'ar';if(!app.texts[language])language='ar';apply()}catch(err){console.error('MyProf content could not be loaded',err);if(window.myprofLoadRetries === undefined)
+async function loadPublishedSiteEdits() {
+  try {
+    const response = await fetch('https://myprof-ai-api.quraaty.workers.dev/api/site-edits', {
+      signal:AbortSignal.timeout(3000)
+    });
+    if (!response.ok) return;
+    const {texts, settings} = await response.json();
+    let changed = false;
+    for (const locale of ['ar','en','fr']) {
+      if (!Object.keys(texts[locale] || {}).length) continue;
+      Object.assign(app.texts[locale], texts[locale]);
+      changed = true;
+    }
+    for (const key of ['logo','hero_image']) {
+      if (!Object.hasOwn(settings, key)) continue;
+      app.settings[key] = settings[key];
+      changed = true;
+    }
+    if (changed) apply();
+  } catch {
+    // The static catalog remains available offline.
+  }
+}
+async function start(){try{const r=await fetch('data/catalog.json',{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);app=await r.json();language=localStorage.getItem('myprof-language')||app.settings.default_language||'ar';if(!app.texts[language])language='ar';apply();loadPublishedSiteEdits()}catch(err){console.error('MyProf content could not be loaded',err);if(window.myprofLoadRetries === undefined)
 window.myprofLoadRetries = 0;
 if(window.myprofLoadRetries < 3){
   window.myprofLoadRetries++;

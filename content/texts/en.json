@@ -68,5 +68,7 @@
   "contact_message": "Your message",
   "contact_mail_notice": "",
   "contact_send": "Send message",
-  "contact_mail_missing": "Contact is not configured yet. Please try later."
+  "contact_mail_missing": "Contact is not configured yet. Please try later.",
+  "academy_description": "Arabic lessons for adults and children",
+  "academy_cta": "Start learning"
 }
