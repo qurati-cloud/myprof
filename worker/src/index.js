@@ -1,3 +1,5 @@
+import trialPlan from "../../academy/trial-plan.json";
+import curriculum from "../../academy/curriculum.json";
 import { academyIdentity, issueAcademyInvitation } from "./academy-identity.js";
 import { ACCOUNT_HTML, ACCOUNT_JS } from "./academy-account-page.js";
 import { academyAdmin } from "./academy-admin.js";
@@ -200,7 +202,7 @@ export default {
 
     try {
       if (path.startsWith("/api/academy/")) {
-        return await academyIdentity(request, env, { json, readJson, isFirstParty, getCookie, randomToken, sha256, hashPassword });
+        return await academyIdentity(request, env, { json, readJson, isFirstParty, getCookie, randomToken, sha256, hashPassword, trialPlan, curriculum });
       }
       if (path === "/api/admin/setup" && method === "POST") {
         if (!env.ADMIN_SETUP_TOKEN) return json(request, env, { success: false, message: "Setup is not configured" }, 503);

@@ -87,3 +87,8 @@ Implementation, tests, security checks, deployment verification, human approval 
 - The signed-in account page reads trial status from D1. When the trial is published, eligible accounts can start it without payment details. Trial creation, the account start marker and audit event commit together. The existing unique trial index prevents repeats, and the grant is limited to Arabic level 1.
 - Kept the start action unavailable while the trial plan is a draft and its adult and child learning resources have not been approved. This avoids consuming a member's only trial before its lessons are available.
 - Locally verified duplicate-start protection, role eligibility, signed-in status, expiration boundary, origin checks and audit recording. Production member authentication still needs the identity migration before browser verification.
+
+### Open prepared lessons in the studio
+
+- Added a catalog of the eight prepared Arabic reading units to the top of the studio. Selecting a unit imports its lessons from the pinned repository revision, loads the first lesson into the editor, and displays the unit assessments. Existing local edits are retained. Student publication still follows the approval workflow.
+- Fixed Worker bundling by moving JSON config imports to the Worker entry point without import attributes. The previous Wrangler build rejected the import-attribute syntax.

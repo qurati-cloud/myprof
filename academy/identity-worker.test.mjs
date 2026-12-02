@@ -39,6 +39,8 @@ test('invited member activates once, signs in, and sees current role and grants'
     const origin = 'https://academy.example.invalid';
     const sha256 = value => createHash('sha256').update(value).digest('hex');
     const helpers = {
+      trialPlan: JSON.parse(readFileSync(new URL('./trial-plan.json', import.meta.url), 'utf8')),
+      curriculum: JSON.parse(readFileSync(new URL('./curriculum.json', import.meta.url), 'utf8')),
       json: (_request, _env, data, status, headers) => Response.json(data, {status, headers}),
       readJson: request => request.json(),
       isFirstParty: request => request.headers.get('Origin') === origin,

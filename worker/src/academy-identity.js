@@ -1,8 +1,5 @@
-import trialPlan from '../../academy/trial-plan.json' with { type: 'json' };
-import curriculum from '../../academy/curriculum.json' with { type: 'json' };
 import { trialIsPublished, trialStatus, startAcademyTrial } from './academy-trial.js';
 
-const trialAvailable = trialIsPublished(trialPlan, curriculum);
 const hour = 3600000;
 const memberCookie = 'mp_academy';
 
@@ -11,7 +8,7 @@ function cookie(value, maxAge) {
 }
 
 export async function academyIdentity(request, env, helpers) {
-  const { json, readJson, isFirstParty, getCookie, randomToken, sha256, hashPassword } = helpers;
+  const { json, readJson, isFirstParty, getCookie, randomToken, sha256, hashPassword, trialPlan, curriculum } = helpers;
   const path = new URL(request.url).pathname;
   const reply = (data, status, headers) => json(request, env, data, status, headers);
   const now = Date.now();
@@ -87,6 +84,7 @@ export async function academyIdentity(request, env, helpers) {
       JOIN academy_users u ON u.id=s.user_id WHERE s.token_hash=? AND s.expires_at>? AND u.disabled=0 AND u.verified=1`)
       .bind(tokenHash, now).first();
     if (!member) return reply({error:'unauthenticated'}, 401);
+    const trialAvailable = trialIsPublished(trialPlan, curriculum);
     if (startTrial) {
       if (!trialAvailable) return reply({error:'trial_not_published'}, 409);
       const trial = await startAcademyTrial(env.DB, tokenHash, now, trialPlan);
