@@ -1,3 +1,5 @@
+const memberRoles = new Set(['admin', 'editor', 'student', 'teacher', 'parent']);
+
 // D1 administration bridge. Existing authenticated administrator session is required.
 export async function academyAdmin(request,env,admin,json,readJson,isFirstParty){
  const path=new URL(request.url).pathname;
@@ -7,6 +9,44 @@ export async function academyAdmin(request,env,admin,json,readJson,isFirstParty)
  if(path==='/api/admin/academy/users'&&request.method==='GET'){
   const {results}=await env.DB.prepare('SELECT id,role,verified,disabled,trial_started_at FROM academy_users ORDER BY id LIMIT 100').all();
   return json(request,env,{users:results||[]});
+ }
+ if (path === '/api/admin/academy/users' && request.method === 'POST') {
+  const body = await readJson(request);
+  if (typeof body?.email !== 'string' || !memberRoles.has(body.role)) {
+   return json(request, env, { message: 'أدخل بريدًا إلكترونيًا واختر دورًا صالحًا.' }, 400);
+  }
+  const email = body.email.trim().toLowerCase();
+  if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+   return json(request, env, { message: 'أدخل بريدًا إلكترونيًا صالحًا.' }, 400);
+  }
+  const result = await env.DB.batch([
+   env.DB.prepare(`INSERT INTO academy_audit(id,actor_id,user_id,action,at)
+     SELECT ?,?,?,'createMember',? WHERE NOT EXISTS (SELECT 1 FROM academy_users WHERE id=?)`)
+     .bind(crypto.randomUUID(), admin.id, email, Date.now(), email),
+   env.DB.prepare('INSERT INTO academy_users(id,role) VALUES (?,?) ON CONFLICT(id) DO NOTHING')
+     .bind(email, body.role)
+  ]);
+  if (!result[1].meta.changes) {
+   return json(request, env, { message: 'هذا البريد مسجّل لدى الأكاديمية.' }, 409);
+  }
+  return json(request, env, { id: email }, 201);
+ }
+ if (path === '/api/admin/academy/users/role' && request.method === 'POST') {
+  const body = await readJson(request);
+  if (typeof body?.id !== 'string' || !body.id || !memberRoles.has(body.role)) {
+   return json(request, env, { message: 'اختر عضوًا ودورًا صالحًا.' }, 400);
+  }
+  const result = await env.DB.batch([
+   env.DB.prepare(`INSERT INTO academy_audit(id,actor_id,user_id,action,at)
+     SELECT ?,?,id,'changeMemberRole',? FROM academy_users WHERE id=? AND role<>'owner' AND role<>?`)
+     .bind(crypto.randomUUID(), admin.id, Date.now(), body.id, body.role),
+   env.DB.prepare(`UPDATE academy_users SET role=?, permissions_json='[]', scopes_json='[]'
+     WHERE id=? AND role<>'owner' AND role<>?`).bind(body.role, body.id, body.role)
+  ]);
+  if (!result[1].meta.changes) {
+   return json(request, env, { message: 'لم يتغيّر الدور. تأكد من العضو والدور المختار.' }, 409);
+  }
+  return json(request, env, { ok: true });
  }
  if(path==='/api/admin/academy/free-grants'&&request.method==='POST'){
   const b=await readJson(request),s=b?.scope;
