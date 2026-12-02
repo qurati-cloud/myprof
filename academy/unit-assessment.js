@@ -1,0 +1,111 @@
+import { compareTrial } from './trial-report.mjs';
+
+const digits = new Intl.NumberFormat('ar', {numberingSystem:'arab'});
+const skill = 'تمييز الحروف بصريًا';
+const storageKey = 'myprof-unit-assessments-v1';
+const el = (tag, value) => Object.assign(document.createElement(tag), {textContent:value});
+
+function loadScores() {
+  try {
+    const value = JSON.parse(localStorage.getItem(storageKey) || '{}');
+    if (value && typeof value === 'object' && !Array.isArray(value)) return value;
+  } catch {}
+  return {};
+}
+
+let scores = loadScores();
+
+function validScore(value, total) {
+  return Number.isInteger(value) && value >= 0 && value <= total;
+}
+
+function makeForm(questions, title, onSave) {
+  const form = el('form','');
+  const status = el('p','');
+  status.setAttribute('role','status');
+  form.append(el('h4',title));
+  questions.forEach(({answer,choices},index) => {
+    const group = el('fieldset','');
+    const prompt = el('legend','الحرف المطلوب: ');
+    const model = el('span',answer.replace(/[\u064B-\u0652]/gu,''));
+    model.className = 'assessment-letter';
+    prompt.append(model);
+    group.append(prompt);
+    for (const choice of choices) {
+      const label = el('label','');
+      const input = document.createElement('input');
+      Object.assign(input,{type:'radio',name:'card-' + index,value:choice,required:true});
+      label.append(input,document.createTextNode(choice));
+      group.append(label);
+    }
+    form.append(group);
+  });
+  const save = el('button','احفظ النتيجة');
+  save.type = 'submit';
+  form.append(save,status);
+  form.addEventListener('submit',event => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    const selected = new FormData(form);
+    const correct = questions.filter((item,index) => item.answer === selected.get('card-' + index)).length;
+    onSave(correct);
+  });
+  return form;
+}
+
+export function mountUnitAssessment(root, unit) {
+  const key = unit.id + ':' + unit.revision;
+  const total = unit.baseline.length;
+  const hasParallelForm = total > 0 && total === unit.exit.length;
+  if (!hasParallelForm) return;
+  const scaleId = key + ':visual';
+  const labelResult = score => digits.format(score) + ' من ' + digits.format(total);
+  const memoryScore = value => ({skill,scaleId,score:value / total,reviewed:true});
+  let statusMessage = '';
+
+  function remember(stage, correct) {
+    scores = {...scores,[key]:{...scores[key],[stage]:correct}};
+    try {
+      localStorage.setItem(storageKey,JSON.stringify(scores));
+      statusMessage = 'حُفظت النتيجة في هذا المتصفح.';
+    } catch {
+      statusMessage = 'النتيجة متاحة حتى إغلاق الصفحة.';
+    }
+    draw();
+  }
+
+  function draw() {
+    const {baseline,exit} = scores[key] || {};
+    const hasBaseline = validScore(baseline,total);
+    const hasExit = validScore(exit,total) && hasBaseline;
+    root.replaceChildren(el('h3','قياس تقدّم الوحدة'),
+      el('p','اختر البطاقة المطابقة للحرف المعروض. يراجع المدرّس النطق والكتابة بصورة منفصلة.'));
+    if (!hasBaseline) {
+      root.append(makeForm(unit.baseline,'القياس القبلي',correct => remember('baseline',correct)));
+    } else {
+      root.append(el('p','القياس القبلي: ' + labelResult(baseline)));
+      if (!hasExit) {
+        const followup = el('details','');
+        followup.append(el('summary','افتح القياس الختامي بعد دراسة الوحدة'),
+          makeForm(unit.exit,'القياس الختامي',correct => remember('exit',correct)));
+        root.append(followup);
+      } else {
+        root.append(el('p','القياس الختامي: ' + labelResult(exit)));
+        const [report] = compareTrial([memoryScore(baseline)],[memoryScore(exit)]);
+        if (report) {
+          const change = report.changePercentagePoints;
+          const magnitude = digits.format(Math.abs(change));
+          const text = change === 0 ? 'بقيت النتيجة كما هي.' :
+            change > 0 ? 'زادت النتيجة ' + magnitude + ' نقطة مئوية.' :
+              'انخفضت النتيجة ' + magnitude + ' نقطة مئوية.';
+          root.append(el('p',text));
+        }
+      }
+    }
+    const status = el('p',statusMessage);
+    status.setAttribute('role','status');
+    root.append(status);
+  }
+
+  draw();
+}

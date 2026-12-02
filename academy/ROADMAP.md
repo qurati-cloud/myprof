@@ -121,3 +121,8 @@ Implementation, tests, security checks, deployment verification, human approval 
 - The dashboard now lists the 58 expected filenames for the 29 published cues, including voice, text and lesson. An administrator can select multiple MP3 files, upload matches, and intentionally replace an existing recording. Unknown, invalid and duplicate files receive per-file feedback.
 - The Worker uses the site's existing R2 binding. Students see only recordings linked to published lessons, with both available voices and four listening speeds. The readable lesson and teacher prompt remain available for missing recordings.
 - The upload and retrieval flow was verified locally, alongside the Academy regression suite. No voice files were generated for or uploaded to the live Academy.
+
+### Student unit assessment
+
+- Published the visual letter-recognition checks for all eight reading units. The entrance check is saved before the exit check, and results compare the same skill and number of items per unit.
+- Results remain in the current browser. The page keeps oral reading and handwriting under teacher review. This public practice does not activate the account trial.

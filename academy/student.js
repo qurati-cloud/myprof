@@ -1,5 +1,6 @@
+import { mountUnitAssessment } from './unit-assessment.js';
 import { renderLessonBlock, mountRecordingPlayer } from './studio-lesson.js?v=20261202-audio';
-import{mountExercise}from './exercises.js';import{dueReviews,skillReport,recordAttempt}from './progress.mjs';const $=id=>document.getElementById(id);const cfg=await fetch('./curriculum.json?v=20261202-units',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('تعذر تحميل المنهج');return r.json()});const published=cfg.lessons.filter(l=>l.reviewStatus==='approved'&&l.published===true);
+import{mountExercise}from './exercises.js';import{dueReviews,skillReport,recordAttempt}from './progress.mjs';const $=id=>document.getElementById(id);const cfg=await fetch('./curriculum.json?v=20261202-assess',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('تعذر تحميل المنهج');return r.json()});const published=cfg.lessons.filter(l=>l.reviewStatus==='approved'&&l.published===true);
 const audioOrigin = 'https://myprof-ai-api.quraaty.workers.dev';
 const recordingsPromise = (async () => {
   try {
@@ -87,6 +88,20 @@ function renderLessonList(root, lessons) {
       unitGroups.set(lesson.unitNumber,unit);
     }
     unitGroups.get(lesson.unitNumber).append(button(lesson.title,()=>open(lesson)));
+  }
+  for (const [unitNumber,group] of unitGroups) {
+    const firstLesson = lessons.find(lesson => lesson.unitNumber === unitNumber);
+    const assessment = cfg.unitAssessments?.find(item => item.unitNumber === unitNumber &&
+      item.track === firstLesson.track && item.level === firstLesson.level);
+    if (!assessment) continue;
+    const panel = document.createElement('details');
+    panel.className = 'unit-assessment';
+    const summary = document.createElement('summary');
+    summary.textContent = 'القياس القبلي والختامي';
+    const content = document.createElement('div');
+    mountUnitAssessment(content,assessment);
+    panel.append(summary,content);
+    group.append(panel);
   }
 }
 function render(){const track=$('track').value;const program=cfg.tracks.find(t=>t.id===track);const levels=program.levels;renderLevelOutline(program);$('levels').replaceChildren(...levels.map((t,i)=>{const b=button(t,()=>{level=i+1;render()});b.setAttribute('aria-pressed',String(level===i+1));return b}));$('heading').textContent=levels[level-1];$('lessons').replaceChildren();$('lesson').hidden=true;const list=approved.filter(l=>l.track===track&&l.level===level);renderLessonList($('lessons'),list);renderReport()}function renderReport(){$('report').replaceChildren();const report=skillReport(state);if(!report.length)p($('report'),'لا توجد نتائج مسجلة بعد.');for(const s of report)p($('report'),s.skill+': '+Math.round(s.accuracy*100)+'٪');$('reviews').replaceChildren();const due=dueReviews(state,approved.map(l=>l.id));p($('reviews'),'المراجعات المستحقة: '+due.length);for(const lessonId of new Set(due.map(x=>x.lessonId))){const l=approved.find(x=>x.id===lessonId);if(l)$('reviews').append(button('راجع: '+l.title,()=>open(l)))}}$('track').onchange=()=>{level=1;render()};render();

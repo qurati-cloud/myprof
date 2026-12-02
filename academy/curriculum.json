@@ -2758,5 +2758,531 @@
     ],
     "paidServicesRequireOwnerApproval": true,
     "launchWebFirst": true
-  }
+  },
+  "unitAssessments": [
+    {
+      "id": "ar-adult-01-u01",
+      "revision": 1,
+      "track": "adult",
+      "level": 1,
+      "unitNumber": 1,
+      "baseline": [
+        {
+          "answer": "بَ",
+          "choices": [
+            "تَ",
+            "ثَ",
+            "بَ"
+          ]
+        },
+        {
+          "answer": "تَ",
+          "choices": [
+            "ثَ",
+            "بَ",
+            "تَ"
+          ]
+        },
+        {
+          "answer": "ثَ",
+          "choices": [
+            "بَ",
+            "تَ",
+            "ثَ"
+          ]
+        }
+      ],
+      "exit": [
+        {
+          "answer": "ثَ",
+          "choices": [
+            "بَ",
+            "تَ",
+            "ثَ"
+          ]
+        },
+        {
+          "answer": "تَ",
+          "choices": [
+            "تَ",
+            "ثَ",
+            "بَ"
+          ]
+        },
+        {
+          "answer": "بَ",
+          "choices": [
+            "ثَ",
+            "بَ",
+            "تَ"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ar-adult-01-u02",
+      "revision": 1,
+      "track": "adult",
+      "level": 1,
+      "unitNumber": 2,
+      "baseline": [
+        {
+          "answer": "جَ",
+          "choices": [
+            "جَ",
+            "حَ",
+            "خَ"
+          ]
+        },
+        {
+          "answer": "حَ",
+          "choices": [
+            "جَ",
+            "حَ",
+            "خَ"
+          ]
+        },
+        {
+          "answer": "خَ",
+          "choices": [
+            "جَ",
+            "حَ",
+            "خَ"
+          ]
+        }
+      ],
+      "exit": [
+        {
+          "answer": "خَ",
+          "choices": [
+            "حَ",
+            "خَ",
+            "جَ"
+          ]
+        },
+        {
+          "answer": "حَ",
+          "choices": [
+            "حَ",
+            "خَ",
+            "جَ"
+          ]
+        },
+        {
+          "answer": "جَ",
+          "choices": [
+            "حَ",
+            "خَ",
+            "جَ"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ar-adult-01-u03",
+      "revision": 1,
+      "track": "adult",
+      "level": 1,
+      "unitNumber": 3,
+      "baseline": [
+        {
+          "answer": "دَ",
+          "choices": [
+            "دَ",
+            "ذَ",
+            "رَ",
+            "زَ"
+          ]
+        },
+        {
+          "answer": "ذَ",
+          "choices": [
+            "دَ",
+            "ذَ",
+            "رَ",
+            "زَ"
+          ]
+        },
+        {
+          "answer": "رَ",
+          "choices": [
+            "دَ",
+            "ذَ",
+            "رَ",
+            "زَ"
+          ]
+        },
+        {
+          "answer": "زَ",
+          "choices": [
+            "دَ",
+            "ذَ",
+            "رَ",
+            "زَ"
+          ]
+        }
+      ],
+      "exit": [
+        {
+          "answer": "زَ",
+          "choices": [
+            "زَ",
+            "رَ",
+            "ذَ",
+            "دَ"
+          ]
+        },
+        {
+          "answer": "رَ",
+          "choices": [
+            "زَ",
+            "رَ",
+            "ذَ",
+            "دَ"
+          ]
+        },
+        {
+          "answer": "ذَ",
+          "choices": [
+            "زَ",
+            "رَ",
+            "ذَ",
+            "دَ"
+          ]
+        },
+        {
+          "answer": "دَ",
+          "choices": [
+            "زَ",
+            "رَ",
+            "ذَ",
+            "دَ"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ar-adult-01-u04",
+      "revision": 1,
+      "track": "adult",
+      "level": 1,
+      "unitNumber": 4,
+      "baseline": [
+        {
+          "answer": "سَ",
+          "choices": [
+            "سَ",
+            "شَ",
+            "صَ",
+            "ضَ"
+          ]
+        },
+        {
+          "answer": "شَ",
+          "choices": [
+            "سَ",
+            "شَ",
+            "صَ",
+            "ضَ"
+          ]
+        },
+        {
+          "answer": "صَ",
+          "choices": [
+            "سَ",
+            "شَ",
+            "صَ",
+            "ضَ"
+          ]
+        },
+        {
+          "answer": "ضَ",
+          "choices": [
+            "سَ",
+            "شَ",
+            "صَ",
+            "ضَ"
+          ]
+        }
+      ],
+      "exit": [
+        {
+          "answer": "ضَ",
+          "choices": [
+            "ضَ",
+            "صَ",
+            "شَ",
+            "سَ"
+          ]
+        },
+        {
+          "answer": "صَ",
+          "choices": [
+            "ضَ",
+            "صَ",
+            "شَ",
+            "سَ"
+          ]
+        },
+        {
+          "answer": "شَ",
+          "choices": [
+            "ضَ",
+            "صَ",
+            "شَ",
+            "سَ"
+          ]
+        },
+        {
+          "answer": "سَ",
+          "choices": [
+            "ضَ",
+            "صَ",
+            "شَ",
+            "سَ"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ar-child-01-u01",
+      "revision": 1,
+      "track": "child",
+      "level": 1,
+      "unitNumber": 1,
+      "baseline": [
+        {
+          "answer": "بَ",
+          "choices": [
+            "تَ",
+            "بَ"
+          ]
+        },
+        {
+          "answer": "تَ",
+          "choices": [
+            "بَ",
+            "تَ"
+          ]
+        }
+      ],
+      "exit": [
+        {
+          "answer": "تَ",
+          "choices": [
+            "تَ",
+            "بَ"
+          ]
+        },
+        {
+          "answer": "بَ",
+          "choices": [
+            "بَ",
+            "تَ"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ar-child-01-u02",
+      "revision": 1,
+      "track": "child",
+      "level": 1,
+      "unitNumber": 2,
+      "baseline": [
+        {
+          "answer": "بَ",
+          "choices": [
+            "بَ",
+            "تَ",
+            "ثَ"
+          ]
+        },
+        {
+          "answer": "تَ",
+          "choices": [
+            "بَ",
+            "تَ",
+            "ثَ"
+          ]
+        },
+        {
+          "answer": "ثَ",
+          "choices": [
+            "بَ",
+            "تَ",
+            "ثَ"
+          ]
+        }
+      ],
+      "exit": [
+        {
+          "answer": "ثَ",
+          "choices": [
+            "تَ",
+            "ثَ",
+            "بَ"
+          ]
+        },
+        {
+          "answer": "تَ",
+          "choices": [
+            "تَ",
+            "ثَ",
+            "بَ"
+          ]
+        },
+        {
+          "answer": "بَ",
+          "choices": [
+            "تَ",
+            "ثَ",
+            "بَ"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ar-child-01-u03",
+      "revision": 1,
+      "track": "child",
+      "level": 1,
+      "unitNumber": 3,
+      "baseline": [
+        {
+          "answer": "جَ",
+          "choices": [
+            "جَ",
+            "حَ",
+            "خَ"
+          ]
+        },
+        {
+          "answer": "حَ",
+          "choices": [
+            "جَ",
+            "حَ",
+            "خَ"
+          ]
+        },
+        {
+          "answer": "خَ",
+          "choices": [
+            "جَ",
+            "حَ",
+            "خَ"
+          ]
+        }
+      ],
+      "exit": [
+        {
+          "answer": "خَ",
+          "choices": [
+            "خَ",
+            "حَ",
+            "جَ"
+          ]
+        },
+        {
+          "answer": "حَ",
+          "choices": [
+            "خَ",
+            "حَ",
+            "جَ"
+          ]
+        },
+        {
+          "answer": "جَ",
+          "choices": [
+            "خَ",
+            "حَ",
+            "جَ"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ar-child-01-u04",
+      "revision": 1,
+      "track": "child",
+      "level": 1,
+      "unitNumber": 4,
+      "baseline": [
+        {
+          "answer": "دَ",
+          "choices": [
+            "دَ",
+            "ذَ",
+            "رَ",
+            "زَ"
+          ]
+        },
+        {
+          "answer": "ذَ",
+          "choices": [
+            "دَ",
+            "ذَ",
+            "رَ",
+            "زَ"
+          ]
+        },
+        {
+          "answer": "رَ",
+          "choices": [
+            "دَ",
+            "ذَ",
+            "رَ",
+            "زَ"
+          ]
+        },
+        {
+          "answer": "زَ",
+          "choices": [
+            "دَ",
+            "ذَ",
+            "رَ",
+            "زَ"
+          ]
+        }
+      ],
+      "exit": [
+        {
+          "answer": "زَ",
+          "choices": [
+            "زَ",
+            "رَ",
+            "ذَ",
+            "دَ"
+          ]
+        },
+        {
+          "answer": "رَ",
+          "choices": [
+            "زَ",
+            "رَ",
+            "ذَ",
+            "دَ"
+          ]
+        },
+        {
+          "answer": "ذَ",
+          "choices": [
+            "زَ",
+            "رَ",
+            "ذَ",
+            "دَ"
+          ]
+        },
+        {
+          "answer": "دَ",
+          "choices": [
+            "زَ",
+            "رَ",
+            "ذَ",
+            "دَ"
+          ]
+        }
+      ]
+    }
+  ]
 }
