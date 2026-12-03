@@ -20,7 +20,7 @@ function validScore(value, total) {
 
 let formSequence = 0;
 
-function makeForm(questions, title, includeDiacritics, visualSkill, onSave) {
+function makeForm(questions, title, includeDiacritics, visualSkill, labelText, onSave) {
   const form = el('form','');
   const formId = ++formSequence;
   const status = el('p','');
@@ -28,7 +28,7 @@ function makeForm(questions, title, includeDiacritics, visualSkill, onSave) {
   form.append(el('h4',title));
   questions.forEach(({answer,choices,passage,prompt:questionPrompt},index) => {
     const group = el('fieldset','');
-    const prompt = el('legend',visualSkill ? 'النموذج المطلوب: ' : includeDiacritics ? 'الحرف بحركته: ' : 'الحرف المطلوب: ');
+    const prompt = el('legend',labelText(visualSkill ? 'النموذج المطلوب' : includeDiacritics ? 'الحرف بحركته' : 'الحرف المطلوب') + ' · ');
     const model = el('span',includeDiacritics ? answer : answer.replace(/[\u064B-\u0652]/gu,''));
     model.className = 'assessment-letter';
     if (passage && questionPrompt) {
@@ -50,7 +50,7 @@ function makeForm(questions, title, includeDiacritics, visualSkill, onSave) {
     }
     form.append(group);
   });
-  const save = el('button','احفظ النتيجة');
+  const save = el('button',labelText('احفظ النتيجة'));
   save.type = 'submit';
   form.append(save,status);
   form.addEventListener('submit',event => {
@@ -63,7 +63,7 @@ function makeForm(questions, title, includeDiacritics, visualSkill, onSave) {
   return form;
 }
 
-export function mountUnitAssessment(root, unit) {
+export function mountUnitAssessment(root, unit, label = text => text) {
   const includeDiacritics = unit.includeDiacritics === true;
   const comprehension = unit.kind === 'comprehension';
   const skill = comprehension ? 'فهم المقروء' : unit.visualSkill || (includeDiacritics ? 'تمييز الحركات القصيرة بصريًا' : 'تمييز الحروف بصريًا');
@@ -72,7 +72,7 @@ export function mountUnitAssessment(root, unit) {
   const hasParallelForm = total > 0 && total === unit.exit.length;
   if (!hasParallelForm) return;
   const scaleId = key + (comprehension ? ':comprehension' : ':visual');
-  const labelResult = score => digits.format(score) + ' من ' + digits.format(total);
+  const labelResult = score => digits.format(score) + ' / ' + digits.format(total);
   const memoryScore = value => ({skill,scaleId,score:value / total,reviewed:true});
   let statusMessage = '';
 
@@ -91,37 +91,36 @@ export function mountUnitAssessment(root, unit) {
     const {baseline,exit} = scores[key] || {};
     const hasBaseline = validScore(baseline,total);
     const hasExit = validScore(exit,total) && hasBaseline;
-    root.replaceChildren(el('h3','قياس تقدّم الوحدة'),
-      el('p',comprehension
-        ? 'اقرأ كل نص قصير ثم اختر إجابة السؤال عنه. يراجع المدرّس التعبير والنطق والكتابة بصورة منفصلة.'
-        : unit.visualSkill
-        ? 'اختر البطاقة المطابقة للنموذج المعروض. يراجع المدرّس النطق والكتابة بصورة منفصلة.'
-        : includeDiacritics
-        ? 'اختر البطاقة المطابقة للحرف وحركته. يراجع المدرّس النطق والكتابة بصورة منفصلة.'
-        : 'اختر البطاقة المطابقة للحرف المعروض. يراجع المدرّس النطق والكتابة بصورة منفصلة.'));
+    const instruction = comprehension ? 'اقرأ كل نص قصير ثم اختر إجابة السؤال عنه.'
+      : unit.visualSkill ? 'اختر البطاقة المطابقة للنموذج المعروض.'
+      : includeDiacritics ? 'اختر البطاقة المطابقة للحرف وحركته.'
+      : 'اختر البطاقة المطابقة للحرف المعروض.';
+    const teacherReview = comprehension ? 'يراجع المدرّس التعبير والنطق والكتابة بصورة منفصلة.'
+      : 'يراجع المدرّس النطق والكتابة بصورة منفصلة.';
+    root.replaceChildren(el('h3',label('قياس تقدّم الوحدة')),
+      el('p',label(instruction)),el('p',label(teacherReview)));
     if (!hasBaseline) {
-      root.append(makeForm(unit.baseline,'القياس القبلي',includeDiacritics,unit.visualSkill,correct => remember('baseline',correct)));
+      root.append(makeForm(unit.baseline,label('القياس القبلي'),includeDiacritics,unit.visualSkill,label,correct => remember('baseline',correct)));
     } else {
-      root.append(el('p','القياس القبلي: ' + labelResult(baseline)));
+      root.append(el('p',label('القياس القبلي') + ' · ' + labelResult(baseline)));
       if (!hasExit) {
         const followup = el('details','');
-        followup.append(el('summary','افتح القياس الختامي بعد دراسة الوحدة'),
-          makeForm(unit.exit,'القياس الختامي',includeDiacritics,unit.visualSkill,correct => remember('exit',correct)));
+        followup.append(el('summary',label('افتح القياس الختامي بعد دراسة الوحدة')),
+          makeForm(unit.exit,label('القياس الختامي'),includeDiacritics,unit.visualSkill,label,correct => remember('exit',correct)));
         root.append(followup);
       } else {
-        root.append(el('p','القياس الختامي: ' + labelResult(exit)));
+        root.append(el('p',label('القياس الختامي') + ' · ' + labelResult(exit)));
         const [report] = compareTrial([memoryScore(baseline)],[memoryScore(exit)]);
         if (report) {
           const change = report.changePercentagePoints;
           const magnitude = digits.format(Math.abs(change));
-          const text = change === 0 ? 'بقيت النتيجة كما هي.' :
-            change > 0 ? 'زادت النتيجة ' + magnitude + ' نقطة مئوية.' :
-              'انخفضت النتيجة ' + magnitude + ' نقطة مئوية.';
+          const text = change === 0 ? label('بقيت النتيجة كما هي.') :
+            label(change > 0 ? 'زيادة بالنقاط المئوية' : 'انخفاض بالنقاط المئوية') + ' · ' + magnitude;
           root.append(el('p',text));
         }
       }
     }
-    const status = el('p',statusMessage);
+    const status = el('p',statusMessage ? label(statusMessage) : '');
     status.setAttribute('role','status');
     root.append(status);
   }

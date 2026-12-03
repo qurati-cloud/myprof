@@ -1,6 +1,6 @@
-import { mountReadingPractice } from './reading-practice.js';
-import { beginnerUi, beginnerBlocks, helpLanguages, helpIndexes } from './beginner-help.js?v=20261203';
-import { mountUnitAssessment } from './unit-assessment.js?v=20261202-unit-search';
+import { mountReadingPractice } from './reading-practice.js?v=20261203-due';
+import { beginnerUi, beginnerBlocks, helpLanguages, helpIndexes } from './beginner-help.js?v=20261203-check-labels';
+import { mountUnitAssessment } from './unit-assessment.js?v=20261203-check-labels';
 import { renderLessonBlock, mountRecordingPlayer } from './studio-lesson.js?v=20261202-audio';
 import{mountExercise}from './exercises.js?v=20261203';import{dueReviews,skillReport,recordAttempt}from './progress.mjs';const $=id=>document.getElementById(id);const cfg=await fetch('./curriculum.json?v=20261202-unit-search',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('تعذر تحميل المنهج');return r.json()});const published=cfg.lessons.filter(l=>l.reviewStatus==='approved'&&l.published===true);
 const audioOrigin = 'https://myprof-ai-api.quraaty.workers.dev';
@@ -173,9 +173,9 @@ function renderLessonList(root, lessons) {
     const panel = document.createElement('details');
     panel.className = 'unit-assessment';
     const summary = document.createElement('summary');
-    summary.textContent = 'القياس القبلي والختامي';
+    summary.textContent = bilingual('القياس القبلي والختامي');
     const content = document.createElement('div');
-    mountUnitAssessment(content,assessment);
+    mountUnitAssessment(content,assessment,bilingual);
     panel.append(summary,content);
     group.append(panel);
   }

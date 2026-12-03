@@ -38,7 +38,17 @@ export function mountReadingPractice(root, track, label) {
   root.replaceChildren();
   const scores = savedPractice();
   const format = new Intl.DateTimeFormat(undefined,{dateStyle:'medium'});
-  for (const card of cards) {
+  const schedule = el('p','');
+  schedule.setAttribute('role','status');
+  root.append(schedule);
+  function showSchedule() {
+    const count = cards.filter(card => (scores[card.id]?.due ?? Infinity) <= Date.now()).length;
+    schedule.textContent = label('بطاقات حان وقت مراجعتها') + ' · ' + count;
+  }
+  showSchedule();
+  const orderedCards = [...cards].sort((a,b) =>
+    (scores[a.id]?.due ?? Infinity) - (scores[b.id]?.due ?? Infinity));
+  for (const card of orderedCards) {
     const panel = el('details','');
     panel.append(el('summary',card.text));
     // Hide the sentence in the summary during recall as well.
@@ -82,13 +92,15 @@ export function mountReadingPractice(root, track, label) {
       const result = compareWords(stripPunctuation(card.text),stripPunctuation(answer.value));
       const correct = !result.extra.length && result.words.every(word => word.state === 'correct');
       const previous = scores[card.id];
+      const earlyReview = correct && previous?.streak > 0 && previous.due > Date.now();
       const streak = correct ? (Number.isInteger(previous?.streak) ? previous.streak : 0) + 1 : 0;
-      scores[card.id] = {streak,due:Date.now() + (correct ? day * Math.min(30,2 ** (streak-1)) : 600000)};
+      if (!earlyReview) scores[card.id] = {streak,due:Date.now() + (correct ? day * Math.min(30,2 ** (streak-1)) : 600000)};
       try { localStorage.setItem(storageKey,JSON.stringify(scores)); } catch {}
       status.textContent = label(correct ? 'طابق النص في الاستظهار الكتابي' : 'راجع النص ثم حاول مرة أخرى');
       answer.value = '';
       showSample(true);
       showDue();
+      showSchedule();
     };
     panel.append(sample,cover,answer,check,status,due,el('p',card.meaning),el('p',card.application));
     root.append(panel);

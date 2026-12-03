@@ -190,3 +190,8 @@ Implementation, tests, security checks, deployment verification, human approval 
 - Added English/French explanations and exercise instructions for the second unit of each track. Spanish, Malay and Turkish support begins with the first lesson in each track. Subsequent translations, complete assessment translations and coverage throughout the beginner course remain open.
 - Added My Memorisation to the student reading page, with three approved-lesson examples per track, written recall, spaced scheduling and prompts for teacher review of meaning, application and speaking.
 - Displayed the separate reading, comprehension, speaking and writing completion criteria. Official teacher grading and level advancement still require a server-backed workflow. No additional costs.
+
+### Beginner assessment guidance and recall queue
+
+- Translated assessment controls, instructions and score messages into the five support languages. Arabic test passages, question wording, and choices remain in Arabic. Assessment identifiers and saved scores are preserved.
+- Review cards are ordered by date and show how many scheduled cards are due. Early repeats of a successful recall keep its review interval. Records remain local to the browser.
