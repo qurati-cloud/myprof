@@ -205,3 +205,8 @@ Implementation, tests, security checks, deployment verification, human approval 
 
 - Added one optional capstone per reading track to practise reading a new passage, answering three comprehension questions, speaking and composing a short written answer. The five help languages cover instructions and prompts. Teacher review is required for speaking and writing. This practice has no formal level-promotion effect, and the written box is temporary.
 - Extended Spanish, Malay and Turkish to the second lesson in each track with explanations, prompts, hints and practice instructions. Remaining lesson translation and server-backed advancement are open. No new expenses.
+
+### First-unit translations and capstone writing drafts
+
+- Completed the third opening lesson in both tracks in Spanish, Malay and Turkish. All six first-unit lessons now have help in the five languages for lesson explanations, prompts and hints.
+- The final practice now saves separate adult and child writing drafts when the learner presses Save. Drafts are stored on the current browser and are not submitted to the teacher.

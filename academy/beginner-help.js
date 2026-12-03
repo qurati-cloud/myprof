@@ -601,3 +601,31 @@ beginnerBlocks["ar-child-01-u01-l02"]["trace"].push(...["Dibuja bāʾ y luego t�
 beginnerBlocks["ar-child-01-u01-l02"]["say"].push(...["Señala una letra y di: هَذِهِ بَاءٌ o هَذِهِ تَاءٌ.", "Tunjuk satu huruf dan sebut: هَذِهِ بَاءٌ atau هَذِهِ تَاءٌ.", "Bir harfi göster ve هَذِهِ بَاءٌ ya da هَذِهِ تَاءٌ de."]);
 beginnerBlocks["ar-child-01-u01-l02"]["above:hint"].push(...["Cuenta los puntos encima de la letra.", "Kira titik di atas huruf.", "Harfin üstündeki noktaları say."]);
 beginnerBlocks["ar-child-01-u01-l02"]["below:hint"].push(...["Mira debajo de la letra.", "Lihat di bawah huruf.", "Harfin altına bak."]);
+
+Object.assign(beginnerUi, {
+  'من الحروف المفصولة إلى القراءة المتصلة':['From separate letters to connected reading','Des lettres séparées à la lecture liée','De las letras separadas a la lectura ligada','Daripada huruf terpisah kepada bacaan bersambung','Ayrı harflerden bitişik okumaya'],
+  'نسمع بَ وتَ ونختار':['Listen to بَ and تَ and choose','Écoute بَ et تَ puis choisis','Escucha بَ y تَ y elige','Dengar بَ dan تَ lalu pilih','بَ ve تَ seslerini dinle ve seç'],
+  'احفظ مسودة التعبير':['Save writing draft','Enregistrer le brouillon','Guardar el borrador','Simpan draf penulisan','Yazı taslağını kaydet'],
+  'حُفظت المسودة في هذا المتصفح.':['Draft saved in this browser.','Brouillon enregistré dans ce navigateur.','Borrador guardado en este navegador.','Draf disimpan dalam pelayar ini.','Taslak bu tarayıcıya kaydedildi.'],
+  'تعذّر حفظ المسودة في هذا المتصفح.':['The draft could not be saved in this browser.','Impossible d’enregistrer le brouillon dans ce navigateur.','No se pudo guardar el borrador en este navegador.','Draf tidak dapat disimpan dalam pelayar ini.','Taslak bu tarayıcıya kaydedilemedi.'],
+});
+const thirdLessonHelp = {
+  'ar-adult-01-u01-l03':{
+    compare:['Compara بَ con بَـ, تَ con تَـ y ثَ con ثَـ. Al unir una letra, su forma puede cambiar, pero sus puntos se mantienen.','Bandingkan بَ dengan بَـ, تَ dengan تَـ dan ثَ dengan ثَـ. Bentuk huruf boleh berubah apabila disambung, tetapi titiknya kekal.','بَ ile بَـ, تَ ile تَـ ve ثَ ile ثَـ biçimlerini karşılaştır. Harf birleşince biçimi değişebilir, ancak noktaları aynı kalır.'],
+    start:['¿Cuál es la primera letra de ثَبَتَ?','Apakah huruf pertama dalam ثَبَتَ?','ثَبَتَ kelimesinin ilk harfi nedir?'],
+    middle:['¿Cuál es la letra del medio de ثَبَتَ?','Apakah huruf di tengah ثَبَتَ?','ثَبَتَ kelimesinin ortasındaki harf nedir?'],
+    read:['Lee los sonidos en orden y luego la palabra entera. Haz pausas si lo necesitas. Escucha cómo tu docente usa la palabra en una frase.','Baca bunyi mengikut urutan, kemudian baca seluruh perkataan. Berhenti seketika jika perlu. Dengar guru menggunakan perkataan itu dalam ayat.','Sesleri sırayla oku, sonra kelimenin tamamını oku. Gerekirse durakla. Öğretmeninin kelimeyi bir cümlede kullanmasını dinle.'],
+    write:['Copia ثَبَتَ y subraya la bāʾ unida. Escribe تَ sola para comparar las formas.','Salin ثَبَتَ dan gariskan bāʾ yang bersambung. Tulis تَ secara berasingan untuk membandingkan bentuknya.','ثَبَتَ kelimesini kopyala ve bitişik bā harfinin altını çiz. Biçimleri karşılaştırmak için تَ harfini tek başına yaz.'],
+    'start:hint':['Empieza por la derecha y cuenta los puntos.','Mulakan dari sebelah kanan dan kira titik.','En sağdan başla ve noktaları say.'],
+    'middle:hint':['Busca el punto debajo de la letra.','Cari titik di bawah huruf.','Harfin altındaki noktayı bul.'],
+  },
+  'ar-child-01-u01-l03':{
+    game:['Tu docente lee بَ o تَ. Pon la mano sobre la tarjeta correspondiente y repite el sonido.','Guru membaca بَ atau تَ. Letakkan tangan pada kad yang sepadan, kemudian ulang bunyi itu.','Öğretmenin بَ veya تَ sesini okur. Elini uygun kartın üstüne koy, sonra sesi tekrarla.'],
+    compare:['Busca bāʾ con fatḥa.','Cari bāʾ dengan fatḥah.','Fethalı bā harfini bul.'],
+    write:['Coloca una fatḥa sobre bāʾ y tāʾ. Lee con tu docente.','Letakkan fatḥah di atas bāʾ dan tāʾ. Baca bersama guru.','Bā ve tā harflerinin üstüne fetha koy. Öğretmeninle oku.'],
+    'compare:hint':['Bāʾ tiene un punto debajo.','Bāʾ mempunyai satu titik di bawah.','Bā harfinin altında bir nokta var.'],
+  },
+};
+for (const [lesson,blocks] of Object.entries(thirdLessonHelp)) {
+  for (const [block,translations] of Object.entries(blocks)) beginnerBlocks[lesson][block].push(...translations);
+}

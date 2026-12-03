@@ -57,5 +57,23 @@ export function mountReadingFinish(root,track,bilingual,language) {
   const answer = append(label,'textarea','');
   answer.rows = 4;
   answer.lang = 'ar';
+  answer.dir = 'rtl';
+  answer.maxLength = 4000;
+  const draftKey = 'academy-reading-writing-v1:' + track;
+  try { answer.value = localStorage.getItem(draftKey) || ''; } catch {}
+  const save = append(root,'button',bilingual('احفظ مسودة التعبير'));
+  save.type = 'button';
+  const draftStatus = append(root,'p','');
+  draftStatus.setAttribute('role','status');
+  save.onclick = () => {
+    try {
+      if (answer.value.trim()) localStorage.setItem(draftKey,answer.value);
+      else localStorage.removeItem(draftKey);
+      draftStatus.textContent = bilingual('حُفظت المسودة في هذا المتصفح.');
+    } catch {
+      draftStatus.textContent = bilingual('تعذّر حفظ المسودة في هذا المتصفح.');
+    }
+  };
+  answer.oninput = () => { draftStatus.textContent = ''; };
   append(root,'p',bilingual('اعرض إجابتك على معلّمك لمراجعة التعبير.'));
 }
