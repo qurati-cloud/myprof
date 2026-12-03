@@ -1,4 +1,4 @@
-import{feedback as localizedFeedback,translated}from './language.js?v=beginner-help';
+import{feedback as localizedFeedback,translated}from './language.js?v=20261203';
 // Data-driven exercises. No generated answers or external services.
 export function mountExercise(root, spec, onAttempt=()=>{},helpLanguage) {
  const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n};

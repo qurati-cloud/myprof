@@ -71,3 +71,119 @@ export const beginnerBlocks = {
     'compare:hint':['Bāʾ has one dot underneath.','Bāʾ a un point en dessous.'],
   },
 };
+
+export const helpLanguages = {ar:'العربية',en:'English',fr:'Français',es:'Español',ms:'Bahasa Melayu',tr:'Türkçe'};
+export const helpIndexes = {en:0,fr:1,es:2,ms:3,tr:4};
+
+const extraUi = {
+  'المسار':['Ruta','Laluan','Öğrenim yolu'],
+  'الكبار':['Adultos','Dewasa','Yetişkinler'],
+  'الصغار':['Niños','Kanak-kanak','Çocuklar'],
+  'المستويات':['Niveles','Tahap','Düzeyler'],
+  'انظر إلى المثال':['Mira el ejemplo','Lihat contoh','Örneğe bak'],
+  'اقرأ':['Lee','Baca','Oku'],
+  'تدرّب مع المدرّس':['Practica con tu docente','Berlatih dengan guru','Öğretmeninle çalış'],
+  'تدرّب على الكتابة':['Practica la escritura','Berlatih menulis','Yazma alıştırması yap'],
+  'أظهر التلميح':['Mostrar pista','Tunjukkan petunjuk','İpucunu göster'],
+  'صوت الرجل':['Voz masculina','Suara lelaki','Erkek sesi'],
+  'صوت المرأة':['Voz femenina','Suara wanita','Kadın sesi'],
+  'نموذج للقراءة مع المدرّس. التسجيل قيد التجهيز.':['Lee el ejemplo con tu docente. La grabación está en preparación.','Baca contoh bersama guru. Rakaman sedang disediakan.','Örneği öğretmeninle oku. Kayıt hazırlanıyor.'],
+  'الباء والتاء مع الفتحة':['Bāʾ y tāʾ con fatḥa','Bāʾ dan tāʾ dengan fatḥah','Fetha ile bā ve tā'],
+  'مع محمد نبحث عن نقطة الباء':['Busca el punto de bāʾ con Muhammad','Cari titik bāʾ bersama Muhammad','Muhammed ile bā harfinin noktasını bul'],
+};
+for (const [label,translations] of Object.entries(extraUi)) beginnerUi[label].push(...translations);
+
+const extraBlocks = {
+  'ar-adult-01-u01-l01': {
+    explain:['Bāʾ tiene un punto debajo. Tāʾ tiene dos puntos encima. La pequeña raya inclinada encima se llama fatḥa. Lee بَ y تَ con una vocal breve.','Bāʾ mempunyai satu titik di bawah. Tāʾ mempunyai dua titik di atas. Garis kecil serong di atas itu dipanggil fatḥah. Baca بَ dan تَ dengan vokal pendek.','Bā harfinin altında bir nokta, tā harfinin üstünde iki nokta vardır. Harfin üstündeki küçük eğik çizgiye fetha denir. بَ ve تَ harflerini kısa ünlüyle oku.'],
+    dots:['¿Qué letra tiene un punto debajo?','Huruf manakah yang mempunyai satu titik di bawah?','Hangi harfin altında bir nokta var?'],
+    above:['¿Qué letra tiene dos puntos encima?','Huruf manakah yang mempunyai dua titik di atas?','Hangi harfin üstünde iki nokta var?'],
+    trace:['Escribe بَ y تَ. Añade los puntos y luego la fatḥa. Compara con el ejemplo.','Tulis بَ dan تَ. Tambahkan titik, kemudian fatḥah. Bandingkan dengan contoh.','بَ ve تَ harflerini yaz. Önce noktaları, sonra fethayı ekle. Yazını örnekle karşılaştır.'],
+    say:['Lee تَ، بَ، تَ a tu docente. Señala bāʾ y di con él: هَذِهِ بَاءٌ (Esta es bāʾ).','Baca تَ، بَ، تَ kepada guru. Tunjuk bāʾ dan sebut bersama guru: هَذِهِ بَاءٌ (Ini bāʾ).','Öğretmenine تَ، بَ، تَ diye oku. Bā harfini göster ve öğretmeninle هَذِهِ بَاءٌ (Bu bā harfidir) de.'],
+    'dots:hint':['Mira debajo de la letra.','Lihat di bawah huruf.','Harfin altına bak.'],
+    'above:hint':['Cuenta los puntos encima de la letra.','Kira titik di atas huruf.','Harfin üstündeki noktaları say.'],
+  },
+  'ar-child-01-u01-l01': {
+    dialog:['Muhammad preguntó: ¿Dónde está el punto de bāʾ? Habiba respondió: Debajo de la letra.','Muhammad bertanya: Di manakah titik bāʾ? Habiba menjawab: Di bawah huruf.','Muhammed sordu: Bā harfinin noktası nerede? Habibe cevap verdi: Harfin altında.'],
+    find:['¿Dónde está bāʾ?','Di manakah bāʾ?','Bā harfi nerede?'],
+    trace:['Traza bāʾ con el dedo. Pon un punto debajo.','Surih bentuk bāʾ dengan jari. Letakkan satu titik di bawahnya.','Bā harfini parmağınla çiz. Altına bir nokta koy.'],
+    say:['Señala bāʾ y di: هَذِهِ بَاءٌ (Esta es bāʾ).','Tunjuk bāʾ dan sebut: هَذِهِ بَاءٌ (Ini bāʾ).','Bā harfini göster ve هَذِهِ بَاءٌ (Bu bā harfidir) de.'],
+    'find:hint':['Busca una forma con un punto debajo.','Cari bentuk yang mempunyai satu titik di bawah.','Altında bir nokta olan şekli bul.'],
+  },
+};
+for (const [lesson,blocks] of Object.entries(extraBlocks)) {
+  for (const [block,translations] of Object.entries(blocks)) beginnerBlocks[lesson][block].push(...translations);
+}
+
+Object.assign(beginnerUi, {
+  'الجيم والحاء مع الفتحة':['Jīm and ḥāʾ with fatḥa','Jīm et ḥāʾ avec la fatḥa'],
+  'الخاء إلى جانب الجيم والحاء':['Comparing khāʾ, jīm and ḥāʾ','Comparer khāʾ, jīm et ḥāʾ'],
+  'قراءة بَحَثَ وثَبَتَ':['Reading بَحَثَ and ثَبَتَ','Lire بَحَثَ et ثَبَتَ'],
+  'نعدُّ نقاط الثاء مع حبيبة':['Count the dots of thāʾ with Habiba','Compte les points de thāʾ avec Habiba'],
+  'نسمع ثَ ونختار البطاقة':['Listen to ثَ and choose a card','Écoute ثَ et choisis une carte'],
+  'لعبة بطاقات الباء والتاء والثاء':['Bāʾ, tāʾ and thāʾ card game','Jeu de cartes de bāʾ, tāʾ et thāʾ'],
+});
+Object.assign(beginnerBlocks, {
+  'ar-adult-01-u02-l01':{
+    rule:['Jīm has a dot underneath. Ḥāʾ has no dot. Their shape can change when they join other letters. Read each letter with a short fatḥa.','Jīm a un point en dessous. Ḥāʾ n’a pas de point. Leur forme peut changer quand elles se lient à d’autres lettres. Lis chaque lettre avec une fatḥa brève.'],
+    choose:['Choose ḥāʾ with fatḥa.','Choisis ḥāʾ avec la fatḥa.'],
+    'choose:hint':['Ḥāʾ has no dot.','Ḥāʾ n’a pas de point.'],
+    write:['Copy جَ and حَ, then write their joined shapes as shown.','Recopie جَ et حَ, puis écris leurs formes liées comme dans le modèle.'],
+    oral:['Read جَ، حَ، جَ to your teacher. With their help, compare the two shapes in a short sentence.','Lis جَ، حَ، جَ à ton enseignant. Avec son aide, compare les deux formes dans une phrase courte.'],
+  },
+  'ar-adult-01-u02-l02':{
+    look:['Look at the letter shape and find its dot. Jīm has its dot below, ḥāʾ has no dot, and khāʾ has its dot above.','Observe la forme et cherche le point. Jīm a son point en dessous, ḥāʾ n’en a pas et khāʾ l’a au-dessus.'],
+    dots:['Which of these letters has its dot above?','Laquelle de ces lettres a son point au-dessus ?'],
+    'dots:hint':['Look above the letter shape.','Regarde au-dessus de la forme de la lettre.'],
+    plain:['Which of these letters has no dot?','Laquelle de ces lettres n’a pas de point ?'],
+    'plain:hint':['Compare all three letters.','Compare les trois lettres.'],
+    write:['Copy خَ، جَ، حَ. Check the dot position before comparing the fatḥa marks.','Recopie خَ، جَ، حَ. Vérifie la place du point avant de comparer les fatḥas.'],
+    oral:['Read خَ، حَ، جَ, then explain the difference between two letters chosen by your teacher.','Lis خَ، حَ، جَ, puis explique la différence entre deux lettres choisies par ton enseignant.'],
+  },
+  'ar-adult-01-u02-l03':{
+    meaning:['بَحَثَ means “looked for.” In the example, the student looked for the book. Read the word بَحَثَ by itself.','بَحَثَ signifie « a cherché ». Dans l’exemple, l’élève a cherché le livre. Lis le mot بَحَثَ seul.'],
+    middle:['Which letter is in the middle of بَحَثَ?','Quelle lettre est au milieu de بَحَثَ ?'],
+    'middle:hint':['Start from the right and find the letter without a dot.','Commence à droite et trouve la lettre sans point.'],
+    practice:['Read بَحَثَ and ثَبَتَ. Use بَحَثَ in a sentence with your teacher’s help.','Lis بَحَثَ et ثَبَتَ. Emploie بَحَثَ dans une phrase avec l’aide de ton enseignant.'],
+    write:['Copy both words, then underline the second letter in each.','Recopie les deux mots, puis souligne la deuxième lettre de chacun.'],
+  },
+  'ar-child-01-u02-l01':{
+    story:['Habiba said: Thāʾ has three dots above it. Muhammad counted them: one, two, three.','Habiba dit : Thāʾ a trois points au-dessus. Muhammad les compte : un, deux, trois.'],
+    count:['Where is the letter with three dots above it?','Où est la lettre qui a trois points au-dessus ?'],
+    'count:hint':['Count the dots above the letter.','Compte les points au-dessus de la lettre.'],
+    paint:['Draw three dots above the shape of thāʾ.','Dessine trois points au-dessus de la forme de thāʾ.'],
+    say:['Point to thāʾ and say هَذِهِ ثَاءٌ (This is thāʾ).','Montre thāʾ et dis هَذِهِ ثَاءٌ (Voici thāʾ).'],
+  },
+  'ar-child-01-u02-l02':{
+    task:['Your teacher reads تَ or ثَ. Pick the matching card, then repeat the sound.','Ton enseignant lit تَ ou ثَ. Choisis la bonne carte, puis répète le son.'],
+    pick:['Where is thāʾ with fatḥa?','Où est thāʾ avec la fatḥa ?'],
+    'pick:hint':['Thāʾ has three dots above it.','Thāʾ a trois points au-dessus.'],
+    draw:['Put a fatḥa above a thāʾ written by your teacher.','Mets une fatḥa au-dessus d’un thāʾ écrit par ton enseignant.'],
+  },
+  'ar-child-01-u02-l03':{
+    story:['Muhammad put down three cards. Habiba said: Point to bāʾ, then to thāʾ.','Muhammad pose trois cartes. Habiba dit : Montre bāʾ, puis thāʾ.'],
+    ba:['Where is bāʾ?','Où est bāʾ ?'],
+    'ba:hint':['Bāʾ has one dot underneath.','Bāʾ a un point en dessous.'],
+    ta:['Where is tāʾ?','Où est tāʾ ?'],
+    'ta:hint':['Tāʾ has two dots above it.','Tāʾ a deux points au-dessus.'],
+    play:['Shuffle the cards. Listen and choose, then name a card for your teacher.','Mélange les cartes. Écoute et choisis, puis nomme une carte à ton enseignant.'],
+    draw:['Draw one dot below bāʾ, two above tāʾ and three above thāʾ.','Dessine un point sous bāʾ, deux au-dessus de tāʾ et trois au-dessus de thāʾ.'],
+  },
+});
+
+Object.assign(beginnerUi, {
+  'محفوظاتي':['My memorisation','Mes textes à mémoriser','Mis textos para memorizar','Hafalan saya','Ezberlerim'],
+  'بطاقة الحفظ':['Recall card','Carte de mémorisation','Tarjeta de memorización','Kad hafalan','Ezber kartı'],
+  'أخفِ النص للاستظهار':['Hide the text to recall it','Masquer le texte pour le réciter','Ocultar el texto para recordarlo','Sembunyikan teks untuk menghafal','Ezberden yazmak için metni gizle'],
+  'أظهر النص':['Show the text','Afficher le texte','Mostrar el texto','Tunjukkan teks','Metni göster'],
+  'اكتب من حفظك':['Write from memory','Écris de mémoire','Escribe de memoria','Tulis daripada ingatan','Ezberden yaz'],
+  'تحقق من الحفظ الكتابي':['Check written recall','Vérifier le rappel écrit','Comprobar la escritura de memoria','Semak hafalan bertulis','Yazılı ezberi kontrol et'],
+  'حان وقت المراجعة':['Review is due','Révision à faire','Toca repasar','Masa untuk mengulang kaji','Tekrar zamanı'],
+  'المراجعة التالية':['Next review','Prochaine révision','Próximo repaso','Ulang kaji seterusnya','Sonraki tekrar'],
+  'مراجعة جديدة':['New practice','Nouvelle révision','Nueva práctica','Latihan baharu','Yeni çalışma'],
+  'طابق النص في الاستظهار الكتابي':['Written recall matches','Le rappel écrit correspond','La escritura coincide con el texto','Hafalan bertulis sepadan','Yazılı ezber metinle eşleşiyor'],
+  'راجع النص ثم حاول مرة أخرى':['Review the text and try again','Relis le texte et réessaie','Repasa el texto y vuelve a intentarlo','Semak teks dan cuba lagi','Metni gözden geçir ve yeniden dene'],
+  'معايير اجتياز القراءة':['Reading completion criteria','Critères de validation en lecture','Criterios para superar la lectura','Kriteria kelulusan bacaan','Okuma başarı ölçütleri'],
+  'القراءة والفهم والتعبير الشفهي والكتابي: ٨٠٪ على الأقل في كل مهارة. يقيّم المدرّس التعبير الشفهي والكتابي كلًّا على حدة.':['Reading, comprehension, speaking and writing: at least 80% in each skill. The teacher assesses speaking and writing separately.','Lecture, compréhension, expression orale et écrite : au moins 80 % dans chaque compétence. L’enseignant évalue séparément l’oral et l’écrit.','Lectura, comprensión, expresión oral y escrita: al menos un 80 % en cada destreza. El docente evalúa por separado la expresión oral y escrita.','Bacaan, kefahaman, pertuturan dan penulisan: sekurang-kurangnya 80% bagi setiap kemahiran. Guru menilai pertuturan dan penulisan secara berasingan.','Okuma, anlama, konuşma ve yazma: her beceride en az %80. Öğretmen konuşmayı ve yazmayı ayrı ayrı değerlendirir.'],
+  'يراجع المدرّس الاستظهار الشفهي والكتابي وفهم النص وتطبيقه. تُحفظ مواعيد التدريب في هذا المتصفح.':['The teacher reviews oral and written recall, understanding and application. Practice dates are stored in this browser.','L’enseignant vérifie le rappel oral et écrit, la compréhension et l’application. Les dates de révision sont conservées dans ce navigateur.','El docente revisa el recuerdo oral y escrito, la comprensión y la aplicación. Las fechas de repaso se guardan en este navegador.','Guru menyemak hafalan lisan dan bertulis, kefahaman serta penggunaan. Tarikh latihan disimpan dalam pelayar ini.','Öğretmen sözlü ve yazılı ezberi, anlamayı ve uygulamayı değerlendirir. Çalışma tarihleri bu tarayıcıda saklanır.'],
+});

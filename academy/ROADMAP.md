@@ -184,3 +184,9 @@ Implementation, tests, security checks, deployment verification, human approval 
 
 - Added a separate support-language selector in the Arabic student page. Arabic letters and examples remain visible. The first adult and child units have English and French explanations, question prompts, hints and practice instructions, including the bāʾ/tāʾ lesson.
 - Support language persists locally and updates the open lesson. Later lesson translations, additional languages and full translation coverage of assessment and navigation remain pending.
+
+### Beginner translation and guided recall
+
+- Added English/French explanations and exercise instructions for the second unit of each track. Spanish, Malay and Turkish support begins with the first lesson in each track. Subsequent translations, complete assessment translations and coverage throughout the beginner course remain open.
+- Added My Memorisation to the student reading page, with three approved-lesson examples per track, written recall, spaced scheduling and prompts for teacher review of meaning, application and speaking.
+- Displayed the separate reading, comprehension, speaking and writing completion criteria. Official teacher grading and level advancement still require a server-backed workflow. No additional costs.
