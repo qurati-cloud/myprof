@@ -33,3 +33,21 @@ test('recording CSV has both voice filenames for each approved cue', () => {
   assert.equal(listed.length, new Set(listed).size);
   assert.deepEqual(new Set(listed), expected);
 });
+
+test('the first two reading units in both tracks have five help translations', async () => {
+  const { beginnerBlocks, beginnerUi, helpIndexes } = await import('./beginner-help.js');
+  const opening = published.filter(lesson => lesson.level === 1 && [1, 2].includes(lesson.unitNumber));
+  assert.equal(opening.length, 12);
+  for (const lesson of opening) {
+    const keys = [beginnerUi[lesson.title]];
+    for (const block of lesson.blocks) {
+      if (block.spec || ['reading', 'handwriting', 'freeExpression'].includes(block.type)) {
+        keys.push(beginnerBlocks[lesson.id]?.[block.id]);
+      }
+      if (block.hint) keys.push(beginnerBlocks[lesson.id]?.[block.id + ':hint']);
+    }
+    for (const pair of keys) {
+      for (const index of Object.values(helpIndexes)) assert(pair?.[index]?.trim(), lesson.id);
+    }
+  }
+});

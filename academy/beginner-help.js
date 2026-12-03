@@ -629,3 +629,219 @@ const thirdLessonHelp = {
 for (const [lesson,blocks] of Object.entries(thirdLessonHelp)) {
   for (const [block,translations] of Object.entries(blocks)) beginnerBlocks[lesson][block].push(...translations);
 }
+
+const secondUnitTitles = {
+  "الجيم والحاء مع الفتحة": [
+    "Jīm y ḥāʾ con fatḥa",
+    "Jīm dan ḥāʾ dengan fatḥah",
+    "Fethalı cîm ve ḥâ"
+  ],
+  "الخاء إلى جانب الجيم والحاء": [
+    "Comparar khāʾ, jīm y ḥāʾ",
+    "Bandingkan khāʾ, jīm dan ḥāʾ",
+    "Ḫâ, cîm ve ḥâ harflerini karşılaştır"
+  ],
+  "قراءة بَحَثَ وثَبَتَ": [
+    "Leer بَحَثَ y ثَبَتَ",
+    "Membaca بَحَثَ dan ثَبَتَ",
+    "بَحَثَ ve ثَبَتَ kelimelerini okuma"
+  ],
+  "نعدُّ نقاط الثاء مع حبيبة": [
+    "Cuenta los puntos de thāʾ con Habiba",
+    "Kira titik thāʾ bersama Habiba",
+    "Habibe ile thā harfinin noktalarını say"
+  ],
+  "نسمع ثَ ونختار البطاقة": [
+    "Escucha ثَ y elige la tarjeta",
+    "Dengar ثَ dan pilih kad",
+    "ثَ sesini dinle ve kartı seç"
+  ],
+  "لعبة بطاقات الباء والتاء والثاء": [
+    "Juego de tarjetas de bāʾ, tāʾ y thāʾ",
+    "Permainan kad bāʾ, tāʾ dan thāʾ",
+    "Bā, tā ve thā kart oyunu"
+  ]
+};
+for (const [title, translations] of Object.entries(secondUnitTitles)) beginnerUi[title].push(...translations);
+const secondUnitHelp = {
+  "ar-adult-01-u02-l01": {
+    "rule": [
+      "Jīm tiene un punto debajo; ḥāʾ no tiene punto. Su forma puede cambiar al unirse. Lee cada letra con una fatḥa breve.",
+      "Jīm mempunyai satu titik di bawah, manakala ḥāʾ tiada titik. Bentuknya boleh berubah apabila disambung. Baca setiap huruf dengan fatḥah pendek.",
+      "Cîm harfinin altında bir nokta vardır, ḥâ noktasızdır. Harfler birleşirken biçimleri değişebilir. Her harfi kısa fetha ile oku."
+    ],
+    "choose": [
+      "Elige ḥāʾ con fatḥa.",
+      "Pilih ḥāʾ dengan fatḥah.",
+      "Fethalı ḥâ harfini seç."
+    ],
+    "choose:hint": [
+      "Ḥāʾ no tiene punto.",
+      "Ḥāʾ tiada titik.",
+      "Ḥâ harfi noktasızdır."
+    ],
+    "write": [
+      "Copia جَ y حَ. Luego escribe sus formas unidas como en el ejemplo.",
+      "Salin جَ dan حَ. Kemudian tulis bentuk bersambungnya seperti dalam contoh.",
+      "جَ ve حَ harflerini kopyala. Sonra örnekteki bitişik biçimlerini yaz."
+    ],
+    "oral": [
+      "Lee جَ، حَ، جَ a tu docente. Con su ayuda, compara las dos formas en una frase corta.",
+      "Baca جَ، حَ، جَ kepada guru. Dengan bantuannya, bandingkan kedua-dua bentuk dalam satu ayat pendek.",
+      "Öğretmenine جَ، حَ، جَ diye oku. Onun yardımıyla iki biçimi kısa bir cümlede karşılaştır."
+    ]
+  },
+  "ar-adult-01-u02-l02": {
+    "look": [
+      "Mira la forma y busca el punto. Jīm lo tiene debajo, ḥāʾ no tiene punto y khāʾ lo tiene encima.",
+      "Lihat bentuk huruf dan cari titiknya. Titik jīm di bawah, ḥāʾ tiada titik, dan titik khāʾ di atas.",
+      "Harfin biçimine bak ve noktasını bul. Cîmin noktası altta, ḥâ noktasız, ḫânın noktası üsttedir."
+    ],
+    "dots": [
+      "¿Cuál de estas letras tiene el punto encima?",
+      "Huruf manakah yang mempunyai titik di atas?",
+      "Bu harflerden hangisinin noktası üstte?"
+    ],
+    "dots:hint": [
+      "Mira por encima de la letra.",
+      "Lihat di atas bentuk huruf.",
+      "Harfin üstüne bak."
+    ],
+    "plain": [
+      "¿Cuál de estas letras no tiene punto?",
+      "Huruf manakah yang tiada titik?",
+      "Bu harflerden hangisi noktasız?"
+    ],
+    "plain:hint": [
+      "Compara las tres letras.",
+      "Bandingkan ketiga-tiga huruf.",
+      "Üç harfi karşılaştır."
+    ],
+    "write": [
+      "Copia خَ، جَ، حَ. Revisa la posición del punto antes de comparar las fatḥas.",
+      "Salin خَ، جَ، حَ. Semak kedudukan titik sebelum membandingkan fatḥah.",
+      "خَ، جَ، حَ harflerini kopyala. Fethaları karşılaştırmadan önce noktaların yerini kontrol et."
+    ],
+    "oral": [
+      "Lee خَ، حَ، جَ. Explica la diferencia entre dos letras que elija tu docente.",
+      "Baca خَ، حَ، جَ. Terangkan perbezaan antara dua huruf yang dipilih oleh guru.",
+      "خَ، حَ، جَ harflerini oku. Öğretmeninin seçtiği iki harf arasındaki farkı açıkla."
+    ]
+  },
+  "ar-adult-01-u02-l03": {
+    "meaning": [
+      "بَحَثَ significa «buscó». En el ejemplo, el estudiante buscó el libro. Lee solo la palabra بَحَثَ.",
+      "بَحَثَ bermaksud «mencari». Dalam contoh, pelajar mencari buku itu. Baca perkataan بَحَثَ sahaja.",
+      "بَحَثَ “aradı” demektir. Örnekte öğrenci kitabı aradı. Yalnızca بَحَثَ kelimesini oku."
+    ],
+    "middle": [
+      "¿Cuál es la letra del medio en بَحَثَ?",
+      "Apakah huruf di tengah بَحَثَ?",
+      "بَحَثَ kelimesinin ortasındaki harf nedir?"
+    ],
+    "middle:hint": [
+      "Empieza por la derecha y busca la letra sin punto.",
+      "Mulakan dari kanan dan cari huruf tanpa titik.",
+      "Sağdan başla ve noktasız harfi bul."
+    ],
+    "practice": [
+      "Lee بَحَثَ y ثَبَتَ. Usa بَحَثَ en una frase con ayuda de tu docente.",
+      "Baca بَحَثَ dan ثَبَتَ. Gunakan بَحَثَ dalam ayat dengan bantuan guru.",
+      "بَحَثَ ve ثَبَتَ kelimelerini oku. Öğretmeninin yardımıyla بَحَثَ kelimesini bir cümlede kullan."
+    ],
+    "write": [
+      "Copia las dos palabras y subraya la segunda letra de cada una.",
+      "Salin kedua-dua perkataan, kemudian gariskan huruf kedua bagi setiap perkataan.",
+      "İki kelimeyi kopyala, sonra her birinin ikinci harfinin altını çiz."
+    ]
+  },
+  "ar-child-01-u02-l01": {
+    "story": [
+      "Habiba dijo: Thāʾ tiene tres puntos encima. Muhammad contó los puntos: uno, dos, tres.",
+      "Habiba berkata: Thāʾ mempunyai tiga titik di atas. Muhammad mengira titiknya: satu, dua, tiga.",
+      "Habibe, “Thā harfinin üstünde üç nokta var,” dedi. Muhammed noktaları saydı: bir, iki, üç."
+    ],
+    "count": [
+      "¿Dónde está la letra con tres puntos encima?",
+      "Di manakah huruf dengan tiga titik di atas?",
+      "Üstünde üç nokta olan harf nerede?"
+    ],
+    "count:hint": [
+      "Cuenta los puntos encima de la letra.",
+      "Kira titik di atas huruf.",
+      "Harfin üstündeki noktaları say."
+    ],
+    "paint": [
+      "Dibuja tres puntos encima de la forma de thāʾ.",
+      "Lukis tiga titik di atas bentuk thāʾ.",
+      "Thā harfinin üstüne üç nokta çiz."
+    ],
+    "say": [
+      "Señala thāʾ y di: هَذِهِ ثَاءٌ (Esta es thāʾ).",
+      "Tunjuk thāʾ dan sebut: هَذِهِ ثَاءٌ (Ini thāʾ).",
+      "Thā harfini göster ve هَذِهِ ثَاءٌ (Bu thā harfidir) de."
+    ]
+  },
+  "ar-child-01-u02-l02": {
+    "task": [
+      "Tu docente lee تَ o ثَ. Elige la tarjeta correspondiente y repite el sonido.",
+      "Guru membaca تَ atau ثَ. Pilih kad yang sepadan, kemudian ulang bunyi itu.",
+      "Öğretmenin تَ veya ثَ sesini okur. Uygun kartı seç, sonra sesi tekrarla."
+    ],
+    "pick": [
+      "¿Dónde está thāʾ con fatḥa?",
+      "Di manakah thāʾ dengan fatḥah?",
+      "Fethalı thā harfi nerede?"
+    ],
+    "pick:hint": [
+      "Thāʾ tiene tres puntos encima.",
+      "Thāʾ mempunyai tiga titik di atas.",
+      "Thā harfinin üstünde üç nokta var."
+    ],
+    "draw": [
+      "Pon una fatḥa sobre una thāʾ escrita por tu docente.",
+      "Letakkan fatḥah di atas thāʾ yang ditulis oleh guru.",
+      "Öğretmeninin yazdığı thā harfinin üstüne fetha koy."
+    ]
+  },
+  "ar-child-01-u02-l03": {
+    "story": [
+      "Muhammad puso tres tarjetas. Habiba dijo: Señala bāʾ y luego thāʾ.",
+      "Muhammad meletakkan tiga kad. Habiba berkata: Tunjuk bāʾ, kemudian thāʾ.",
+      "Muhammed üç kart koydu. Habibe, “Önce bā, sonra thā harfini göster,” dedi."
+    ],
+    "ba": [
+      "¿Dónde está bāʾ?",
+      "Di manakah bāʾ?",
+      "Bā harfi nerede?"
+    ],
+    "ba:hint": [
+      "Bāʾ tiene un punto debajo.",
+      "Bāʾ mempunyai satu titik di bawah.",
+      "Bā harfinin altında bir nokta var."
+    ],
+    "ta": [
+      "¿Dónde está tāʾ?",
+      "Di manakah tāʾ?",
+      "Tā harfi nerede?"
+    ],
+    "ta:hint": [
+      "Tāʾ tiene dos puntos encima.",
+      "Tāʾ mempunyai dua titik di atas.",
+      "Tā harfinin üstünde iki nokta var."
+    ],
+    "play": [
+      "Cambia el orden de las tarjetas. Escucha y elige; después, di a tu docente el nombre de una tarjeta.",
+      "Ubah susunan kad. Dengar dan pilih, kemudian namakan satu kad kepada guru.",
+      "Kartların sırasını değiştir. Dinle ve seç, sonra bir kartın adını öğretmenine söyle."
+    ],
+    "draw": [
+      "Dibuja un punto debajo de bāʾ, dos encima de tāʾ y tres encima de thāʾ.",
+      "Lukis satu titik di bawah bāʾ, dua di atas tāʾ dan tiga di atas thāʾ.",
+      "Bā harfinin altına bir, tā harfinin üstüne iki ve thā harfinin üstüne üç nokta çiz."
+    ]
+  }
+};
+for (const [lesson, blocks] of Object.entries(secondUnitHelp)) {
+  for (const [block, translations] of Object.entries(blocks)) beginnerBlocks[lesson][block].push(...translations);
+}

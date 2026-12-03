@@ -210,3 +210,8 @@ Implementation, tests, security checks, deployment verification, human approval 
 
 - Completed the third opening lesson in both tracks in Spanish, Malay and Turkish. All six first-unit lessons now have help in the five languages for lesson explanations, prompts and hints.
 - The final practice now saves separate adult and child writing drafts when the learner presses Save. Drafts are stored on the current browser and are not submitted to the teacher.
+
+### Second-unit translation coverage
+
+- Finished Spanish, Malay and Turkish support in the second unit of both reading tracks. The twelve lessons in the first two units now have five-language titles, instructional help, prompts and hints.
+- Added a curriculum test to prevent regressions in that coverage. Further units still need translations.
