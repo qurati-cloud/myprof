@@ -468,3 +468,136 @@ Object.assign(beginnerUi, {
 });
 
 beginnerUi['افتح الدرس المرتبط'] = ['Open related lesson','Ouvrir la leçon associée','Abrir la lección relacionada','Buka pelajaran berkaitan','İlgili dersi aç'];
+
+Object.assign(beginnerUi, {
+  "اقرأ النص على مهل ثم أجب.": [
+    "Read at your own pace, then answer.",
+    "Lis à ton rythme, puis réponds.",
+    "Lee a tu ritmo y luego responde.",
+    "Baca mengikut kemampuan, kemudian jawab.",
+    "Metni kendi hızında oku, sonra cevapla."
+  ],
+  "تدريب ختامي في القراءة والتعبير": [
+    "Final reading and expression practice",
+    "Entraînement final de lecture et d’expression",
+    "Práctica final de lectura y expresión",
+    "Latihan akhir bacaan dan ungkapan",
+    "Son okuma ve anlatım alıştırması"
+  ],
+  "التعبير الشفهي": [
+    "Speaking",
+    "Expression orale",
+    "Expresión oral",
+    "Pertuturan",
+    "Sözlü anlatım"
+  ],
+  "التعبير الكتابي": [
+    "Writing",
+    "Expression écrite",
+    "Expresión escrita",
+    "Penulisan",
+    "Yazılı anlatım"
+  ],
+  "نتيجة فهم المقروء في هذا التدريب": [
+    "Comprehension score for this practice",
+    "Résultat de compréhension de cet exercice",
+    "Resultado de comprensión de esta práctica",
+    "Markah kefahaman latihan ini",
+    "Bu alıştırmanın anlama puanı"
+  ],
+  "اعرض إجابتك على معلّمك لمراجعة التعبير.": [
+    "Show your answer to your teacher for feedback.",
+    "Montre ta réponse à ton enseignant pour obtenir un retour.",
+    "Muestra tu respuesta al docente para que la revise.",
+    "Tunjukkan jawapan kepada guru untuk disemak.",
+    "Geri bildirim için yanıtını öğretmenine göster."
+  ],
+  "مَتَى وَصَلَتْ لَيْلَى؟": [
+    "When did Layla arrive?",
+    "Quand Layla est-elle arrivée ?",
+    "¿Cuándo llegó Layla?",
+    "Bilakah Layla tiba?",
+    "Leyla ne zaman geldi?"
+  ],
+  "أَيْنَ وَجَدَتْ لَيْلَى الْكِتَابَ؟": [
+    "Where did Layla find the book?",
+    "Où Layla a-t-elle trouvé le livre ?",
+    "¿Dónde encontró Layla el libro?",
+    "Di manakah Layla menjumpai buku itu?",
+    "Leyla kitabı nerede buldu?"
+  ],
+  "مَاذَا فَعَلَتْ بَعْدَ أَنْ وَجَدَتِ الْكِتَابَ؟": [
+    "What did she do after finding the book?",
+    "Qu’a-t-elle fait après avoir trouvé le livre ?",
+    "¿Qué hizo después de encontrar el libro?",
+    "Apakah yang dilakukannya selepas menjumpai buku itu?",
+    "Kitabı bulduktan sonra ne yaptı?"
+  ],
+  "أَيْنَ ذَهَبَ مُحَمَّدٌ وَحَبِيبَةُ؟": [
+    "Where did Muhammad and Habiba go?",
+    "Où sont allés Muhammad et Habiba ?",
+    "¿Adónde fueron Muhammad y Habiba?",
+    "Ke manakah Muhammad dan Habiba pergi?",
+    "Muhammed ve Habibe nereye gitti?"
+  ],
+  "أَيْنَ وَضَعَ مُحَمَّدٌ الْكُرَةَ؟": [
+    "Where did Muhammad put the ball?",
+    "Où Muhammad a-t-il mis le ballon ?",
+    "¿Dónde puso Muhammad la pelota?",
+    "Di manakah Muhammad meletakkan bola?",
+    "Muhammed topu nereye koydu?"
+  ],
+  "مَاذَا فَعَلَ الْعُصْفُورُ؟": [
+    "What did the bird do?",
+    "Qu’a fait l’oiseau ?",
+    "¿Qué hizo el pájaro?",
+    "Apakah yang dilakukan burung itu?",
+    "Kuş ne yaptı?"
+  ],
+  "احكِ لمعلّمك ماذا فعلت ليلى، ثم صف في جملتين زيارة إلى مكتبة.": [
+    "Tell your teacher what Layla did, then describe a library visit in two sentences.",
+    "Raconte à ton enseignant ce que Layla a fait, puis décris une visite à la bibliothèque en deux phrases.",
+    "Cuenta al docente qué hizo Layla y describe una visita a la biblioteca en dos frases.",
+    "Ceritakan kepada guru apa yang Layla lakukan, kemudian huraikan lawatan ke perpustakaan dalam dua ayat.",
+    "Öğretmenine Leyla’nın ne yaptığını anlat, sonra bir kütüphane ziyaretini iki cümleyle betimle."
+  ],
+  "ألّف ثلاث جمل عن زيارة إلى مكتبة. اذكر وقت الوصول وما بحثت عنه وما فعلته في النهاية.": [
+    "Write three sentences about a library visit. Include when you arrived, what you looked for and what you did at the end.",
+    "Écris trois phrases sur une visite à la bibliothèque. Indique ton heure d’arrivée, ce que tu as cherché et ce que tu as fait à la fin.",
+    "Escribe tres frases sobre una visita a la biblioteca. Di a qué hora llegaste, qué buscaste y qué hiciste al final.",
+    "Tulis tiga ayat tentang lawatan ke perpustakaan. Nyatakan waktu tiba, perkara yang dicari dan apa yang kamu lakukan pada akhirnya.",
+    "Bir kütüphane ziyareti hakkında üç cümle yaz. Varış saatini, ne aradığını ve sonunda ne yaptığını belirt."
+  ],
+  "اِحْكِ لِمُعَلِّمِكَ فِي جُمْلَتَيْنِ مَاذَا فَعَلَ مُحَمَّدٌ وَمَاذَا رَأَتْ حَبِيبَةُ.": [
+    "In two sentences, tell your teacher what Muhammad did and what Habiba saw.",
+    "Dis à ton enseignant en deux phrases ce que Muhammad a fait et ce que Habiba a vu.",
+    "Cuenta al docente en dos frases qué hizo Muhammad y qué vio Habiba.",
+    "Dalam dua ayat, beritahu guru apa yang dilakukan Muhammad dan apa yang dilihat Habiba.",
+    "Öğretmenine iki cümleyle Muhammed’in ne yaptığını ve Habibe’nin ne gördüğünü anlat."
+  ],
+  "أَلِّفْ جُمْلَتَيْنِ عَنْ شَيْئَيْنِ تَرَاهُمَا فِي الْحَدِيقَةِ.": [
+    "Write two sentences about two things you see in the garden.",
+    "Écris deux phrases sur deux choses que tu vois dans le jardin.",
+    "Escribe dos frases sobre dos cosas que ves en el jardín.",
+    "Tulis dua ayat tentang dua benda yang kamu lihat di taman.",
+    "Bahçede gördüğün iki şey hakkında iki cümle yaz."
+  ]
+});
+
+beginnerUi["الثاء بين الباء والتاء"].push(...["Distinguir thāʾ de bāʾ y tāʾ", "Bezakan thāʾ daripada bāʾ dan tāʾ", "Thā harfini bā ve tā harflerinden ayır"]);
+beginnerBlocks["ar-adult-01-u01-l02"]["rule"].push(...["Thāʾ tiene tres puntos encima. Mira primero los puntos y lee la letra con fatḥa.", "Thāʾ mempunyai tiga titik di atas. Lihat titik dahulu, kemudian baca huruf dengan fatḥah.", "Thā harfinin üstünde üç nokta var. Önce noktalara bak, sonra harfi fetha ile oku."]);
+beginnerBlocks["ar-adult-01-u01-l02"]["identify"].push(...["¿Qué letra tiene tres puntos encima?", "Huruf manakah yang mempunyai tiga titik di atas?", "Hangi harfin üstünde üç nokta var?"]);
+beginnerBlocks["ar-adult-01-u01-l02"]["compare"].push(...["Elige tāʾ con fatḥa.", "Pilih tāʾ dengan fatḥah.", "Fethalı tā harfini seç."]);
+beginnerBlocks["ar-adult-01-u01-l02"]["trace"].push(...["Copia de derecha a izquierda: ثَ، بَ، تَ. Revisa la posición de cada punto.", "Salin dari kanan ke kiri: ثَ، بَ، تَ. Semak kedudukan setiap titik.", "Sağdan sola ثَ، بَ، تَ harflerini kopyala. Her noktanın yerini kontrol et."]);
+beginnerBlocks["ar-adult-01-u01-l02"]["say"].push(...["Lee بَ، ثَ، تَ y di con tu docente: هَذِهِ ثَاءٌ (Esta es thāʾ).", "Baca بَ، ثَ، تَ dan sebut bersama guru: هَذِهِ ثَاءٌ (Ini thāʾ).", "بَ، ثَ، تَ harflerini oku, sonra öğretmeninle هَذِهِ ثَاءٌ (Bu thā harfidir) de."]);
+beginnerBlocks["ar-adult-01-u01-l02"]["identify:hint"].push(...["Cuenta los puntos encima de la letra.", "Kira titik di atas huruf.", "Harfin üstündeki noktaları say."]);
+beginnerBlocks["ar-adult-01-u01-l02"]["compare:hint"].push(...["Tāʾ tiene dos puntos encima.", "Tāʾ mempunyai dua titik di atas.", "Tā harfinin üstünde iki nokta var."]);
+
+beginnerUi["مع حبيبة نعدُّ نقطتَي التاء"].push(...["Cuenta los dos puntos de tāʾ con Habiba", "Kira dua titik tāʾ bersama Habiba", "Habibe ile tā harfinin iki noktasını say"]);
+beginnerBlocks["ar-child-01-u01-l02"]["story"].push(...["Habiba dijo: Tāʾ tiene dos puntos encima. Muhammad los contó: uno, dos.", "Habiba berkata: Tāʾ mempunyai dua titik di atas. Muhammad mengiranya: satu, dua.", "Habibe, “Tā harfinin üstünde iki nokta var,” dedi. Muhammed saydı: bir, iki."]);
+beginnerBlocks["ar-child-01-u01-l02"]["above"].push(...["Elige la letra con dos puntos encima.", "Pilih huruf dengan dua titik di atas.", "Üstünde iki nokta olan harfi seç."]);
+beginnerBlocks["ar-child-01-u01-l02"]["below"].push(...["Elige la letra con un punto debajo.", "Pilih huruf dengan satu titik di bawah.", "Altında bir nokta olan harfi seç."]);
+beginnerBlocks["ar-child-01-u01-l02"]["trace"].push(...["Dibuja bāʾ y luego tāʾ. Usa un solo color para los puntos.", "Lukis bāʾ, kemudian tāʾ. Gunakan satu warna untuk semua titik.", "Önce bā, sonra tā harfini çiz. Noktalar için tek renk kullan."]);
+beginnerBlocks["ar-child-01-u01-l02"]["say"].push(...["Señala una letra y di: هَذِهِ بَاءٌ o هَذِهِ تَاءٌ.", "Tunjuk satu huruf dan sebut: هَذِهِ بَاءٌ atau هَذِهِ تَاءٌ.", "Bir harfi göster ve هَذِهِ بَاءٌ ya da هَذِهِ تَاءٌ de."]);
+beginnerBlocks["ar-child-01-u01-l02"]["above:hint"].push(...["Cuenta los puntos encima de la letra.", "Kira titik di atas huruf.", "Harfin üstündeki noktaları say."]);
+beginnerBlocks["ar-child-01-u01-l02"]["below:hint"].push(...["Mira debajo de la letra.", "Lihat di bawah huruf.", "Harfin altına bak."]);

@@ -200,3 +200,8 @@ Implementation, tests, security checks, deployment verification, human approval 
 
 - Added five support-language translations for all 36 distinct comprehension assessment prompts in the current curriculum. Passages and answer choices remain Arabic to preserve the reading task.
 - Each memorisation card now opens its related published lesson. This links independent recall practice back to the corresponding reading context.
+
+### Reading capstone and more beginner translations
+
+- Added one optional capstone per reading track to practise reading a new passage, answering three comprehension questions, speaking and composing a short written answer. The five help languages cover instructions and prompts. Teacher review is required for speaking and writing. This practice has no formal level-promotion effect, and the written box is temporary.
+- Extended Spanish, Malay and Turkish to the second lesson in each track with explanations, prompts, hints and practice instructions. Remaining lesson translation and server-backed advancement are open. No new expenses.
