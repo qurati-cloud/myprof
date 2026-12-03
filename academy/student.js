@@ -1,6 +1,6 @@
 import { mountReadingFinish } from './reading-finish.js?v=20261203-writing-draft';
 import { mountReadingPractice } from './reading-practice.js?v=20261203-related-lesson';
-import { beginnerUi, beginnerBlocks, helpLanguages, helpIndexes } from './beginner-help.js?v=20261203-unit-directory';
+import { beginnerUi, beginnerBlocks, extraLessonHints, helpLanguages, helpIndexes } from './beginner-help.js?v=20261203-unit-hints';
 import { mountUnitAssessment } from './unit-assessment.js?v=20261203-question-help';
 import { renderLessonBlock, mountRecordingPlayer } from './studio-lesson.js?v=20261202-audio';
 import{mountExercise}from './exercises.js?v=20261203';import{dueReviews,skillReport,recordAttempt}from './progress.mjs';const $=id=>document.getElementById(id);const cfg=await fetch('./curriculum.json?v=20261202-unit-search',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('تعذر تحميل المنهج');return r.json()});const published=cfg.lessons.filter(l=>l.reviewStatus==='approved'&&l.published===true);
@@ -78,7 +78,7 @@ const translations=beginnerBlocks[l.id];
 const liveIntro = 'للباء نقطة تحت الحرف، وللتاء نقطتان فوقه. العلامة الصغيرة المائلة فوق الحرف اسمها الفتحة. اقرأ بَ وتَ بصوت قصير.';
 for(const [i,b] of (l.blocks||[]).entries()){const originalBlock=original?.blocks.find(item=>item.id===b.id);const s=document.createElement('section');root.append(s);if(b.spec){const wording=b.spec.prompt===originalBlock?.spec?.prompt && translations?.[b.id];
 const spec=wording ? {...b.spec,translations:{...b.spec.translations,prompt:{...b.spec.translations?.prompt,...Object.fromEntries(Object.entries(helpIndexes).filter(([,i])=>wording[i]).map(([lang,i])=>[lang,wording[i]]))}}} : b.spec;
-mountExercise(s,spec,correct=>{state=recordAttempt(state,{lessonId:l.id,exerciseId:b.id||String(i),skill:b.skill||'تدريبات عامة',correct});try{localStorage.setItem('academy-student-progress',JSON.stringify(state))}catch{}renderReport()},help.value);if(b.hint){const hint=document.createElement('details'),summary=document.createElement('summary');summary.textContent=bilingual('أظهر التلميح');hint.append(summary);p(hint,b.hint);if(b.hint===originalBlock?.hint)helpText(hint,translations?.[b.id+':hint']);s.append(hint)}}else if(b.type==='audio'){p(s,b.content||b.text||'');
+mountExercise(s,spec,correct=>{state=recordAttempt(state,{lessonId:l.id,exerciseId:b.id||String(i),skill:b.skill||'تدريبات عامة',correct});try{localStorage.setItem('academy-student-progress',JSON.stringify(state))}catch{}renderReport()},help.value);if(b.hint){const hint=document.createElement('details'),summary=document.createElement('summary');summary.textContent=bilingual('أظهر التلميح');hint.append(summary);p(hint,b.hint);if(b.hint===originalBlock?.hint)helpText(hint,translations?.[b.id+':hint'] || extraLessonHints[b.hint]);s.append(hint)}}else if(b.type==='audio'){p(s,b.content||b.text||'');
 const sources = [['m','صوت الرجل'],['f','صوت المرأة']]
   .map(([voice,label]) => ({label:bilingual(label),filename:b.audioId + '-' + voice + '.mp3'}))
   .filter(source => liveRecordings.has(source.filename))

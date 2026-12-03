@@ -51,3 +51,17 @@ test('the first three reading units in both tracks have five help translations',
     }
   }
 });
+
+test('unit headings and later lesson hints are available in every supported help language', async () => {
+  const { beginnerUi, extraLessonHints, helpIndexes } = await import('./beginner-help.js');
+  for (const lesson of published.filter(lesson => lesson.unitNumber)) {
+    for (const index of Object.values(helpIndexes)) {
+      assert(beginnerUi[lesson.unitTitle]?.[index]?.trim(), lesson.unitTitle);
+      if (lesson.unitNumber > 3) {
+        for (const block of lesson.blocks.filter(block => block.hint)) {
+          assert(extraLessonHints[block.hint]?.[index]?.trim(), lesson.id + ':' + block.id);
+        }
+      }
+    }
+  }
+});

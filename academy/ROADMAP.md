@@ -220,3 +220,8 @@ Implementation, tests, security checks, deployment verification, human approval 
 
 - Added all five support languages to the third unit in both reading tracks, covering six lesson titles, explanations, exercise prompts and hints. Arabic reading and listening models still use Arabic.
 - The curriculum integrity check now covers the first 18 lessons across both tracks. Later units still need translations.
+
+### Bulk translation pass for the remaining beginner units
+
+- Published reviewed support-language headings for all 35 units, translated the search label and review section heading, and added reviewed translations of all 18 distinct hints in the remaining lessons.
+- Collected suggestions for the remaining 83 lessons in one repository draft, indexed by original Arabic text and its lesson fields. The machine pass has known errors in letter names and diacritics terminology. It requires editorial review and is excluded from the student build. The earlier 18 lessons retain their existing published translations.

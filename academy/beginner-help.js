@@ -1363,3 +1363,132 @@ Object.assign(beginnerUi, {
     "Alıştırma sonuçları bu tarayıcıda saklanır."
   ]
 });
+
+export const extraLessonHints = {
+  "قارن السين والشين أولًا.": [
+    "Compare sīn and shīn first.",
+    "Compare d’abord sīn et shīn.",
+    "Compara primero sīn y shīn.",
+    "Bandingkan sīn dan shīn dahulu.",
+    "Önce sîn ile şîni karşılaştır."
+  ],
+  "انظر إلى شكل الجسم ثم موضع النقطة.": [
+    "Look at the letter shape, then at the position of the dot.",
+    "Observe la forme de la lettre, puis la place du point.",
+    "Mira la forma de la letra y luego la posición del punto.",
+    "Lihat bentuk huruf, kemudian kedudukan titik.",
+    "Önce harfin biçimine, sonra noktanın yerine bak."
+  ],
+  "ابدأ من يمين كل كلمة.": [
+    "Start on the right of each word.",
+    "Commence à droite de chaque mot.",
+    "Empieza por la derecha de cada palabra.",
+    "Mulakan dari sebelah kanan setiap perkataan.",
+    "Her kelimeye sağdan başla."
+  ],
+  "اقرأ من اليمين. الحرف الثاني له نقطة فوقه.": [
+    "Read from the right. The second letter has a dot above it.",
+    "Lis en partant de la droite. La deuxième lettre a un point au-dessus.",
+    "Lee desde la derecha. La segunda letra tiene un punto encima.",
+    "Baca dari kanan. Huruf kedua mempunyai satu titik di atas.",
+    "Sağdan oku. İkinci harfin üstünde bir nokta var."
+  ],
+  "ابدأ من اليمين، وابحث عن الحرف الذي فوقه نقطة.": [
+    "Start from the right and look for the letter with a dot above it.",
+    "Commence à droite et cherche la lettre qui a un point au-dessus.",
+    "Empieza por la derecha y busca la letra con un punto encima.",
+    "Mulakan dari kanan dan cari huruf dengan satu titik di atas.",
+    "Sağdan başla ve üstünde bir nokta olan harfi bul."
+  ],
+  "أول حرف هو الذي في أقصى يمين الكلمة.": [
+    "The first letter is the one at the far right of the word.",
+    "La première lettre est celle qui se trouve tout à droite du mot.",
+    "La primera letra está en el extremo derecho de la palabra.",
+    "Huruf pertama berada di hujung kanan perkataan.",
+    "İlk harf, kelimenin en sağındaki harftir."
+  ],
+  "عدّ النقط فوق الحرف الأول.": [
+    "Count the dots above the first letter.",
+    "Compte les points au-dessus de la première lettre.",
+    "Cuenta los puntos encima de la primera letra.",
+    "Kira titik di atas huruf pertama.",
+    "İlk harfin üstündeki noktaları say."
+  ],
+  "ابدأ من اليمين، ثم قارن أول حرف بالمثال.": [
+    "Start from the right, then compare the first letter with the model.",
+    "Commence à droite, puis compare la première lettre au modèle.",
+    "Empieza por la derecha y compara la primera letra con el modelo.",
+    "Mulakan dari kanan, kemudian bandingkan huruf pertama dengan contoh.",
+    "Sağdan başla, sonra ilk harfi örnekle karşılaştır."
+  ],
+  "ابحث عن النقطة فوق الحرف الأول.": [
+    "Look for the dot above the first letter.",
+    "Cherche le point au-dessus de la première lettre.",
+    "Busca el punto encima de la primera letra.",
+    "Cari titik di atas huruf pertama.",
+    "İlk harfin üstündeki noktayı bul."
+  ],
+  "اُنْظُرْ فَوْقَ الْحَرْفِ.": [
+    "Look above the letter.",
+    "Regarde au-dessus de la lettre.",
+    "Mira encima de la letra.",
+    "Lihat di atas huruf.",
+    "Harfin üstüne bak."
+  ],
+  "اِبْحَثْ عَنْ شَكْلِ الرَّاءِ وَفَوْقَهُ نُقْطَةٌ.": [
+    "Look for the shape of rāʾ with a dot above it.",
+    "Cherche la forme de rāʾ avec un point au-dessus.",
+    "Busca la forma de rāʾ con un punto encima.",
+    "Cari bentuk rāʾ dengan satu titik di atas.",
+    "Üstünde bir nokta olan râ biçimini bul."
+  ],
+  "الرَّاءُ لَا نُقْطَةَ لَهَا، وَشَكْلُهَا كَجِسْمِ الزَّايِ.": [
+    "Rāʾ has no dot and has the same basic shape as zāy.",
+    "Rāʾ n’a pas de point et a la même forme de base que zāy.",
+    "Rāʾ no tiene punto y tiene la misma forma básica que zāy.",
+    "Rāʾ tiada titik dan bentuk asasnya sama seperti zāy.",
+    "Râ noktasızdır ve zenin temel biçimiyle aynıdır."
+  ],
+  "اِبْحَثْ عَنْ ثَلَاثِ نُقَطٍ فَوْقَ الْحَرْفِ.": [
+    "Look for three dots above the letter.",
+    "Cherche trois points au-dessus de la lettre.",
+    "Busca tres puntos encima de la letra.",
+    "Cari tiga titik di atas huruf.",
+    "Harfin üstünde üç nokta ara."
+  ],
+  "فَوْقَ الضَّادِ نُقْطَةٌ وَاحِدَةٌ.": [
+    "Ḍād has one dot above it.",
+    "Ḍād a un point au-dessus.",
+    "Ḍād tiene un punto encima.",
+    "Ḍād mempunyai satu titik di atas.",
+    "Dâdın üstünde bir nokta var."
+  ],
+  "السِّينُ تُشْبِهُ الشِّينَ وَهِيَ بِلَا نُقَطٍ.": [
+    "Sīn looks like shīn and has no dots.",
+    "Sīn ressemble à shīn et n’a pas de points.",
+    "Sīn se parece a shīn y no tiene puntos.",
+    "Sīn menyerupai shīn dan tidak bertitik.",
+    "Sîn şîne benzer ve noktası yoktur."
+  ],
+  "اُنْظُرْ إِلَى النُّقْطَةِ فَوْقَ الْحَرْفِ.": [
+    "Look at the dot above the letter.",
+    "Regarde le point au-dessus de la lettre.",
+    "Mira el punto encima de la letra.",
+    "Lihat titik di atas huruf.",
+    "Harfin üstündeki noktaya bak."
+  ],
+  "فَوْقَ الْغَيْنِ نُقْطَةٌ.": [
+    "Ghayn has a dot above it.",
+    "Ghayn a un point au-dessus.",
+    "Ghayn tiene un punto encima.",
+    "Ghayn mempunyai satu titik di atas.",
+    "Gaynın üstünde bir nokta var."
+  ],
+  "الْعَيْنُ تُشْبِهُ الْغَيْنَ وَهِيَ بِلَا نُقْطَةٍ.": [
+    "ʿAyn looks like ghayn and has no dot.",
+    "ʿAyn ressemble à ghayn et n’a pas de point.",
+    "ʿAyn se parece a ghayn y no tiene punto.",
+    "ʿAyn menyerupai ghayn dan tidak bertitik.",
+    "Ayn gayna benzer ve noktası yoktur."
+  ]
+};
