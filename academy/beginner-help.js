@@ -1115,3 +1115,251 @@ Object.assign(beginnerBlocks, {
     ]
   }
 });
+
+Object.assign(beginnerUi, {
+  "الباء والتاء والثاء من الصوت إلى القراءة": [
+    "Bāʾ, tāʾ and thāʾ: from sounds to reading",
+    "Bāʾ, tāʾ et thāʾ : des sons à la lecture",
+    "Bāʾ, tāʾ y thāʾ: de los sonidos a la lectura",
+    "Bāʾ, tāʾ dan thāʾ: daripada bunyi kepada bacaan",
+    "Bâ, tâ ve sâ: sesten okumaya"
+  ],
+  "الجيم والحاء والخاء والقراءة المتصلة": [
+    "Jīm, ḥāʾ and khāʾ: reading joined letters",
+    "Jīm, ḥāʾ et khāʾ : lire les lettres liées",
+    "Jīm, ḥāʾ y khāʾ: lectura de letras unidas",
+    "Jīm, ḥāʾ dan khāʾ: membaca huruf bersambung",
+    "Cîm, hâ ve hı: bitişik harfleri okuma"
+  ],
+  "الدال والذال والراء والزاي": [
+    "Dāl, dhāl, rāʾ and zāy",
+    "Dāl, dhāl, rāʾ et zāy",
+    "Dāl, dhāl, rāʾ y zāy",
+    "Dāl, dhāl, rāʾ dan zāy",
+    "Dâl, zâl, râ ve ze"
+  ],
+  "السين والشين والصاد والضاد": [
+    "Sīn, shīn, ṣād and ḍād",
+    "Sīn, shīn, ṣād et ḍād",
+    "Sīn, shīn, ṣād y ḍād",
+    "Sīn, shīn, ṣād dan ḍād",
+    "Sîn, şîn, sâd ve dâd"
+  ],
+  "الطاء والظاء والعين والغين": [
+    "Ṭāʾ, ẓāʾ, ʿayn and ghayn",
+    "Ṭāʾ, ẓāʾ, ʿayn et ghayn",
+    "Ṭāʾ, ẓāʾ, ʿayn y ghayn",
+    "Ṭāʾ, ẓāʾ, ʿayn dan ghayn",
+    "Tı, zı, ayn ve gayn"
+  ],
+  "الفاء والقاف والكاف واللام والميم والنون": [
+    "Fāʾ, qāf, kāf, lām, mīm and nūn",
+    "Fāʾ, qāf, kāf, lām, mīm et nūn",
+    "Fāʾ, qāf, kāf, lām, mīm y nūn",
+    "Fāʾ, qāf, kāf, lām, mīm dan nūn",
+    "Fe, kaf, kef, lâm, mîm ve nûn"
+  ],
+  "الهاء والواو والياء والهمزة المفتوحة": [
+    "Hāʾ, wāw, yāʾ and hamza with fatḥa",
+    "Hāʾ, wāw, yāʾ et hamza avec fatḥa",
+    "Hāʾ, wāw, yāʾ y hamza con fatḥa",
+    "Hāʾ, wāw, yāʾ dan hamzah berfatḥah",
+    "He, vav, ye ve fethalı hemze"
+  ],
+  "الفتحة والكسرة والضمة": [
+    "Fatḥa, kasra and ḍamma",
+    "Fatḥa, kasra et ḍamma",
+    "Fatḥa, kasra y ḍamma",
+    "Fatḥah, kasrah dan ḍammah",
+    "Fetha, kesre ve damme"
+  ],
+  "السكون وقراءة المقاطع": [
+    "Sukūn and reading syllables",
+    "Sukūn et lecture des syllabes",
+    "Sukūn y lectura de sílabas",
+    "Sukun dan bacaan suku kata",
+    "Sükûn ve hece okuma"
+  ],
+  "المدّ بالألف والواو والياء": [
+    "Long vowels with alif, wāw and yāʾ",
+    "Voyelles longues avec alif, wāw et yāʾ",
+    "Vocales largas con alif, wāw y yāʾ",
+    "Vokal panjang dengan alif, wāw dan yāʾ",
+    "Elif, vav ve ye ile uzun ünlüler"
+  ],
+  "التنوين في آخر الاسم": [
+    "Tanwīn at the end of nouns",
+    "Le tanwīn en fin de nom",
+    "El tanwīn al final de los sustantivos",
+    "Tanwin pada akhir kata nama",
+    "İsimlerin sonundaki tenvin"
+  ],
+  "الشدة مع الحركات": [
+    "Shadda with vowel marks",
+    "Shadda et signes vocaliques",
+    "Shadda con signos vocálicos",
+    "Syaddah dengan tanda vokal",
+    "Şedde ve harekeler"
+  ],
+  "قراءة وظيفية ومراجعة الضبط": [
+    "Everyday reading and a review of diacritics",
+    "Lecture pratique et révision des signes diacritiques",
+    "Lectura práctica y repaso de los signos diacríticos",
+    "Bacaan harian dan ulang kaji tanda bacaan",
+    "Günlük okuma ve hareke tekrarı"
+  ],
+  "في الصف: من الجملة إلى المعنى": [
+    "In class: from sentence to meaning",
+    "En classe : de la phrase au sens",
+    "En clase: de la frase al significado",
+    "Di kelas: daripada ayat kepada makna",
+    "Sınıfta: cümleden anlama"
+  ],
+  "في الطريق: المكان والترتيب": [
+    "On the way: places and sequence",
+    "En chemin : les lieux et l’ordre des événements",
+    "En camino: lugares y orden de los hechos",
+    "Dalam perjalanan: tempat dan urutan peristiwa",
+    "Yolda: yerler ve olayların sırası"
+  ],
+  "المواعيد والوقت": [
+    "Appointments and time",
+    "Rendez-vous et heures",
+    "Citas y horarios",
+    "Janji temu dan masa",
+    "Randevular ve saatler"
+  ],
+  "في المتجر: السؤال والاختيار": [
+    "At the shop: asking and choosing",
+    "Au magasin : demander et choisir",
+    "En la tienda: preguntar y elegir",
+    "Di kedai: bertanya dan memilih",
+    "Mağazada: soru sorma ve seçme"
+  ],
+  "نلعب مع الباء والتاء": [
+    "Let’s play with bāʾ and tāʾ",
+    "Jouons avec bāʾ et tāʾ",
+    "Juguemos con bāʾ y tāʾ",
+    "Mari bermain dengan bāʾ dan tāʾ",
+    "Bâ ve tâ ile oynayalım"
+  ],
+  "نلعب مع الثاء ونراجع الحروف الثلاثة": [
+    "Play with thāʾ and review the three letters",
+    "Jouons avec thāʾ et révisons les trois lettres",
+    "Juguemos con thāʾ y repasemos las tres letras",
+    "Bermain dengan thāʾ dan mengulang kaji tiga huruf",
+    "Sâ ile oynayalım ve üç harfi tekrar edelim"
+  ],
+  "نتعرّف إلى الجيم والحاء والخاء": [
+    "Meet jīm, ḥāʾ and khāʾ",
+    "Découvrons jīm, ḥāʾ et khāʾ",
+    "Conozcamos jīm, ḥāʾ y khāʾ",
+    "Mari kenali jīm, ḥāʾ dan khāʾ",
+    "Cîm, hâ ve hıyı tanıyalım"
+  ],
+  "الفاء والقاف والكاف واللام": [
+    "Fāʾ, qāf, kāf and lām",
+    "Fāʾ, qāf, kāf et lām",
+    "Fāʾ, qāf, kāf y lām",
+    "Fāʾ, qāf, kāf dan lām",
+    "Fe, kaf, kef ve lâm"
+  ],
+  "الميم والنون والهاء": [
+    "Mīm, nūn and hāʾ",
+    "Mīm, nūn et hāʾ",
+    "Mīm, nūn y hāʾ",
+    "Mīm, nūn dan hāʾ",
+    "Mîm, nûn ve he"
+  ],
+  "الواو والياء والهمزة المفتوحة": [
+    "Wāw, yāʾ and hamza with fatḥa",
+    "Wāw, yāʾ et hamza avec fatḥa",
+    "Wāw, yāʾ y hamza con fatḥa",
+    "Wāw, yāʾ dan hamzah berfatḥah",
+    "Vav, ye ve fethalı hemze"
+  ],
+  "نقرأ الحركات القصيرة": [
+    "We read short vowels",
+    "Lisons les voyelles brèves",
+    "Leemos las vocales breves",
+    "Mari baca vokal pendek",
+    "Kısa ünlüleri okuyalım"
+  ],
+  "نقرأ الحرف الساكن": [
+    "We read a letter with sukūn",
+    "Lisons une lettre portant un sukūn",
+    "Leemos una letra con sukūn",
+    "Mari baca huruf bertanda sukun",
+    "Sükûnlu harfi okuyalım"
+  ],
+  "أمدّ صوت الحرف": [
+    "I make the vowel longer",
+    "J’allonge la voyelle",
+    "Alargo la vocal",
+    "Saya panjangkan bunyi vokal",
+    "Ünlüyü uzatıyorum"
+  ],
+  "علامات التنوين": [
+    "Tanwīn marks",
+    "Les signes du tanwīn",
+    "Los signos del tanwīn",
+    "Tanda-tanda tanwin",
+    "Tenvin işaretleri"
+  ],
+  "أقرأ الحرف المشدّد": [
+    "I read a letter with shadda",
+    "Je lis une lettre avec shadda",
+    "Leo una letra con shadda",
+    "Saya baca huruf bertanda syaddah",
+    "Şeddeli harfi okuyorum"
+  ],
+  "أقرأ وأجيب في الصف": [
+    "I read and answer in class",
+    "Je lis et je réponds en classe",
+    "Leo y respondo en clase",
+    "Saya membaca dan menjawab di kelas",
+    "Sınıfta okuyorum ve cevaplıyorum"
+  ],
+  "أحكي ما فعلت": [
+    "I tell what I did",
+    "Je raconte ce que j’ai fait",
+    "Cuento lo que hice",
+    "Saya ceritakan apa yang saya lakukan",
+    "Ne yaptığımı anlatıyorum"
+  ],
+  "في البيت: أين أضع الأشياء؟": [
+    "At home: where do I put things?",
+    "À la maison : où est-ce que je range mes affaires ?",
+    "En casa: ¿dónde pongo las cosas?",
+    "Di rumah: di manakah saya letakkan barang?",
+    "Evde: eşyaları nereye koyuyorum?"
+  ],
+  "في الحديقة: ماذا حدث؟": [
+    "In the garden: what happened?",
+    "Dans le jardin : que s’est-il passé ?",
+    "En el jardín: ¿qué pasó?",
+    "Di taman: apakah yang berlaku?",
+    "Bahçede: ne oldu?"
+  ],
+  "ابحث عن وحدة أو درس": [
+    "Search for a unit or lesson",
+    "Chercher une unité ou une leçon",
+    "Buscar una unidad o lección",
+    "Cari unit atau pelajaran",
+    "Ünite veya ders ara"
+  ],
+  "المراجعة والمهارات": [
+    "Review and skills",
+    "Révision et compétences",
+    "Repaso y destrezas",
+    "Ulang kaji dan kemahiran",
+    "Tekrar ve beceriler"
+  ],
+  "تُحفظ نتائج التمارين في هذا المتصفح.": [
+    "Exercise results are saved in this browser.",
+    "Les résultats sont conservés dans ce navigateur.",
+    "Los resultados se guardan en este navegador.",
+    "Keputusan latihan disimpan dalam pelayar ini.",
+    "Alıştırma sonuçları bu tarayıcıda saklanır."
+  ]
+});
