@@ -195,3 +195,8 @@ Implementation, tests, security checks, deployment verification, human approval 
 
 - Translated assessment controls, instructions and score messages into the five support languages. Arabic test passages, question wording, and choices remain in Arabic. Assessment identifiers and saved scores are preserved.
 - Review cards are ordered by date and show how many scheduled cards are due. Early repeats of a successful recall keep its review interval. Records remain local to the browser.
+
+### Reading questions and lesson links
+
+- Added five support-language translations for all 36 distinct comprehension assessment prompts in the current curriculum. Passages and answer choices remain Arabic to preserve the reading task.
+- Each memorisation card now opens its related published lesson. This links independent recall practice back to the corresponding reading context.

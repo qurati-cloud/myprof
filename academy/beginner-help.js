@@ -211,3 +211,260 @@ Object.assign(beginnerUi, {
   'انخفاض بالنقاط المئوية':['Decrease in percentage points','Baisse en points de pourcentage','Descenso en puntos porcentuales','Penurunan dalam mata peratusan','Yüzde puan düşüşü'],
   'بطاقات حان وقت مراجعتها':['Cards due for review','Cartes à réviser','Tarjetas pendientes de repaso','Kad yang perlu diulang kaji','Tekrar zamanı gelen kartlar'],
 });
+
+Object.assign(beginnerUi, {
+  "مَاذَا أَخَذَ عُمَرُ؟": [
+    "What did Omar take?",
+    "Qu’a pris Omar ?",
+    "¿Qué tomó Omar?",
+    "Apakah yang diambil Omar?",
+    "Ömer ne aldı?"
+  ],
+  "مَاذَا طَلَبَتْ مَرْيَمُ؟": [
+    "What did Maryam ask for?",
+    "Qu’a demandé Maryam ?",
+    "¿Qué pidió Maryam?",
+    "Apakah yang diminta Maryam?",
+    "Meryem ne istedi?"
+  ],
+  "أَيْنَ وَضَعَ عُمَرُ الْكِتَابَ؟": [
+    "Where did Omar put the book?",
+    "Où Omar a-t-il mis le livre ?",
+    "¿Dónde puso Omar el libro?",
+    "Di manakah Omar meletakkan buku itu?",
+    "Ömer kitabı nereye koydu?"
+  ],
+  "مَاذَا أَخَذَتْ سُعَادُ؟": [
+    "What did Suad take?",
+    "Qu’a pris Souad ?",
+    "¿Qué tomó Suad?",
+    "Apakah yang diambil Suad?",
+    "Suad ne aldı?"
+  ],
+  "مَاذَا طَلَبَ سَعِيدٌ؟": [
+    "What did Said ask for?",
+    "Qu’a demandé Saïd ?",
+    "¿Qué pidió Said?",
+    "Apakah yang diminta Said?",
+    "Said ne istedi?"
+  ],
+  "أَيْنَ وَضَعَتْ سُعَادُ الدَّفْتَرَ؟": [
+    "Where did Suad put the notebook?",
+    "Où Souad a-t-elle mis le cahier ?",
+    "¿Dónde puso Suad el cuaderno?",
+    "Di manakah Suad meletakkan buku nota itu?",
+    "Suad defteri nereye koydu?"
+  ],
+  "أَيْنَ وَقَفَ عُمَرُ؟": [
+    "Where did Omar stand?",
+    "Où Omar s’est-il tenu ?",
+    "¿Dónde se puso Omar de pie?",
+    "Di manakah Omar berdiri?",
+    "Ömer nerede durdu?"
+  ],
+  "أَيْنَ الْمَدْرَسَةُ؟": [
+    "Where is the school?",
+    "Où est l’école ?",
+    "¿Dónde está la escuela?",
+    "Di manakah sekolah itu?",
+    "Okul nerede?"
+  ],
+  "مَاذَا فَعَلَ مُبَاشَرَةً قَبْلَ أَنْ يَقْرَأَ؟": [
+    "What did he do just before reading?",
+    "Qu’a-t-il fait juste avant de lire ?",
+    "¿Qué hizo justo antes de leer?",
+    "Apakah yang dilakukannya sejurus sebelum membaca?",
+    "Okumadan hemen önce ne yaptı?"
+  ],
+  "أَيْنَ جَلَسَتْ سُعَادُ؟": [
+    "Where did Suad sit?",
+    "Où Souad s’est-elle assise ?",
+    "¿Dónde se sentó Suad?",
+    "Di manakah Suad duduk?",
+    "Suad nereye oturdu?"
+  ],
+  "أَيْنَ الْمَكْتَبَةُ؟": [
+    "Where is the library?",
+    "Où est la bibliothèque ?",
+    "¿Dónde está la biblioteca?",
+    "Di manakah perpustakaan itu?",
+    "Kütüphane nerede?"
+  ],
+  "مَاذَا فَعَلَتْ مُبَاشَرَةً قَبْلَ أَنْ تَكْتُبَ؟": [
+    "What did she do just before writing?",
+    "Qu’a-t-elle fait juste avant d’écrire ?",
+    "¿Qué hizo justo antes de escribir?",
+    "Apakah yang dilakukannya sejurus sebelum menulis?",
+    "Yazmadan hemen önce ne yaptı?"
+  ],
+  "مَا هَذَا؟": [
+    "What is this?",
+    "Qu’est-ce que c’est ?",
+    "¿Qué es esto?",
+    "Apakah ini?",
+    "Bu nedir?"
+  ],
+  "مَاذَا رَسَمَتْ حَبِيبَةُ؟": [
+    "What did Habiba draw?",
+    "Qu’a dessiné Habiba ?",
+    "¿Qué dibujó Habiba?",
+    "Apakah yang dilukis Habiba?",
+    "Habibe ne çizdi?"
+  ],
+  "أَيْنَ الْقَلَمُ؟": [
+    "Where is the pen?",
+    "Où est le stylo ?",
+    "¿Dónde está el bolígrafo?",
+    "Di manakah pen itu?",
+    "Kalem nerede?"
+  ],
+  "مَاذَا رَسَمَ مُحَمَّدٌ؟": [
+    "What did Muhammad draw?",
+    "Qu’a dessiné Muhammad ?",
+    "¿Qué dibujó Muhammad?",
+    "Apakah yang dilukis Muhammad?",
+    "Muhammed ne çizdi?"
+  ],
+  "أَيْنَ الدَّفْتَرُ؟": [
+    "Where is the notebook?",
+    "Où est le cahier ?",
+    "¿Dónde está el cuaderno?",
+    "Di manakah buku nota itu?",
+    "Defter nerede?"
+  ],
+  "كَمْ قَلَمًا وَجَدَ؟": [
+    "How many pens did he find?",
+    "Combien de stylos a-t-il trouvés ?",
+    "¿Cuántos bolígrafos encontró?",
+    "Berapa batang pen yang dijumpainya?",
+    "Kaç kalem buldu?"
+  ],
+  "مَاذَا حَمَلَتْ حَبِيبَةُ؟": [
+    "What did Habiba carry?",
+    "Qu’a porté Habiba ?",
+    "¿Qué llevó Habiba?",
+    "Apakah yang dibawa Habiba?",
+    "Habibe ne taşıdı?"
+  ],
+  "مَاذَا وَضَعَ مُحَمَّدٌ أَوَّلًا؟": [
+    "What did Muhammad put in first?",
+    "Qu’est-ce que Muhammad a mis en premier ?",
+    "¿Qué puso Muhammad primero?",
+    "Apakah yang Muhammad letakkan dahulu?",
+    "Muhammed önce neyi koydu?"
+  ],
+  "كَمْ دَفْتَرًا وَجَدَتْ؟": [
+    "How many notebooks did she find?",
+    "Combien de cahiers a-t-elle trouvés ?",
+    "¿Cuántos cuadernos encontró?",
+    "Berapa buah buku nota yang dijumpainya?",
+    "Kaç defter buldu?"
+  ],
+  "مَاذَا حَمَلَ مُحَمَّدٌ؟": [
+    "What did Muhammad carry?",
+    "Qu’a porté Muhammad ?",
+    "¿Qué llevó Muhammad?",
+    "Apakah yang dibawa Muhammad?",
+    "Muhammed ne taşıdı?"
+  ],
+  "مَاذَا وَضَعَتْ حَبِيبَةُ أَوَّلًا؟": [
+    "What did Habiba put in first?",
+    "Qu’est-ce que Habiba a mis en premier ?",
+    "¿Qué puso Habiba primero?",
+    "Apakah yang Habiba letakkan dahulu?",
+    "Habibe önce neyi koydu?"
+  ],
+  "مَتَى يَبْدَأُ الِاجْتِمَاعُ؟": [
+    "When does the meeting begin?",
+    "Quand commence la réunion ?",
+    "¿Cuándo empieza la reunión?",
+    "Bilakah mesyuarat bermula?",
+    "Toplantı ne zaman başlıyor?"
+  ],
+  "أَيْنَ سَيَنْتَظِرُ عُمَرُ؟": [
+    "Where will Omar wait?",
+    "Où Omar attendra-t-il ?",
+    "¿Dónde esperará Omar?",
+    "Di manakah Omar akan menunggu?",
+    "Ömer nerede bekleyecek?"
+  ],
+  "مَتَى يَبْدَأُ اللِّقَاءُ؟": [
+    "When does the gathering begin?",
+    "Quand commence la rencontre ?",
+    "¿Cuándo empieza el encuentro?",
+    "Bilakah pertemuan bermula?",
+    "Buluşma ne zaman başlıyor?"
+  ],
+  "أَيْنَ سَتَنْتَظِرُ سُعَادُ؟": [
+    "Where will Suad wait?",
+    "Où Souad attendra-t-elle ?",
+    "¿Dónde esperará Suad?",
+    "Di manakah Suad akan menunggu?",
+    "Suad nerede bekleyecek?"
+  ],
+  "أَيَّ قَلَمٍ اخْتَارَ؟": [
+    "Which pen did he choose?",
+    "Quel stylo a-t-il choisi ?",
+    "¿Qué bolígrafo eligió?",
+    "Pen yang manakah dipilihnya?",
+    "Hangi kalemi seçti?"
+  ],
+  "كَمْ ثَمَنُ الدَّفْتَرِ؟": [
+    "How much does the notebook cost?",
+    "Combien coûte le cahier ?",
+    "¿Cuánto cuesta el cuaderno?",
+    "Berapakah harga buku nota itu?",
+    "Defterin fiyatı ne kadar?"
+  ],
+  "أَيَّ حَقِيبَةٍ اخْتَارَتْ؟": [
+    "Which bag did she choose?",
+    "Quel sac a-t-elle choisi ?",
+    "¿Qué bolso eligió?",
+    "Beg yang manakah dipilihnya?",
+    "Hangi çantayı seçti?"
+  ],
+  "كَمْ ثَمَنُ الْكِتَابِ؟": [
+    "How much does the book cost?",
+    "Combien coûte le livre ?",
+    "¿Cuánto cuesta el libro?",
+    "Berapakah harga buku itu?",
+    "Kitabın fiyatı ne kadar?"
+  ],
+  "أَيْنَ كُرَتُهُ؟": [
+    "Where is his ball?",
+    "Où est son ballon ?",
+    "¿Dónde está su pelota?",
+    "Di manakah bolanya?",
+    "Onun topu nerede?"
+  ],
+  "أَيْنَ دَفْتَرُهَا؟": [
+    "Where is her notebook?",
+    "Où est son cahier ?",
+    "¿Dónde está su cuaderno?",
+    "Di manakah buku notanya?",
+    "Onun defteri nerede?"
+  ],
+  "أَيْنَ سَقَطَتِ الْوَرَقَةُ؟": [
+    "Where did the sheet of paper fall?",
+    "Où la feuille est-elle tombée ?",
+    "¿Dónde cayó la hoja de papel?",
+    "Di manakah kertas itu jatuh?",
+    "Kâğıt nereye düştü?"
+  ],
+  "مَاذَا فَعَلَ الْقِطُّ؟": [
+    "What did the cat do?",
+    "Qu’a fait le chat ?",
+    "¿Qué hizo el gato?",
+    "Apakah yang dilakukan oleh kucing itu?",
+    "Kedi ne yaptı?"
+  ],
+  "أَيْنَ صَارَتِ الْكُرَةُ؟": [
+    "Where did the ball end up?",
+    "Où le ballon s’est-il retrouvé ?",
+    "¿Dónde terminó la pelota?",
+    "Di manakah bola itu akhirnya berada?",
+    "Top sonunda nereye gitti?"
+  ]
+});
+
+beginnerUi['افتح الدرس المرتبط'] = ['Open related lesson','Ouvrir la leçon associée','Abrir la lección relacionada','Buka pelajaran berkaitan','İlgili dersi aç'];

@@ -32,7 +32,7 @@ function makeForm(questions, title, includeDiacritics, visualSkill, labelText, o
     const model = el('span',includeDiacritics ? answer : answer.replace(/[\u064B-\u0652]/gu,''));
     model.className = 'assessment-letter';
     if (passage && questionPrompt) {
-      prompt.textContent = questionPrompt;
+      prompt.textContent = labelText(questionPrompt);
       const text = el('p', passage);
       text.id = 'reading-passage-' + formId + '-' + index;
       group.setAttribute('aria-describedby', text.id);

@@ -4,14 +4,14 @@ const day = 86400000;
 const storageKey = 'academy-reading-recall-v1';
 const practice = {
   adult: [
-    {id:'adult-class',text:'فَتَحْتُ الدَّفْتَرَ. كَتَبْتُ كَلِمَةً.',meaning:'ماذا كتب المتكلّم؟',application:'سمِّ شيئًا كتبته اليوم في جملة من تأليفك.'},
-    {id:'adult-meeting',text:'سَأَصِلُ السَّاعَةَ الثَّالِثَةَ.',meaning:'متى يصل المتكلّم؟',application:'اتفق شفهيًا مع زميلك على موعد مختلف، ثم اكتب الموعد.'},
-    {id:'adult-shop',text:'أُرِيدُ دَفْتَرًا صَغِيرًا.',meaning:'ما الغرض المطلوب؟',application:'اطلب شفهيًا غرضًا آخر، ثم اكتب الطلب.'},
+    {id:'adult-class',lessonId:'ar-adult-01-u13-l01',text:'فَتَحْتُ الدَّفْتَرَ. كَتَبْتُ كَلِمَةً.',meaning:'ماذا كتب المتكلّم؟',application:'سمِّ شيئًا كتبته اليوم في جملة من تأليفك.'},
+    {id:'adult-meeting',lessonId:'ar-adult-01-u16-l02',text:'سَأَصِلُ السَّاعَةَ الثَّالِثَةَ.',meaning:'متى يصل المتكلّم؟',application:'اتفق شفهيًا مع زميلك على موعد مختلف، ثم اكتب الموعد.'},
+    {id:'adult-shop',lessonId:'ar-adult-01-u17-l01',text:'أُرِيدُ دَفْتَرًا صَغِيرًا.',meaning:'ما الغرض المطلوب؟',application:'اطلب شفهيًا غرضًا آخر، ثم اكتب الطلب.'},
   ],
   child: [
-    {id:'child-class',text:'الْكِتَابُ عَلَى الطَّاوِلَةِ.',meaning:'أَيْنَ الْكِتَابُ؟',application:'ضَعْ قَلَمَكَ قُرْبَ الْكِتَابِ وَقُلْ أَيْنَ هُوَ.'},
-    {id:'child-home',text:'حِذَائِي قُرْبَ الْبَابِ.',meaning:'أَيْنَ الْحِذَاءُ؟',application:'اِخْتَرْ شَيْئًا فِي غُرْفَتِكَ. قُلْ أَيْنَ هُوَ ثُمَّ اُكْتُبْ جُمْلَةً.'},
-    {id:'child-garden',text:'رَأَتْ حَبِيبَةُ عُصْفُورًا.',meaning:'مَاذَا رَأَتْ حَبِيبَةُ؟',application:'قُلْ مَاذَا رَأَيْتَ فِي الْحَدِيقَةِ، ثُمَّ اُكْتُبْ جُمْلَةً.'},
+    {id:'child-class',lessonId:'ar-child-01-u15-l03',text:'الْكِتَابُ عَلَى الطَّاوِلَةِ.',meaning:'أَيْنَ الْكِتَابُ؟',application:'ضَعْ قَلَمَكَ قُرْبَ الْكِتَابِ وَقُلْ أَيْنَ هُوَ.'},
+    {id:'child-home',lessonId:'ar-child-01-u17-l01',text:'حِذَائِي قُرْبَ الْبَابِ.',meaning:'أَيْنَ الْحِذَاءُ؟',application:'اِخْتَرْ شَيْئًا فِي غُرْفَتِكَ. قُلْ أَيْنَ هُوَ ثُمَّ اُكْتُبْ جُمْلَةً.'},
+    {id:'child-garden',lessonId:'ar-child-01-u18-l02',text:'رَأَتْ حَبِيبَةُ عُصْفُورًا.',meaning:'مَاذَا رَأَتْ حَبِيبَةُ؟',application:'قُلْ مَاذَا رَأَيْتَ فِي الْحَدِيقَةِ، ثُمَّ اُكْتُبْ جُمْلَةً.'},
   ],
 };
 
@@ -33,7 +33,7 @@ function stripPunctuation(value) {
   return value.replace(/[.،؛!?؟]/gu,' ');
 }
 
-export function mountReadingPractice(root, track, label) {
+export function mountReadingPractice(root, track, label, openLesson) {
   const cards = practice[track];
   root.replaceChildren();
   const scores = savedPractice();
@@ -102,7 +102,10 @@ export function mountReadingPractice(root, track, label) {
       showDue();
       showSchedule();
     };
-    panel.append(sample,cover,answer,check,status,due,el('p',card.meaning),el('p',card.application));
+    const related = el('button',label('افتح الدرس المرتبط'));
+    related.type = 'button';
+    related.onclick = () => openLesson(card.lessonId);
+    panel.append(sample,cover,answer,check,status,due,el('p',card.meaning),el('p',card.application),related);
     root.append(panel);
   }
 }
