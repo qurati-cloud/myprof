@@ -215,3 +215,8 @@ Implementation, tests, security checks, deployment verification, human approval 
 
 - Finished Spanish, Malay and Turkish support in the second unit of both reading tracks. The twelve lessons in the first two units now have five-language titles, instructional help, prompts and hints.
 - Added a curriculum test to prevent regressions in that coverage. Further units still need translations.
+
+### Third-unit translation coverage
+
+- Added all five support languages to the third unit in both reading tracks, covering six lesson titles, explanations, exercise prompts and hints. Arabic reading and listening models still use Arabic.
+- The curriculum integrity check now covers the first 18 lessons across both tracks. Later units still need translations.

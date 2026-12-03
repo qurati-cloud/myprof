@@ -845,3 +845,273 @@ const secondUnitHelp = {
 for (const [lesson, blocks] of Object.entries(secondUnitHelp)) {
   for (const [block, translations] of Object.entries(blocks)) beginnerBlocks[lesson][block].push(...translations);
 }
+
+Object.assign(beginnerUi, {
+  "الدال والذال مع الفتحة": [
+    "Dāl and dhāl with fatḥa",
+    "Dāl et dhāl avec la fatḥa",
+    "Dāl y dhāl con fatḥa",
+    "Dāl dan dhāl dengan fatḥah",
+    "Fethalı dâl ve zâl"
+  ],
+  "الراء والزاي مع الفتحة": [
+    "Rāʾ and zāy with fatḥa",
+    "Rāʾ et zāy avec la fatḥa",
+    "Rāʾ y zāy con fatḥa",
+    "Rāʾ dan zāy dengan fatḥah",
+    "Fethalı râ ve ze"
+  ],
+  "القراءة المتصلة مع حروف لا تتصل بما بعدها": [
+    "Reading words with letters that do not join on the left",
+    "Lire des mots avec des lettres qui ne se lient pas à gauche",
+    "Leer palabras con letras que no se unen hacia la izquierda",
+    "Membaca perkataan dengan huruf yang tidak bersambung ke kiri",
+    "Sola birleşmeyen harflerle kelime okuma"
+  ],
+  "محمد يجد نقطة الجيم": [
+    "Muhammad finds the dot of jīm",
+    "Muhammad trouve le point de jīm",
+    "Muhammad encuentra el punto de jīm",
+    "Muhammad menjumpai titik jīm",
+    "Muhammed cîmin noktasını buluyor"
+  ],
+  "حبيبة تختار الحاء": [
+    "Habiba chooses ḥāʾ",
+    "Habiba choisit ḥāʾ",
+    "Habiba elige ḥāʾ",
+    "Habiba memilih ḥāʾ",
+    "Habibe ḥâyı seçiyor"
+  ],
+  "أين نقطة الخاء؟": [
+    "Where is the dot of khāʾ?",
+    "Où est le point de khāʾ ?",
+    "¿Dónde está el punto de khāʾ?",
+    "Di manakah titik khāʾ?",
+    "Ḫâ harfinin noktası nerede?"
+  ]
+});
+
+Object.assign(beginnerBlocks, {
+  "ar-adult-01-u03-l01": {
+    "reading": [
+      "Dāl has no dot. Dhāl has a dot above it. In writing, either can join the preceding letter on the right.",
+      "Dāl n’a pas de point. Dhāl a un point au-dessus. À l’écrit, ces deux lettres peuvent se lier à la lettre précédente, à droite.",
+      "Dāl no tiene punto. Dhāl tiene un punto encima. Al escribir, ambas pueden unirse a la letra anterior, a la derecha.",
+      "Dāl tiada titik. Dhāl ada satu titik di atas. Kedua-duanya boleh disambungkan kepada huruf sebelumnya di sebelah kanan.",
+      "Dâl noktasızdır. Zâlın üstünde bir nokta vardır. İkisi de sağdaki önceki harfe birleşebilir."
+    ],
+    "check": [
+      "Choose dhāl with fatḥa.",
+      "Choisis dhāl avec la fatḥa.",
+      "Elige dhāl con fatḥa.",
+      "Pilih dhāl dengan fatḥah.",
+      "Fethalı zâlı seç."
+    ],
+    "check:hint": [
+      "Look at the dot above the letter.",
+      "Regarde le point au-dessus de la lettre.",
+      "Mira el punto encima de la letra.",
+      "Lihat titik di atas huruf.",
+      "Harfin üstündeki noktaya bak."
+    ],
+    "write": [
+      "Copy ذَ, then دَ. Check the position of the dot and the fatḥa.",
+      "Recopie ذَ puis دَ. Vérifie la place du point et de la fatḥa.",
+      "Copia ذَ y luego دَ. Revisa la posición del punto y de la fatḥa.",
+      "Salin ذَ, kemudian دَ. Semak kedudukan titik dan fatḥah.",
+      "Önce ذَ, sonra دَ yaz. Noktanın ve fethanın yerini kontrol et."
+    ],
+    "oral": [
+      "Read دَ، ذَ، ذَ، دَ, then tell your teacher how to distinguish the letters.",
+      "Lis دَ، ذَ، ذَ، دَ, puis explique à ton enseignant comment distinguer les lettres.",
+      "Lee دَ، ذَ، ذَ، دَ y explica a tu docente cómo distinguir las letras.",
+      "Baca دَ، ذَ، ذَ، دَ, kemudian terangkan kepada guru cara membezakan huruf itu.",
+      "دَ، ذَ، ذَ، دَ dizisini oku, sonra harfleri nasıl ayırt ettiğini öğretmenine anlat."
+    ]
+  },
+  "ar-adult-01-u03-l02": {
+    "reading": [
+      "Rāʾ has no dot. Zāy has one above it. Compare rāʾ with dāl to identify the letter shape before counting dots.",
+      "Rāʾ n’a pas de point. Zāy a un point au-dessus. Compare la forme de rāʾ à celle de dāl avant de compter les points.",
+      "Rāʾ no tiene punto. Zāy tiene uno encima. Compara la forma de rāʾ con la de dāl antes de contar los puntos.",
+      "Rāʾ tiada titik. Zāy ada satu titik di atas. Bandingkan bentuk rāʾ dengan dāl sebelum mengira titik.",
+      "Râ noktasızdır. Zenin üstünde bir nokta vardır. Noktaları saymadan önce râ ve dâlın biçimlerini karşılaştır."
+    ],
+    "check": [
+      "Choose zāy with fatḥa.",
+      "Choisis zāy avec la fatḥa.",
+      "Elige zāy con fatḥa.",
+      "Pilih zāy dengan fatḥah.",
+      "Fethalı ze harfini seç."
+    ],
+    "check:hint": [
+      "Look for the shape of rāʾ with a dot above it.",
+      "Cherche la forme de rāʾ avec un point au-dessus.",
+      "Busca la forma de rāʾ con un punto encima.",
+      "Cari bentuk rāʾ dengan satu titik di atas.",
+      "Üstünde nokta olan râ biçimini bul."
+    ],
+    "write": [
+      "Copy رَ، زَ، ذَ. Point out which letters have a dot.",
+      "Recopie رَ، زَ، ذَ. Indique quelles lettres ont un point.",
+      "Copia رَ، زَ، ذَ. Indica qué letras tienen punto.",
+      "Salin رَ، زَ، ذَ. Tunjukkan huruf yang bertitik.",
+      "رَ، زَ، ذَ harflerini kopyala. Noktalı olanları göster."
+    ],
+    "oral": [
+      "Your teacher points to one of the letters. Read it, then say its name.",
+      "Ton enseignant montre une lettre du groupe. Lis-la, puis dis son nom.",
+      "Tu docente señala una letra del grupo. Léela y di su nombre.",
+      "Guru menunjuk satu huruf. Baca huruf itu, kemudian sebut namanya.",
+      "Öğretmenin gruptan bir harfi gösterir. Önce oku, sonra adını söyle."
+    ]
+  },
+  "ar-adult-01-u03-l03": {
+    "reading": [
+      "In بَرَدَ, bāʾ joins rāʾ, but the following dāl is separate. Say the sounds in order, then read the whole word.",
+      "Dans بَرَدَ, bāʾ se lie à rāʾ, mais le dāl qui suit reste séparé. Prononce les sons dans l’ordre, puis lis le mot entier.",
+      "En بَرَدَ, bāʾ se une a rāʾ, pero la dāl siguiente queda separada. Pronuncia los sonidos en orden y lee la palabra entera.",
+      "Dalam بَرَدَ, bāʾ bersambung dengan rāʾ, tetapi dāl selepasnya terpisah. Sebut bunyi mengikut turutan, kemudian baca seluruh perkataan.",
+      "بَرَدَ kelimesinde bā râya birleşir, ancak sonraki dâl ayrı yazılır. Sesleri sırayla söyle, sonra kelimenin tamamını oku."
+    ],
+    "check": [
+      "What is the second letter in بَرَدَ?",
+      "Quelle est la deuxième lettre de بَرَدَ ?",
+      "¿Cuál es la segunda letra de بَرَدَ?",
+      "Apakah huruf kedua dalam بَرَدَ?",
+      "بَرَدَ kelimesinin ikinci harfi nedir?"
+    ],
+    "check:hint": [
+      "Start on the right and find the letter after bāʾ.",
+      "Commence à droite et trouve la lettre qui suit bāʾ.",
+      "Empieza por la derecha y busca la letra que sigue a bāʾ.",
+      "Mulakan dari kanan dan cari huruf selepas bāʾ.",
+      "Sağdan başla ve bādan sonraki harfi bul."
+    ],
+    "write": [
+      "Copy بَرَدَ and underline rāʾ. Leave a gap between rāʾ and dāl.",
+      "Recopie بَرَدَ et souligne rāʾ. Laisse rāʾ et dāl séparés.",
+      "Copia بَرَدَ y subraya rāʾ. Deja rāʾ y dāl separadas.",
+      "Salin بَرَدَ dan gariskan rāʾ. Biarkan rāʾ dan dāl terpisah.",
+      "بَرَدَ kelimesini kopyala ve rânın altını çiz. Râ ile dâlı ayrı yaz."
+    ],
+    "oral": [
+      "Read بَرَدَ. Listen to your teacher say بَرَدَ الْمَاءُ (The water cooled), then use that sentence to answer: What happened to the water?",
+      "Lis بَرَدَ. Écoute ton enseignant dire بَرَدَ الْمَاءُ (L’eau a refroidi), puis utilise cette phrase pour répondre : qu’est-il arrivé à l’eau ?",
+      "Lee بَرَدَ. Escucha a tu docente decir بَرَدَ الْمَاءُ (El agua se enfrió) y usa la frase para responder: ¿qué le pasó al agua?",
+      "Baca بَرَدَ. Dengar guru menyebut بَرَدَ الْمَاءُ (Air menjadi sejuk), kemudian gunakan ayat itu untuk menjawab: Apakah yang berlaku kepada air?",
+      "بَرَدَ kelimesini oku. Öğretmeninin بَرَدَ الْمَاءُ (Su soğudu) dediğini dinle. Bu cümleyle “Suya ne oldu?” sorusunu yanıtla."
+    ]
+  },
+  "ar-child-01-u03-l01": {
+    "reading": [
+      "Muhammad said: This is jīm. Its dot is at the bottom. Habiba pointed to ḥāʾ: It has no dot.",
+      "Muhammad dit : Voici jīm. Son point est en bas. Habiba montre ḥāʾ : Elle n’a pas de point.",
+      "Muhammad dijo: Esta es jīm. Tiene un punto abajo. Habiba señaló ḥāʾ: No tiene punto.",
+      "Muhammad berkata: Ini jīm. Titiknya di bahagian bawah. Habiba menunjuk ḥāʾ: Huruf ini tiada titik.",
+      "Muhammed, “Bu cîm. Noktası altta,” dedi. Habibe ḥâyı gösterdi: “Bunun noktası yok.”"
+    ],
+    "check": [
+      "Where is jīm?",
+      "Où est jīm ?",
+      "¿Dónde está jīm?",
+      "Di manakah jīm?",
+      "Cîm harfi nerede?"
+    ],
+    "check:hint": [
+      "Look at the shape of ḥāʾ, then find the dot of jīm.",
+      "Observe la forme de ḥāʾ, puis cherche le point de jīm.",
+      "Mira la forma de ḥāʾ y busca el punto de jīm.",
+      "Lihat bentuk ḥāʾ, kemudian cari titik jīm.",
+      "Ḥânın biçimine bak, sonra cîmin noktasını bul."
+    ],
+    "write": [
+      "Draw the shape of jīm, then add its dot.",
+      "Dessine la forme de jīm, puis ajoute son point.",
+      "Dibuja la forma de jīm y añade su punto.",
+      "Lukis bentuk jīm, kemudian tambah titiknya.",
+      "Cîm harfinin biçimini çiz, sonra noktasını ekle."
+    ],
+    "oral": [
+      "Point to the jīm card and say: هَذِهِ جِيمٌ (This is jīm).",
+      "Montre la carte de jīm et dis : هَذِهِ جِيمٌ (Voici jīm).",
+      "Señala la tarjeta de jīm y di: هَذِهِ جِيمٌ (Esta es jīm).",
+      "Tunjuk kad jīm dan sebut: هَذِهِ جِيمٌ (Ini jīm).",
+      "Cîm kartını göster ve هَذِهِ جِيمٌ (Bu cîm harfidir) de."
+    ]
+  },
+  "ar-child-01-u03-l02": {
+    "reading": [
+      "Habiba said: This is ḥāʾ. Do you see a dot? Muhammad said: No, it has no dot.",
+      "Habiba dit : Voici ḥāʾ. Vois-tu un point ? Muhammad répond : Non, elle n’a pas de point.",
+      "Habiba dijo: Esta es ḥāʾ. ¿Ves un punto? Muhammad respondió: No, no tiene punto.",
+      "Habiba berkata: Ini ḥāʾ. Adakah kamu nampak titik? Muhammad menjawab: Tidak, huruf itu tiada titik.",
+      "Habibe, “Bu ḥâ. Nokta görüyor musun?” dedi. Muhammed, “Hayır, noktası yok,” dedi."
+    ],
+    "check": [
+      "Where is ḥāʾ with fatḥa?",
+      "Où est ḥāʾ avec la fatḥa ?",
+      "¿Dónde está ḥāʾ con fatḥa?",
+      "Di manakah ḥāʾ dengan fatḥah?",
+      "Fethalı ḥâ nerede?"
+    ],
+    "check:hint": [
+      "Choose the letter with no dot.",
+      "Choisis la lettre sans point.",
+      "Elige la letra sin punto.",
+      "Pilih huruf tanpa titik.",
+      "Noktasız harfi seç."
+    ],
+    "write": [
+      "Draw ḥāʾ and put a fatḥa above it.",
+      "Dessine ḥāʾ et ajoute une fatḥa au-dessus.",
+      "Dibuja ḥāʾ y pon una fatḥa encima.",
+      "Lukis ḥāʾ dan letakkan fatḥah di atasnya.",
+      "Ḥâ harfini çiz ve üstüne fetha koy."
+    ],
+    "oral": [
+      "Your teacher reads جَ or حَ. Choose the matching card and repeat the sound.",
+      "Ton enseignant lit جَ ou حَ. Choisis la carte correspondante et répète le son.",
+      "Tu docente lee جَ o حَ. Elige la tarjeta correspondiente y repite el sonido.",
+      "Guru membaca جَ atau حَ. Pilih kad yang sepadan dan ulang bunyinya.",
+      "Öğretmenin جَ veya حَ okur. Uygun kartı seç ve sesi tekrarla."
+    ]
+  },
+  "ar-child-01-u03-l03": {
+    "reading": [
+      "Muhammad said: I found a dot above the letter. Habiba said: This is khāʾ.",
+      "Muhammad dit : J’ai trouvé un point au-dessus de la lettre. Habiba répond : Voici khāʾ.",
+      "Muhammad dijo: Encontré un punto encima de la letra. Habiba respondió: Esta es khāʾ.",
+      "Muhammad berkata: Saya menjumpai titik di atas huruf. Habiba menjawab: Ini khāʾ.",
+      "Muhammed, “Harfin üstünde bir nokta buldum,” dedi. Habibe, “Bu ḫâ,” dedi."
+    ],
+    "check": [
+      "Where is khāʾ?",
+      "Où est khāʾ ?",
+      "¿Dónde está khāʾ?",
+      "Di manakah khāʾ?",
+      "Ḫâ harfi nerede?"
+    ],
+    "check:hint": [
+      "Look above the letter shape.",
+      "Regarde au-dessus de la forme de la lettre.",
+      "Mira por encima de la letra.",
+      "Lihat di atas bentuk huruf.",
+      "Harfin üstüne bak."
+    ],
+    "write": [
+      "Draw the shape of ḥāʾ, then add a dot above it to make khāʾ.",
+      "Dessine ḥāʾ, puis ajoute un point au-dessus pour écrire khāʾ.",
+      "Dibuja ḥāʾ y añade un punto encima para escribir khāʾ.",
+      "Lukis ḥāʾ, kemudian tambah titik di atasnya untuk menulis khāʾ.",
+      "Ḥâyı çiz, sonra üstüne bir nokta ekleyerek ḫâ yaz."
+    ],
+    "oral": [
+      "Listen to جَ, حَ or خَ. Choose the matching card and repeat what your teacher read.",
+      "Écoute جَ, حَ ou خَ. Choisis la carte, puis répète ce que ton enseignant a lu.",
+      "Escucha جَ, حَ o خَ. Elige la tarjeta y repite lo que leyó tu docente.",
+      "Dengar جَ, حَ atau خَ. Pilih kad yang sepadan dan ulang apa yang dibaca oleh guru.",
+      "جَ, حَ veya خَ sesini dinle. Uygun kartı seç, sonra öğretmeninin okuduğunu tekrarla."
+    ]
+  }
+});
