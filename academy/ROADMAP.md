@@ -237,3 +237,6 @@ Implementation, tests, security checks, deployment verification, human approval 
 
 - The student page highlights an isolated Arabic letter or word while its model recording plays.
 - First-unit lessons in both age tracks allow local microphone recording and playback for one model at a time. Orange marks an attempt ready for self-review. Automatic pronunciation judgments and alignment inside multiword recordings remain pending.
+
+- Added a two-word timing pilot for هَذَا قَلَمٌ using measured boundaries in both bundled voices. Replacing a voice does not apply the previous recording's timings to the new upload.
+- Extended local reading practice to all published single-token audio models and the pilot phrase. Automatic pronunciation grading and timing for the rest of the phrases remain pending.

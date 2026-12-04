@@ -57,6 +57,14 @@ function helpText(root,pair) {
   line.textContent = translation;
   root.append(line);
 }
+// Timing for the bundled voices only. Uploaded recordings may have different pauses.
+const modelWordTimings = {
+  a323: {
+    text: 'هَذَا قَلَمٌ',
+    m: [[0.303, 0.633], [0.705, 1.082]],
+    f: [[0.262, 0.673], [0.767, 1.145]],
+  },
+};
 let activeLesson;
 let lessonLifetime;
 help.addEventListener('change',()=>{
@@ -90,15 +98,26 @@ mountExercise(s,spec,correct=>{state=recordAttempt(state,{lessonId:l.id,exercise
 const model = document.createElement('p');
 model.textContent = b.content || b.text || '';
 const singleToken = /^\p{Script=Arabic}[\p{Script=Arabic}\p{M}]*$/u.test(model.textContent);
-if (singleToken) model.className = 'spoken-model';
+const timing = modelWordTimings[b.audioId];
+const canHighlightWords = timing?.text === model.textContent;
+const words = canHighlightWords ? model.textContent.split(' ').map(word => {
+  const span = document.createElement('span');
+  span.className = 'spoken-word';
+  span.textContent = word;
+  return span;
+}) : [];
+if (words.length) model.replaceChildren(...words.flatMap((word, index) => index ? [' ', word] : [word]));
+if (singleToken || words.length) model.className = 'spoken-model';
 s.append(model);
 const sources = [['m','صوت الرجل'],['f','صوت المرأة']]
-  .map(([voice,label]) => ({label:bilingual(label),filename:b.audioId + '-' + voice + '.mp3'}))
+  .map(([voice,label]) => ({voice,label:bilingual(label),filename:b.audioId + '-' + voice + '.mp3'}))
   .filter(source => liveRecordings.has(source.filename) || bundledRecordings.has(source.filename))
   .map(source => {
     const uploaded = liveRecordings.has(source.filename);
     const fallbackUrl = bundledRecordings.has(source.filename) ? bundledAudio + source.filename : '';
     return {
+      voice: source.voice,
+      filename: source.filename,
       label: uploaded ? source.label : source.label + ' · ' + audioOriginLabel(),
       url: uploaded ? audioOrigin + '/academy/audio/' + source.filename : fallbackUrl,
       fallbackUrl: uploaded ? fallbackUrl : '',
@@ -106,14 +125,36 @@ const sources = [['m','صوت الرجل'],['f','صوت المرأة']]
   });
 if (sources.length) {
   const player = mountRecordingPlayer(s,sources);
+  if (words.length) {
+    const timingByUrl = new Map(sources
+      .filter(source => !liveRecordings.has(source.filename) || source.fallbackUrl)
+      .map(source => [new URL(source.fallbackUrl || source.url, document.baseURI).href, timing[source.voice]]));
+    let frame;
+    function highlightWord() {
+      const ranges = timingByUrl.get(player.currentSrc);
+      const index = ranges?.findIndex(([start, end]) => player.currentTime >= start && player.currentTime < end);
+      words.forEach((word, i) => word.toggleAttribute('data-playing', i === index));
+      frame = requestAnimationFrame(highlightWord);
+    }
+    function clearWords() {
+      cancelAnimationFrame(frame);
+      words.forEach(word => word.removeAttribute('data-playing'));
+    }
+    player.addEventListener('playing', () => { clearWords(); highlightWord(); });
+    for (const event of ['pause', 'ended', 'waiting', 'error', 'emptied']) {
+      player.addEventListener(event, clearWords);
+    }
+    lessonLifetime.signal.addEventListener('abort', () => { clearWords(); player.pause(); }, { once: true });
+  }
   if (singleToken) {
     player.addEventListener('playing', () => { model.dataset.playing = 'true'; });
     for (const event of ['pause', 'ended', 'waiting', 'error', 'emptied']) {
       player.addEventListener(event, () => { delete model.dataset.playing; });
     }
     lessonLifetime.signal.addEventListener('abort', () => player.pause(), { once: true });
-    if (/^ar-(adult|child)-01-u01-/.test(l.id)) mountReadingAttempt(s,model,lessonLifetime.signal,bilingual);
+
   }
+  if (singleToken || words.length) mountReadingAttempt(s,model,lessonLifetime.signal,bilingual);
 }
 else p(s,bilingual('نموذج للقراءة مع المدرّس. التسجيل قيد التجهيز.'));}
 else {const label={reading:'اقرأ',freeExpression:'تدرّب مع المدرّس',animatedBoard:'انظر إلى المثال',handwriting:'تدرّب على الكتابة'}[b.type];renderLessonBlock(s,b,label ? bilingual(label) : undefined);if(b.content===originalBlock?.content || (l.id==='ar-adult-01-u01-l01' && b.id==='explain' && b.content===liveIntro))helpText(s,translations?.[b.id]);}}if(scroll)root.scrollIntoView()}
