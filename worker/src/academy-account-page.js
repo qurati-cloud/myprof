@@ -16,11 +16,17 @@ export const ACCOUNT_HTML = `<!doctype html>
       </label>
       <button class="button primary" type="submit">تفعيل الحساب</button>
     </form>
+    <nav id="account-options" aria-label="خيارات الحساب" hidden>
+      <button id="show-login" class="button outline" type="button" aria-pressed="true">تسجيل الدخول</button>
+      <button id="show-register" class="button outline" type="button" aria-pressed="false">حساب جديد</button>
+    </nav>
+    <p id="register-info" hidden>لفتح حساب حاليًا، افتح رابط التفعيل الذي أرسله إليك مدير الأكاديمية. يمكنك معاينة الدروس المفتوحة مباشرة.</p>
     <form id="sign-in" hidden>
       <label>البريد الإلكتروني<input name="email" type="email" autocomplete="username" maxlength="254" required></label>
       <label>كلمة المرور<input name="password" type="password" autocomplete="current-password" maxlength="256" required></label>
       <button class="button primary" type="submit">تسجيل الدخول</button>
     </form>
+    <p><a id="open-lessons" href="https://myprof.ca/academy/student.html">دروس الأكاديمية</a></p>
     <div id="account" hidden>
       <p id="member"></p>
       <section id="trial" aria-labelledby="trial-title">
@@ -45,7 +51,31 @@ const login = select('sign-in');
 const activate = select('activate');
 const account = select('account');
 const startTrial = select('start-trial');
-const token = location.hash.slice(1);
+const fragment = location.hash.slice(1);
+const token = /^[A-Za-z0-9_-]{43}$/.test(fragment) ? fragment : '';
+const params = new URLSearchParams(location.search);
+const track = params.get('track');
+const help = params.get('help');
+for (const id of ['open-lessons', 'trial-lessons']) {
+  const link = select(id);
+  const url = new URL(link.href);
+  if (['adult','child'].includes(track)) url.searchParams.set('track', track);
+  if (['ar','en','fr','es','ms','tr'].includes(help)) url.searchParams.set('help', help);
+  link.href = url.href;
+}
+
+function showSignedOut(mode = 'login') {
+  const registering = mode === 'register';
+  account.hidden = true;
+  select('account-options').hidden = false;
+  login.hidden = registering;
+  select('register-info').hidden = !registering;
+  select('show-login').setAttribute('aria-pressed', String(!registering));
+  select('show-register').setAttribute('aria-pressed', String(registering));
+}
+select('show-login').addEventListener('click', () => showSignedOut());
+select('show-register').addEventListener('click', () => showSignedOut('register'));
+
 if (token) history.replaceState(null, '', location.pathname);
 const roles = {owner:'مالك',admin:'مدير الأكاديمية',editor:'محرر',student:'طالب',teacher:'مدرّس',parent:'ولي أمر'};
 const languages = {'*':'كل اللغات',ar:'العربية',en:'الإنجليزية',fr:'الفرنسية',es:'الإسبانية',ms:'الملايو',tr:'التركية'};
@@ -93,11 +123,14 @@ async function showAccount() {
     };
     select('trial-status').textContent = messages[trial.state];
     login.hidden = true;
+    select('register-info').hidden = true;
+    select('account-options').hidden = true;
     account.hidden = false;
+    if (fragment === 'trial') select('trial').scrollIntoView({block:'nearest'});
   } catch (error) {
-    account.hidden = true;
-    login.hidden = false;
+    showSignedOut();
     if (error.status !== 401) status.textContent = error.message;
+    else if (fragment === 'trial') status.textContent = 'سجّل الدخول لبدء تجربتك المجانية لمدة ثلاثة أيام دون بطاقة مصرفية.';
   }
 }
 for (const [form, path] of [[login,'login'],[activate,'activate']]) {
@@ -113,7 +146,7 @@ for (const [form, path] of [[login,'login'],[activate,'activate']]) {
       form.reset();
       if (path === 'activate') {
         activate.hidden = true;
-        login.hidden = false;
+        showSignedOut();
         status.textContent = 'تم تفعيل الحساب. سجّل الدخول بالبريد الذي أرسل إليه المدير الدعوة.';
       } else {
         await showAccount();
@@ -140,8 +173,7 @@ startTrial.addEventListener('click', async () => {
 select('sign-out').addEventListener('click', async () => {
   try {
     await api('logout', {});
-    account.hidden = true;
-    login.hidden = false;
+    showSignedOut();
     status.textContent = '';
   } catch (error) {
     status.textContent = error.message;

@@ -1,4 +1,8 @@
 export const beginnerUi = {
+  'تعلّم العربية خطوة خطوة': ['Learn Arabic step by step','Apprends l’arabe pas à pas','Aprende árabe paso a paso','Belajar bahasa Arab langkah demi langkah','Arapçayı adım adım öğren'],
+  'تسجيل الدخول': ['Sign in','Connexion','Iniciar sesión','Log masuk','Giriş yap'],
+  'التجربة المجانية': ['Free trial','Essai gratuit','Prueba gratuita','Percubaan percuma','Ücretsiz deneme'],
+  'أكمل من حيث توقفت': ['Continue where you left off','Reprends là où tu t’es arrêté','Continúa donde lo dejaste','Sambung dari tempat anda berhenti','Kaldığın yerden devam et'],
   'راجع هذه البطاقات في الدرس المقترح': ['Review these cards in the suggested lesson','Revois ces cartes dans la leçon conseillée','Repasa estas tarjetas en la lección sugerida','Ulang kaji kad ini dalam pelajaran yang disyorkan','Bu kartları önerilen derste tekrar et'],
   'راجع هذه البطاقات بعد القياس الختامي': ['Review these cards after the final assessment','Revois ces cartes après l’évaluation finale','Repasa estas tarjetas después de la evaluación final','Ulang kaji kad ini selepas penilaian akhir','Son değerlendirmeden sonra bu kartları tekrar et'],
   'الدرس المقترح': ['Suggested lesson','Leçon conseillée','Lección sugerida','Pelajaran disyorkan','Önerilen ders'],

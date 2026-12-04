@@ -266,3 +266,8 @@ Implementation, tests, security checks, deployment verification, human approval 
 - Added instructional translations in all five support languages for the six lessons in Arabic reading unit six across both tracks. Existing Arabic examples, models and recordings remain in Arabic. The curriculum test now checks the first 36 lessons.
 
 - Added instructional translations in all five support languages for the six lessons in Arabic reading unit seven across both tracks. The curriculum test now checks the first 42 lessons.
+
+### One public entry point for learners
+
+- The home page now leads with the Academy learning link. The learner can choose a track and explanation language, open the account or trial, and resume the last opened lesson on the same browser. The account return links carry the selected track and language.
+- The signed-out account offers Sign in and New account with no role selection. New account explains the current invitation route. Public self-registration and email delivery are the next identity batch.
