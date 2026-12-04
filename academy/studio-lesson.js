@@ -122,6 +122,7 @@ export function mountRecordingPlayer(root, sources, sourceUrl = source => source
   controls.append(voiceLabel, speedLabel, player, status);
   root.append(controls);
   selectVoice();
+  return player;
 }
 
 export function renderLessonBlock(root, block, label, recordingFile, previewUrls) {

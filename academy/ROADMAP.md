@@ -232,3 +232,8 @@ Implementation, tests, security checks, deployment verification, human approval 
 - The student prefers an administrator-uploaded recording for the matching filename and voice. If there is no upload, the player uses the bundled voice and labels it as generated. Bundled audio also provides a fallback when the uploaded file cannot play.
 - Administrators can insert a human recording through the existing authenticated upload screen, using the existing filename. No credentials, database migration or new paid services are required.
 - Added an isolated Worker regression test for administrator uploads, explicit replacement, public retrieval, per-voice listing, and audit entries. It uses simulated storage. Uploading a human recording from a signed-in production session remains unverified.
+
+### Highlighted listening and reading practice
+
+- The student page highlights an isolated Arabic letter or word while its model recording plays.
+- First-unit lessons in both age tracks allow local microphone recording and playback for one model at a time. Orange marks an attempt ready for self-review. Automatic pronunciation judgments and alignment inside multiword recordings remain pending.

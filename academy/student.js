@@ -1,8 +1,9 @@
+import { mountReadingAttempt } from './reading-attempt.js';
 import { mountReadingFinish } from './reading-finish.js?v=20261203-writing-draft';
 import { mountReadingPractice } from './reading-practice.js?v=20261203-related-lesson';
-import { beginnerUi, beginnerBlocks, extraLessonHints, helpLanguages, helpIndexes } from './beginner-help.js?v=20261203-unit-hints';
+import { beginnerUi, beginnerBlocks, extraLessonHints, helpLanguages, helpIndexes } from './beginner-help.js?v=20261204-highlight';
 import { mountUnitAssessment } from './unit-assessment.js?v=20261203-question-help';
-import { renderLessonBlock, mountRecordingPlayer } from './studio-lesson.js?v=20261204-audio';
+import { renderLessonBlock, mountRecordingPlayer } from './studio-lesson.js?v=20261204-highlight';
 import{mountExercise}from './exercises.js?v=20261203';import{dueReviews,skillReport,recordAttempt}from './progress.mjs';const $=id=>document.getElementById(id);const cfg=await fetch('./curriculum.json?v=20261202-unit-search',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('تعذر تحميل المنهج');return r.json()});const published=cfg.lessons.filter(l=>l.reviewStatus==='approved'&&l.published===true);
 const audioOrigin = 'https://myprof-ai-api.quraaty.workers.dev';
 const recordingsPromise = (async () => {
@@ -57,6 +58,7 @@ function helpText(root,pair) {
   root.append(line);
 }
 let activeLesson;
+let lessonLifetime;
 help.addEventListener('change',()=>{
   try { localStorage.setItem('academy-language',help.value); } catch {}
   const current = activeLesson;
@@ -77,14 +79,19 @@ const approved=published.map(lesson=>{
       ...(update.prompt===block.spec.prompt && translations ? {translations} : {})
     }};
   })};
-});let level=1;let state={};try{state=JSON.parse(localStorage.getItem('academy-student-progress')||'{}')}catch{};function button(t,fn){const b=document.createElement('button');b.textContent=t;b.onclick=fn;return b}function p(root,t){const e=document.createElement('p');e.textContent=t;root.append(e)}function open(l,scroll=true){activeLesson=l;const root=$('lesson');root.hidden=false;root.replaceChildren();const heading=document.createElement('h2');heading.textContent=bilingual(l.title);root.append(heading);
+});let level=1;let state={};try{state=JSON.parse(localStorage.getItem('academy-student-progress')||'{}')}catch{};function button(t,fn){const b=document.createElement('button');b.textContent=t;b.onclick=fn;return b}function p(root,t){const e=document.createElement('p');e.textContent=t;root.append(e)}function open(l,scroll=true){activeLesson=l;lessonLifetime?.abort();lessonLifetime=new AbortController();const root=$('lesson');root.hidden=false;root.replaceChildren();const heading=document.createElement('h2');heading.textContent=bilingual(l.title);root.append(heading);
 if(l.image){const image=document.createElement('img');image.src=l.image;image.alt=l.imageAlt;image.className='lesson-image';root.append(image)}
 const original=published.find(item=>item.id===l.id);
 const translations=beginnerBlocks[l.id];
 const liveIntro = 'للباء نقطة تحت الحرف، وللتاء نقطتان فوقه. العلامة الصغيرة المائلة فوق الحرف اسمها الفتحة. اقرأ بَ وتَ بصوت قصير.';
 for(const [i,b] of (l.blocks||[]).entries()){const originalBlock=original?.blocks.find(item=>item.id===b.id);const s=document.createElement('section');root.append(s);if(b.spec){const wording=b.spec.prompt===originalBlock?.spec?.prompt && translations?.[b.id];
 const spec=wording ? {...b.spec,translations:{...b.spec.translations,prompt:{...b.spec.translations?.prompt,...Object.fromEntries(Object.entries(helpIndexes).filter(([,i])=>wording[i]).map(([lang,i])=>[lang,wording[i]]))}}} : b.spec;
-mountExercise(s,spec,correct=>{state=recordAttempt(state,{lessonId:l.id,exerciseId:b.id||String(i),skill:b.skill||'تدريبات عامة',correct});try{localStorage.setItem('academy-student-progress',JSON.stringify(state))}catch{}renderReport()},help.value);if(b.hint){const hint=document.createElement('details'),summary=document.createElement('summary');summary.textContent=bilingual('أظهر التلميح');hint.append(summary);p(hint,b.hint);if(b.hint===originalBlock?.hint)helpText(hint,translations?.[b.id+':hint'] || extraLessonHints[b.hint]);s.append(hint)}}else if(b.type==='audio'){p(s,b.content||b.text||'');
+mountExercise(s,spec,correct=>{state=recordAttempt(state,{lessonId:l.id,exerciseId:b.id||String(i),skill:b.skill||'تدريبات عامة',correct});try{localStorage.setItem('academy-student-progress',JSON.stringify(state))}catch{}renderReport()},help.value);if(b.hint){const hint=document.createElement('details'),summary=document.createElement('summary');summary.textContent=bilingual('أظهر التلميح');hint.append(summary);p(hint,b.hint);if(b.hint===originalBlock?.hint)helpText(hint,translations?.[b.id+':hint'] || extraLessonHints[b.hint]);s.append(hint)}}else if(b.type==='audio'){
+const model = document.createElement('p');
+model.textContent = b.content || b.text || '';
+const singleToken = /^\p{Script=Arabic}[\p{Script=Arabic}\p{M}]*$/u.test(model.textContent);
+if (singleToken) model.className = 'spoken-model';
+s.append(model);
 const sources = [['m','صوت الرجل'],['f','صوت المرأة']]
   .map(([voice,label]) => ({label:bilingual(label),filename:b.audioId + '-' + voice + '.mp3'}))
   .filter(source => liveRecordings.has(source.filename) || bundledRecordings.has(source.filename))
@@ -97,7 +104,17 @@ const sources = [['m','صوت الرجل'],['f','صوت المرأة']]
       fallbackUrl: uploaded ? fallbackUrl : '',
     };
   });
-if (sources.length) mountRecordingPlayer(s,sources);
+if (sources.length) {
+  const player = mountRecordingPlayer(s,sources);
+  if (singleToken) {
+    player.addEventListener('playing', () => { model.dataset.playing = 'true'; });
+    for (const event of ['pause', 'ended', 'waiting', 'error', 'emptied']) {
+      player.addEventListener(event, () => { delete model.dataset.playing; });
+    }
+    lessonLifetime.signal.addEventListener('abort', () => player.pause(), { once: true });
+    if (/^ar-(adult|child)-01-u01-/.test(l.id)) mountReadingAttempt(s,model,lessonLifetime.signal,bilingual);
+  }
+}
 else p(s,bilingual('نموذج للقراءة مع المدرّس. التسجيل قيد التجهيز.'));}
 else {const label={reading:'اقرأ',freeExpression:'تدرّب مع المدرّس',animatedBoard:'انظر إلى المثال',handwriting:'تدرّب على الكتابة'}[b.type];renderLessonBlock(s,b,label ? bilingual(label) : undefined);if(b.content===originalBlock?.content || (l.id==='ar-adult-01-u01-l01' && b.id==='explain' && b.content===liveIntro))helpText(s,translations?.[b.id]);}}if(scroll)root.scrollIntoView()}
 function renderLevelOutline(track) {
@@ -195,4 +212,4 @@ function renderLessonList(root, lessons) {
     group.append(panel);
   }
 }
-function render(){activeLesson=null;for(const element of document.querySelectorAll('[data-help-label]'))element.textContent=bilingual(element.dataset.helpLabel);const track=$('track').value;$('reading-path').hidden=level!==1;if(level===1)mountReadingPractice($('reading-practice'),track,bilingual,id=>{const related=approved.find(lesson=>lesson.id===id);if(related)open(related)});if(level===1)mountReadingFinish($('reading-finish'),track,bilingual,help.value);const program=cfg.tracks.find(t=>t.id===track);const levels=program.levels;renderLevelOutline(program);$('levels').replaceChildren(...levels.map((t,i)=>{const b=button(t,()=>{level=i+1;render()});b.setAttribute('aria-pressed',String(level===i+1));return b}));$('heading').textContent=levels[level-1];$('lessons').replaceChildren();$('lesson').hidden=true;const list=approved.filter(l=>l.track===track&&l.level===level);renderLessonList($('lessons'),list);renderReport()}function renderReport(){$('report').replaceChildren();const report=skillReport(state);if(!report.length)p($('report'),'لا توجد نتائج مسجلة بعد.');for(const s of report)p($('report'),s.skill+': '+Math.round(s.accuracy*100)+'٪');$('reviews').replaceChildren();const due=dueReviews(state,approved.map(l=>l.id));p($('reviews'),'المراجعات المستحقة: '+due.length);for(const lessonId of new Set(due.map(x=>x.lessonId))){const l=approved.find(x=>x.id===lessonId);if(l)$('reviews').append(button('راجع: '+l.title,()=>open(l)))}}$('track').onchange=()=>{level=1;render()};render();
+function render(){lessonLifetime?.abort();activeLesson=null;for(const element of document.querySelectorAll('[data-help-label]'))element.textContent=bilingual(element.dataset.helpLabel);const track=$('track').value;$('reading-path').hidden=level!==1;if(level===1)mountReadingPractice($('reading-practice'),track,bilingual,id=>{const related=approved.find(lesson=>lesson.id===id);if(related)open(related)});if(level===1)mountReadingFinish($('reading-finish'),track,bilingual,help.value);const program=cfg.tracks.find(t=>t.id===track);const levels=program.levels;renderLevelOutline(program);$('levels').replaceChildren(...levels.map((t,i)=>{const b=button(t,()=>{level=i+1;render()});b.setAttribute('aria-pressed',String(level===i+1));return b}));$('heading').textContent=levels[level-1];$('lessons').replaceChildren();$('lesson').hidden=true;const list=approved.filter(l=>l.track===track&&l.level===level);renderLessonList($('lessons'),list);renderReport()}function renderReport(){$('report').replaceChildren();const report=skillReport(state);if(!report.length)p($('report'),'لا توجد نتائج مسجلة بعد.');for(const s of report)p($('report'),s.skill+': '+Math.round(s.accuracy*100)+'٪');$('reviews').replaceChildren();const due=dueReviews(state,approved.map(l=>l.id));p($('reviews'),'المراجعات المستحقة: '+due.length);for(const lessonId of new Set(due.map(x=>x.lessonId))){const l=approved.find(x=>x.id===lessonId);if(l)$('reviews').append(button('راجع: '+l.title,()=>open(l)))}}$('track').onchange=()=>{level=1;render()};render();

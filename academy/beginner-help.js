@@ -1,4 +1,11 @@
 export const beginnerUi = {
+  "سجّل قراءتك": ["Record your reading", "Enregistrez votre lecture", "Graba tu lectura", "Rakam bacaan anda", "Okumanı kaydet"],
+  "أوقف التسجيل": ["Stop recording", "Arrêter l’enregistrement", "Detén la grabación", "Hentikan rakaman", "Kaydı durdur"],
+  "التسجيل جارٍ.": ["Recording…", "Enregistrement en cours…", "Grabando…", "Sedang merakam…", "Kayıt yapılıyor…"],
+  "التسجيل غير متاح في هذا المتصفح.": ["Recording is unavailable in this browser.", "L’enregistrement est indisponible dans ce navigateur.", "No se puede grabar en este navegador.", "Rakaman tidak tersedia dalam pelayar ini.", "Bu tarayıcıda kayıt yapılamıyor."],
+  "تعذّر التسجيل.": ["Recording failed.", "Échec de l’enregistrement.", "No se pudo grabar.", "Rakaman gagal.", "Kayıt başarısız oldu."],
+  "تعذّر فتح الميكروفون.": ["Could not access the microphone.", "Impossible d’accéder au microphone.", "No se pudo acceder al micrófono.", "Mikrofon tidak dapat diakses.", "Mikrofona erişilemedi."],
+  "استمع إلى محاولتك وقارنها بالنموذج.": ["Listen to your attempt and compare it with the model.", "Écoutez votre essai et comparez-le au modèle.", "Escucha tu intento y compáralo con el modelo.", "Dengar percubaan anda dan bandingkan dengan contoh.", "Denemeni dinle ve örnekle karşılaştır."],
   'الدروس': ['Lessons','Leçons'],
   'المسار': ['Track','Parcours'],
   'الكبار': ['Adults','Adultes'],
