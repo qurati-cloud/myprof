@@ -240,3 +240,8 @@ Implementation, tests, security checks, deployment verification, human approval 
 
 - Added a two-word timing pilot for هَذَا قَلَمٌ using measured boundaries in both bundled voices. Replacing a voice does not apply the previous recording's timings to the new upload.
 - Extended local reading practice to all published single-token audio models and the pilot phrase. Automatic pronunciation grading and timing for the rest of the phrases remain pending.
+
+### Fourth and fifth Arabic units
+
+- Added five-language support for the titles, explanations, questions, handwriting directions and oral tasks in twelve adult and child lessons. Existing translated hints apply to these lessons. Arabic practice material and audio remain in Arabic.
+- Expanded curriculum integrity coverage to 30 lessons across both tracks. Later units still need editorial translation of lesson instructions and questions. Translation of separate unit assessment content is outside this change.

@@ -1499,3 +1499,411 @@ export const extraLessonHints = {
     "Ayn gayna benzer ve noktası yoktur."
   ]
 };
+
+// Reviewed Arabic reading support for units four and five.
+Object.assign(beginnerUi, {
+  "السين والشين": [
+    "Sīn and shīn",
+    "Sīn et shīn",
+    "Sīn y shīn",
+    "Sīn dan shīn",
+    "Sîn ve şîn"
+  ],
+  "الصاد والضاد": [
+    "Ṣād and ḍād",
+    "Ṣād et ḍād",
+    "Ṣād y ḍād",
+    "Ṣād dan ḍād",
+    "Sâd ve dâd"
+  ],
+  "قراءة سَبَحَ وصَبَرَ": [
+    "Reading سَبَحَ and صَبَرَ",
+    "Lire سَبَحَ et صَبَرَ",
+    "Leer سَبَحَ y صَبَرَ",
+    "Membaca سَبَحَ dan صَبَرَ",
+    "سَبَحَ ve صَبَرَ kelimelerini okuma"
+  ],
+  "الطاء والظاء": [
+    "Ṭāʾ and ẓāʾ",
+    "Ṭāʾ et ẓāʾ",
+    "Ṭāʾ y ẓāʾ",
+    "Ṭāʾ dan ẓāʾ",
+    "Tı ve zı"
+  ],
+  "العين والغين": [
+    "ʿAyn and ghayn",
+    "ʿAyn et ghayn",
+    "ʿAyn y ghayn",
+    "ʿAyn dan ghayn",
+    "Ayn ve gayn"
+  ],
+  "مراجعة الطاء والظاء والعين والغين": [
+    "Reviewing ṭāʾ, ẓāʾ, ʿayn and ghayn",
+    "Réviser ṭāʾ, ẓāʾ, ʿayn et ghayn",
+    "Repasar ṭāʾ, ẓāʾ, ʿayn y ghayn",
+    "Ulang kaji ṭāʾ, ẓāʾ, ʿayn dan ghayn",
+    "Tı, zı, ayn ve gayn tekrarı"
+  ],
+  "الدال والذال في بطاقتين": [
+    "Two cards for dāl and dhāl",
+    "Deux cartes pour dāl et dhāl",
+    "Dos tarjetas para dāl y dhāl",
+    "Dua kad untuk dāl dan dhāl",
+    "Dâl ve zâl için iki kart"
+  ],
+  "أين الراء وأين الزاي؟": [
+    "Where are rāʾ and zāy?",
+    "Où sont rāʾ et zāy ?",
+    "¿Dónde están rāʾ y zāy?",
+    "Di manakah rāʾ dan zāy?",
+    "Râ ve zây nerede?"
+  ],
+  "لعبة الحروف الأربعة": [
+    "The four-letter game",
+    "Le jeu des quatre lettres",
+    "El juego de las cuatro letras",
+    "Permainan empat huruf",
+    "Dört harf oyunu"
+  ],
+  "مُحَمَّدٌ يَعُدُّ نُقَطَ الشِّينِ": [
+    "Muhammad counts the dots on shīn",
+    "Mohammed compte les points de shīn",
+    "Muhammad cuenta los puntos de shīn",
+    "Muhammad mengira titik shīn",
+    "Muhammed şînin noktalarını sayıyor"
+  ],
+  "حَبِيبَةُ تُضِيفُ نُقْطَةَ الضَّادِ": [
+    "Habiba adds the dot to make ḍād",
+    "Habiba ajoute le point pour former ḍād",
+    "Habiba añade el punto para formar ḍād",
+    "Habibah menambah titik untuk menulis ḍād",
+    "Habibe dâd yazmak için nokta ekliyor"
+  ],
+  "أَرْبَعُ بِطَاقَاتٍ": [
+    "Four cards",
+    "Quatre cartes",
+    "Cuatro tarjetas",
+    "Empat kad",
+    "Dört kart"
+  ]
+});
+Object.assign(beginnerBlocks, {
+  "ar-adult-01-u04-l01": {
+    "read": [
+      "Sīn has no dots. Shīn has three dots above it. Compare each standalone letter with its shape when it joins the next letter.",
+      "Sīn n’a pas de point. Shīn porte trois points au-dessus. Compare chaque lettre isolée à sa forme lorsqu’elle se lie à la suivante.",
+      "Sīn no tiene puntos. Shīn lleva tres puntos encima. Compara cada letra aislada con su forma al unirse a la siguiente.",
+      "Sīn tiada titik. Shīn ada tiga titik di atas. Bandingkan bentuk setiap huruf tunggal dengan bentuknya apabila bersambung dengan huruf seterusnya.",
+      "Sînin noktası yoktur. Şînin üstünde üç nokta vardır. Her harfin tek başına ve sonraki harfe bitişik biçimini karşılaştır."
+    ],
+    "quiz": [
+      "Which letter looks like sīn and has three dots above it?",
+      "Quelle lettre ressemble à sīn et porte trois points au-dessus ?",
+      "¿Qué letra se parece a sīn y lleva tres puntos encima?",
+      "Huruf manakah yang menyerupai sīn dan mempunyai tiga titik di atas?",
+      "Hangi harf sîne benzer ve üstünde üç nokta vardır?"
+    ],
+    "write": [
+      "Copy سَ and شَ. Read them to your teacher with the short fatḥa sound.",
+      "Copie سَ et شَ. Lis-les à ton enseignant avec le son bref de la fatḥa.",
+      "Copia سَ y شَ. Léelas a tu docente con el sonido breve de la fatḥa.",
+      "Salin سَ dan شَ. Bacakan kepada guru dengan bunyi fatḥah yang pendek.",
+      "سَ ve شَ harflerini yaz. Öğretmenine kısa fetha sesiyle oku."
+    ]
+  },
+  "ar-adult-01-u04-l02": {
+    "read": [
+      "Ṣād has no dot. Ḍād has one dot above it. Read both with fatḥa, then compare them with the sounds from the previous lesson.",
+      "Ṣād n’a pas de point. Ḍād porte un point au-dessus. Lis les deux avec la fatḥa, puis compare-les aux sons de la leçon précédente.",
+      "Ṣād no tiene punto. Ḍād lleva un punto encima. Lee ambas con fatḥa y compara sus sonidos con los de la lección anterior.",
+      "Ṣād tiada titik. Ḍād ada satu titik di atas. Baca kedua-duanya dengan fatḥah, kemudian bandingkan dengan bunyi dalam pelajaran sebelumnya.",
+      "Sâdın noktası yoktur. Dâdın üstünde bir nokta vardır. İkisini fethayla oku, sonra önceki dersteki seslerle karşılaştır."
+    ],
+    "quiz": [
+      "Choose the letter that looks like ṣād and has a dot above it.",
+      "Choisis la lettre qui ressemble à ṣād et porte un point au-dessus.",
+      "Elige la letra que se parece a ṣād y tiene un punto encima.",
+      "Pilih huruf yang menyerupai ṣād dan mempunyai satu titik di atas.",
+      "Sâda benzeyen ve üstünde nokta olan harfi seç."
+    ],
+    "write": [
+      "Copy صَ and ضَ. Read شَ, صَ and ضَ in the order your teacher chooses.",
+      "Copie صَ et ضَ. Lis شَ, صَ et ضَ dans l’ordre choisi par ton enseignant.",
+      "Copia صَ y ضَ. Lee شَ, صَ y ضَ en el orden que indique tu docente.",
+      "Salin صَ dan ضَ. Baca شَ, صَ dan ضَ mengikut susunan yang ditetapkan oleh guru.",
+      "صَ ve ضَ harflerini yaz. شَ, صَ ve ضَ harflerini öğretmeninin seçtiği sırayla oku."
+    ]
+  },
+  "ar-adult-01-u04-l03": {
+    "read": [
+      "Read the letters in each word, then read the whole word. سَبَحَ means “he swam”. صَبَرَ means “he was patient”.",
+      "Lis les lettres de chaque mot, puis lis le mot entier. سَبَحَ signifie « il a nagé ». صَبَرَ signifie « il a fait preuve de patience ».",
+      "Lee las letras de cada palabra y después la palabra completa. سَبَحَ significa «nadó». صَبَرَ significa «tuvo paciencia».",
+      "Baca huruf setiap perkataan, kemudian baca perkataan itu sepenuhnya. سَبَحَ bermaksud “dia berenang”. صَبَرَ bermaksud “dia bersabar”.",
+      "Her kelimenin harflerini, sonra kelimenin tamamını oku. سَبَحَ “yüzdü”, صَبَرَ ise “sabır gösterdi” demektir."
+    ],
+    "quiz": [
+      "Which word starts with ṣād?",
+      "Quel mot commence par ṣād ?",
+      "¿Qué palabra empieza por ṣād?",
+      "Perkataan manakah yang bermula dengan ṣād?",
+      "Hangi kelime sâd ile başlıyor?"
+    ],
+    "write": [
+      "Copy and read both words. Tell your teacher about a situation in which you could use صَبَرَ.",
+      "Copie et lis les deux mots. Décris à ton enseignant une situation où tu pourrais employer صَبَرَ.",
+      "Copia y lee las dos palabras. Describe a tu docente una situación en la que se pueda usar صَبَرَ.",
+      "Salin dan baca kedua-dua perkataan. Ceritakan kepada guru satu situasi yang sesuai untuk menggunakan صَبَرَ.",
+      "İki kelimeyi yaz ve oku. Öğretmenine صَبَرَ kelimesini kullanabileceğin bir durum anlat."
+    ]
+  },
+  "ar-child-01-u04-l01": {
+    "read": [
+      "Muhammad says, “This is dāl.” Habiba says, “And this is dhāl. It has a dot above it.”",
+      "Mohammed dit « Voici dāl. » Habiba dit « Et voici dhāl. Il porte un point au-dessus. »",
+      "Muhammad dice: «Esta es dāl». Habiba dice: «Y esta es dhāl. Tiene un punto encima».",
+      "Muhammad berkata, “Ini dāl.” Habibah berkata, “Dan ini dhāl. Ada satu titik di atasnya.”",
+      "Muhammed, “Bu dâl,” der. Habibe, “Bu da zâl. Üstünde bir nokta var,” der."
+    ],
+    "quiz": [
+      "Which one is dhāl?",
+      "Où est dhāl ?",
+      "¿Cuál es dhāl?",
+      "Yang manakah dhāl?",
+      "Zâl hangisi?"
+    ],
+    "write": [
+      "Draw dāl. Add a dot above it to make dhāl. Point to the card your teacher reads.",
+      "Trace dāl. Ajoute un point au-dessus pour obtenir dhāl. Montre la carte que ton enseignant lit.",
+      "Dibuja dāl. Añade un punto encima para obtener dhāl. Señala la tarjeta que lee tu docente.",
+      "Lukis dāl. Tambah satu titik di atasnya supaya menjadi dhāl. Tunjuk kad yang dibaca oleh guru.",
+      "Dâl harfini çiz. Üstüne bir nokta koyarak zâl yap. Öğretmeninin okuduğu kartı göster."
+    ]
+  },
+  "ar-child-01-u04-l02": {
+    "read": [
+      "Habiba lays out two cards. Muhammad says, “Rāʾ has no dot. Zāy has a dot above it.”",
+      "Habiba pose deux cartes. Mohammed dit « Rāʾ n’a pas de point. Zāy porte un point au-dessus. »",
+      "Habiba coloca dos tarjetas. Muhammad dice: «Rāʾ no tiene punto. Zāy tiene un punto encima».",
+      "Habibah meletakkan dua kad. Muhammad berkata, “Rāʾ tiada titik. Zāy ada satu titik di atasnya.”",
+      "Habibe iki kart koyar. Muhammed, “Rânın noktası yok. Zâyın üstünde bir nokta var,” der."
+    ],
+    "quiz": [
+      "Which one is zāy?",
+      "Où est zāy ?",
+      "¿Cuál es zāy?",
+      "Yang manakah zāy?",
+      "Zây hangisi?"
+    ],
+    "write": [
+      "Draw rāʾ and zāy. Listen to one sound and hold up the matching card.",
+      "Trace rāʾ et zāy. Écoute l’un des deux sons et lève la carte correspondante.",
+      "Dibuja rāʾ y zāy. Escucha uno de los dos sonidos y levanta la tarjeta correspondiente.",
+      "Lukis rāʾ dan zāy. Dengar satu daripada dua bunyi itu dan angkat kad yang sepadan.",
+      "Râ ve zây harflerini çiz. Seslerden birini dinle ve ona uygun kartı kaldır."
+    ]
+  },
+  "ar-child-01-u04-l03": {
+    "read": [
+      "Habiba says, “I’ll read a letter. Listen, then point to the card.” Muhammad changes the order of the cards and plays again.",
+      "Habiba dit « Je vais lire une lettre. Écoute, puis montre la carte. » Mohammed change l’ordre des cartes et rejoue.",
+      "Habiba dice: «Voy a leer una letra. Escucha y señala la tarjeta». Muhammad cambia el orden de las tarjetas y vuelve a jugar.",
+      "Habibah berkata, “Saya akan baca satu huruf. Dengar, kemudian tunjuk kadnya.” Muhammad menukar susunan kad dan bermain lagi.",
+      "Habibe, “Bir harf okuyacağım. Dinle, sonra kartı göster,” der. Muhammed kartların sırasını değiştirir ve yeniden oynar."
+    ],
+    "quiz": [
+      "Which one is rāʾ?",
+      "Où est rāʾ ?",
+      "¿Cuál es rāʾ?",
+      "Yang manakah rāʾ?",
+      "Râ hangisi?"
+    ],
+    "write": [
+      "Arrange your cards, then draw one of the four letters. Name it for your teacher.",
+      "Range tes cartes, puis trace l’une des quatre lettres. Dis son nom à ton enseignant.",
+      "Ordena tus tarjetas y dibuja una de las cuatro letras. Dile su nombre a tu docente.",
+      "Susun kad anda, kemudian lukis satu daripada empat huruf itu. Sebut nama huruf itu kepada guru.",
+      "Kartlarını sırala, sonra dört harften birini çiz. Adını öğretmenine söyle."
+    ]
+  },
+  "ar-adult-01-u05-l01": {
+    "read": [
+      "Ṭāʾ has no dot. Ẓāʾ has one dot above it. Compare the two shapes and read both with short fatḥa.",
+      "Ṭāʾ n’a pas de point. Ẓāʾ porte un point au-dessus. Compare les deux formes et lis-les avec une fatḥa brève.",
+      "Ṭāʾ no tiene punto. Ẓāʾ tiene un punto encima. Compara las dos formas y léelas con fatḥa breve.",
+      "Ṭāʾ tiada titik. Ẓāʾ ada satu titik di atas. Bandingkan kedua-dua bentuk dan baca dengan fatḥah pendek.",
+      "Tının noktası yoktur. Zının üstünde bir nokta vardır. İki biçimi karşılaştır ve kısa fethayla oku."
+    ],
+    "match": [
+      "What is the second letter in حَظَرَ?",
+      "Quelle est la deuxième lettre de حَظَرَ ?",
+      "¿Cuál es la segunda letra de حَظَرَ?",
+      "Apakah huruf kedua dalam حَظَرَ?",
+      "حَظَرَ kelimesinin ikinci harfi hangisi?"
+    ],
+    "write": [
+      "Copy طَرَحَ and حَظَرَ with their fatḥa marks, then read the letters in order.",
+      "Copie طَرَحَ et حَظَرَ avec les marques de fatḥa, puis lis les lettres dans l’ordre.",
+      "Copia طَرَحَ y حَظَرَ con sus signos de fatḥa y lee las letras en orden.",
+      "Salin طَرَحَ dan حَظَرَ berserta tanda fatḥah, kemudian baca huruf mengikut urutan.",
+      "طَرَحَ ve حَظَرَ kelimelerini fethalarıyla yaz, ardından harfleri sırayla oku."
+    ],
+    "oral": [
+      "Read طَرَحَ and حَظَرَ to your teacher. Ask for an example using each word.",
+      "Lis طَرَحَ et حَظَرَ à ton enseignant. Demande un exemple pour chaque mot.",
+      "Lee طَرَحَ y حَظَرَ a tu docente. Pide un ejemplo con cada palabra.",
+      "Bacakan طَرَحَ dan حَظَرَ kepada guru. Minta satu contoh penggunaan bagi setiap perkataan.",
+      "طَرَحَ ve حَظَرَ kelimelerini öğretmenine oku. Her kelime için bir kullanım örneği iste."
+    ]
+  },
+  "ar-adult-01-u05-l02": {
+    "read": [
+      "ʿAyn has no dot. Ghayn has one dot above it. Compare the forms of ʿayn at the beginning, middle and end of a word: عَـ، ـعَـ، ـعَ.",
+      "ʿAyn n’a pas de point. Ghayn porte un point au-dessus. Compare les formes de ʿayn au début, au milieu et à la fin du mot : عَـ، ـعَـ، ـعَ.",
+      "ʿAyn no tiene punto. Ghayn lleva un punto encima. Compara las formas de ʿayn al principio, en medio y al final de la palabra: عَـ، ـعَـ، ـعَ.",
+      "ʿAyn tiada titik. Ghayn ada satu titik di atas. Bandingkan bentuk ʿayn di awal, tengah dan akhir perkataan: عَـ، ـعَـ، ـعَ.",
+      "Aynın noktası yoktur. Gaynın üstünde bir nokta vardır. Aynın kelime başındaki, ortasındaki ve sonundaki biçimlerini karşılaştır: عَـ، ـعَـ، ـعَ."
+    ],
+    "match": [
+      "What is the first letter in غَرَسَ?",
+      "Quelle est la première lettre de غَرَسَ ?",
+      "¿Cuál es la primera letra de غَرَسَ?",
+      "Apakah huruf pertama dalam غَرَسَ?",
+      "غَرَسَ kelimesinin ilk harfi hangisi?"
+    ],
+    "write": [
+      "Copy عَبَرَ and غَرَسَ with their fatḥa marks, then read the letters in order.",
+      "Copie عَبَرَ et غَرَسَ avec les marques de fatḥa, puis lis les lettres dans l’ordre.",
+      "Copia عَبَرَ y غَرَسَ con sus signos de fatḥa y lee las letras en orden.",
+      "Salin عَبَرَ dan غَرَسَ berserta tanda fatḥah, kemudian baca huruf mengikut urutan.",
+      "عَبَرَ ve غَرَسَ kelimelerini fethalarıyla yaz, ardından harfleri sırayla oku."
+    ],
+    "oral": [
+      "Read عَبَرَ and غَرَسَ to your teacher. Ask for an example using each word.",
+      "Lis عَبَرَ et غَرَسَ à ton enseignant. Demande un exemple pour chaque mot.",
+      "Lee عَبَرَ y غَرَسَ a tu docente. Pide un ejemplo con cada palabra.",
+      "Bacakan عَبَرَ dan غَرَسَ kepada guru. Minta satu contoh penggunaan bagi setiap perkataan.",
+      "عَبَرَ ve غَرَسَ kelimelerini öğretmenine oku. Her kelime için bir kullanım örneği iste."
+    ]
+  },
+  "ar-adult-01-u05-l03": {
+    "read": [
+      "Compare each letter with the one that looks like it. Read عَبَرَ and غَرَسَ. Then listen to عَبَرَ الرَّجُلُ الطَّرِيقَ (“The man crossed the road”).",
+      "Compare chaque lettre à celle qui lui ressemble. Lis عَبَرَ et غَرَسَ. Écoute ensuite عَبَرَ الرَّجُلُ الطَّرِيقَ (« L’homme a traversé la route »).",
+      "Compara cada letra con la que se le parece. Lee عَبَرَ y غَرَسَ. Luego escucha عَبَرَ الرَّجُلُ الطَّرِيقَ («El hombre cruzó la calle»).",
+      "Bandingkan setiap huruf dengan huruf yang seiras. Baca عَبَرَ dan غَرَسَ. Kemudian dengar عَبَرَ الرَّجُلُ الطَّرِيقَ (“Lelaki itu melintas jalan”).",
+      "Her harfi ona benzeyen harfle karşılaştır. عَبَرَ ve غَرَسَ kelimelerini oku. Ardından عَبَرَ الرَّجُلُ الطَّرِيقَ (“Adam yolu geçti”) cümlesini dinle."
+    ],
+    "match": [
+      "Which letter does عَبَرَ start with?",
+      "Par quelle lettre commence عَبَرَ ?",
+      "¿Por qué letra empieza عَبَرَ?",
+      "Huruf apakah yang mengawali عَبَرَ?",
+      "عَبَرَ hangi harfle başlıyor?"
+    ],
+    "write": [
+      "Copy طَ، ظَ، عَ، غَ. Check the dots and the fatḥa marks.",
+      "Copie طَ، ظَ، عَ، غَ. Vérifie les points et les marques de fatḥa.",
+      "Copia طَ، ظَ، عَ، غَ. Revisa los puntos y los signos de fatḥa.",
+      "Salin طَ، ظَ، عَ، غَ. Semak titik dan tanda fatḥah.",
+      "طَ، ظَ، عَ، غَ harflerini yaz. Noktaların ve fethaların yerini kontrol et."
+    ],
+    "oral": [
+      "Read the letters and explain to your teacher how you tell two of them apart.",
+      "Lis les lettres, puis explique à ton enseignant comment tu en distingues deux.",
+      "Lee las letras y explica a tu docente cómo distingues dos de ellas.",
+      "Baca huruf-huruf itu dan terangkan kepada guru cara membezakan dua daripadanya.",
+      "Harfleri oku. Öğretmenine bunlardan ikisini nasıl ayırt ettiğini anlat."
+    ]
+  },
+  "ar-child-01-u05-l01": {
+    "read": [
+      "Muhammad says, “This is sīn.” Habiba says, “This is shīn. It has three dots above it.”",
+      "Mohammed dit « Voici sīn. » Habiba dit « Voici shīn. Il porte trois points au-dessus. »",
+      "Muhammad dice: «Esta es sīn». Habiba dice: «Esta es shīn. Tiene tres puntos encima».",
+      "Muhammad berkata, “Ini sīn.” Habibah berkata, “Ini shīn. Ada tiga titik di atasnya.”",
+      "Muhammed, “Bu sîn,” der. Habibe, “Bu şîn. Üstünde üç nokta var,” der."
+    ],
+    "match": [
+      "Which one is shīn?",
+      "Où est shīn ?",
+      "¿Cuál es shīn?",
+      "Yang manakah shīn?",
+      "Şîn hangisi?"
+    ],
+    "write": [
+      "Look at the cards. Draw a letter in the white space. Remember the dots and the fatḥa mark.",
+      "Regarde les cartes. Trace une lettre dans l’espace blanc. Pense aux points et à la fatḥa.",
+      "Mira las tarjetas. Dibuja una letra en el espacio en blanco. Recuerda los puntos y la fatḥa.",
+      "Lihat kad-kad itu. Lukis satu huruf di ruang putih. Ingat titik dan tanda fatḥah.",
+      "Kartlara bak. Beyaz alana bir harf çiz. Noktaları ve fethayı unutma."
+    ],
+    "oral": [
+      "Your teacher reads a letter. Listen, choose its card and repeat the sound.",
+      "Ton enseignant lit une lettre. Écoute, choisis la carte correspondante et répète le son.",
+      "Tu docente lee una letra. Escucha, elige la tarjeta correspondiente y repite el sonido.",
+      "Guru membaca satu huruf. Dengar, pilih kadnya, kemudian ulang bunyinya.",
+      "Öğretmenin bir harf okur. Dinle, kartını seç ve sesi tekrarla."
+    ]
+  },
+  "ar-child-01-u05-l02": {
+    "read": [
+      "Habiba draws ṣād. Then she puts a dot above it to write ḍād.",
+      "Habiba trace ṣād. Puis elle ajoute un point au-dessus pour écrire ḍād.",
+      "Habiba dibuja ṣād. Después añade un punto encima para escribir ḍād.",
+      "Habibah melukis ṣād. Kemudian dia menambah satu titik di atasnya untuk menulis ḍād.",
+      "Habibe sâd harfini çizer. Sonra üstüne bir nokta koyarak dâd yazar."
+    ],
+    "match": [
+      "Which one is ḍād?",
+      "Où est ḍād ?",
+      "¿Cuál es ḍād?",
+      "Yang manakah ḍād?",
+      "Dâd hangisi?"
+    ],
+    "write": [
+      "Look at the cards. Draw a letter in the white space. Remember the dots and the fatḥa mark.",
+      "Regarde les cartes. Trace une lettre dans l’espace blanc. Pense aux points et à la fatḥa.",
+      "Mira las tarjetas. Dibuja una letra en el espacio en blanco. Recuerda los puntos y la fatḥa.",
+      "Lihat kad-kad itu. Lukis satu huruf di ruang putih. Ingat titik dan tanda fatḥah.",
+      "Kartlara bak. Beyaz alana bir harf çiz. Noktaları ve fethayı unutma."
+    ],
+    "oral": [
+      "Your teacher reads a letter. Listen, choose its card and repeat the sound.",
+      "Ton enseignant lit une lettre. Écoute, choisis la carte correspondante et répète le son.",
+      "Tu docente lee una letra. Escucha, elige la tarjeta correspondiente y repite el sonido.",
+      "Guru membaca satu huruf. Dengar, pilih kadnya, kemudian ulang bunyinya.",
+      "Öğretmenin bir harf okur. Dinle, kartını seç ve sesi tekrarla."
+    ]
+  },
+  "ar-child-01-u05-l03": {
+    "read": [
+      "Muhammad lays the cards on the table. Habiba says, “Let’s put each letter next to the one that looks like it.”",
+      "Mohammed pose les cartes sur la table. Habiba dit « Plaçons chaque lettre à côté de celle qui lui ressemble. »",
+      "Muhammad pone las tarjetas en la mesa. Habiba dice: «Pongamos cada letra junto a la que se le parece».",
+      "Muhammad meletakkan kad di atas meja. Habibah berkata, “Mari letakkan setiap huruf di sebelah huruf yang seiras dengannya.”",
+      "Muhammed kartları masaya koyar. Habibe, “Her harfi ona benzeyen harfin yanına koyalım,” der."
+    ],
+    "match": [
+      "Which one is sīn?",
+      "Où est sīn ?",
+      "¿Cuál es sīn?",
+      "Yang manakah sīn?",
+      "Sîn hangisi?"
+    ],
+    "write": [
+      "Look at the cards. Draw a letter in the white space. Remember the dots and the fatḥa mark.",
+      "Regarde les cartes. Trace une lettre dans l’espace blanc. Pense aux points et à la fatḥa.",
+      "Mira las tarjetas. Dibuja una letra en el espacio en blanco. Recuerda los puntos y la fatḥa.",
+      "Lihat kad-kad itu. Lukis satu huruf di ruang putih. Ingat titik dan tanda fatḥah.",
+      "Kartlara bak. Beyaz alana bir harf çiz. Noktaları ve fethayı unutma."
+    ],
+    "oral": [
+      "Your teacher reads a letter. Listen, choose its card and repeat the sound.",
+      "Ton enseignant lit une lettre. Écoute, choisis la carte correspondante et répète le son.",
+      "Tu docente lee una letra. Escucha, elige la tarjeta correspondiente y repite el sonido.",
+      "Guru membaca satu huruf. Dengar, pilih kadnya, kemudian ulang bunyinya.",
+      "Öğretmenin bir harf okur. Dinle, kartını seç ve sesi tekrarla."
+    ]
+  }
+});
