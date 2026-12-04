@@ -2105,3 +2105,231 @@ for (const id of ['l01','l02','l03']) {
   const shared = beginnerBlocks['ar-child-01-u05-l01'];
   Object.assign(block, {write:shared.write, oral:shared.oral});
 }
+
+// Reviewed Arabic reading support for unit seven.
+Object.assign(beginnerUi, {
+  "الهاء في مواضعها": [
+    "Hāʾ in different positions",
+    "Hāʾ aux différentes positions",
+    "Hāʾ en distintas posiciones",
+    "Hāʾ dalam pelbagai kedudukan",
+    "Farklı konumlarda he"
+  ],
+  "الواو والياء": [
+    "Wāw and yāʾ",
+    "Wāw et yāʾ",
+    "Wāw y yāʾ",
+    "Wāw dan yāʾ",
+    "Vav ve ye"
+  ],
+  "الهمزة المفتوحة ومراجعة القراءة": [
+    "Hamza with fatḥa and reading review",
+    "Hamza avec fatḥa et révision de la lecture",
+    "Hamza con fatḥa y repaso de lectura",
+    "Hamzah berfatḥah dan ulang kaji bacaan",
+    "Fethalı hemze ve okuma tekrarı"
+  ],
+  "نقطة أو نقطتان": [
+    "One dot or two?",
+    "Un point ou deux ?",
+    "¿Un punto o dos?",
+    "Satu titik atau dua?",
+    "Bir nokta mı, iki mi?"
+  ],
+  "الكاف واللام": [
+    "Kāf and lām",
+    "Kāf et lām",
+    "Kāf y lām",
+    "Kāf dan lām",
+    "Kef ve lâm"
+  ],
+  "أسمع وأقرأ وأشير": [
+    "Listen, read and point",
+    "Écouter, lire et montrer",
+    "Escucha, lee y señala",
+    "Dengar, baca dan tunjuk",
+    "Dinle, oku ve göster"
+  ]
+});
+Object.assign(beginnerBlocks, {
+  "ar-adult-01-u07-l01": {
+    "read": [
+      "Hāʾ joins the letter that follows it. Look at its position in هَجَمَ, سَهَرَ and فَهَمَ.",
+      "Hāʾ se lie à la lettre qui suit. Observe sa place dans هَجَمَ، سَهَرَ et فَهَمَ.",
+      "Hāʾ se une a la letra siguiente. Observa su posición en هَجَمَ، سَهَرَ y فَهَمَ.",
+      "Hāʾ bersambung dengan huruf selepasnya. Perhatikan kedudukannya dalam هَجَمَ، سَهَرَ dan فَهَمَ.",
+      "He kendisinden sonraki harfe birleşir. هَجَمَ، سَهَرَ ve فَهَمَ kelimelerindeki yerine bak."
+    ],
+    "match": [
+      "Which letter is in the middle of سَهَرَ?",
+      "Quelle lettre se trouve au milieu de سَهَرَ ?",
+      "¿Qué letra está en medio de سَهَرَ?",
+      "Apakah huruf di tengah سَهَرَ?",
+      "سَهَرَ kelimesinin ortasındaki harf hangisi?"
+    ],
+    "write": [
+      "Copy سَهَرَ and circle hāʾ.",
+      "Copie سَهَرَ et entoure hāʾ.",
+      "Copia سَهَرَ y rodea hāʾ.",
+      "Salin سَهَرَ dan bulatkan hāʾ.",
+      "سَهَرَ kelimesini yaz ve heyi daire içine al."
+    ],
+    "oral": [
+      "Read هَجَمَ and سَهَرَ. Tell your teacher what you do when you stay up late.",
+      "Lis هَجَمَ et سَهَرَ. Dis à ton enseignant ce que tu fais quand tu veilles tard.",
+      "Lee هَجَمَ y سَهَرَ. Cuenta a tu docente qué haces cuando te quedas despierto hasta tarde.",
+      "Baca هَجَمَ dan سَهَرَ. Ceritakan kepada guru apa yang anda lakukan apabila berjaga hingga lewat malam.",
+      "هَجَمَ ve سَهَرَ kelimelerini oku. Gece geç saate kadar uyanık kaldığında ne yaptığını öğretmenine anlat."
+    ]
+  },
+  "ar-adult-01-u07-l02": {
+    "read": [
+      "Wāw can join the preceding letter if that letter permits joining. Wāw never joins the next letter. Compare وَجَدَ and يَبَسَ.",
+      "Wāw peut se lier à la lettre précédente si celle-ci le permet. Wāw ne se lie jamais à la suivante. Compare وَجَدَ et يَبَسَ.",
+      "Wāw puede unirse a la letra anterior si esta admite la unión. Wāw nunca se une a la letra siguiente. Compara وَجَدَ y يَبَسَ.",
+      "Wāw boleh bersambung dengan huruf sebelumnya jika huruf itu boleh disambung. Wāw tidak bersambung dengan huruf selepasnya. Bandingkan وَجَدَ dan يَبَسَ.",
+      "Vav, birleşmeye elverişli bir önceki harfle birleşebilir. Sonraki harfle birleşmez. وَجَدَ ve يَبَسَ kelimelerini karşılaştır."
+    ],
+    "match": [
+      "Which letter does يَبَسَ start with?",
+      "Par quelle lettre commence يَبَسَ ?",
+      "¿Con qué letra empieza يَبَسَ?",
+      "Apakah huruf pertama dalam يَبَسَ?",
+      "يَبَسَ hangi harfle başlıyor?"
+    ],
+    "write": [
+      "Copy وَجَدَ and يَبَسَ. Point out the gap between the unjoined letters in وَجَدَ.",
+      "Copie وَجَدَ et يَبَسَ. Indique où les lettres ne se lient pas dans وَجَدَ.",
+      "Copia وَجَدَ y يَبَسَ. Señala dónde quedan separadas las letras de وَجَدَ.",
+      "Salin وَجَدَ dan يَبَسَ. Tunjukkan tempat huruf tidak bersambung dalam وَجَدَ.",
+      "وَجَدَ ve يَبَسَ kelimelerini yaz. وَجَدَ kelimesinde harflerin nerede ayrı yazıldığını göster."
+    ],
+    "oral": [
+      "Read the two words with fatḥa. Say a sentence using وَجَدَ with help from your teacher.",
+      "Lis les deux mots avec la fatḥa. Avec l’aide de ton enseignant, dis une phrase contenant وَجَدَ.",
+      "Lee las dos palabras con fatḥa. Di una frase con وَجَدَ con ayuda de tu docente.",
+      "Baca kedua-dua perkataan dengan fatḥah. Sebut satu ayat menggunakan وَجَدَ dengan bantuan guru.",
+      "İki kelimeyi fethayla oku. Öğretmeninin yardımıyla وَجَدَ kelimesini bir cümlede kullan."
+    ]
+  },
+  "ar-adult-01-u07-l03": {
+    "read": [
+      "At the start of أَكَلَ, a hamza sits on an alif and carries a fatḥa. Read it as أَ. Read أَكَلَ, then جَلَسَ وَكَتَبَ.",
+      "Au début de أَكَلَ, une hamza est placée sur l’alif et porte une fatḥa. Lis-la أَ. Lis أَكَلَ, puis جَلَسَ وَكَتَبَ.",
+      "Al comienzo de أَكَلَ, la hamza va sobre el alif y lleva fatḥa. Léela como أَ. Lee أَكَلَ y luego جَلَسَ وَكَتَبَ.",
+      "Pada awal أَكَلَ, hamzah berada di atas alif dan bertanda fatḥah. Bunyinya أَ. Baca أَكَلَ, kemudian جَلَسَ وَكَتَبَ.",
+      "أَكَلَ kelimesinin başında elifin üstünde fethalı bir hemze vardır. أَ diye oku. Önce أَكَلَ, sonra جَلَسَ وَكَتَبَ oku."
+    ],
+    "match": [
+      "Choose the beginning of أَمَرَ.",
+      "Choisis le début de أَمَرَ.",
+      "Elige el comienzo de أَمَرَ.",
+      "Pilih bahagian awal أَمَرَ.",
+      "أَمَرَ kelimesinin başlangıcını seç."
+    ],
+    "write": [
+      "Copy أَكَلَ, then جَلَسَ وَكَتَبَ. Add the fatḥa marks.",
+      "Copie أَكَلَ, puis جَلَسَ وَكَتَبَ. Ajoute les fatḥas.",
+      "Copia أَكَلَ y luego جَلَسَ وَكَتَبَ. Pon las fatḥas.",
+      "Salin أَكَلَ, kemudian جَلَسَ وَكَتَبَ. Letakkan tanda fatḥah.",
+      "أَكَلَ, ardından جَلَسَ وَكَتَبَ yaz. Fethaları ekle."
+    ],
+    "oral": [
+      "Read جَلَسَ وَكَتَبَ. With your teacher’s help, tell what you did before the lesson.",
+      "Lis جَلَسَ وَكَتَبَ. Avec l’aide de ton enseignant, raconte ce que tu as fait avant la leçon.",
+      "Lee جَلَسَ وَكَتَبَ. Con ayuda de tu docente, cuenta qué hiciste antes de la lección.",
+      "Baca جَلَسَ وَكَتَبَ. Dengan bantuan guru, ceritakan apa yang anda lakukan sebelum pelajaran.",
+      "جَلَسَ وَكَتَبَ ifadesini oku. Öğretmeninin yardımıyla dersten önce ne yaptığını anlat."
+    ]
+  },
+  "ar-child-01-u07-l01": {
+    "read": [
+      "Fāʾ has one dot above it. Qāf has two.",
+      "Fāʾ a un point au-dessus. Qāf en a deux.",
+      "Fāʾ tiene un punto encima. Qāf tiene dos.",
+      "Fāʾ ada satu titik di atas. Qāf ada dua.",
+      "Fânın üstünde bir, kāfın üstünde iki nokta var."
+    ],
+    "match": [
+      "Which letter has two dots above it?",
+      "Quelle lettre a deux points au-dessus ?",
+      "¿Qué letra tiene dos puntos encima?",
+      "Huruf manakah yang ada dua titik di atas?",
+      "Hangi harfin üstünde iki nokta var?"
+    ],
+    "write": [
+      "Draw فَ and قَ, then add the dots.",
+      "Trace فَ et قَ, puis ajoute les points.",
+      "Dibuja فَ y قَ y añade los puntos.",
+      "Lukis فَ dan قَ, kemudian letakkan titik.",
+      "فَ ve قَ harflerini çiz, sonra noktaları koy."
+    ],
+    "oral": [
+      "Muhammad asks, “What did the cat do?” Habiba says, “It jumped!” Say قَفَزَ.",
+      "Mohammed demande ce que le chat a fait. Habiba répond qu’il a sauté. Dis قَفَزَ.",
+      "Muhammad pregunta qué hizo el gato. Habiba responde que saltó. Di قَفَزَ.",
+      "Muhammad bertanya apa yang dilakukan oleh kucing. Habibah menjawab bahawa kucing itu melompat. Sebut قَفَزَ.",
+      "Muhammed kedinin ne yaptığını sorar. Habibe kedinin zıpladığını söyler. قَفَزَ de."
+    ]
+  },
+  "ar-child-01-u07-l02": {
+    "read": [
+      "Look at kāf and lām at the start of a word. Say كَ, then لَ.",
+      "Regarde kāf et lām au début d’un mot. Dis كَ, puis لَ.",
+      "Mira kāf y lām al inicio de una palabra. Di كَ y luego لَ.",
+      "Lihat bentuk kāf dan lām pada awal perkataan. Sebut كَ, kemudian لَ.",
+      "Kef ve lâmın kelime başındaki biçimine bak. Önce كَ, sonra لَ de."
+    ],
+    "match": [
+      "Which letter does لَمَسَ start with?",
+      "Par quelle lettre commence لَمَسَ ?",
+      "¿Con qué letra empieza لَمَسَ?",
+      "Apakah huruf pertama dalam لَمَسَ?",
+      "لَمَسَ hangi harfle başlıyor?"
+    ],
+    "write": [
+      "Copy كَ and لَ, then write the first letter of لَمَسَ.",
+      "Copie كَ et لَ, puis écris la première lettre de لَمَسَ.",
+      "Copia كَ y لَ y escribe la primera letra de لَمَسَ.",
+      "Salin كَ dan لَ, kemudian tulis huruf pertama dalam لَمَسَ.",
+      "كَ ve لَ harflerini yaz, sonra لَمَسَ kelimesinin ilk harfini yaz."
+    ],
+    "oral": [
+      "Habiba asks, “What did you touch?” Muhammad says, “I touched the ball.” Answer Habiba in your own sentence.",
+      "Habiba demande ce que Mohammed a touché. Il répond qu’il a touché le ballon. Réponds à Habiba avec ta propre phrase.",
+      "Habiba pregunta qué tocó Muhammad. Él dice que tocó la pelota. Responde a Habiba con tu propia frase.",
+      "Habibah bertanya apa yang disentuh oleh Muhammad. Muhammad menjawab bahawa dia menyentuh bola. Jawab soalan Habibah dengan ayat sendiri.",
+      "Habibe, Muhammed’e neye dokunduğunu sorar. O da topa dokunduğunu söyler. Habibe’ye kendi cümlenle cevap ver."
+    ]
+  },
+  "ar-child-01-u07-l03": {
+    "read": [
+      "Read the word and point to its first letter. Act out the action with your teacher.",
+      "Lis le mot et montre sa première lettre. Mime l’action avec ton enseignant.",
+      "Lee la palabra y señala su primera letra. Representa la acción con tu docente.",
+      "Baca perkataan dan tunjuk huruf pertamanya. Lakonkan perbuatan itu bersama guru.",
+      "Kelimeyi oku ve ilk harfini göster. Eylemi öğretmeninle canlandır."
+    ],
+    "match": [
+      "Which word starts with fāʾ?",
+      "Quel mot commence par fāʾ ?",
+      "¿Qué palabra empieza con fāʾ?",
+      "Perkataan manakah yang bermula dengan fāʾ?",
+      "Hangi kelime fâ ile başlıyor?"
+    ],
+    "write": [
+      "Copy فَتَحَ and circle fāʾ.",
+      "Copie فَتَحَ et entoure fāʾ.",
+      "Copia فَتَحَ y rodea fāʾ.",
+      "Salin فَتَحَ dan bulatkan fāʾ.",
+      "فَتَحَ kelimesini yaz ve fâyı daire içine al."
+    ],
+    "oral": [
+      "Choose an action verb and act it out. Then tell your teacher what you did.",
+      "Choisis un verbe d’action et mime-le. Dis ensuite à ton enseignant ce que tu as fait.",
+      "Elige un verbo de acción y represéntalo. Luego cuenta a tu docente qué hiciste.",
+      "Pilih satu kata kerja dan lakonkan perbuatan itu. Kemudian beritahu guru apa yang anda lakukan.",
+      "Bir eylem seç ve canlandır. Sonra ne yaptığını öğretmenine söyle."
+    ]
+  }
+});
