@@ -250,3 +250,5 @@ Implementation, tests, security checks, deployment verification, human approval 
 
 - Created a Cloudflare D1 Time Travel bookmark before applying the existing additive identity migration. The schema inspection confirmed all four identity tables were missing before the change. Applied the migration and verified all four tables were present afterward.
 - The production identity health endpoint now returns HTTP 200 with status ready, and the production account endpoint returns HTTP 401 without a session. The local invitation, activation and sign-in integration test passed. Production sign-in with a dedicated test member still needs verification. Trial publication remains pending. No additional expenses.
+
+- Production browser verification reused the existing synthetic student. Verified invitation issuance from the administrator dashboard, first activation, sign-in with student role, session persistence after reload, and logout. The account page accurately reported that the free trial is unavailable. No invitation was sent by email.
