@@ -262,3 +262,5 @@ Implementation, tests, security checks, deployment verification, human approval 
 - The guided trial now asks learners to complete a separate visual baseline before presenting study recommendations. A complete card match suggests the last lesson, and other results suggest starting at the first lesson. The parallel exit activity appears after the lesson list. Existing general-course records remain in their original browser storage.
 
 - Guided trial assessments now retain the positions of missed cards for focused review. When the only missed card is thāʾ in the adult track or tāʾ in the child track, the guide offers the second lesson. Previously saved total-only scores remain readable.
+
+- Added instructional translations in all five support languages for the six lessons in Arabic reading unit six across both tracks. Existing Arabic examples, models and recordings remain in Arabic. The curriculum test now checks the first 36 lessons.
