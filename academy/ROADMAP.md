@@ -252,3 +252,9 @@ Implementation, tests, security checks, deployment verification, human approval 
 - The production identity health endpoint now returns HTTP 200 with status ready, and the production account endpoint returns HTTP 401 without a session. The local invitation, activation and sign-in integration test passed. Production sign-in with a dedicated test member still needs verification. Trial publication remains pending. No additional expenses.
 
 - Production browser verification reused the existing synthetic student. Verified invitation issuance from the administrator dashboard, first activation, sign-in with student role, session persistence after reload, and logout. The account page accurately reported that the free trial is unavailable. No invitation was sent by email.
+
+### Three-day Arabic beginner trial
+
+- Opened a three-day, card-free introductory trial for signed-in eligible students and parents. The Worker only enables it when both tracks have published trial lessons and matching baseline/exit forms. The account links to a guided study page for the first unit in each track.
+- The guided route uses the existing visual recognition assessments and reports only the recorded change. Results stay on the current browser. The public introductory lessons are still open, and starting a trial does not create a paid subscription.
+- The Worker integration test covers the published configuration, missing-assessment handling, trial start, repeat rejection, audit, and expiry. Adaptive placement, cross-device progress, and billing remain pending.

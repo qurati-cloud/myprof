@@ -1,8 +1,8 @@
 import { mountReadingAttempt } from './reading-attempt.js';
 import { mountReadingFinish } from './reading-finish.js?v=20261203-writing-draft';
 import { mountReadingPractice } from './reading-practice.js?v=20261203-related-lesson';
-import { beginnerUi, beginnerBlocks, extraLessonHints, helpLanguages, helpIndexes } from './beginner-help.js?v=20261204-u45';
-import { mountUnitAssessment } from './unit-assessment.js?v=20261203-question-help';
+import { beginnerUi, beginnerBlocks, extraLessonHints, helpLanguages, helpIndexes } from './beginner-help.js?v=20261204-trial';
+import { mountUnitAssessment } from './unit-assessment.js?v=20261204-trial';
 import { renderLessonBlock, mountRecordingPlayer } from './studio-lesson.js?v=20261204-highlight';
 import{mountExercise}from './exercises.js?v=20261203';import{dueReviews,skillReport,recordAttempt}from './progress.mjs';const $=id=>document.getElementById(id);const cfg=await fetch('./curriculum.json?v=20261202-unit-search',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('تعذر تحميل المنهج');return r.json()});const published=cfg.lessons.filter(l=>l.reviewStatus==='approved'&&l.published===true);
 const audioOrigin = 'https://myprof-ai-api.quraaty.workers.dev';
@@ -65,6 +65,7 @@ const modelWordTimings = {
     f: [[0.262, 0.673], [0.767, 1.145]],
   },
 };
+const guidedTrial = new URLSearchParams(location.search).get('trial') === 'beginner';
 let activeLesson;
 let lessonLifetime;
 help.addEventListener('change',()=>{
@@ -253,4 +254,29 @@ function renderLessonList(root, lessons) {
     group.append(panel);
   }
 }
-function render(){lessonLifetime?.abort();activeLesson=null;for(const element of document.querySelectorAll('[data-help-label]'))element.textContent=bilingual(element.dataset.helpLabel);const track=$('track').value;$('reading-path').hidden=level!==1;if(level===1)mountReadingPractice($('reading-practice'),track,bilingual,id=>{const related=approved.find(lesson=>lesson.id===id);if(related)open(related)});if(level===1)mountReadingFinish($('reading-finish'),track,bilingual,help.value);const program=cfg.tracks.find(t=>t.id===track);const levels=program.levels;renderLevelOutline(program);$('levels').replaceChildren(...levels.map((t,i)=>{const b=button(t,()=>{level=i+1;render()});b.setAttribute('aria-pressed',String(level===i+1));return b}));$('heading').textContent=levels[level-1];$('lessons').replaceChildren();$('lesson').hidden=true;const list=approved.filter(l=>l.track===track&&l.level===level);renderLessonList($('lessons'),list);renderReport()}function renderReport(){$('report').replaceChildren();const report=skillReport(state);if(!report.length)p($('report'),'لا توجد نتائج مسجلة بعد.');for(const s of report)p($('report'),s.skill+': '+Math.round(s.accuracy*100)+'٪');$('reviews').replaceChildren();const due=dueReviews(state,approved.map(l=>l.id));p($('reviews'),'المراجعات المستحقة: '+due.length);for(const lessonId of new Set(due.map(x=>x.lessonId))){const l=approved.find(x=>x.id===lessonId);if(l)$('reviews').append(button('راجع: '+l.title,()=>open(l)))}}$('track').onchange=()=>{level=1;render()};render();
+function renderGuidedTrial() {
+  const track = $('track').value;
+  const root = $('guided-trial');
+  root.hidden = false;
+  $('lesson').hidden = true;
+  $('lesson-catalog').hidden = true;
+  $('reading-path').hidden = true;
+  $('levels').hidden = true;
+  document.querySelector('[data-help-label="المستويات"]').hidden = true;
+  const heading = document.createElement('h2');
+  heading.textContent = bilingual('مسار البداية في التجربة المجانية');
+  root.replaceChildren(heading);
+  p(root, bilingual('ابدأ بالقياس القبلي، ثم ادرس الدروس وأجرِ القياس الختامي.'));
+  p(root, bilingual('تُحفظ نتائج التمارين في هذا المتصفح.'));
+  const assessment = cfg.unitAssessments.find(unit => unit.track === track && unit.level === 1 && unit.unitNumber === 1);
+  const panel = document.createElement('div');
+  panel.className = 'unit-assessment';
+  mountUnitAssessment(panel, assessment, bilingual, { guided: true });
+  root.append(panel);
+  for (const lesson of approved.filter(item => item.track === track && item.level === 1 && item.unitNumber === 1 && item.trialEligible)) {
+    root.append(button(bilingual(lesson.title), () => open(lesson)));
+  }
+  renderReport();
+}
+
+function render(){lessonLifetime?.abort();activeLesson=null;for(const element of document.querySelectorAll('[data-help-label]'))element.textContent=bilingual(element.dataset.helpLabel);if(guidedTrial){renderGuidedTrial();return;}const track=$('track').value;$('reading-path').hidden=level!==1;if(level===1)mountReadingPractice($('reading-practice'),track,bilingual,id=>{const related=approved.find(lesson=>lesson.id===id);if(related)open(related)});if(level===1)mountReadingFinish($('reading-finish'),track,bilingual,help.value);const program=cfg.tracks.find(t=>t.id===track);const levels=program.levels;renderLevelOutline(program);$('levels').replaceChildren(...levels.map((t,i)=>{const b=button(t,()=>{level=i+1;render()});b.setAttribute('aria-pressed',String(level===i+1));return b}));$('heading').textContent=levels[level-1];$('lessons').replaceChildren();$('lesson').hidden=true;const list=approved.filter(l=>l.track===track&&l.level===level);renderLessonList($('lessons'),list);renderReport()}function renderReport(){$('report').replaceChildren();const report=skillReport(state);if(!report.length)p($('report'),'لا توجد نتائج مسجلة بعد.');for(const s of report)p($('report'),s.skill+': '+Math.round(s.accuracy*100)+'٪');$('reviews').replaceChildren();const due=dueReviews(state,approved.filter(l=>!guidedTrial||(l.trialEligible&&l.track===$('track').value)).map(l=>l.id));p($('reviews'),'المراجعات المستحقة: '+due.length);for(const lessonId of new Set(due.map(x=>x.lessonId))){const l=approved.find(x=>x.id===lessonId);if(l)$('reviews').append(button('راجع: '+l.title,()=>open(l)))}}$('track').onchange=()=>{level=1;render()};render();

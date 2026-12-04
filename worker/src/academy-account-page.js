@@ -27,6 +27,7 @@ export const ACCOUNT_HTML = `<!doctype html>
         <h2 id="trial-title">التجربة المجانية</h2>
         <p id="trial-status" role="status"></p>
         <button class="button primary" type="button" id="start-trial" hidden>ابدأ التجربة المجانية</button>
+        <a id="trial-lessons" href="https://myprof.ca/academy/student.html?trial=beginner" hidden>افتح دروس التجربة والقياس</a>
       </section>
       <h2>المنح والاشتراكات السارية</h2>
       <ul id="grants"></ul>
@@ -81,6 +82,8 @@ async function showAccount() {
     select('grants').replaceChildren(...rows);
     select('no-grants').hidden = rows.length > 0;
     startTrial.hidden = trial.state !== 'eligible';
+    select('trial-lessons').hidden = !['active', 'ended'].includes(trial.state);
+    select('trial-lessons').textContent = trial.state === 'ended' ? 'راجع الدروس المفتوحة ونتائجك' : 'افتح دروس التجربة والقياس';
     const expiry = trial.endsAt ? new Date(trial.endsAt).toLocaleString('ar') : '';
     const messages = {
       eligible:'مدة التجربة ' + new Intl.NumberFormat('ar').format(trial.days) + ' أيام من وقت بدء التجربة، دون بطاقة مصرفية.',

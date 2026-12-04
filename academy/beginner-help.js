@@ -1,4 +1,6 @@
 export const beginnerUi = {
+  'مسار البداية في التجربة المجانية': ['Free trial: beginner path','Parcours débutant de l’essai gratuit','Ruta inicial de la prueba gratuita','Laluan pemula percubaan percuma','Ücretsiz deneme başlangıç yolu'],
+  'ابدأ بالقياس القبلي، ثم ادرس الدروس وأجرِ القياس الختامي.': ['Take the initial assessment, study the lessons, then take the final assessment.','Fais l’évaluation initiale, étudie les leçons, puis fais l’évaluation finale.','Haz la evaluación inicial, estudia las lecciones y realiza la evaluación final.','Buat penilaian awal, pelajari pelajaran dan buat penilaian akhir.','Ön değerlendirmeyi tamamla, dersleri çalış, sonra son değerlendirmeyi yap.'],
   "سجّل قراءتك": ["Record your reading", "Enregistrez votre lecture", "Graba tu lectura", "Rakam bacaan anda", "Okumanı kaydet"],
   "أوقف التسجيل": ["Stop recording", "Arrêter l’enregistrement", "Detén la grabación", "Hentikan rakaman", "Kaydı durdur"],
   "التسجيل جارٍ.": ["Recording…", "Enregistrement en cours…", "Grabando…", "Sedang merakam…", "Kayıt yapılıyor…"],

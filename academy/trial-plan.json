@@ -1,5 +1,5 @@
 {
-  "status": "draft",
+  "status": "approved",
   "days": 3,
   "cardRequired": false,
   "tracks": [
@@ -7,7 +7,7 @@
     "child"
   ],
   "targetLanguage": "ar",
-  "placementRequired": true,
+  "placementRequired": false,
   "paths": [
     {
       "id": "absolute-beginner",
@@ -41,42 +41,13 @@
           ]
         }
       ]
-    },
-    {
-      "id": "existing-reader",
-      "days": [
-        {
-          "day": 1,
-          "goal": "تحديد مستوى القراءة والتعبير",
-          "activities": [
-            "baseline",
-            "reading",
-            "freeExpression"
-          ]
-        },
-        {
-          "day": 2,
-          "goal": "معالجة مهارة محددة",
-          "activities": [
-            "targetedPractice",
-            "review"
-          ]
-        },
-        {
-          "day": 3,
-          "goal": "قياس التقدم في المهارة نفسها",
-          "activities": [
-            "parallelAssessment",
-            "progressReport"
-          ]
-        }
-      ]
     }
   ],
   "report": {
     "compareSameSkill": true,
     "showActualResultsOnly": true,
-    "preserveProgress": true
+    "preserveProgress": true,
+    "storage": "browser"
   },
   "publishOnlyApproved": true
 }

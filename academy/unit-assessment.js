@@ -63,7 +63,7 @@ function makeForm(questions, title, includeDiacritics, visualSkill, labelText, o
   return form;
 }
 
-export function mountUnitAssessment(root, unit, label = text => text) {
+export function mountUnitAssessment(root, unit, label = text => text, { guided = false } = {}) {
   const includeDiacritics = unit.includeDiacritics === true;
   const comprehension = unit.kind === 'comprehension';
   const skill = comprehension ? 'فهم المقروء' : unit.visualSkill || (includeDiacritics ? 'تمييز الحركات القصيرة بصريًا' : 'تمييز الحروف بصريًا');
@@ -126,4 +126,5 @@ export function mountUnitAssessment(root, unit, label = text => text) {
   }
 
   draw();
+  if (guided) root.querySelector('details')?.setAttribute('open', '');
 }

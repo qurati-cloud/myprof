@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import { createHash } from 'node:crypto';
 import { academyIdentity, issueAcademyInvitation } from '../worker/src/academy-identity.js';
-import { startAcademyTrial, trialIsPublished, trialStatus } from '../worker/src/academy-trial.js';
+import { trialIsPublished, trialStatus } from '../worker/src/academy-trial.js';
 
 test('invited member activates once, signs in, and sees current role and grants', async () => {
   const sqlite = new DatabaseSync(':memory:');
@@ -39,7 +39,7 @@ test('invited member activates once, signs in, and sees current role and grants'
     const origin = 'https://academy.example.invalid';
     const sha256 = value => createHash('sha256').update(value).digest('hex');
     const helpers = {
-      trialPlan: JSON.parse(readFileSync(new URL('./trial-plan.json', import.meta.url), 'utf8')),
+      trialPlan: { ...JSON.parse(readFileSync(new URL('./trial-plan.json', import.meta.url), 'utf8')), status:'draft' },
       curriculum: JSON.parse(readFileSync(new URL('./curriculum.json', import.meta.url), 'utf8')),
       json: (_request, _env, data, status, headers) => Response.json(data, {status, headers}),
       readJson: request => request.json(),
@@ -83,17 +83,19 @@ test('invited member activates once, signs in, and sees current role and grants'
     assert.equal((await call('trial',{},cookie,false)).status, 403);
     assert.equal(account.trial.state, 'unavailable');
 
-    const plan = {status:'approved', tracks:['adult','child'], targetLanguage:'ar', days:3};
-    const approved = {reviewStatus:'approved',published:true,trialEligible:true,level:1};
-    assert.equal(trialIsPublished(plan,{lessons:[{...approved,track:'adult'}]}),false);
-    assert.equal(trialIsPublished(plan,{lessons:[{...approved,track:'adult'},{...approved,track:'child'}]}),true);
-    const sessionHash = sha256(cookie.split('=')[1]);
-    const now = Date.now();
-    assert.equal(await startAcademyTrial(db,sessionHash,now,plan),null);
+    const plan = JSON.parse(readFileSync(new URL('./trial-plan.json', import.meta.url), 'utf8'));
+    assert.equal(trialIsPublished(plan, {...helpers.curriculum, unitAssessments:[]}),false);
+    assert.equal(trialIsPublished(plan,helpers.curriculum),true);
+    helpers.trialPlan = plan;
+    assert.equal((await call('trial',{},cookie)).status, 409);
     sqlite.prepare("UPDATE academy_users SET role='student' WHERE id=?").run(userId);
-    const trial = await startAcademyTrial(db,sessionHash,now,plan);
-    assert.equal(trial.endsAt,now + 3 * 86400000);
-    assert.equal(await startAcademyTrial(db,sessionHash,now + 1,plan),null);
+    const time = Date.now();
+    const started = await call('trial',{},cookie);
+    assert.equal(started.status,201);
+    const {trial} = await started.json();
+    assert(trial.endsAt >= time + plan.days * 86400000);
+    assert(trial.endsAt <= Date.now() + plan.days * 86400000);
+    assert.equal((await call('trial',{},cookie)).status,409);
     const loggedIn = await (await call('me',undefined,cookie)).json();
     assert.equal(loggedIn.trial.state,'active');
     assert.equal(loggedIn.grants[0].level,1);

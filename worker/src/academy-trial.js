@@ -5,9 +5,10 @@ export function trialIsPublished(plan, curriculum) {
   return plan.status === 'approved' && plan.targetLanguage === 'ar' &&
     Number.isInteger(plan.days) && plan.days > 0 && plan.days <= 30 &&
     plan.tracks.length > 0 && plan.tracks.every(track =>
-      curriculum.lessons.some(lesson => lesson.track === track && lesson.level === 1 &&
-        lesson.reviewStatus === 'approved' && lesson.published === true &&
-        lesson.trialEligible === true));
+      curriculum.lessons.some(lesson => lesson.track === track && lesson.level === 1 && lesson.unitNumber === 1 &&
+        lesson.reviewStatus === 'approved' && lesson.published === true && lesson.trialEligible === true) &&
+      curriculum.unitAssessments?.some(unit => unit.track === track && unit.level === 1 && unit.unitNumber === 1 &&
+        unit.baseline?.length > 0 && unit.baseline.length === unit.exit?.length));
 }
 
 export async function trialStatus(db, member, now, plan, available) {

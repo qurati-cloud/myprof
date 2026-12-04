@@ -245,6 +245,7 @@
   "lessons": [
     {
       "id": "ar-adult-01-u01-l01",
+      "trialEligible": true,
       "track": "adult",
       "level": 1,
       "title": "الباء والتاء مع الفتحة",
@@ -344,6 +345,7 @@
     },
     {
       "id": "ar-adult-01-u01-l02",
+      "trialEligible": true,
       "track": "adult",
       "level": 1,
       "title": "الثاء بين الباء والتاء",
@@ -441,6 +443,7 @@
     },
     {
       "id": "ar-adult-01-u01-l03",
+      "trialEligible": true,
       "track": "adult",
       "level": 1,
       "title": "من الحروف المفصولة إلى القراءة المتصلة",
@@ -1683,6 +1686,7 @@
     },
     {
       "id": "ar-child-01-u01-l01",
+      "trialEligible": true,
       "track": "child",
       "level": 1,
       "title": "مع محمد نبحث عن نقطة الباء",
@@ -1748,6 +1752,7 @@
     },
     {
       "id": "ar-child-01-u01-l02",
+      "trialEligible": true,
       "track": "child",
       "level": 1,
       "title": "مع حبيبة نعدُّ نقطتَي التاء",
@@ -1837,6 +1842,7 @@
     },
     {
       "id": "ar-child-01-u01-l03",
+      "trialEligible": true,
       "track": "child",
       "level": 1,
       "title": "نسمع بَ وتَ ونختار",
