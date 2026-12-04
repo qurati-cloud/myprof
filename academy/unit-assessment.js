@@ -57,8 +57,8 @@ function makeForm(questions, title, includeDiacritics, visualSkill, labelText, o
     event.preventDefault();
     if (!form.reportValidity()) return;
     const selected = new FormData(form);
-    const correct = questions.filter((item,index) => item.answer === selected.get('card-' + index)).length;
-    onSave(correct);
+    const missed = questions.flatMap((item, index) => item.answer === selected.get('card-' + index) ? [] : [index]);
+    onSave({ correct: questions.length - missed.length, missed });
   });
   return form;
 }
@@ -76,8 +76,9 @@ export function mountUnitAssessment(root, unit, label = text => text, { guidedEx
   const memoryScore = value => ({skill,scaleId,score:value / total,reviewed:true});
   let statusMessage = '';
 
-  function remember(stage, correct) {
-    scores = {...scores,[key]:{...scores[key],[stage]:correct}};
+  function remember(stage, { correct, missed }) {
+    const result = guidedExit ? { [stage]: correct, [stage + 'Missed']: missed } : { [stage]: correct };
+    scores = {...scores,[key]:{...scores[key],...result}};
     try {
       localStorage.setItem(storageKey,JSON.stringify(scores));
       statusMessage = 'حُفظت النتيجة في هذا المتصفح.';
@@ -87,12 +88,17 @@ export function mountUnitAssessment(root, unit, label = text => text, { guidedEx
     draw();
   }
 
+  function missedLetters(questions, indexes) {
+    return Array.isArray(indexes) ? [...new Set(indexes.map(index => questions[index]?.answer).filter(Boolean))] : [];
+  }
+
   function draw() {
-    const {baseline,exit} = scores[key] || {};
+    const {baseline,exit,baselineMissed,exitMissed} = scores[key] || {};
+    const focus = missedLetters(unit.baseline, baselineMissed);
     const hasBaseline = validScore(baseline,total);
     const hasExit = validScore(exit,total) && hasBaseline;
     guidedExit?.replaceChildren();
-    onBaseline?.(hasBaseline ? { correct:baseline, total } : null);
+    onBaseline?.(hasBaseline ? { correct:baseline, total, focus } : null);
     const instruction = comprehension ? 'اقرأ كل نص قصير ثم اختر إجابة السؤال عنه.'
       : unit.visualSkill ? 'اختر البطاقة المطابقة للنموذج المعروض.'
       : includeDiacritics ? 'اختر البطاقة المطابقة للحرف وحركته.'
@@ -112,6 +118,10 @@ export function mountUnitAssessment(root, unit, label = text => text, { guidedEx
         (guidedExit || root).append(followup);
       } else {
         root.append(el('p',label('القياس الختامي') + ' · ' + labelResult(exit)));
+        const remaining = missedLetters(unit.exit, exitMissed);
+        if (guidedExit && remaining.length) {
+          root.append(el('p', label('راجع هذه البطاقات بعد القياس الختامي') + ' · ' + remaining.join('، ')));
+        }
         const [report] = compareTrial([memoryScore(baseline)],[memoryScore(exit)]);
         if (report) {
           const change = report.changePercentagePoints;

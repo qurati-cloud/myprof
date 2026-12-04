@@ -1,8 +1,8 @@
 import { mountReadingAttempt } from './reading-attempt.js';
 import { mountReadingFinish } from './reading-finish.js?v=20261203-writing-draft';
 import { mountReadingPractice } from './reading-practice.js?v=20261203-related-lesson';
-import { beginnerUi, beginnerBlocks, extraLessonHints, helpLanguages, helpIndexes } from './beginner-help.js?v=20261204-trial-guide';
-import { mountUnitAssessment } from './unit-assessment.js?v=20261204-trial-guide';
+import { beginnerUi, beginnerBlocks, extraLessonHints, helpLanguages, helpIndexes } from './beginner-help.js?v=20261204-trial-feedback';
+import { mountUnitAssessment } from './unit-assessment.js?v=20261204-trial-feedback';
 import { renderLessonBlock, mountRecordingPlayer } from './studio-lesson.js?v=20261204-highlight';
 import{mountExercise}from './exercises.js?v=20261203';import{dueReviews,skillReport,recordAttempt}from './progress.mjs';const $=id=>document.getElementById(id);const cfg=await fetch('./curriculum.json?v=20261202-unit-search',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('تعذر تحميل المنهج');return r.json()});const published=cfg.lessons.filter(l=>l.reviewStatus==='approved'&&l.published===true);
 const audioOrigin = 'https://myprof-ai-api.quraaty.workers.dev';
@@ -282,10 +282,16 @@ function renderGuidedTrial() {
     onBaseline(result) {
       lessonList.replaceChildren();
       if (!result) return;
-      const recommended = result.correct === result.total ? lessons.at(-1) : lessons[0];
+      const focus = result.focus.map(letter => letter.replace(/\p{M}/gu, ''));
+      // A dedicated second lesson addresses thāʾ in the adult unit and tāʾ in the child unit.
+      const secondLesson = track === 'adult' ? 'ث' : 'ت';
+      const index = focus.length === 1 && focus[0] === secondLesson ? 1 : 0;
+      const recommended = result.correct === result.total ? lessons.at(-1) : lessons[index];
       if (!recommended) return;
       if (result.correct === result.total) {
         p(lessonList, bilingual('طابقت جميع البطاقات. جرّب الدرس الأخير من الوحدة، ويمكنك مراجعة الدروس السابقة.'));
+      } else if (result.focus.length) {
+        p(lessonList, bilingual('راجع هذه البطاقات في الدرس المقترح') + ' · ' + result.focus.join('، '));
       } else {
         p(lessonList, bilingual('ابدأ بالدرس الأول وراجع الحروف بالتدرّج.'));
       }
