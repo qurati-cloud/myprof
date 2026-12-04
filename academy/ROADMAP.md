@@ -245,3 +245,8 @@ Implementation, tests, security checks, deployment verification, human approval 
 
 - Added five-language support for the titles, explanations, questions, handwriting directions and oral tasks in twelve adult and child lessons. Existing translated hints apply to these lessons. Arabic practice material and audio remain in Arabic.
 - Expanded curriculum integrity coverage to 30 lessons across both tracks. Later units still need editorial translation of lesson instructions and questions. Translation of separate unit assessment content is outside this change.
+
+### Production Academy identity migration
+
+- Created a Cloudflare D1 Time Travel bookmark before applying the existing additive identity migration. The schema inspection confirmed all four identity tables were missing before the change. Applied the migration and verified all four tables were present afterward.
+- The production identity health endpoint now returns HTTP 200 with status ready, and the production account endpoint returns HTTP 401 without a session. The local invitation, activation and sign-in integration test passed. Production sign-in with a dedicated test member still needs verification. Trial publication remains pending. No additional expenses.
