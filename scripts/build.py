@@ -1,5 +1,5 @@
 from pathlib import Path
-import csv,json,shutil
+import csv,io,json,re,shutil,zipfile
 root=Path(__file__).resolve().parent.parent
 out=root/'_site'
 if out.exists(): shutil.rmtree(out)
@@ -15,6 +15,20 @@ for name in ['preview.html','student.html','student.js','unit-assessment.js','tr
 assert (academy/'preview.html').is_file()
 with (academy/'recording-scripts-ar.csv').open(encoding='utf-8-sig',newline='') as source:
     columns, *rows = csv.reader(source)
+expected_recordings = {row[0] for row in rows}
+recording_parts = sorted((root/'academy'/'recording-bundles').glob('ar-v1-*.part'))
+with zipfile.ZipFile(io.BytesIO(b''.join(part.read_bytes() for part in recording_parts))) as recording_archive:
+    published_recordings = recording_archive.namelist()
+    if len(set(published_recordings)) != len(published_recordings):
+        raise ValueError('Duplicate synthesized recording filename')
+    audio_dir = academy/'audio-synth-v1'
+    audio_dir.mkdir()
+    for filename in published_recordings:
+        if filename not in expected_recordings or not re.fullmatch(r'[a-z][0-9]{3,8}-[mf]\.mp3', filename):
+            raise ValueError('Unexpected synthesized recording: '+filename)
+        (audio_dir/filename).write_bytes(recording_archive.read(filename))
+    (audio_dir/'files.json').write_text(json.dumps(published_recordings),encoding='utf-8')
+
 for track in ('adult','child'):
     with (academy/f'recording-scripts-ar-{track}.csv').open('w',encoding='utf-8-sig',newline='') as target:
         writer=csv.writer(target,lineterminator='\n')

@@ -225,3 +225,9 @@ Implementation, tests, security checks, deployment verification, human approval 
 
 - Published reviewed support-language headings for all 35 units, translated the search label and review section heading, and added reviewed translations of all 18 distinct hints in the remaining lessons.
 - Collected suggestions for the remaining 83 lessons in one repository draft, indexed by original Arabic text and its lesson fields. The machine pass has known errors in letter names and diacritics terminology. It requires editorial review and is excluded from the student build. The earlier 18 lessons retain their existing published translations.
+
+### Arabic audio in the student lessons
+
+- Bundled 388 AI-generated MP3 files for the 194 existing Arabic recording cues, including the targeted edit in the male recording of قَالَتْ.
+- The student prefers an administrator-uploaded recording for the matching filename and voice. If there is no upload, the player uses the bundled voice and labels it as generated. Bundled audio also provides a fallback when the uploaded file cannot play.
+- Administrators can insert a human recording through the existing authenticated upload screen, using the existing filename. No credentials, database migration or new paid services are required.

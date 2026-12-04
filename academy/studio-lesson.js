@@ -99,14 +99,24 @@ export function mountRecordingPlayer(root, sources, sourceUrl = source => source
   player.preload = 'none';
   const status = text('p', '');
   status.setAttribute('role', 'status');
+  let fallbackUrl = '';
   function selectVoice() {
-    player.src = sourceUrl(sources[Number(voice.value)]);
+    const source = sources[Number(voice.value)];
+    fallbackUrl = source.fallbackUrl;
+    player.src = sourceUrl(source);
     player.playbackRate = Number(speed.value);
     status.textContent = '';
   }
   voice.addEventListener('change', selectVoice);
   speed.addEventListener('change', () => { player.playbackRate = Number(speed.value); });
   player.addEventListener('error', () => {
+    if (fallbackUrl) {
+      player.src = fallbackUrl;
+      fallbackUrl = '';
+      player.playbackRate = Number(speed.value);
+      status.textContent = 'التسجيل المرفوع غير متاح مؤقتًا. اضغط تشغيل للاستماع إلى الصوت المولّد.';
+      return;
+    }
     status.textContent = 'تعذر تشغيل الملف. تحقق من أنه تسجيل MP3 صالح.';
   });
   controls.append(voiceLabel, speedLabel, player, status);

@@ -2,7 +2,7 @@ import { mountReadingFinish } from './reading-finish.js?v=20261203-writing-draft
 import { mountReadingPractice } from './reading-practice.js?v=20261203-related-lesson';
 import { beginnerUi, beginnerBlocks, extraLessonHints, helpLanguages, helpIndexes } from './beginner-help.js?v=20261203-unit-hints';
 import { mountUnitAssessment } from './unit-assessment.js?v=20261203-question-help';
-import { renderLessonBlock, mountRecordingPlayer } from './studio-lesson.js?v=20261202-audio';
+import { renderLessonBlock, mountRecordingPlayer } from './studio-lesson.js?v=20261204-audio';
 import{mountExercise}from './exercises.js?v=20261203';import{dueReviews,skillReport,recordAttempt}from './progress.mjs';const $=id=>document.getElementById(id);const cfg=await fetch('./curriculum.json?v=20261202-unit-search',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('تعذر تحميل المنهج');return r.json()});const published=cfg.lessons.filter(l=>l.reviewStatus==='approved'&&l.published===true);
 const audioOrigin = 'https://myprof-ai-api.quraaty.workers.dev';
 const recordingsPromise = (async () => {
@@ -24,7 +24,12 @@ try {
 } catch {
   // A network problem leaves the last GitHub Pages edition available.
 }
-const liveRecordings = await recordingsPromise;
+const bundledAudio = './audio-synth-v1/';
+const bundledRecordingsPromise = fetch(bundledAudio + 'files.json',{signal:AbortSignal.timeout(2500)})
+  .then(response => response.ok ? response.json() : [])
+  .then(files => new Set(Array.isArray(files) ? files : []))
+  .catch(() => new Set());
+const [liveRecordings,bundledRecordings] = await Promise.all([recordingsPromise,bundledRecordingsPromise]);
 const supportedHelp = helpLanguages;
 const help = $('help-language');
 const browserLanguage = navigator.language.split('-')[0];
@@ -33,6 +38,7 @@ try { preferredHelp = localStorage.getItem('academy-language'); } catch {}
 for (const [key,label] of Object.entries(supportedHelp)) help.add(new Option(label,key));
 help.value = Object.hasOwn(supportedHelp,preferredHelp) ? preferredHelp
   : Object.hasOwn(supportedHelp,browserLanguage) ? browserLanguage : 'en';
+function audioOriginLabel() { return translatedHelp(['AI-generated','Voix de synthèse','Voz sintética','Suara sintetik','Yapay ses']) || 'صوت مولّد'; }
 function translatedHelp(pair) {
   return pair?.[helpIndexes[help.value]] || '';
 }
@@ -81,8 +87,16 @@ const spec=wording ? {...b.spec,translations:{...b.spec.translations,prompt:{...
 mountExercise(s,spec,correct=>{state=recordAttempt(state,{lessonId:l.id,exerciseId:b.id||String(i),skill:b.skill||'تدريبات عامة',correct});try{localStorage.setItem('academy-student-progress',JSON.stringify(state))}catch{}renderReport()},help.value);if(b.hint){const hint=document.createElement('details'),summary=document.createElement('summary');summary.textContent=bilingual('أظهر التلميح');hint.append(summary);p(hint,b.hint);if(b.hint===originalBlock?.hint)helpText(hint,translations?.[b.id+':hint'] || extraLessonHints[b.hint]);s.append(hint)}}else if(b.type==='audio'){p(s,b.content||b.text||'');
 const sources = [['m','صوت الرجل'],['f','صوت المرأة']]
   .map(([voice,label]) => ({label:bilingual(label),filename:b.audioId + '-' + voice + '.mp3'}))
-  .filter(source => liveRecordings.has(source.filename))
-  .map(source => ({label:source.label,url:audioOrigin + '/academy/audio/' + source.filename}));
+  .filter(source => liveRecordings.has(source.filename) || bundledRecordings.has(source.filename))
+  .map(source => {
+    const uploaded = liveRecordings.has(source.filename);
+    const fallbackUrl = bundledRecordings.has(source.filename) ? bundledAudio + source.filename : '';
+    return {
+      label: uploaded ? source.label : source.label + ' · ' + audioOriginLabel(),
+      url: uploaded ? audioOrigin + '/academy/audio/' + source.filename : fallbackUrl,
+      fallbackUrl: uploaded ? fallbackUrl : '',
+    };
+  });
 if (sources.length) mountRecordingPlayer(s,sources);
 else p(s,bilingual('نموذج للقراءة مع المدرّس. التسجيل قيد التجهيز.'));}
 else {const label={reading:'اقرأ',freeExpression:'تدرّب مع المدرّس',animatedBoard:'انظر إلى المثال',handwriting:'تدرّب على الكتابة'}[b.type];renderLessonBlock(s,b,label ? bilingual(label) : undefined);if(b.content===originalBlock?.content || (l.id==='ar-adult-01-u01-l01' && b.id==='explain' && b.content===liveIntro))helpText(s,translations?.[b.id]);}}if(scroll)root.scrollIntoView()}
