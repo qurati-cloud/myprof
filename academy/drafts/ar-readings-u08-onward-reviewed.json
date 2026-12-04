@@ -1,0 +1,289 @@
+{
+  "published": false,
+  "languages": [
+    "en",
+    "fr",
+    "es",
+    "ms",
+    "tr"
+  ],
+  "pendingLessonIds": [
+    "ar-child-01-u09-l01",
+    "ar-child-01-u09-l02",
+    "ar-child-01-u09-l03",
+    "ar-adult-01-u09-l01",
+    "ar-adult-01-u09-l02",
+    "ar-adult-01-u09-l03",
+    "ar-adult-01-u10-l01",
+    "ar-adult-01-u10-l02",
+    "ar-adult-01-u10-l03",
+    "ar-child-01-u10-l01",
+    "ar-child-01-u10-l02",
+    "ar-child-01-u10-l03",
+    "ar-child-01-u11-l01",
+    "ar-child-01-u11-l02",
+    "ar-child-01-u11-l03",
+    "ar-adult-01-u11-l01",
+    "ar-adult-01-u11-l02",
+    "ar-adult-01-u11-l03",
+    "ar-adult-01-u12-l01",
+    "ar-adult-01-u12-l02",
+    "ar-adult-01-u12-l03",
+    "ar-adult-01-u13-l01",
+    "ar-adult-01-u13-l02",
+    "ar-adult-01-u13-l03",
+    "ar-child-01-u12-l01",
+    "ar-child-01-u12-l02",
+    "ar-child-01-u12-l03",
+    "ar-child-01-u13-l01",
+    "ar-child-01-u13-l02",
+    "ar-child-01-u13-l03",
+    "ar-child-01-u14-l01",
+    "ar-child-01-u14-l02",
+    "ar-child-01-u14-l03",
+    "ar-adult-01-u14-l01",
+    "ar-adult-01-u14-l02",
+    "ar-adult-01-u14-l03",
+    "ar-adult-01-u15-l01",
+    "ar-adult-01-u15-l02",
+    "ar-adult-01-u15-l03",
+    "ar-child-01-u15-l01",
+    "ar-child-01-u15-l02",
+    "ar-child-01-u15-l03",
+    "ar-child-01-u16-l01",
+    "ar-child-01-u16-l02",
+    "ar-child-01-u16-l03",
+    "ar-adult-01-u16-l01",
+    "ar-adult-01-u16-l02",
+    "ar-adult-01-u17-l01",
+    "ar-adult-01-u17-l02",
+    "ar-child-01-u17-l01",
+    "ar-child-01-u17-l02",
+    "ar-child-01-u18-l01",
+    "ar-child-01-u18-l02"
+  ],
+  "lessons": {
+    "ar-adult-01-u08-l01": {
+      "title": {
+        "en": "Fatḥa and kasra",
+        "fr": "Fatḥa et kasra",
+        "es": "Fatḥa y kasra",
+        "ms": "Fatḥah dan kasrah",
+        "tr": "Fetha ve kesre"
+      },
+      "read": {
+        "en": "Fatḥa goes above the letter and kasra below it. Read بَ and then بِ, keeping each vowel short. Try both vowels with kāf.",
+        "fr": "La fatḥa se place au-dessus de la lettre et la kasra en dessous. Lis بَ puis بِ sans allonger les voyelles. Essaie les deux avec kāf.",
+        "es": "La fatḥa va encima de la letra y la kasra debajo. Lee بَ y luego بِ con vocales breves. Prueba ambas con kāf.",
+        "ms": "Fatḥah terletak di atas huruf dan kasrah di bawahnya. Baca بَ, kemudian بِ, dengan bunyi pendek. Cuba kedua-duanya dengan kāf.",
+        "tr": "Fetha harfin üstüne, kesre altına yazılır. Önce بَ, sonra بِ oku ve sesleri uzatma. İki harekeyi kef harfiyle dene."
+      },
+      "match": {
+        "en": "Choose kāf with kasra.",
+        "fr": "Choisis kāf avec une kasra.",
+        "es": "Elige kāf con kasra.",
+        "ms": "Pilih kāf yang berkasrah.",
+        "tr": "Kesreli kefi seç."
+      },
+      "write": {
+        "en": "Copy رَكِبَ and draw a line under the kasra.",
+        "fr": "Copie رَكِبَ et souligne la kasra.",
+        "es": "Copia رَكِبَ y subraya la kasra.",
+        "ms": "Salin رَكِبَ dan gariskan tanda kasrah.",
+        "tr": "رَكِبَ kelimesini yaz ve kesrenin altını çiz."
+      },
+      "oral": {
+        "en": "Read رَكِبَ. Tell your teacher in one sentence what someone rode on their way.",
+        "fr": "Lis رَكِبَ. Dis à ton enseignant, en une phrase, quel moyen de transport une personne a pris en chemin.",
+        "es": "Lee رَكِبَ. Dile a tu docente, en una frase, en qué se desplazó una persona.",
+        "ms": "Baca رَكِبَ. Beritahu guru dalam satu ayat apa yang dinaiki oleh seseorang dalam perjalanannya.",
+        "tr": "رَكِبَ kelimesini oku. Birinin yolda neye bindiğini öğretmenine bir cümleyle anlat."
+      }
+    },
+    "ar-adult-01-u08-l02": {
+      "title": {
+        "en": "Fatḥa and ḍamma",
+        "fr": "Fatḥa et ḍamma",
+        "es": "Fatḥa y ḍamma",
+        "ms": "Fatḥah dan ḍammah",
+        "tr": "Fetha ve damme"
+      },
+      "read": {
+        "en": "Fatḥa and ḍamma both go above the letter. Compare the two marks and keep both vowel sounds short.",
+        "fr": "La fatḥa et la ḍamma se placent toutes deux au-dessus de la lettre. Compare les deux signes et prononce les deux voyelles brièvement.",
+        "es": "La fatḥa y la ḍamma van encima de la letra. Compara los dos signos y pronuncia ambas vocales brevemente.",
+        "ms": "Fatḥah dan ḍammah terletak di atas huruf. Bandingkan bentuk kedua-dua tanda dan sebut bunyinya dengan pendek.",
+        "tr": "Fetha ve damme harfin üstüne yazılır. Biçimlerini karşılaştır ve iki sesi de kısa oku."
+      },
+      "match": {
+        "en": "Choose nūn with ḍamma.",
+        "fr": "Choisis nūn avec une ḍamma.",
+        "es": "Elige nūn con ḍamma.",
+        "ms": "Pilih nūn yang berḍammah.",
+        "tr": "Dammeli nûnu seç."
+      },
+      "write": {
+        "en": "Copy حَسُنَ and circle the ḍamma.",
+        "fr": "Copie حَسُنَ et entoure la ḍamma.",
+        "es": "Copia حَسُنَ y rodea la ḍamma.",
+        "ms": "Salin حَسُنَ dan bulatkan tanda ḍammah.",
+        "tr": "حَسُنَ kelimesini yaz ve dammeyi daire içine al."
+      },
+      "oral": {
+        "en": "Read تَ and تُ, then نَ and نُ. Ask your teacher to choose a different order and read them again.",
+        "fr": "Lis تَ et تُ, puis نَ et نُ. Demande à ton enseignant de changer l’ordre, puis lis-les de nouveau.",
+        "es": "Lee تَ y تُ, luego نَ y نُ. Pide a tu docente que cambie el orden y vuelve a leerlas.",
+        "ms": "Baca تَ dan تُ, kemudian نَ dan نُ. Minta guru memilih susunan lain dan baca sekali lagi.",
+        "tr": "Önce تَ ve تُ, sonra نَ ve نُ oku. Öğretmeninden farklı bir sıra seçmesini iste ve yeniden oku."
+      }
+    },
+    "ar-adult-01-u08-l03": {
+      "title": {
+        "en": "Reading the three short vowels",
+        "fr": "Lire les trois voyelles brèves",
+        "es": "Leer las tres vocales breves",
+        "ms": "Membaca tiga vokal pendek",
+        "tr": "Üç kısa ünlüyü okuma"
+      },
+      "read": {
+        "en": "Read each letter with its vowel and then join the sounds. كَتَبَ and كُتِبَ have the same letters in the same order. Their vowels and pronunciation differ.",
+        "fr": "Lis chaque lettre avec sa voyelle, puis enchaîne les sons. كَتَبَ et كُتِبَ ont les mêmes lettres dans le même ordre. Leurs voyelles et leur prononciation diffèrent.",
+        "es": "Lee cada letra con su vocal y une los sonidos. كَتَبَ y كُتِبَ tienen las mismas letras en el mismo orden. Cambian las vocales y la pronunciación.",
+        "ms": "Baca setiap huruf dengan tanda vokalnya, kemudian sambungkan bunyi. كَتَبَ dan كُتِبَ mempunyai huruf dalam susunan yang sama. Tanda vokal dan sebutannya berbeza.",
+        "tr": "Her harfi harekesiyle oku, sonra sesleri birleştir. كَتَبَ ve كُتِبَ aynı harfleri aynı sırayla içerir. Harekeleri ve okunuşları farklıdır."
+      },
+      "match": {
+        "en": "Which word has ḍamma on kāf and kasra under tāʾ?",
+        "fr": "Quel mot porte une ḍamma sur kāf et une kasra sous tāʾ ?",
+        "es": "¿Qué palabra tiene ḍamma sobre kāf y kasra debajo de tāʾ?",
+        "ms": "Perkataan manakah yang mempunyai ḍammah di atas kāf dan kasrah di bawah tāʾ?",
+        "tr": "Hangi kelimede kefin üstünde damme, tenin altında kesre var?"
+      },
+      "write": {
+        "en": "Copy كَتَبَ and كُتِبَ. Compare the vowel marks on kāf and tāʾ in the two words.",
+        "fr": "Copie كَتَبَ et كُتِبَ. Compare les voyelles de kāf et de tāʾ dans les deux mots.",
+        "es": "Copia كَتَبَ y كُتِبَ. Compara las marcas vocálicas de kāf y tāʾ en ambas palabras.",
+        "ms": "Salin كَتَبَ dan كُتِبَ. Bandingkan tanda vokal pada kāf dan tāʾ dalam kedua-dua perkataan.",
+        "tr": "كَتَبَ ve كُتِبَ kelimelerini yaz. İki kelimedeki kef ve te harflerinin harekelerini karşılaştır."
+      },
+      "oral": {
+        "en": "Read both words at your own pace. Then choose رَكِبَ or كَتَبَ and make up a sentence using it aloud.",
+        "fr": "Lis les deux mots à ton rythme. Puis choisis رَكِبَ ou كَتَبَ et formule à l’oral une phrase avec ce mot.",
+        "es": "Lee las dos palabras a tu ritmo. Luego elige رَكِبَ o كَتَبَ e inventa una frase oral con esa palabra.",
+        "ms": "Baca kedua-dua perkataan mengikut rentak sendiri. Kemudian pilih رَكِبَ atau كَتَبَ dan bina satu ayat lisan dengannya.",
+        "tr": "İki kelimeyi kendi hızında oku. Sonra رَكِبَ veya كَتَبَ kelimesini seç ve onunla sözlü bir cümle kur."
+      }
+    },
+    "ar-child-01-u08-l01": {
+      "title": {
+        "en": "Mīm",
+        "fr": "Mīm",
+        "es": "Mīm",
+        "ms": "Mīm",
+        "tr": "Mîm"
+      },
+      "read": {
+        "en": "Look at mīm at the start of مَسَحَ and in the middle of لَمَسَ. Read both words.",
+        "fr": "Observe mīm au début de مَسَحَ et au milieu de لَمَسَ. Lis les deux mots.",
+        "es": "Mira mīm al inicio de مَسَحَ y en medio de لَمَسَ. Lee las dos palabras.",
+        "ms": "Perhatikan mīm di awal مَسَحَ dan di tengah لَمَسَ. Baca kedua-duanya.",
+        "tr": "مَسَحَ kelimesinin başındaki ve لَمَسَ kelimesinin ortasındaki mîme bak. İki kelimeyi oku."
+      },
+      "match": {
+        "en": "Which letter does مَسَحَ start with?",
+        "fr": "Par quelle lettre commence مَسَحَ ?",
+        "es": "¿Con qué letra empieza مَسَحَ?",
+        "ms": "Apakah huruf pertama dalam مَسَحَ?",
+        "tr": "مَسَحَ hangi harfle başlıyor?"
+      },
+      "write": {
+        "en": "Copy مَسَحَ and لَمَسَ. Point to mīm.",
+        "fr": "Copie مَسَحَ et لَمَسَ. Montre mīm.",
+        "es": "Copia مَسَحَ y لَمَسَ. Señala mīm.",
+        "ms": "Salin مَسَحَ dan لَمَسَ. Tunjuk mīm.",
+        "tr": "مَسَحَ ve لَمَسَ kelimelerini yaz. Mîmi göster."
+      },
+      "oral": {
+        "en": "Muhammad asks, “What did you do?” Habiba says, “I wiped the board.” Say مَسَحْتُ اللَّوْحَ.",
+        "fr": "Mohammed demande ce que Habiba a fait. Elle répond qu’elle a effacé le tableau. Dis مَسَحْتُ اللَّوْحَ.",
+        "es": "Muhammad pregunta qué hizo Habiba. Ella dice que borró la pizarra. Di مَسَحْتُ اللَّوْحَ.",
+        "ms": "Muhammad bertanya apa yang dilakukan oleh Habibah. Habibah menjawab bahawa dia mengelap papan. Sebut مَسَحْتُ اللَّوْحَ.",
+        "tr": "Muhammed Habibe’ye ne yaptığını sorar. Habibe tahtayı sildiğini söyler. مَسَحْتُ اللَّوْحَ de."
+      }
+    },
+    "ar-child-01-u08-l02": {
+      "title": {
+        "en": "Nūn",
+        "fr": "Nūn",
+        "es": "Nūn",
+        "ms": "Nūn",
+        "tr": "Nûn"
+      },
+      "read": {
+        "en": "Nūn has a dot above it. Find nūn in نَزَلَ, then look for it in مَنَعَ.",
+        "fr": "Nūn a un point au-dessus. Trouve nūn dans نَزَلَ, puis dans مَنَعَ.",
+        "es": "Nūn tiene un punto encima. Busca nūn en نَزَلَ y luego en مَنَعَ.",
+        "ms": "Nūn ada satu titik di atas. Cari nūn dalam نَزَلَ, kemudian cari dalam مَنَعَ.",
+        "tr": "Nûnun üstünde bir nokta var. Önce نَزَلَ, sonra مَنَعَ kelimesinde nûnu bul."
+      },
+      "match": {
+        "en": "Which letter is in the middle of مَنَعَ?",
+        "fr": "Quelle lettre est au milieu de مَنَعَ ?",
+        "es": "¿Qué letra está en medio de مَنَعَ?",
+        "ms": "Apakah huruf di tengah مَنَعَ?",
+        "tr": "مَنَعَ kelimesinin ortasındaki harf hangisi?"
+      },
+      "write": {
+        "en": "Copy نَزَلَ, then color the dot above nūn.",
+        "fr": "Copie نَزَلَ puis colorie le point de nūn.",
+        "es": "Copia نَزَلَ y colorea el punto de nūn.",
+        "ms": "Salin نَزَلَ, kemudian warnakan titik nūn.",
+        "tr": "نَزَلَ kelimesini yaz, sonra nûnun noktasını boya."
+      },
+      "oral": {
+        "en": "Habiba asks where Muhammad is. The teacher says, “Muhammad went down.” Say نَزَلَ مُحَمَّدٌ.",
+        "fr": "Habiba demande où est Mohammed. L’enseignant répond que Mohammed est descendu. Dis نَزَلَ مُحَمَّدٌ.",
+        "es": "Habiba pregunta dónde está Muhammad. El docente dice que Muhammad bajó. Di نَزَلَ مُحَمَّدٌ.",
+        "ms": "Habibah bertanya di mana Muhammad. Guru menjawab bahawa Muhammad sudah turun. Sebut نَزَلَ مُحَمَّدٌ.",
+        "tr": "Habibe, Muhammed’in nerede olduğunu sorar. Öğretmen onun aşağı indiğini söyler. نَزَلَ مُحَمَّدٌ de."
+      }
+    },
+    "ar-child-01-u08-l03": {
+      "title": {
+        "en": "Hāʾ",
+        "fr": "Hāʾ",
+        "es": "Hāʾ",
+        "ms": "Hāʾ",
+        "tr": "He"
+      },
+      "read": {
+        "en": "Read هَ, then find hāʾ in هَرَبَ and سَهَرَ. Compare its shape in the two words.",
+        "fr": "Lis هَ, puis trouve hāʾ dans هَرَبَ et سَهَرَ. Compare sa forme dans les deux mots.",
+        "es": "Lee هَ y busca hāʾ en هَرَبَ y سَهَرَ. Compara su forma en las dos palabras.",
+        "ms": "Baca هَ, kemudian cari hāʾ dalam هَرَبَ dan سَهَرَ. Bandingkan bentuknya dalam kedua-dua perkataan.",
+        "tr": "هَ oku. Sonra هَرَبَ ve سَهَرَ kelimelerinde heyi bul. İki kelimedeki biçimini karşılaştır."
+      },
+      "match": {
+        "en": "Which letter is in the middle of سَهَرَ?",
+        "fr": "Quelle lettre est au milieu de سَهَرَ ?",
+        "es": "¿Qué letra está en medio de سَهَرَ?",
+        "ms": "Apakah huruf di tengah سَهَرَ?",
+        "tr": "سَهَرَ kelimesinin ortasındaki harf hangisi?"
+      },
+      "write": {
+        "en": "Copy هَرَبَ and سَهَرَ. Circle hāʾ.",
+        "fr": "Copie هَرَبَ et سَهَرَ. Entoure hāʾ.",
+        "es": "Copia هَرَبَ y سَهَرَ. Rodea hāʾ.",
+        "ms": "Salin هَرَبَ dan سَهَرَ. Bulatkan hāʾ.",
+        "tr": "هَرَبَ ve سَهَرَ kelimelerini yaz. Heyi daire içine al."
+      },
+      "oral": {
+        "en": "Muhammad asks where the cat is. Habiba says the cat ran away. Say هَرَبَ الْقِطُّ.",
+        "fr": "Mohammed demande où est le chat. Habiba dit que le chat s’est enfui. Dis هَرَبَ الْقِطُّ.",
+        "es": "Muhammad pregunta dónde está el gato. Habiba dice que el gato se escapó. Di هَرَبَ الْقِطُّ.",
+        "ms": "Muhammad bertanya di mana kucing itu. Habibah menjawab bahawa kucing itu sudah lari. Sebut هَرَبَ الْقِطُّ.",
+        "tr": "Muhammed kedinin nerede olduğunu sorar. Habibe kedinin kaçtığını söyler. هَرَبَ الْقِطُّ de."
+      }
+    }
+  }
+}
