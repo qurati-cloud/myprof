@@ -63,11 +63,11 @@ function makeForm(questions, title, includeDiacritics, visualSkill, labelText, o
   return form;
 }
 
-export function mountUnitAssessment(root, unit, label = text => text, { guided = false } = {}) {
+export function mountUnitAssessment(root, unit, label = text => text, { guidedExit, onBaseline } = {}) {
   const includeDiacritics = unit.includeDiacritics === true;
   const comprehension = unit.kind === 'comprehension';
   const skill = comprehension ? 'فهم المقروء' : unit.visualSkill || (includeDiacritics ? 'تمييز الحركات القصيرة بصريًا' : 'تمييز الحروف بصريًا');
-  const key = unit.id + ':' + unit.revision;
+  const key = (guidedExit ? 'trial:' : '') + unit.id + ':' + unit.revision;
   const total = unit.baseline.length;
   const hasParallelForm = total > 0 && total === unit.exit.length;
   if (!hasParallelForm) return;
@@ -91,6 +91,8 @@ export function mountUnitAssessment(root, unit, label = text => text, { guided =
     const {baseline,exit} = scores[key] || {};
     const hasBaseline = validScore(baseline,total);
     const hasExit = validScore(exit,total) && hasBaseline;
+    guidedExit?.replaceChildren();
+    onBaseline?.(hasBaseline ? { correct:baseline, total } : null);
     const instruction = comprehension ? 'اقرأ كل نص قصير ثم اختر إجابة السؤال عنه.'
       : unit.visualSkill ? 'اختر البطاقة المطابقة للنموذج المعروض.'
       : includeDiacritics ? 'اختر البطاقة المطابقة للحرف وحركته.'
@@ -107,7 +109,7 @@ export function mountUnitAssessment(root, unit, label = text => text, { guided =
         const followup = el('details','');
         followup.append(el('summary',label('افتح القياس الختامي بعد دراسة الوحدة')),
           makeForm(unit.exit,label('القياس الختامي'),includeDiacritics,unit.visualSkill,label,correct => remember('exit',correct)));
-        root.append(followup);
+        (guidedExit || root).append(followup);
       } else {
         root.append(el('p',label('القياس الختامي') + ' · ' + labelResult(exit)));
         const [report] = compareTrial([memoryScore(baseline)],[memoryScore(exit)]);
@@ -126,5 +128,4 @@ export function mountUnitAssessment(root, unit, label = text => text, { guided =
   }
 
   draw();
-  if (guided) root.querySelector('details')?.setAttribute('open', '');
 }
