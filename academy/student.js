@@ -1,4 +1,4 @@
-import { mountReadingAttempt } from './reading-attempt.js?v=20261205-focus';
+import { mountReadingAttempt } from './reading-attempt.js?v=20261205-auto-step';
 import { mountReadingFinish } from './reading-finish.js?v=20261203-writing-draft';
 import { mountReadingPractice } from './reading-practice.js?v=20261203-related-lesson';
 import { beginnerUi, beginnerBlocks, extraLessonHints, helpLanguages, helpIndexes } from './beginner-help.js?v=20261205-focus';
@@ -112,9 +112,9 @@ if(l.image){const image=document.createElement('img');image.src=l.image;image.al
 const original=published.find(item=>item.id===l.id);
 const translations=beginnerBlocks[l.id];
 const liveIntro = 'للباء نقطة تحت الحرف، وللتاء نقطتان فوقه. العلامة الصغيرة المائلة فوق الحرف اسمها الفتحة. اقرأ بَ وتَ بصوت قصير.';
-for(const [i,b] of (l.blocks||[]).entries()){const originalBlock=original?.blocks.find(item=>item.id===b.id);const s=document.createElement('section');s.className='lesson-step';root.append(s);if(b.spec){const wording=b.spec.prompt===originalBlock?.spec?.prompt && translations?.[b.id];
+for(const [i,b] of (l.blocks||[]).entries()){const originalBlock=original?.blocks.find(item=>item.id===b.id);const s=document.createElement('section');s.className='lesson-step';s.dataset.activityId=b.id||String(i);root.append(s);if(b.spec){const wording=b.spec.prompt===originalBlock?.spec?.prompt && translations?.[b.id];
 const spec=wording ? {...b.spec,translations:{...b.spec.translations,prompt:{...b.spec.translations?.prompt,...Object.fromEntries(Object.entries(helpIndexes).filter(([,i])=>wording[i]).map(([lang,i])=>[lang,wording[i]]))}}} : b.spec;
-mountExercise(s,spec,correct=>{state=recordAttempt(state,{lessonId:l.id,exerciseId:b.id||String(i),skill:b.skill||'تدريبات عامة',correct});try{localStorage.setItem(progressKey,JSON.stringify(state))}catch{}renderReport()},help.value);if(b.hint){const hint=document.createElement('details'),summary=document.createElement('summary');summary.textContent=bilingual('أظهر التلميح');hint.append(summary);p(hint,b.hint);if(b.hint===originalBlock?.hint)helpText(hint,translations?.[b.id+':hint'] || extraLessonHints[b.hint]);s.append(hint)}}else if(b.type==='audio'){
+mountExercise(s,spec,correct=>{state=recordAttempt(state,{lessonId:l.id,exerciseId:b.id||String(i),skill:b.skill||'تدريبات عامة',correct});try{localStorage.setItem(progressKey,JSON.stringify(state))}catch{}renderReport();if(correct)s.dispatchEvent(new Event('lesson-step-complete'))},help.value);if(b.hint){const hint=document.createElement('details'),summary=document.createElement('summary');summary.textContent=bilingual('أظهر التلميح');hint.append(summary);p(hint,b.hint);if(b.hint===originalBlock?.hint)helpText(hint,translations?.[b.id+':hint'] || extraLessonHints[b.hint]);s.append(hint)}}else if(b.type==='audio'){
 const model = document.createElement('p');
 model.textContent = b.content || b.text || '';
 const singleToken = /^\p{Script=Arabic}[\p{Script=Arabic}\p{M}]*$/u.test(model.textContent);
@@ -174,7 +174,11 @@ if (sources.length) {
     lessonLifetime.signal.addEventListener('abort', () => player.pause(), { once: true });
 
   }
-  if (singleToken || words.length) mountReadingAttempt(s,model,lessonLifetime.signal,bilingual);
+  if (singleToken || words.length) {
+    mountReadingAttempt(s,model,lessonLifetime.signal,bilingual);
+  } else {
+    player.addEventListener('ended', () => s.dispatchEvent(new Event('lesson-step-complete')));
+  }
 }
 else p(s,bilingual('نموذج للقراءة مع المدرّس. التسجيل قيد التجهيز.'));}
 else {const label={reading:'اقرأ',freeExpression:'تدرّب مع المدرّس',animatedBoard:'انظر إلى المثال',handwriting:'تدرّب على الكتابة'}[b.type];renderLessonBlock(s,b,label ? bilingual(label) : undefined);if(b.content===originalBlock?.content || (l.id==='ar-adult-01-u01-l01' && b.id==='explain' && b.content===liveIntro))helpText(s,translations?.[b.id]);}}appendLessonNavigation(root,l);if(scroll){heading.tabIndex=-1;heading.focus({preventScroll:true});window.scrollTo(0,0)}}
@@ -301,13 +305,49 @@ function appendLessonNavigation(root, lesson) {
   const counter = document.createElement('span');
   counter.className = 'lesson-step-counter';
   counter.setAttribute('aria-live','polite');
+  const activityKey = progressKey + ':activities:' + lesson.id;
+  let completed = new Set();
+  try {
+    const saved = JSON.parse(localStorage.getItem(activityKey) || '[]');
+    if (Array.isArray(saved)) completed = new Set(saved);
+  } catch {}
   let current = 0;
+  let pendingAdvance;
+  const signal = lessonLifetime.signal;
+  signal.addEventListener('abort', () => clearTimeout(pendingAdvance), { once: true });
+
+  function markComplete(step) {
+    if (!step) return;
+    completed.add(step.dataset.activityId);
+    try {
+      localStorage.setItem(activityKey, JSON.stringify([...completed]));
+    } catch {}
+  }
+
+  steps.forEach((step, position) => {
+    step.addEventListener('lesson-step-complete', () => {
+      if (signal.aborted || current !== position) return;
+      markComplete(step);
+      if (position === steps.length - 1 && !lessons[index + 1]) return;
+      clearTimeout(pendingAdvance);
+      pendingAdvance = setTimeout(() => {
+        if (!signal.aborted && current === position) advance();
+      }, 850);
+    });
+  });
+
   const previous = button('', () => {
     if (current > 0) showStep(current - 1, true);
     else if (lessons[index - 1]) open(lessons[index - 1]);
   });
   previous.className = 'lesson-secondary';
   const next = button('', () => {
+    markComplete(steps[current]);
+    advance();
+  });
+
+  function advance() {
+    clearTimeout(pendingAdvance);
     if (current < steps.length - 1) {
       showStep(current + 1, true);
     } else if (lessons[index + 1]) {
@@ -317,8 +357,10 @@ function appendLessonNavigation(root, lesson) {
       if (assessment) assessment.open = true;
       closeLesson(assessment ? assessment.querySelector('summary') : undefined);
     }
-  });
+  }
+
   function showStep(position, moveFocus) {
+    clearTimeout(pendingAdvance);
     const departing = steps[current];
     if (departing && position !== current) {
       departing.querySelectorAll('audio').forEach(audio => audio.pause());
@@ -341,7 +383,8 @@ function appendLessonNavigation(root, lesson) {
   }
   controls.append(previous,counter,next);
   root.append(controls);
-  showStep(0, false);
+  const firstUnfinished = steps.findIndex(step => !completed.has(step.dataset.activityId));
+  showStep(Math.max(0, firstUnfinished), false);
 }
 
 function renderGuidedTrial() {

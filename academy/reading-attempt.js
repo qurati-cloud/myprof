@@ -4,6 +4,7 @@ export function mountReadingAttempt(root, target, signal, label) {
   const review = document.createElement('audio');
   review.controls = true;
   review.hidden = true;
+  review.addEventListener('ended', () => root.dispatchEvent(new Event('lesson-step-complete')));
   const status = document.createElement('p');
   status.setAttribute('role', 'status');
   let recorder;
