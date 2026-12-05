@@ -1,7 +1,7 @@
 import { mountReadingAttempt } from './reading-attempt.js';
 import { mountReadingFinish } from './reading-finish.js?v=20261203-writing-draft';
 import { mountReadingPractice } from './reading-practice.js?v=20261203-related-lesson';
-import { beginnerUi, beginnerBlocks, extraLessonHints, helpLanguages, helpIndexes } from './beginner-help.js?v=20261204-entry';
+import { beginnerUi, beginnerBlocks, extraLessonHints, helpLanguages, helpIndexes } from './beginner-help.js?v=20261205-navigation';
 import { mountUnitAssessment } from './unit-assessment.js?v=20261204-trial-feedback';
 import { renderLessonBlock, mountRecordingPlayer } from './studio-lesson.js?v=20261204-highlight';
 import{mountExercise}from './exercises.js?v=20261203';import{dueReviews,skillReport,recordAttempt}from './progress.mjs';const $=id=>document.getElementById(id);const cfg=await fetch('./curriculum.json?v=20261202-unit-search',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('تعذر تحميل المنهج');return r.json()});const published=cfg.lessons.filter(l=>l.reviewStatus==='approved'&&l.published===true);
@@ -168,7 +168,7 @@ if (sources.length) {
   if (singleToken || words.length) mountReadingAttempt(s,model,lessonLifetime.signal,bilingual);
 }
 else p(s,bilingual('نموذج للقراءة مع المدرّس. التسجيل قيد التجهيز.'));}
-else {const label={reading:'اقرأ',freeExpression:'تدرّب مع المدرّس',animatedBoard:'انظر إلى المثال',handwriting:'تدرّب على الكتابة'}[b.type];renderLessonBlock(s,b,label ? bilingual(label) : undefined);if(b.content===originalBlock?.content || (l.id==='ar-adult-01-u01-l01' && b.id==='explain' && b.content===liveIntro))helpText(s,translations?.[b.id]);}}if(scroll)root.scrollIntoView()}
+else {const label={reading:'اقرأ',freeExpression:'تدرّب مع المدرّس',animatedBoard:'انظر إلى المثال',handwriting:'تدرّب على الكتابة'}[b.type];renderLessonBlock(s,b,label ? bilingual(label) : undefined);if(b.content===originalBlock?.content || (l.id==='ar-adult-01-u01-l01' && b.id==='explain' && b.content===liveIntro))helpText(s,translations?.[b.id]);}}appendLessonNavigation(root,l);if(scroll){heading.tabIndex=-1;heading.focus({preventScroll:true});root.scrollIntoView()}}
 function renderLevelOutline(track) {
   const root = $('level-outline');
   const outline = track.levelOutlines?.find(item => item.level === level);
@@ -264,6 +264,46 @@ function renderLessonList(root, lessons) {
     group.append(panel);
   }
 }
+function visibleTrialLessons(track) {
+  return approved.filter(lesson => lesson.track === track && lesson.level === 1 &&
+    lesson.unitNumber === 1 && lesson.trialEligible);
+}
+
+function appendLessonNavigation(root, lesson) {
+  const lessons = guidedTrial ? visibleTrialLessons(lesson.track) :
+    approved.filter(item => item.track === lesson.track && item.level === lesson.level);
+  const index = lessons.findIndex(item => item.id === lesson.id);
+  if (index < 0) return;
+  const nav = document.createElement('nav');
+  nav.className = 'academy-entry-actions';
+  nav.setAttribute('aria-label', bilingual('التنقّل بين الدروس'));
+  const goBack = button(bilingual(guidedTrial ? 'العودة إلى مسار التجربة' : 'العودة إلى قائمة الدروس'), () => {
+    const target = $(guidedTrial ? 'guided-trial' : 'lesson-catalog');
+    lessonLifetime?.abort();
+    activeLesson = null;
+    root.hidden = true;
+    target.tabIndex = -1;
+    target.focus();
+    target.scrollIntoView();
+  });
+  nav.append(goBack);
+  const previous = lessons[index - 1];
+  const next = lessons[index + 1];
+  if (previous) nav.append(button(bilingual('الدرس السابق'), () => open(previous)));
+  if (next) nav.append(button(bilingual('الدرس التالي'), () => open(next)));
+  if (guidedTrial && !next) {
+    const followup = document.querySelector('#trial-exit details');
+    if (followup) nav.append(button(bilingual('اذهب إلى القياس الختامي'), () => {
+      const current = document.querySelector('#trial-exit details');
+      const target = current || $('guided-trial');
+      if (current) current.open = true;
+      target.scrollIntoView();
+      target.querySelector(current ? 'summary' : 'h2')?.focus();
+    }));
+  }
+  root.append(nav);
+}
+
 function renderGuidedTrial() {
   const track = $('track').value;
   const root = $('guided-trial');
@@ -281,10 +321,11 @@ function renderGuidedTrial() {
   const assessment = cfg.unitAssessments.find(unit => unit.track === track && unit.level === 1 && unit.unitNumber === 1);
   const panel = document.createElement('div');
   panel.className = 'unit-assessment';
-  const lessons = approved.filter(item => item.track === track && item.level === 1 && item.unitNumber === 1 && item.trialEligible);
+  const lessons = visibleTrialLessons(track);
   const lessonList = document.createElement('div');
   const exit = document.createElement('div');
   exit.className = 'unit-assessment';
+  exit.id = 'trial-exit';
   root.append(panel, lessonList, exit);
   mountUnitAssessment(panel, assessment, bilingual, {
     guidedExit: exit,

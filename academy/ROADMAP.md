@@ -279,3 +279,5 @@ Implementation, tests, security checks, deployment verification, human approval 
 - Integration tests cover registration and recovery using simulated email delivery. Real mailbox delivery and end-to-end production signup remain pending.
 
 - Applied the additive email-link migration to production D1 after checking the Time Travel bookmark. Confirmed the table exists. Registration remains gated on email sender configuration and a successful real delivery test.
+
+- Added previous and next lesson navigation, a return action to the relevant lesson list, and a shortcut from the last trial lesson to the final assessment. Navigation labels are localized in all five explanation languages.

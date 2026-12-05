@@ -1,4 +1,10 @@
 export const beginnerUi = {
+  'التنقّل بين الدروس': ['Lesson navigation','Navigation des leçons','Navegación entre lecciones','Navigasi pelajaran','Dersler arasında gezinme'],
+  'العودة إلى مسار التجربة': ['Back to the trial path','Retour au parcours d’essai','Volver a la ruta de prueba','Kembali ke laluan percubaan','Deneme yoluna dön'],
+  'العودة إلى قائمة الدروس': ['Back to the lesson list','Retour à la liste des leçons','Volver a la lista de lecciones','Kembali ke senarai pelajaran','Ders listesine dön'],
+  'الدرس السابق': ['Previous lesson','Leçon précédente','Lección anterior','Pelajaran sebelumnya','Önceki ders'],
+  'الدرس التالي': ['Next lesson','Leçon suivante','Siguiente lección','Pelajaran seterusnya','Sonraki ders'],
+  'اذهب إلى القياس الختامي': ['Go to the final assessment','Accéder à l’évaluation finale','Ir a la evaluación final','Pergi ke penilaian akhir','Son değerlendirmeye git'],
   'تعلّم العربية خطوة خطوة': ['Learn Arabic step by step','Apprends l’arabe pas à pas','Aprende árabe paso a paso','Belajar bahasa Arab langkah demi langkah','Arapçayı adım adım öğren'],
   'تسجيل الدخول': ['Sign in','Connexion','Iniciar sesión','Log masuk','Giriş yap'],
   'التجربة المجانية': ['Free trial','Essai gratuit','Prueba gratuita','Percubaan percuma','Ücretsiz deneme'],
