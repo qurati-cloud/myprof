@@ -3,6 +3,7 @@ import { mountReadingFinish } from './reading-finish.js?v=20261203-writing-draft
 import { mountReadingPractice } from './reading-practice.js?v=20261203-related-lesson';
 import { beginnerUi, beginnerBlocks, extraLessonHints, helpLanguages, helpIndexes } from './beginner-help.js?v=20261205-feedback';
 import { beginnerLevelHelp } from './beginner-level-help.js?v=20261205-translated-titles';
+import { beginnerContentHelp } from './beginner-content-help.js?v=20261205-content-u8-adult-u9-u10';
 Object.assign(beginnerUi, beginnerLevelHelp);
 import { mountUnitAssessment } from './unit-assessment.js?v=20261204-trial-feedback';
 import { renderLessonBlock, mountRecordingPlayer } from './studio-lesson.js?v=20261205-listening';
@@ -128,7 +129,7 @@ toolbar.append(heading);
 root.append(toolbar);
 if(l.image){const image=document.createElement('img');image.src=l.image;image.alt=l.imageAlt;image.className='lesson-image';root.append(image)}
 const original=published.find(item=>item.id===l.id);
-const translations=beginnerBlocks[l.id];
+const translations=beginnerBlocks[l.id] || beginnerContentHelp[l.id];
 const liveIntro = 'للباء نقطة تحت الحرف، وللتاء نقطتان فوقه. العلامة الصغيرة المائلة فوق الحرف اسمها الفتحة. اقرأ بَ وتَ بصوت قصير.';
 for(const [i,b] of (l.blocks||[]).entries()){const originalBlock=original?.blocks.find(item=>item.id===b.id);const s=document.createElement('section');s.className='lesson-step';s.dataset.activityId=b.id||String(i);s.dataset.activityType=b.type;root.append(s);if(b.spec){const wording=b.spec.prompt===originalBlock?.spec?.prompt && translations?.[b.id];
 const spec=wording ? {...b.spec,translations:{...b.spec.translations,prompt:{...b.spec.translations?.prompt,...Object.fromEntries(Object.entries(helpIndexes).filter(([,i])=>wording[i]).map(([lang,i])=>[lang,wording[i]]))}}} : b.spec;

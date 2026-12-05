@@ -85,3 +85,17 @@ test('adult and child level names have all five help translations', async () => 
     }
   }
 });
+
+test('vowel and sukūn lesson directions have all five help translations', async () => {
+  const { beginnerContentHelp } = await import('./beginner-content-help.js');
+  const { helpIndexes } = await import('./beginner-help.js');
+  const covered = published.filter(lesson => lesson.unitNumber === 8 ||
+    (lesson.track === 'adult' && [9, 10].includes(lesson.unitNumber)));
+  assert.equal(covered.length, 12);
+  for (const lesson of covered) {
+    for (const block of lesson.blocks.filter(block => ['read', 'match', 'write', 'oral'].includes(block.id))) {
+      const translations = beginnerContentHelp[lesson.id]?.[block.id];
+      for (const index of Object.values(helpIndexes)) assert(translations?.[index]?.trim(), lesson.id + ':' + block.id);
+    }
+  }
+});
