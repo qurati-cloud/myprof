@@ -271,3 +271,9 @@ Implementation, tests, security checks, deployment verification, human approval 
 
 - The home page now leads with the Academy learning link. The learner can choose a track and explanation language, open the account or trial, and resume the last opened lesson on the same browser. The account return links carry the selected track and language.
 - The signed-out account offers Sign in and New account with no role selection. New account explains the current invitation route. Public self-registration and email delivery are the next identity batch.
+
+### Unified self-registration and recovery
+
+- Implemented the single-account email registration flow and password recovery for learner accounts. Email completion is single-use, with hashed short-lived links. Registration always creates a student account; a submitted role cannot change it. Password recovery revokes previous learner sessions.
+- The UI retains the invitation route until the Worker can read the new email-link table and has its email sender configuration. Production activation requires applying `worker/academy-email-migration.sql`, configuring a verified sender and providing the Worker secrets `ACADEMY_RESEND_KEY` and `ACADEMY_EMAIL_FROM`. No provider account was opened, no paid service was enabled and no live email was sent.
+- Integration tests cover registration and recovery using simulated email delivery. Real mailbox delivery and end-to-end production signup remain pending.

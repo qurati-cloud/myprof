@@ -1,3 +1,4 @@
+import { academyEmail, academyEmailConfigured } from './academy-email.js';
 import { trialIsPublished, trialStatus, startAcademyTrial } from './academy-trial.js';
 
 const hour = 3600000;
@@ -14,6 +15,19 @@ export async function academyIdentity(request, env, helpers) {
   const now = Date.now();
 
   if (request.method === 'POST' && !isFirstParty(request)) return reply({error:'forbidden'}, 403);
+  if (request.method === 'GET' && path === '/api/academy/email-status') {
+    let enabled = false;
+    if (academyEmailConfigured(env)) {
+      try {
+        await env.DB.prepare('SELECT token_hash FROM academy_email_links LIMIT 0').all();
+        enabled = true;
+      } catch {}
+    }
+    return reply({enabled}, 200);
+  }
+  if (request.method === 'POST' && ['/api/academy/register','/api/academy/request-reset','/api/academy/complete-email'].includes(path)) {
+    return academyEmail(request, env, helpers);
+  }
   if (request.method === 'POST' && path === '/api/academy/activate') {
     const body = await readJson(request);
     if (typeof body?.token !== 'string' || !/^[\w-]{43}$/.test(body.token) ||
@@ -66,7 +80,11 @@ export async function academyIdentity(request, env, helpers) {
     for (let i = 0; i < 64; i++) difference |= hash.charCodeAt(i) ^ expected.charCodeAt(i);
     if (!user || difference || expected.length !== 64) return reply({error:'invalid_login'}, 401);
     const token = randomToken();
-    await env.DB.prepare('INSERT INTO academy_sessions VALUES (?,?,?)').bind(await sha256(token), user.id, now + 8 * hour).run();
+    const session = await env.DB.prepare(`INSERT INTO academy_sessions(token_hash,user_id,expires_at)
+      SELECT ?,u.id,? FROM academy_users u JOIN academy_credentials c ON c.user_id=u.id
+      WHERE u.id=? AND u.disabled=0 AND u.verified=1 AND c.password_hash=?`)
+      .bind(await sha256(token), now + 8 * hour, user.id, user.password_hash).run();
+    if (!session.meta.changes) return reply({error:'invalid_login'}, 401);
     return reply({ok:true}, 200, cookie(token, 28800));
   }
 

@@ -21,10 +21,15 @@ export const ACCOUNT_HTML = `<!doctype html>
       <button id="show-register" class="button outline" type="button" aria-pressed="false">حساب جديد</button>
     </nav>
     <p id="register-info" hidden>لفتح حساب حاليًا، افتح رابط التفعيل الذي أرسله إليك مدير الأكاديمية. يمكنك معاينة الدروس المفتوحة مباشرة.</p>
+    <form id="email-request" hidden>
+      <label>البريد الإلكتروني<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+      <button id="email-submit" class="button primary" type="submit">أرسل رابط التفعيل</button>
+    </form>
     <form id="sign-in" hidden>
       <label>البريد الإلكتروني<input name="email" type="email" autocomplete="username" maxlength="254" required></label>
       <label>كلمة المرور<input name="password" type="password" autocomplete="current-password" maxlength="256" required></label>
       <button class="button primary" type="submit">تسجيل الدخول</button>
+      <button id="show-reset" class="button ghost" type="button" hidden>نسيت كلمة المرور؟</button>
     </form>
     <p><a id="open-lessons" href="https://myprof.ca/academy/student.html">دروس الأكاديمية</a></p>
     <div id="account" hidden>
@@ -52,7 +57,11 @@ const activate = select('activate');
 const account = select('account');
 const startTrial = select('start-trial');
 const fragment = location.hash.slice(1);
-const token = /^[A-Za-z0-9_-]{43}$/.test(fragment) ? fragment : '';
+const emailToken = /^email-[A-Za-z0-9_-]{43}$/.test(fragment) ? fragment.slice(6) : '';
+const token = /^[A-Za-z0-9_-]{43}$/.test(fragment) ? fragment : emailToken;
+let mailEnabled = false;
+let requestPath = 'register';
+const emailRequest = select('email-request');
 const params = new URLSearchParams(location.search);
 const track = params.get('track');
 const help = params.get('help');
@@ -66,15 +75,36 @@ for (const id of ['open-lessons', 'trial-lessons']) {
 
 function showSignedOut(mode = 'login') {
   const registering = mode === 'register';
+  const signingIn = mode === 'login';
+  requestPath = mode === 'reset' ? 'request-reset' : 'register';
+  status.textContent = '';
   account.hidden = true;
   select('account-options').hidden = false;
-  login.hidden = registering;
-  select('register-info').hidden = !registering;
-  select('show-login').setAttribute('aria-pressed', String(!registering));
+  login.hidden = !signingIn;
+  emailRequest.hidden = signingIn || !mailEnabled;
+  select('register-info').hidden = !registering || mailEnabled;
+  select('show-reset').hidden = !mailEnabled;
+  select('email-submit').textContent = mode === 'reset' ? 'أرسل رابط الاستعادة' : 'أرسل رابط التفعيل';
+  select('show-login').setAttribute('aria-pressed', String(signingIn));
   select('show-register').setAttribute('aria-pressed', String(registering));
 }
 select('show-login').addEventListener('click', () => showSignedOut());
 select('show-register').addEventListener('click', () => showSignedOut('register'));
+select('show-reset').addEventListener('click', () => showSignedOut('reset'));
+emailRequest.addEventListener('submit', async event => {
+  event.preventDefault();
+  const submit = select('email-submit');
+  submit.disabled = true;
+  status.textContent = '';
+  try {
+    await api(requestPath, Object.fromEntries(new FormData(emailRequest)));
+    status.textContent = 'إذا كان البريد مؤهلًا، سيصلك رابط خلال دقائق. تحقّق من مجلد البريد غير المرغوب فيه أيضًا.';
+  } catch (error) {
+    status.textContent = error.message;
+  } finally {
+    submit.disabled = false;
+  }
+});
 
 if (token) history.replaceState(null, '', location.pathname);
 const roles = {owner:'مالك',admin:'مدير الأكاديمية',editor:'محرر',student:'طالب',teacher:'مدرّس',parent:'ولي أمر'};
@@ -84,6 +114,8 @@ const errors = {
   invitation_unavailable:'رابط الدعوة منتهي أو استُخدم من قبل. تواصل مع المدير إذا احتجت دعوة جديدة.',
   invalid_login:'البريد الإلكتروني أو كلمة المرور غير صحيحة.',
   try_later:'محاولات دخول كثيرة. أعد المحاولة بعد دقائق.',
+  invalid_email:'أدخل بريدًا إلكترونيًا صالحًا.',
+  email_unavailable:'إرسال البريد غير متاح حاليًا. حاول لاحقًا.',
   trial_not_published:'ستتاح التجربة المجانية بعد اعتماد دروسها.',
   trial_already_used:'التجربة غير متاحة لهذا الحساب أو سبق تفعيلها.'
 };
@@ -123,6 +155,7 @@ async function showAccount() {
     };
     select('trial-status').textContent = messages[trial.state];
     login.hidden = true;
+    emailRequest.hidden = true;
     select('register-info').hidden = true;
     select('account-options').hidden = true;
     account.hidden = false;
@@ -142,12 +175,14 @@ for (const [form, path] of [[login,'login'],[activate,'activate']]) {
     try {
       const data = Object.fromEntries(new FormData(form));
       if (path === 'activate') data.token = token;
-      await api(path, data);
+      await api(path === 'activate' && emailToken ? 'complete-email' : path, data);
       form.reset();
       if (path === 'activate') {
         activate.hidden = true;
         showSignedOut();
-        status.textContent = 'تم تفعيل الحساب. سجّل الدخول بالبريد الذي أرسل إليه المدير الدعوة.';
+        history.replaceState(null, '', location.pathname + location.search);
+        status.textContent = emailToken ? 'حُفظت كلمة المرور. يمكنك تسجيل الدخول الآن.' :
+          'تم تفعيل الحساب. سجّل الدخول بالبريد الذي أرسل إليه المدير الدعوة.';
       } else {
         await showAccount();
       }
@@ -179,6 +214,13 @@ select('sign-out').addEventListener('click', async () => {
     status.textContent = error.message;
   }
 });
-if (token) activate.hidden = false;
-else showAccount();
+(async () => {
+  try { mailEnabled = (await api('email-status')).enabled === true; } catch {}
+  if (token) {
+    if (emailToken) activate.querySelector('button').textContent = 'احفظ كلمة المرور';
+    activate.hidden = false;
+  } else {
+    await showAccount();
+  }
+})();
 `;

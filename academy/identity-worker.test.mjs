@@ -9,12 +9,12 @@ import { trialIsPublished, trialStatus } from '../worker/src/academy-trial.js';
 test('invited member activates once, signs in, and sees current role and grants', async () => {
   const sqlite = new DatabaseSync(':memory:');
   try {
-    for (const file of ['academy-migration.sql','academy-identity-migration.sql','academy-identity-migration.sql']) {
+    for (const file of ['academy-migration.sql','academy-identity-migration.sql','academy-identity-migration.sql','academy-email-migration.sql']) {
       sqlite.exec(readFileSync(new URL('../worker/' + file, import.meta.url), 'utf8'));
     }
     const db = {
       prepare(sql) {
-        return { bind(...args) {
+        return { all: async () => ({results:sqlite.prepare(sql).all()}), bind(...args) {
           return {
             first: async () => sqlite.prepare(sql).get(...args),
             all: async () => ({results:sqlite.prepare(sql).all(...args)}),
@@ -104,6 +104,43 @@ test('invited member activates once, signs in, and sees current role and grants'
     assert.equal(sqlite.prepare("SELECT count(*) AS n FROM academy_audit WHERE action='startTrial'").get().n,1);
     assert.equal((await call('logout',{},cookie)).status, 200);
     assert.equal((await call('me',undefined,cookie)).status, 401);
+
+    assert.deepEqual(await (await call('email-status')).json(), {enabled:false});
+    const email = 'new-member@example.invalid';
+    assert.equal((await call('register',{email})).status,503);
+    const sent = [];
+    Object.assign(env, {
+      ACADEMY_RESEND_KEY:'mock-key',
+      ACADEMY_EMAIL_FROM:'academy@example.invalid',
+      ACADEMY_EMAIL_FETCH:async (_url, options) => {
+        sent.push(JSON.parse(options.body));
+        return new Response('{}',{status:200});
+      },
+    });
+    assert.deepEqual(await (await call('email-status')).json(), {enabled:true});
+    assert.equal((await call('register',{email},undefined,false)).status,403);
+    assert.equal((await call('register',{email,role:'admin'})).status,202);
+    assert.equal((await call('register',{email})).status,202);
+    assert.equal(sent.length,1);
+    assert.equal(sent[0].to[0],email);
+    assert.equal(sqlite.prepare('SELECT id FROM academy_users WHERE id=?').get(email),undefined);
+    const mailToken = () => new URL(sent.at(-1).text.split('\n')[1]).hash.slice(7);
+    const registerToken = mailToken();
+    assert.equal((await call('complete-email',{token:registerToken,password})).status,200);
+    assert.equal((await call('complete-email',{token:registerToken,password})).status,404);
+    const memberLogin = await call('login',{email,password});
+    assert.equal(memberLogin.status,200);
+    const session = memberLogin.headers.get('set-cookie').split(';')[0];
+    assert.equal((await (await call('me',undefined,session)).json()).member.role,'student');
+    assert.equal((await call('request-reset',{email:'missing@example.invalid'})).status,202);
+    assert.equal(sent.length,1);
+    assert.equal((await call('request-reset',{email})).status,202);
+    assert.equal(sent.length,2);
+    const newPassword = 'a different test password';
+    assert.equal((await call('complete-email',{token:mailToken(),password:newPassword})).status,200);
+    assert.equal((await call('me',undefined,session)).status,401);
+    assert.equal((await call('login',{email,password})).status,401);
+    assert.equal((await call('login',{email,password:newPassword})).status,200);
   } finally {
     sqlite.close();
   }
