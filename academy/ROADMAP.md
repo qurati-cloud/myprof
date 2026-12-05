@@ -277,3 +277,5 @@ Implementation, tests, security checks, deployment verification, human approval 
 - Implemented the single-account email registration flow and password recovery for learner accounts. Email completion is single-use, with hashed short-lived links. Registration always creates a student account; a submitted role cannot change it. Password recovery revokes previous learner sessions.
 - The UI retains the invitation route until the Worker can read the new email-link table and has its email sender configuration. Production activation requires applying `worker/academy-email-migration.sql`, configuring a verified sender and providing the Worker secrets `ACADEMY_RESEND_KEY` and `ACADEMY_EMAIL_FROM`. No provider account was opened, no paid service was enabled and no live email was sent.
 - Integration tests cover registration and recovery using simulated email delivery. Real mailbox delivery and end-to-end production signup remain pending.
+
+- Applied the additive email-link migration to production D1 after checking the Time Travel bookmark. Confirmed the table exists. Registration remains gated on email sender configuration and a successful real delivery test.
