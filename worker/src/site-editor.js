@@ -18,7 +18,7 @@ function splitTranslationText(text, maximum=400) {
   return parts;
 }
 
-async function translateText(env, text, targetLanguage) {
+export async function translateText(env, text, targetLanguage) {
   const chunks=splitTranslationText(text);
   const output=[];
   for(let offset=0;offset<chunks.length;offset+=4) {
@@ -39,7 +39,7 @@ async function translateText(env, text, targetLanguage) {
   return output.join('');
 }
 
-async function reserveTranslationBudget(db, admin, key, neurons) {
+export async function reserveTranslationBudget(db, admin, key, neurons) {
   const result=await db.prepare(`INSERT INTO audit_log(id,actor_user_id,action,target_type,target_id)
     SELECT ?,?,'autoTranslateSiteField','site_translation_budget',?
     WHERE COALESCE((SELECT SUM(CAST(target_id AS INTEGER)) FROM audit_log
