@@ -287,3 +287,5 @@ Implementation, tests, security checks, deployment verification, human approval 
 - The resume button restores the last activity that was open in the current browser, including when a learner goes back to review. Regular lesson opening retains the first-unfinished behavior, and a removed activity falls back safely.
 
 - Added a collapsible lesson activity list with the current activity marked. Learners can jump to a specific section without leaving the focused lesson view or changing recorded exercise scores.
+
+- Simplified the public learner dashboard. The main study action starts the first published lesson or resumes the saved one. The level selector, review report and memorization tools are collapsible so they remain available without crowding the entry screen.

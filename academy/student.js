@@ -1,7 +1,7 @@
 import { mountReadingAttempt } from './reading-attempt.js?v=20261205-auto-step';
 import { mountReadingFinish } from './reading-finish.js?v=20261203-writing-draft';
 import { mountReadingPractice } from './reading-practice.js?v=20261203-related-lesson';
-import { beginnerUi, beginnerBlocks, extraLessonHints, helpLanguages, helpIndexes } from './beginner-help.js?v=20261205-activity-list';
+import { beginnerUi, beginnerBlocks, extraLessonHints, helpLanguages, helpIndexes } from './beginner-help.js?v=20261205-dashboard';
 import { mountUnitAssessment } from './unit-assessment.js?v=20261204-trial-feedback';
 import { renderLessonBlock, mountRecordingPlayer } from './studio-lesson.js?v=20261204-highlight';
 import{mountExercise}from './exercises.js?v=20261203';import{dueReviews,skillReport,recordAttempt}from './progress.mjs';const $=id=>document.getElementById(id);const cfg=await fetch('./curriculum.json?v=20261202-unit-search',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('تعذر تحميل المنهج');return r.json()});const published=cfg.lessons.filter(l=>l.reviewStatus==='approved'&&l.published===true);
@@ -431,7 +431,7 @@ function renderGuidedTrial() {
   $('lesson-catalog').hidden = true;
   $('reading-path').hidden = true;
   $('levels').hidden = true;
-  document.querySelector('[data-help-label="المستويات"]').hidden = true;
+  $('level-picker').hidden = true;
   const heading = document.createElement('h2');
   heading.textContent = bilingual('مسار البداية في التجربة المجانية');
   root.replaceChildren(heading);
@@ -487,16 +487,19 @@ function renderEntryActions() {
   try { lastId = localStorage.getItem(progressKey + ':last:' + track); } catch {}
   const previous = approved.find(lesson => lesson.id === lastId && lesson.track === track &&
     (!guidedTrial || lesson.trialEligible));
+  const first = guidedTrial ? null : approved.find(lesson => lesson.track === track && lesson.level === level);
+  const target = previous || first;
   const resume = $('resume-lesson');
   resume.replaceChildren();
-  resume.hidden = !previous;
-  if (!previous) return;
-  const action = button(bilingual('أكمل من حيث توقفت') + ' · ' + bilingual(previous.title), () => {
-    if (level !== previous.level) {
-      level = previous.level;
+  resume.hidden = !target;
+  if (!target) return;
+  const label = previous ? 'أكمل من حيث توقفت' : 'ابدأ الدرس الأول';
+  const action = button(bilingual(label) + ' · ' + bilingual(target.title), () => {
+    if (level !== target.level) {
+      level = target.level;
       render();
     }
-    open(previous,true,true);
+    open(target, true, Boolean(previous));
   });
   resume.append(action);
 }

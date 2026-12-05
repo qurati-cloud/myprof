@@ -1,4 +1,5 @@
 export const beginnerUi = {
+  'ابدأ الدرس الأول': ['Start the first lesson','Commence la première leçon','Empieza la primera lección','Mulakan pelajaran pertama','İlk derse başla'],
   "أنشطة الدرس": ["Lesson activities", "Activités de la leçon", "Actividades de la lección", "Aktiviti pelajaran", "Ders etkinlikleri"],
   "استمع": ["Listen", "Écoute", "Escucha", "Dengar", "Dinle"],
   "تمرين": ["Exercise", "Exercice", "Ejercicio", "Latihan", "Alıştırma"],
