@@ -75,3 +75,13 @@ test('Arabic reading lesson titles from unit eight onward have all five help tra
     }
   }
 });
+
+test('adult and child level names have all five help translations', async () => {
+  const { beginnerLevelHelp } = await import('./beginner-level-help.js');
+  const { helpIndexes } = await import('./beginner-help.js');
+  for (const level of curriculum.tracks.flatMap(track => track.levels)) {
+    for (const index of Object.values(helpIndexes)) {
+      assert(beginnerLevelHelp[level]?.[index]?.trim(), level);
+    }
+  }
+});
