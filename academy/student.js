@@ -123,7 +123,7 @@ if (syncUrl && !guidedTrial) {
 }
 if(!activeLesson) lessonOpener=document.activeElement;activeLesson=l;
 try { localStorage.setItem(progressKey + ':last:' + l.track, l.id); } catch {}
-renderEntryActions();lessonLifetime?.abort();lessonLifetime=new AbortController();const root=$('lesson');$('student-dashboard').hidden=true;root.hidden=false;root.replaceChildren();
+renderEntryActions();lessonLifetime?.abort();lessonLifetime=new AbortController();const root=$('lesson');$('student-dashboard').hidden=true;root.hidden=false;root.replaceChildren();$('academy-bottom-nav').hidden=true;
 const toolbar=document.createElement('div');
 toolbar.className='lesson-toolbar';
 toolbar.append(button(bilingual(guidedTrial ? 'العودة إلى مسار التجربة' : 'العودة إلى قائمة الدروس'),()=>closeLesson()));
@@ -326,6 +326,7 @@ function closeLesson(target = lessonOpener, syncUrl = true) {
   activeLesson = null;
   $('lesson').hidden = true;
   $('student-dashboard').hidden = false;
+  $('academy-bottom-nav').hidden = guidedTrial;
   const fallback = $(guidedTrial ? 'guided-trial' : 'lesson-catalog');
   const focus = target?.isConnected ? target : fallback;
   if (focus.tabIndex < 0) focus.tabIndex = -1;
@@ -517,6 +518,68 @@ function renderGuidedTrial() {
   renderReport();
 }
 
+const installButton = $('install-academy');
+const installGuidance = $('install-guidance');
+let deferredInstallPrompt = null;
+const isIOSDevice = /iphone|ipad|ipod/i.test(navigator.userAgent) ||
+  (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const isInstalledApp = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('./student-sw.js',{scope:'./'}).catch(()=>{});
+if (installButton && !isInstalledApp) {
+  if (isIOSDevice) installButton.hidden = false;
+  window.addEventListener('beforeinstallprompt',event=>{
+    event.preventDefault();
+    deferredInstallPrompt = event;
+    installButton.hidden = false;
+  });
+  installButton.addEventListener('click',async()=>{
+    installGuidance.hidden = false;
+    if (deferredInstallPrompt) {
+      deferredInstallPrompt.prompt();
+      const choice = await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      if (choice.outcome === 'accepted') installGuidance.textContent = bilingual('أُضيفت الأكاديمية إلى الجهاز.');
+      else installGuidance.hidden = true;
+      return;
+    }
+    if (isIOSDevice) installGuidance.textContent = bilingual('على iPhone أو iPad: افتح الصفحة في Safari، ثم اختر مشاركة ثم إضافة إلى الشاشة الرئيسية.');
+    else installGuidance.textContent = bilingual('افتح قائمة المتصفح واختر تثبيت التطبيق أو إضافته إلى الشاشة الرئيسية.');
+  });
+  window.addEventListener('appinstalled',()=>{
+    installGuidance.hidden = false;
+    installGuidance.textContent = bilingual('أُضيفت الأكاديمية إلى الجهاز.');
+    installButton.hidden = true;
+  });
+}
+
+const academyBottomNav = $('academy-bottom-nav');
+academyBottomNav.addEventListener('click',event=>{
+  const button = event.target.closest('[data-academy-nav]');
+  if (!button) return;
+  const destination = button.dataset.academyNav;
+  academyBottomNav.querySelectorAll('[data-academy-nav]').forEach(item=>{
+    if (item === button) item.setAttribute('aria-current','page');
+    else item.removeAttribute('aria-current');
+  });
+  let target;
+  if (destination === 'start') target = $('student-dashboard');
+  if (destination === 'lessons') {
+    $('level-picker').open = true;
+    target = $('lesson-catalog');
+  }
+  if (destination === 'memorization') {
+    if (level !== 1) { level = 1; render(); }
+    $('reading-path').hidden = false;
+    $('reading-path').open = true;
+    target = $('reading-path');
+  }
+  if (destination === 'progress') {
+    $('academy-progress-card').open = true;
+    target = $('academy-progress-card');
+  }
+  target?.scrollIntoView({behavior:'smooth',block:'start'});
+});
+
 function renderEntryActions() {
   const track = $('track').value;
   for (const [id, hash] of [['account-link', ''], ['trial-link', '#trial']]) {
@@ -572,5 +635,6 @@ function restoreLessonFromUrl() {
   }
   open(lesson,true,true,false);
 }
+if (guidedTrial) $('academy-bottom-nav').hidden = true;
 window.addEventListener('popstate',restoreLessonFromUrl);
 restoreLessonFromUrl();

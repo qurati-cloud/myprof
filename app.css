@@ -48,6 +48,11 @@ main{max-width:1800px;padding:28px clamp(18px,3.4vw,58px) 30px}
 .button.blue{background:var(--blue);color:#fff}
 .hero-visual{display:grid;place-items:center;padding:24px;min-height:250px;border:1px solid #ffffff3b;border-radius:calc(var(--radius) + 8px);background:#ffffff18;backdrop-filter:blur(4px);box-shadow:inset 0 1px 0 #ffffff36}
 .hero-visual img{max-height:230px;width:100%;object-fit:contain;filter:drop-shadow(0 13px 17px #06173626)}
+/* The Academy is the primary learning destination directly below the hero. */
+.academy-feature{position:relative;overflow:hidden;display:grid;grid-template-columns:130px minmax(0,1fr);align-items:center;gap:clamp(18px,4vw,42px);margin-top:22px;padding:clamp(22px,4vw,38px);border:1px solid #cfe1d7;border-radius:calc(var(--radius) + 8px);background:linear-gradient(115deg,#e6f4ec,#fff 72%);box-shadow:0 15px 36px #183e3510;scroll-margin-top:24px}
+.academy-feature::after{content:'';position:absolute;width:210px;height:210px;inset-inline-end:-125px;inset-block-start:-135px;border:28px solid #23654e0c;border-radius:50%;pointer-events:none}
+.academy-feature-mark{display:grid;place-items:center;width:112px;height:112px;border-radius:34px;background:linear-gradient(145deg,#183e35,#2c765c);color:#fff;box-shadow:0 12px 24px #183e3533;font-size:62px;font-weight:850}
+.academy-feature-copy{min-width:0}.academy-feature h2{margin:0;color:#183e35;font-size:clamp(23px,2.5vw,34px);line-height:1.35}.academy-feature p{max-width:800px;margin:8px 0 16px;color:#586d62;line-height:1.8}.academy-feature .button{min-width:190px;background:#23654e;color:#fff}
 /* Rounded, app-like content panels */
 #dynamicSections{display:grid;gap:24px;margin-top:28px}
 .section{padding:30px clamp(20px,3.2vw,42px) 36px;background:#fff;border-radius:calc(var(--radius) + 7px);box-shadow:var(--shadow);border:1px solid var(--line);scroll-margin-top:24px}
@@ -125,6 +130,11 @@ dialog::backdrop{background:#0007}.dialog-head{display:flex;justify-content:spac
  .hero-actions .button{flex:1;min-width:118px;font-size:13px;padding:9px 12px}
  .hero-visual{min-height:104px;padding:12px;border-radius:18px}
  .hero-visual img{max-height:100px}
+ .academy-feature{grid-template-columns:62px minmax(0,1fr);gap:13px;margin-top:13px;padding:17px 14px;border-radius:20px;scroll-margin-top:76px}
+ .academy-feature-mark{width:58px;height:58px;border-radius:18px;font-size:32px}
+ .academy-feature h2{font-size:20px}
+ .academy-feature p{font-size:12px;line-height:1.65;margin:5px 0 10px}
+ .academy-feature .button{width:100%;min-width:0;min-height:44px;font-size:13px;padding:8px 10px}
  #dynamicSections{gap:14px;margin-top:15px}
  .section{padding:23px 17px 26px;border-radius:23px;scroll-margin-top:86px}
  .section-heading{margin-bottom:17px}

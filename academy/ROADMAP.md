@@ -346,3 +346,11 @@ Implementation, tests, security checks, deployment verification, human approval 
 - The Worker now detects an unchanged Arabic source and reuses its saved automatic translations, while still retrying locales marked pending and preserving manual translations. If the free daily translation budget is reached or the provider fails, processing pauses at that lesson and keeps the resume point.
 - The queue uses the existing AI binding and daily budget guard; it introduces no paid service and no schema migration. Translation output remains flagged as automatic and needs linguistic review.
 - Added tests for idempotent bulk retries, saved queue controls, manual override preservation, and failed translations. All 43 Academy tests pass; embedded manager JS parses, learner/Worker syntax checks and `git diff --check` pass. Wrangler dry-run and production deployment are still pending this commit.
+
+### App-like Academy entry and installable student PWA (2026-12-05)
+
+- Featured the Academy card directly after the homepage hero and retained its main call to action.
+- Added a separate Academy web manifest and `/academy/` service worker. Students can install it as a standalone app where supported; iPhone/iPad users receive the Safari "Add to Home Screen" steps. The Academy remains available as an ordinary website.
+- Reworked the learner page into an app-style dashboard with a labeled bottom navigation for start, lessons, memorisation and progress. The navigation stays out of the focused lesson screen. Navigation labels and installation guidance use all five learner support languages.
+- Added a network-first offline shell for the lesson page and curriculum structure. Previously visited lesson resources can be served from cache; the system does not cache large audio files, and account services still require connectivity.
+- Added three PWA shell checks. All 46 Academy tests, static build, JavaScript syntax checks and `git diff --check` pass. The homepage and learner flows still need post-deployment visual checks on phone and desktop, and actual installation needs a physical device check.
