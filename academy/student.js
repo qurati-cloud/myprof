@@ -24,7 +24,7 @@ const recordingsPromise = (async () => {
 const overrides=new Map();
 try {
   const response=await fetch('https://myprof-ai-api.quraaty.workers.dev/api/academy/lesson-edits',{signal:AbortSignal.timeout(3000)});
-  if (response.ok) { const data=await response.json(); if(Array.isArray(data.edits)) for (const edit of data.edits) if(edit && typeof edit.id==='string' && Array.isArray(edit.blocks)) overrides.set(edit.id,edit); }
+  if (response.ok) { const data=await response.json(); if(Array.isArray(data.edits)) for (const edit of data.edits) if(edit && typeof edit.id==='string' && (Array.isArray(edit.blocks)||edit.translations)) overrides.set(edit.id,edit); }
 } catch {
   // A network problem leaves the last GitHub Pages edition available.
 }
@@ -53,12 +53,12 @@ function audioOriginLabel() { return translatedHelp(['AI-generated','Voix de syn
 function translatedHelp(pair) {
   return pair?.[helpIndexes[help.value]] || '';
 }
-function bilingual(ar) {
-  const translation = translatedHelp(beginnerUi[ar]);
+function bilingual(ar,dynamic='') {
+  const translation = dynamic || translatedHelp(beginnerUi[ar]);
   return translation ? ar + ' · ' + translation : ar;
 }
 function helpText(root,pair) {
-  const translation = translatedHelp(pair);
+  const translation = typeof pair==='string' ? pair : translatedHelp(pair);
   if (!translation) return;
   const line = document.createElement('p');
   line.className = 'translated-help';
@@ -95,7 +95,7 @@ help.addEventListener('change',()=>{
 const approved=published.map(lesson=>{
   const edit=overrides.get(lesson.id);
   if (!edit) return lesson;
-  return {...lesson,title:typeof edit.title==='string'&&edit.title.trim()?edit.title:lesson.title,image:edit.image??lesson.image,imageAlt:edit.imageAlt??lesson.imageAlt,blocks:lesson.blocks.map((block,index)=>{
+  const editedBlocks=Array.isArray(edit.blocks) ? lesson.blocks.map((block,index)=>{
     const update=edit.blocks.find(item=>item?.id===block.id);
     if (update?.id!==block.id) return block;
     if (!block.spec) return {...block,content:update.content};
@@ -104,8 +104,13 @@ const approved=published.map(lesson=>{
       ...spec,prompt:update.prompt,items:update.items,answers:update.answers,
       ...(update.prompt===block.spec.prompt && translations ? {translations} : {})
     }};
-  })};
-});let level=1;let state={};try{state=JSON.parse(localStorage.getItem(progressKey)||'{}')}catch{};function button(t,fn){const b=document.createElement('button');b.textContent=t;b.onclick=fn;return b}function p(root,t){const e=document.createElement('p');e.textContent=t;root.append(e)}function open(l,scroll=true,resumeActivity=false,syncUrl=true){
+  }) : lesson.blocks;
+  const sourceEdited=Array.isArray(edit.blocks);
+  return {...lesson,...(sourceEdited ? {
+    title:typeof edit.title==='string'&&edit.title.trim()?edit.title:lesson.title,
+    image:edit.image??lesson.image,imageAlt:edit.imageAlt??lesson.imageAlt,blocks:editedBlocks,
+  } : {}),translations:edit.translations||{}};
+});;let level=1;let state={};try{state=JSON.parse(localStorage.getItem(progressKey)||'{}')}catch{};function button(t,fn){const b=document.createElement('button');b.textContent=t;b.onclick=fn;return b}function p(root,t){const e=document.createElement('p');e.textContent=t;root.append(e)}function open(l,scroll=true,resumeActivity=false,syncUrl=true){
 if (syncUrl && !guidedTrial) {
   const url = new URL(location.href);
   if (url.searchParams.get('lesson') !== l.id) {
@@ -122,18 +127,22 @@ renderEntryActions();lessonLifetime?.abort();lessonLifetime=new AbortController(
 const toolbar=document.createElement('div');
 toolbar.className='lesson-toolbar';
 toolbar.append(button(bilingual(guidedTrial ? 'العودة إلى مسار التجربة' : 'العودة إلى قائمة الدروس'),()=>closeLesson()));
+const lessonTranslation=l.translations?.[help.value];
+const useLessonTranslation=['auto','manual'].includes(lessonTranslation?.status) ? lessonTranslation : null;
 const heading=document.createElement('h2');
 heading.id='lesson-title';
-heading.textContent=bilingual(l.title);
+heading.textContent=bilingual(l.title,useLessonTranslation?.title);
 toolbar.append(heading);
 root.append(toolbar);
-if(l.image){const image=document.createElement('img');image.src=l.image;image.alt=l.imageAlt;image.className='lesson-image';root.append(image)}
+if(l.image){const image=document.createElement('img');image.src=l.image;image.alt=useLessonTranslation?.imageAlt||l.imageAlt;image.className='lesson-image';root.append(image)}
 const original=published.find(item=>item.id===l.id);
 const translations=beginnerBlocks[l.id] || beginnerContentHelp[l.id];
 const liveIntro = 'للباء نقطة تحت الحرف، وللتاء نقطتان فوقه. العلامة الصغيرة المائلة فوق الحرف اسمها الفتحة. اقرأ بَ وتَ بصوت قصير.';
-for(const [i,b] of (l.blocks||[]).entries()){const originalBlock=original?.blocks.find(item=>item.id===b.id);const s=document.createElement('section');s.className='lesson-step';s.dataset.activityId=b.id||String(i);s.dataset.activityType=b.type;root.append(s);if(b.spec){const wording=b.spec.prompt===originalBlock?.spec?.prompt && translations?.[b.id];
-const spec=wording ? {...b.spec,translations:{...b.spec.translations,prompt:{...b.spec.translations?.prompt,...Object.fromEntries(Object.entries(helpIndexes).filter(([,i])=>wording[i]).map(([lang,i])=>[lang,wording[i]]))}}} : b.spec;
-mountExercise(s,spec,correct=>{state=recordAttempt(state,{lessonId:l.id,exerciseId:b.id||String(i),skill:b.skill||'تدريبات عامة',correct});try{localStorage.setItem(progressKey,JSON.stringify(state))}catch{}renderReport();if(correct)s.dispatchEvent(new Event('lesson-step-complete'))},help.value);if(b.hint){const hint=document.createElement('details'),summary=document.createElement('summary');summary.textContent=bilingual('أظهر التلميح');hint.append(summary);p(hint,b.hint);if(b.hint===originalBlock?.hint)helpText(hint,translations?.[b.id+':hint'] || extraLessonHints[b.hint]);s.append(hint)}}else if(b.type==='audio'){
+for(const [i,b] of (l.blocks||[]).entries()){const originalBlock=original?.blocks.find(item=>item.id===b.id);const localizedBlock=useLessonTranslation?.blocks?.find(item=>item.id===b.id);const s=document.createElement('section');s.className='lesson-step';s.dataset.activityId=b.id||String(i);s.dataset.activityType=b.type;root.append(s);if(b.spec){const wording=b.spec.prompt===originalBlock?.spec?.prompt && translations?.[b.id];
+const staticPrompt=wording ? Object.fromEntries(Object.entries(helpIndexes).filter(([,i])=>wording[i]).map(([lang,i])=>[lang,wording[i]])) : {};
+const spec=(localizedBlock?.prompt && ['auto','manual'].includes(useLessonTranslation?.status)) || wording ? {...b.spec,translations:{...b.spec.translations,prompt:{...b.spec.translations?.prompt,...staticPrompt,...(localizedBlock?.prompt && useLessonTranslation ? {[help.value]:localizedBlock.prompt} : {})}}} : b.spec;
+mountExercise(s,spec,correct=>{state=recordAttempt(state,{lessonId:l.id,exerciseId:b.id||String(i),skill:b.skill||'تدريبات عامة',correct});try{localStorage.setItem(progressKey,JSON.stringify(state))}catch{}renderReport();if(correct)s.dispatchEvent(new Event('lesson-step-complete'))},help.value);if(b.hint){const hint=document.createElement('details'),summary=document.createElement('summary');summary.textContent=bilingual('أظهر التلميح');hint.append(summary);p(hint,b.hint);if(localizedBlock?.hint && useLessonTranslation)helpText(hint,localizedBlock.hint);else if(b.hint===originalBlock?.hint)helpText(hint,translations?.[b.id+':hint'] || extraLessonHints[b.hint]);s.append(hint)}}else if(b.type==='audio'){
+if(localizedBlock?.content && useLessonTranslation)helpText(s,localizedBlock.content);
 const model = document.createElement('p');
 model.textContent = b.content || b.text || '';
 const singleToken = /^\p{Script=Arabic}[\p{Script=Arabic}\p{M}]*$/u.test(model.textContent);
@@ -204,7 +213,7 @@ if (sources.length) {
   }
 }
 else p(s,bilingual('نموذج للقراءة مع المدرّس. التسجيل قيد التجهيز.'));}
-else {const label={reading:'اقرأ',freeExpression:'تدرّب مع المدرّس',animatedBoard:'انظر إلى المثال',handwriting:'تدرّب على الكتابة'}[b.type];renderLessonBlock(s,b,label ? bilingual(label) : undefined);if(b.content===originalBlock?.content || (l.id==='ar-adult-01-u01-l01' && b.id==='explain' && b.content===liveIntro))helpText(s,translations?.[b.id]);}}appendLessonNavigation(root,l,resumeActivity);if(scroll){heading.tabIndex=-1;heading.focus({preventScroll:true});window.scrollTo(0,0)}}
+else {const label={reading:'اقرأ',freeExpression:'تدرّب مع المدرّس',animatedBoard:'انظر إلى المثال',handwriting:'تدرّب على الكتابة'}[b.type];renderLessonBlock(s,b,label ? bilingual(label) : undefined);if(localizedBlock?.content && useLessonTranslation)helpText(s,localizedBlock.content);else if(b.content===originalBlock?.content || (l.id==='ar-adult-01-u01-l01' && b.id==='explain' && b.content===liveIntro))helpText(s,translations?.[b.id]);}}appendLessonNavigation(root,l,resumeActivity);if(scroll){heading.tabIndex=-1;heading.focus({preventScroll:true});window.scrollTo(0,0)}}
 function renderLevelOutline(track) {
   const root = $('level-outline');
   const outline = track.levelOutlines?.find(item => item.level === level);
