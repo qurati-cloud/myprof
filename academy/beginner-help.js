@@ -1,4 +1,7 @@
 export const beginnerUi = {
+  "أنشطة الدرس": ["Lesson activities", "Activités de la leçon", "Actividades de la lección", "Aktiviti pelajaran", "Ders etkinlikleri"],
+  "استمع": ["Listen", "Écoute", "Escucha", "Dengar", "Dinle"],
+  "تمرين": ["Exercise", "Exercice", "Ejercicio", "Latihan", "Alıştırma"],
   'النشاط': ['Activity','Activité','Actividad','Aktiviti','Etkinlik'],
   'النشاط السابق': ['Previous activity','Activité précédente','Actividad anterior','Aktiviti sebelumnya','Önceki etkinlik'],
   'النشاط التالي': ['Next activity','Activité suivante','Actividad siguiente','Aktiviti seterusnya','Sonraki etkinlik'],
