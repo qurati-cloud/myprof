@@ -13,6 +13,7 @@ import { ACCOUNT_HTML, ACCOUNT_JS } from "./academy-account-page.js";
 import { academyAdmin } from "./academy-admin.js";
 import { SETUP_HTML, SETUP_JS } from "./admin-page.js";
 import { ADMIN_HTML, ADMIN_JS, ADMIN_CSS } from "./admin-v2.js";
+import { ADMIN_AUDIO_JS } from "./admin-audio-editor.js";
 const siteDefaults = {
   texts: {ar:arTexts,en:enTexts,fr:frTexts},
   settings: {logo:siteSettings.logo,hero_image:siteSettings.hero_image}
@@ -148,12 +149,15 @@ export default {
         "content-type": "text/html; charset=utf-8",
         "cache-control": "no-store",
         "x-content-type-options": "nosniff",
-        "content-security-policy": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
+        "content-security-policy": "default-src 'none'; script-src 'self' https://myprof.ca; style-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
         "x-frame-options": "DENY"
       }});
     }
     if (method === "GET" && path === "/admin/assets/admin.js") {
       return new Response(ADMIN_JS, { headers: { "content-type": "application/javascript; charset=utf-8", "cache-control": "no-store", "x-content-type-options": "nosniff" }});
+    }
+    if (method === "GET" && path === "/admin/assets/audio-editor.js") {
+      return new Response(ADMIN_AUDIO_JS, { headers: { "content-type": "application/javascript; charset=utf-8", "cache-control": "no-store", "x-content-type-options": "nosniff" }});
     }
     if (method === "GET" && path === "/admin/assets/admin.css") {
       return new Response(ADMIN_CSS, { headers: { "content-type": "text/css; charset=utf-8", "cache-control": "public, max-age=3600", "x-content-type-options": "nosniff" }});

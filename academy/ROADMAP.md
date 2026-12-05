@@ -306,3 +306,12 @@ Implementation, tests, security checks, deployment verification, human approval 
 - Added five-language labels for the unit and lesson titles in the adult and child Arabic reading units 8–18. The Arabic exercise directions and lesson bodies in these units remain untranslated, so the title translations do not complete multilingual beginner instruction.
 - Added five-language labels for all nine adult and fifteen child level names to help learners navigate the course selector.
 - Added English, French, Spanish, Malay and Turkish help text for reading, comprehension prompts, handwriting and oral practice in all six lessons of unit 8 and the adult lessons in units 9–10. Child lessons in units 9–10 and the remaining Arabic directions in units 11–18 still need translation.
+
+### Audio editing and site text translation status (2026-12-05)
+
+- Added a manager-only audio editor with local microphone capture or audio-file import, waveform selection, start/end percentages, optional trim, gain (1–200%), simple noise-gate reduction, delay-based reverb, fade-in end and fade-out start positions, and optional normalization to 1–100% over the selected range or full source.
+- Processed speech exports as mono 16 kHz PCM WAV, previews before upload, enforces the existing 4 MB upload ceiling, and publishes as an administrator-selected lesson voice. The student player prefers a human WAV when present and retains the existing MP3/TTS fallback.
+- Worker upload validation accepts only expected lesson recording IDs, valid MP3 or PCM WAV, same-origin authenticated administrator requests, and retains the audit event. The client-side noise reduction is a basic noise gate, not studio-grade denoising.
+- Added Arabic source tracking in the site text editor. Editing Arabic marks non-manually-edited English/French text as needing translation; manual edits are tracked as independent overrides. The editor reports that it cannot generate machine translations until a translator is configured. This status tracking is not automatic translation.
+- Verified with 28 Academy tests and a successful static build. Browser verification of a real administrator audio upload is pending; no recording was uploaded and no audio service was activated.
+- Remaining: automatic translations for arbitrary page text require a configured translation model/provider. No provider or paid service was enabled. Main-site text editing currently covers the 72 configured text keys plus logo and hero image; literal text outside those fields still needs an inline/page-level editing mechanism.

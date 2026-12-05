@@ -149,11 +149,15 @@ if (words.length) model.replaceChildren(...words.flatMap((word, index) => index 
 if (singleToken || words.length) model.className = 'spoken-model';
 s.append(model);
 const sources = [['m','صوت الرجل'],['f','صوت المرأة']]
-  .map(([voice,label]) => ({voice,label:bilingual(label),filename:b.audioId + '-' + voice + '.mp3'}))
-  .filter(source => liveRecordings.has(source.filename) || bundledRecordings.has(source.filename))
+  .map(([voice,label]) => {
+    const mp3=b.audioId + '-' + voice + '.mp3', wav=b.audioId + '-' + voice + '.wav';
+    const filename=liveRecordings.has(wav)?wav:mp3;
+    return {voice,label:bilingual(label),filename,mp3};
+  })
+  .filter(source => liveRecordings.has(source.filename) || bundledRecordings.has(source.mp3))
   .map(source => {
     const uploaded = liveRecordings.has(source.filename);
-    const fallbackUrl = bundledRecordings.has(source.filename) ? bundledAudio + source.filename : '';
+    const fallbackUrl = bundledRecordings.has(source.mp3) ? bundledAudio + source.mp3 : '';
     return {
       voice: source.voice,
       filename: source.filename,
