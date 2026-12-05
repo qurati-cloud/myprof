@@ -1,4 +1,7 @@
 export const beginnerUi = {
+  'النشاط': ['Activity','Activité','Actividad','Aktiviti','Etkinlik'],
+  'النشاط السابق': ['Previous activity','Activité précédente','Actividad anterior','Aktiviti sebelumnya','Önceki etkinlik'],
+  'النشاط التالي': ['Next activity','Activité suivante','Actividad siguiente','Aktiviti seterusnya','Sonraki etkinlik'],
   'التنقّل بين الدروس': ['Lesson navigation','Navigation des leçons','Navegación entre lecciones','Navigasi pelajaran','Dersler arasında gezinme'],
   'العودة إلى مسار التجربة': ['Back to the trial path','Retour au parcours d’essai','Volver a la ruta de prueba','Kembali ke laluan percubaan','Deneme yoluna dön'],
   'العودة إلى قائمة الدروس': ['Back to the lesson list','Retour à la liste des leçons','Volver a la lista de lecciones','Kembali ke senarai pelajaran','Ders listesine dön'],

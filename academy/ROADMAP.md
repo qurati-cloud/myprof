@@ -281,3 +281,5 @@ Implementation, tests, security checks, deployment verification, human approval 
 - Applied the additive email-link migration to production D1 after checking the Time Travel bookmark. Confirmed the table exists. Registration remains gated on email sender configuration and a successful real delivery test.
 
 - Added previous and next lesson navigation, a return action to the relevant lesson list, and a shortcut from the last trial lesson to the final assessment. Navigation labels are localized in all five explanation languages.
+
+- Lessons now open in a dedicated reading view with a persistent back control, a single activity at a time, progress through the activity sequence, and lesson navigation at the ends. Leaving an activity pauses its audio and releases an active microphone recording. Applied to the public catalog and guided trial.

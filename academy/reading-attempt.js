@@ -25,6 +25,12 @@ export function mountReadingAttempt(root, target, signal, label) {
     release();
   }
 
+  let leftActivity = false;
+  root.addEventListener('lesson-step-hidden', () => {
+    leftActivity = true;
+    stop();
+  });
+
   signal.addEventListener('abort', () => {
     stop();
     if (url) URL.revokeObjectURL(url);
@@ -37,6 +43,7 @@ export function mountReadingAttempt(root, target, signal, label) {
       return;
     }
     button.disabled = true;
+    leftActivity = false;
     try {
       if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
         status.textContent = label('التسجيل غير متاح في هذا المتصفح.');
@@ -44,8 +51,9 @@ export function mountReadingAttempt(root, target, signal, label) {
         return;
       }
       const input = await navigator.mediaDevices.getUserMedia({ audio: true });
-      if (signal.aborted) {
+      if (signal.aborted || leftActivity) {
         input.getTracks().forEach(track => track.stop());
+        button.disabled = false;
         return;
       }
       stream = input;
