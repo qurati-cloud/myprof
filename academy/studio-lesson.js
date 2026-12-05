@@ -80,19 +80,20 @@ function recordingPlayer(root, id, recordingFile, previewUrls) {
   });
 }
 
-export function mountRecordingPlayer(root, sources, sourceUrl = source => source.url) {
+export function mountRecordingPlayer(root, sources, sourceUrl = source => source.url, label) {
   const controls = document.createElement('div');
   controls.className = 'lesson-audio-controls';
   const voice = document.createElement('select');
   sources.forEach((source, index) => voice.add(new Option(source.label, String(index))));
-  const voiceLabel = text('label', 'الصوت');
+  const translate = label || (value => value);
+  const voiceLabel = text('label', translate('الصوت'));
   voiceLabel.append(voice);
 
   const speed = document.createElement('select');
   for (const [label, rate] of [['متوسطة',1],['بطيئة',0.85],['بطيئة جدًا',0.7],['الأبطأ',0.55]]) {
-    speed.add(new Option(label, String(rate)));
+    speed.add(new Option(translate(label), String(rate)));
   }
-  const speedLabel = text('label', 'سرعة الاستماع');
+  const speedLabel = text('label', translate('سرعة الاستماع'));
   speedLabel.append(speed);
   const player = document.createElement('audio');
   player.controls = true;
@@ -119,7 +120,36 @@ export function mountRecordingPlayer(root, sources, sourceUrl = source => source
     }
     status.textContent = 'تعذر تشغيل الملف. تحقق من أنه تسجيل MP3 صالح.';
   });
-  controls.append(voiceLabel, speedLabel, player, status);
+  if (label) {
+    const command = text('button', '');
+    command.className = 'lesson-listen';
+    command.type = 'button';
+    function updateCommand() {
+      command.textContent = player.paused || player.ended ? '▶ ' + translate('استمع') : '⏸ ' + translate('أوقف الاستماع مؤقتًا');
+    }
+    for (const event of ['play','pause','ended','emptied','error']) {
+      player.addEventListener(event, updateCommand);
+    }
+    command.addEventListener('click', async () => {
+      if (!player.paused && !player.ended) {
+        player.pause();
+        return;
+      }
+      try { await player.play(); } catch (error) {
+        if (error.name !== 'AbortError' && !status.textContent) {
+          status.textContent = translate('تعذّر تشغيل التسجيل.');
+        }
+      }
+      updateCommand();
+    });
+    const settings = document.createElement('details');
+    settings.className = 'lesson-audio-options';
+    settings.append(text('summary', translate('خيارات الاستماع')), voiceLabel, speedLabel, player);
+    controls.append(command, settings, status);
+    updateCommand();
+  } else {
+    controls.append(voiceLabel, speedLabel, player, status);
+  }
   root.append(controls);
   selectVoice();
   return player;

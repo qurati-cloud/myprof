@@ -1,4 +1,13 @@
 export const beginnerUi = {
+  "أوقف الاستماع مؤقتًا": ["Pause", "Mettre en pause", "Pausar", "Jeda", "Duraklat"],
+  "خيارات الاستماع": ["Listening settings", "Options d’écoute", "Opciones de audio", "Tetapan audio", "Dinleme ayarları"],
+  "تعذّر تشغيل التسجيل.": ["Could not play the recording.", "Impossible de lire l’enregistrement.", "No se pudo reproducir la grabación.", "Rakaman tidak dapat dimainkan.", "Kayıt oynatılamadı."],
+  "الصوت": ["Voice", "Voix", "Voz", "Suara", "Ses"],
+  "سرعة الاستماع": ["Playback speed", "Vitesse de lecture", "Velocidad de reproducción", "Kelajuan main balik", "Oynatma hızı"],
+  "متوسطة": ["Normal", "Normale", "Normal", "Biasa", "Normal"],
+  "بطيئة": ["Slow", "Lente", "Lenta", "Perlahan", "Yavaş"],
+  "بطيئة جدًا": ["Very slow", "Très lente", "Muy lenta", "Sangat perlahan", "Çok yavaş"],
+  "الأبطأ": ["Slowest", "La plus lente", "Mínima", "Paling perlahan", "En yavaş"],
   'ابدأ الدرس الأول': ['Start the first lesson','Commence la première leçon','Empieza la primera lección','Mulakan pelajaran pertama','İlk derse başla'],
   "أنشطة الدرس": ["Lesson activities", "Activités de la leçon", "Actividades de la lección", "Aktiviti pelajaran", "Ders etkinlikleri"],
   "استمع": ["Listen", "Écoute", "Escucha", "Dengar", "Dinle"],
