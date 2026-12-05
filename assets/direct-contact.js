@@ -1,10 +1,7 @@
 (() => {
   'use strict';
-  const messages = {
-    ar: {sending:'جارٍ إرسال رسالتك...',sent:'تم إرسال رسالتك بنجاح. شكرًا لتواصلك معنا.',failed:'تعذّر إرسال الرسالة. تأكد من اتصال الإنترنت وحاول مجددًا. إذا كانت هذه أول رسالة، افحص بريد الإدارة لتفعيل النموذج.',missing:'خدمة استقبال الرسائل غير مهيأة.',button:'إرسال الرسالة'},
-    en: {sending:'Sending your message...',sent:'Your message was sent successfully. Thank you!',failed:'Your message could not be sent. Please try again. For first use, check the recipient inbox for activation.',missing:'Contact delivery is not configured.',button:'Send message'},
-    fr: {sending:'Envoi de votre message...',sent:'Votre message a bien été envoyé. Merci !',failed:'Envoi impossible. Réessayez. Pour le premier envoi, vérifiez le courriel d’activation.',missing:'Le service de contact n’est pas configuré.',button:'Envoyer le message'}
-  };
+  const keyMap = {sending:'contact_sending',sent:'contact_sent',failed:'contact_failed',missing:'contact_delivery_missing',button:'contact_submit'};
+  const messages = (lang) => Object.fromEntries(Object.entries(keyMap).map(([key,name]) => [key,window.myprofTexts?.[lang]?.[name] || window.myprofTexts?.ar?.[name] || name]));
   document.addEventListener('submit', async event => {
     const form = event.target;
     if (!(form instanceof HTMLFormElement)) return;
@@ -15,7 +12,7 @@
     if (!form.reportValidity() || form.dataset.sending === 'yes') return;
 
     const lang = document.documentElement.lang;
-    const t = messages[lang] || messages.ar;
+    const t = messages(lang);
     const email = 'alaatarabah.edu@gmail.com';
     const button = form.querySelector('button[type="submit"]');
     const notice = form.querySelector('.contact-notice');

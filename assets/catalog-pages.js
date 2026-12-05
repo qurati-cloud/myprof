@@ -3,11 +3,6 @@
   'use strict';
   let catalog = null;
   const LANGS = ['ar', 'en', 'fr'];
-  const M = {
-    ar: { books:'الكتب الرقمية', courses:'الكورسات المسجلة', booksSub:'استكشف الكتب واختر ما يناسبك', coursesSub:'اختر الكورس المناسب لتبدأ التعلم', details:'عرض التفاصيل', go:'فلننطلق', back:'العودة إلى القائمة', home:'العودة إلى الرئيسية', price:'بالتبرع', language:'لغة المحتوى', emptyBooks:'لا توجد كتب معروضة حاليًا', emptyCourses:'لا توجد كورسات معروضة حاليًا', noLink:'الرابط غير متاح حاليًا', search:'ابحث عن كتاب أو كورس', notFound:'هذا المنتج غير متاح حاليًا', all:'جميع المنتجات' },
-    en: { books:'Digital Books', courses:'Recorded Courses', booksSub:'Discover our books and choose what suits you', coursesSub:'Find your next learning course', details:'View details', go:'Let’s go', back:'Back to catalog', home:'Back to home', price:'By donation', language:'Content language', emptyBooks:'No books available yet', emptyCourses:'No courses available yet', noLink:'Link not available yet', search:'Search books or courses', notFound:'This product is currently unavailable', all:'All products' },
-    fr: { books:'Livres numériques', courses:'Cours enregistrés', booksSub:'Découvrez les livres et choisissez le vôtre', coursesSub:'Choisissez votre prochain cours', details:'Voir les détails', go:'C’est parti', back:'Retour au catalogue', home:'Retour à l’accueil', price:'Par don', language:'Langue du contenu', emptyBooks:'Aucun livre disponible pour le moment', emptyCourses:'Aucun cours disponible pour le moment', noLink:'Lien temporairement indisponible', search:'Rechercher un livre ou un cours', notFound:'Ce produit est indisponible', all:'Tous les produits' }
-  };
   const $ = (s,root=document) => root.querySelector(s);
   const el = (tag,cls,text) => {
     const node=document.createElement(tag);
@@ -16,7 +11,8 @@
     return node;
   };
   function lang(){return LANGS.includes(document.documentElement.lang)?document.documentElement.lang:'ar';}
-  function t(key){return M[lang()][key]||M.ar[key];}
+  const keys={books:'catalog_books',courses:'catalog_courses',booksSub:'catalog_books_sub',coursesSub:'catalog_courses_sub',details:'catalog_product_details',go:'catalog_product_start',back:'catalog_back',home:'catalog_home',price:'price',language:'catalog_content_language',emptyBooks:'catalog_empty_books',emptyCourses:'catalog_empty_courses',noLink:'catalog_no_link',search:'catalog_search',notFound:'catalog_not_found',all:'catalog_all'};
+  function t(key){const locale=lang(),name=keys[key]||key;return window.myprofTexts?.[locale]?.[name]||catalog?.texts?.[locale]?.[name]||catalog?.texts?.ar?.[name]||name;}
   function local(item,key){return item[key+'_'+lang()]||item[key+'_ar']||item[key+'_en']||item[key+'_fr']||item[key]||'';}
   function website(value){
     if(!value)return '';
@@ -101,7 +97,7 @@
       cta.target='_blank';cta.rel='noopener noreferrer';info.append(cta);
     }else{info.append(el('p','mp-empty',t('noLink')));}
     layout.append(info);page.append(layout);
-    document.title=local(item,'title')+' | My Prof';
+    document.title=local(item,'title')+' | '+t('brand');
   }
   function route(){
     if(!catalog)return;
@@ -111,7 +107,7 @@
     const on=!!match;
     document.body.classList.toggle('mp-catalog-active',on);
     page.hidden=!on;
-    if(!on){document.title=(catalog.settings?.brand||'My Prof')+' | '+(catalog.settings?.tagline||'');return;}
+    if(!on){document.title=t('brand')+' | '+t('tagline');return;}
     const [,mode,kind,id]=match;
     if(mode==='catalog')list(kind);else detail(kind,id||'');
     window.scrollTo({top:0,behavior:'instant'});
@@ -140,6 +136,7 @@
     location.hash='#catalog/'+anchor.getAttribute('href').slice(1);
   },true);
   window.addEventListener('hashchange',route);
+  window.addEventListener('myprof-texts-updated',()=>{editHomeCards();route();});
   document.querySelectorAll('[data-lang]').forEach(btn=>btn.addEventListener('click',()=>{
     setTimeout(()=>{editHomeCards();improveLinks();route();},0);
   }));

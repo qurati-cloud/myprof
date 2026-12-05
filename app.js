@@ -25,8 +25,9 @@ function socialLinks(cls='social-icons'){
  for(const [id,label,key,path] of items){
   const target=url(app.settings[key]);
   const node=target&&target.startsWith('https:')?link('',target,'social-icon-link social-'+id):E('span','social-icon-link social-'+id+' is-pending');
-  node.setAttribute('aria-label',label+(target?'':' — link coming soon'));
-  node.title=label+(target?'':' — link coming soon');
+  const pending=txt('social_pending');
+  node.setAttribute('aria-label',label+(target?'':' — '+pending));
+  node.title=label+(target?'':' — '+pending);
   if(target){node.target='_blank';node.rel='noopener noreferrer'}
   else node.setAttribute('aria-disabled','true');
   node.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+path+'</svg><span class="sr-only">'+label+'</span>';
@@ -47,7 +48,7 @@ function about(s){
   wrap.append(content);
   s.append(wrap);
 }
-function productDetailLabel(){return language==='ar'?'التفاصيل':language==='fr'?'Détails':'Details'}
+function productDetailLabel(){return txt('product_details')}
 function products(s,kind){
  const grid=E('div','products');
  (app[kind]||[]).forEach(item=>{
@@ -76,7 +77,7 @@ function renderItemRoute(){
  if(!item)return;
  container.replaceChildren();
  const page=E('section','section product-detail-page');
- const back=link(language==='ar'?'العودة إلى القائمة':language==='fr'?'Retour à la liste':'Back to list','#'+kind,'detail-back');
+ const back=link(txt('product_back'),'#'+kind,'detail-back');
  page.append(back);
  const layout=E('div','product-detail-layout');
  const art=E('div','product-detail-image');
@@ -90,7 +91,7 @@ function renderItemRoute(){
  content.append(paragraph);
  const target=url(item.url);
  if(target){
-  const label=item['button_'+language]||(language==='ar'?'فلننطلق':language==='fr'?"C'est parti":"Let's begin");
+  const label=item['button_'+language]||txt('product_start');
   const button=link(label,target,'button blue product-detail-cta');
   button.target='_blank';button.rel='noopener noreferrer';content.append(button);
  }
@@ -148,7 +149,7 @@ function contact(s){
   s.append(layout);
 }
 function nav(){const desktop=$('#desktopNav'),bottom=$('#bottomNav'),footer=$('#footerLinks');desktop.replaceChildren();bottom.replaceChildren();footer.replaceChildren();const all=[['home','#home'],['courses','#courses'],['books','#books'],['private','#private'],['institutions','#institutions'],['contact','#contact']];all.forEach(([key,target])=>{if(key!=='home'&&app.settings['show_'+key]===false)return;desktop.append(link(txt(key),target,''));footer.append(link(txt(key),target,''))});footer.className='footer-links';NAV.forEach(([key,icon,target])=>{if(key!=='home'&&app.settings['show_'+key]===false)return;const a=link('',target,'');a.append(E('span','',icon),E('small','',txt(key)));bottom.append(a)});const privacy=E('button','',txt('privacy'));privacy.addEventListener('click',()=>$('#privacyDialog').showModal());footer.append(privacy);footer.append(socialLinks('footer-social social-icons'))}
-function apply(){const settings=app.settings,root=document.documentElement;root.lang=language;root.dir=language==='ar'?'rtl':'ltr';const colors=[['color_navy','--navy'],['color_blue','--blue'],['color_orange','--orange'],['color_background','--surface']];colors.forEach(([key,variable])=>{if(/^#[0-9a-f]{6}$/i.test(settings[key]||''))root.style.setProperty(variable,settings[key])});const radius=Number(settings.corner_radius);if(Number.isFinite(radius)&&radius>=0&&radius<=70)root.style.setProperty('--radius',radius+'px');const logo=img(settings.logo);if(logo){$('#brandLogo').src=logo;$('#footerLogo').src=logo}const hero=img(settings.hero_image||settings.logo);if(hero)$('#heroImage').src=hero;document.title=(settings.brand||'My Prof')+' | '+(settings.tagline||'');setText();document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('active',b.dataset.lang===language));nav();const container=$('#dynamicSections');container.replaceChildren();const order=[...new Set([...(Array.isArray(settings.section_order)?settings.section_order:[]),...SECTIONS])].filter(k=>SECTIONS.includes(k));order.forEach((key,index)=>{if(settings['show_'+key]===false)return;const s=section(key,index%2===0);if(key==='services')services(s);if(key==='about')about(s);if(key==='courses'||key==='books')products(s,key);if(key==='private'||key==='institutions')form(s,key);if(key==='contact')contact(s);container.append(s)});renderItemRoute();const yearNode=$('#year');if(yearNode)yearNode.textContent=new Date().getFullYear()}
+function apply(){const settings=app.settings,root=document.documentElement;window.myprofTexts=app.texts;root.lang=language;root.dir=language==='ar'?'rtl':'ltr';const colors=[['color_navy','--navy'],['color_blue','--blue'],['color_orange','--orange'],['color_background','--surface']];colors.forEach(([key,variable])=>{if(/^#[0-9a-f]{6}$/i.test(settings[key]||''))root.style.setProperty(variable,settings[key])});const radius=Number(settings.corner_radius);if(Number.isFinite(radius)&&radius>=0&&radius<=70)root.style.setProperty('--radius',radius+'px');const logo=img(settings.logo);if(logo){$('#brandLogo').src=logo;$('#footerLogo').src=logo}const hero=img(settings.hero_image||settings.logo);if(hero)$('#heroImage').src=hero;const brand=txt('brand'),tagline=txt('tagline');document.title=brand+' | '+tagline;document.querySelector('meta[name="description"]').content=txt('meta_description');for(const node of document.querySelectorAll('[data-aria-label]'))node.setAttribute('aria-label',txt(node.dataset.ariaLabel));for(const node of document.querySelectorAll('[data-image-alt]'))node.alt=txt(node.dataset.imageAlt);setText();document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('active',b.dataset.lang===language));nav();const container=$('#dynamicSections');container.replaceChildren();const order=[...new Set([...(Array.isArray(settings.section_order)?settings.section_order:[]),...SECTIONS])].filter(k=>SECTIONS.includes(k));order.forEach((key,index)=>{if(settings['show_'+key]===false)return;const s=section(key,index%2===0);if(key==='services')services(s);if(key==='about')about(s);if(key==='courses'||key==='books')products(s,key);if(key==='private'||key==='institutions')form(s,key);if(key==='contact')contact(s);container.append(s)});renderItemRoute();const yearNode=$('#year');if(yearNode)yearNode.textContent=new Date().getFullYear()}
 async function loadPublishedSiteEdits() {
   try {
     const response = await fetch('https://myprof-ai-api.quraaty.workers.dev/api/site-edits', {
@@ -167,7 +168,10 @@ async function loadPublishedSiteEdits() {
       app.settings[key] = settings[key];
       changed = true;
     }
-    if (changed) apply();
+    if (changed) {
+      apply();
+      window.dispatchEvent(new CustomEvent('myprof-texts-updated'));
+    }
   } catch {
     // The static catalog remains available offline.
   }
