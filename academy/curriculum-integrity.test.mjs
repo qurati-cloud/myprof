@@ -65,3 +65,13 @@ test('unit headings and later lesson hints are available in every supported help
     }
   }
 });
+
+test('Arabic reading lesson titles from unit eight onward have all five help translations', async () => {
+  const { beginnerLevelHelp } = await import('./beginner-level-help.js');
+  const { helpIndexes } = await import('./beginner-help.js');
+  for (const lesson of published.filter(lesson => lesson.unitNumber >= 8)) {
+    for (const index of Object.values(helpIndexes)) {
+      assert(beginnerLevelHelp[lesson.title]?.[index]?.trim(), lesson.id + ':' + lesson.title);
+    }
+  }
+});
