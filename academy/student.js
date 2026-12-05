@@ -97,7 +97,18 @@ const approved=published.map(lesson=>{
       ...(update.prompt===block.spec.prompt && translations ? {translations} : {})
     }};
   })};
-});let level=1;let state={};try{state=JSON.parse(localStorage.getItem(progressKey)||'{}')}catch{};function button(t,fn){const b=document.createElement('button');b.textContent=t;b.onclick=fn;return b}function p(root,t){const e=document.createElement('p');e.textContent=t;root.append(e)}function open(l,scroll=true,resumeActivity=false){if(!activeLesson) lessonOpener=document.activeElement;activeLesson=l;
+});let level=1;let state={};try{state=JSON.parse(localStorage.getItem(progressKey)||'{}')}catch{};function button(t,fn){const b=document.createElement('button');b.textContent=t;b.onclick=fn;return b}function p(root,t){const e=document.createElement('p');e.textContent=t;root.append(e)}function open(l,scroll=true,resumeActivity=false,syncUrl=true){
+if (syncUrl && !guidedTrial) {
+  const url = new URL(location.href);
+  if (url.searchParams.get('lesson') !== l.id) {
+    const alreadyInLesson = url.searchParams.has('lesson');
+    url.searchParams.set('lesson',l.id);
+    url.searchParams.set('track',l.track);
+    if (alreadyInLesson) history.replaceState(history.state,'',url);
+    else history.pushState(history.state,'',url);
+  }
+}
+if(!activeLesson) lessonOpener=document.activeElement;activeLesson=l;
 try { localStorage.setItem(progressKey + ':last:' + l.track, l.id); } catch {}
 renderEntryActions();lessonLifetime?.abort();lessonLifetime=new AbortController();const root=$('lesson');$('student-dashboard').hidden=true;root.hidden=false;root.replaceChildren();
 const toolbar=document.createElement('div');
@@ -282,7 +293,14 @@ function visibleTrialLessons(track) {
     lesson.unitNumber === 1 && lesson.trialEligible);
 }
 
-function closeLesson(target = lessonOpener) {
+function closeLesson(target = lessonOpener, syncUrl = true) {
+  if (syncUrl && !guidedTrial) {
+    const url = new URL(location.href);
+    if (url.searchParams.has('lesson')) {
+      url.searchParams.delete('lesson');
+      history.replaceState(history.state,'',url);
+    }
+  }
   lessonLifetime?.abort();
   activeLesson = null;
   $('lesson').hidden = true;
@@ -505,3 +523,29 @@ function renderEntryActions() {
 }
 
 function render(){lessonLifetime?.abort();activeLesson=null;$('student-dashboard').hidden=false;renderEntryActions();for(const element of document.querySelectorAll('[data-help-label]'))element.textContent=bilingual(element.dataset.helpLabel);if(guidedTrial){renderGuidedTrial();return;}const track=$('track').value;$('reading-path').hidden=level!==1;if(level===1)mountReadingPractice($('reading-practice'),track,bilingual,id=>{const related=approved.find(lesson=>lesson.id===id);if(related)open(related)});if(level===1)mountReadingFinish($('reading-finish'),track,bilingual,help.value);const program=cfg.tracks.find(t=>t.id===track);const levels=program.levels;renderLevelOutline(program);$('levels').replaceChildren(...levels.map((t,i)=>{const b=button(t,()=>{level=i+1;render()});b.setAttribute('aria-pressed',String(level===i+1));return b}));$('heading').textContent=levels[level-1];$('lessons').replaceChildren();$('lesson').hidden=true;const list=approved.filter(l=>l.track===track&&l.level===level);renderLessonList($('lessons'),list);renderReport()}function renderReport(){$('report').replaceChildren();const report=skillReport(state);if(!report.length)p($('report'),'لا توجد نتائج مسجلة بعد.');for(const s of report)p($('report'),s.skill+': '+Math.round(s.accuracy*100)+'٪');$('reviews').replaceChildren();const due=dueReviews(state,approved.filter(l=>!guidedTrial||(l.trialEligible&&l.track===$('track').value)).map(l=>l.id));p($('reviews'),'المراجعات المستحقة: '+due.length);for(const lessonId of new Set(due.map(x=>x.lessonId))){const l=approved.find(x=>x.id===lessonId);if(l)$('reviews').append(button('راجع: '+l.title,()=>open(l)))}}$('track').onchange=()=>{try{localStorage.setItem('academy-track',$('track').value)}catch{}level=1;render()};render();
+
+function restoreLessonFromUrl() {
+  if (guidedTrial) return;
+  const url = new URL(location.href);
+  const lessonId = url.searchParams.get('lesson');
+  const lesson = approved.find(item => item.id === lessonId);
+  if (!lesson) {
+    const track = url.searchParams.get('track');
+    if (['adult','child'].includes(track) && $('track').value !== track) {
+      $('track').value = track;
+      level = 1;
+      render();
+    }
+    if (activeLesson) closeLesson(undefined,false);
+    return;
+  }
+  if (lesson.id === activeLesson?.id) return;
+  if ($('track').value !== lesson.track || level !== lesson.level) {
+    $('track').value = lesson.track;
+    level = lesson.level;
+    render();
+  }
+  open(lesson,true,true,false);
+}
+window.addEventListener('popstate',restoreLessonFromUrl);
+restoreLessonFromUrl();

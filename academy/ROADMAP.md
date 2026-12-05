@@ -289,3 +289,5 @@ Implementation, tests, security checks, deployment verification, human approval 
 - Added a collapsible lesson activity list with the current activity marked. Learners can jump to a specific section without leaving the focused lesson view or changing recorded exercise scores.
 
 - Simplified the public learner dashboard. The main study action starts the first published lesson or resumes the saved one. The level selector, review report and memorization tools are collapsible so they remain available without crowding the entry screen.
+
+- Public lessons now have direct links. Reloading a lesson restores its saved activity on the same browser, and browser Back returns to the catalog when the lesson was opened from it. Trial navigation still follows the guided assessment flow.
