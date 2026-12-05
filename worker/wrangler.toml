@@ -2,6 +2,9 @@ name = "myprof-ai-api"
 main = "src/index.js"
 compatibility_date = "2026-11-23"
 
+[ai]
+binding = "AI"
+
 [vars]
 APP_ORIGIN = "https://myprof.ca"
 

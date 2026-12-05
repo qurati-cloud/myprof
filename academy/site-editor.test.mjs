@@ -4,6 +4,7 @@ import { editPublicSite } from '../worker/src/site-editor.js';
 
 function database() {
   const rows=new Map();
+  const audit=[];
   const db={
     prepare(sql){
       return {bind(...values){
@@ -15,6 +16,12 @@ function database() {
           },
           async run(){
             if(sql.startsWith('INSERT INTO site_content'))rows.set(values[0],{content_type:values[1],body_json:values[4]});
+            if(sql.startsWith('INSERT INTO audit_log')){
+              const total=audit.reduce((sum,item)=>sum+item.neurons,0);
+              if(total+values[3]<=values[4])audit.push({neurons:values[3]});
+              return{meta:{changes:total+values[3]<=values[4]?1:0}};
+            }
+            return{meta:{changes:1}};
           }
         };
       }};
@@ -42,4 +49,54 @@ test('Arabic source changes flag untouched translations; manual locale edits sta
   assert.equal(result.texts.ar.hero_title,'عنوان عربي أحدث');
   assert.equal(result.texts.en.hero_title,'My manual English headline');
   assert.equal(result.translationStatus,undefined);
+});
+
+test('Arabic save automatically refreshes only non-manual English and French text',async()=>{
+  const db=database(),calls=[];
+  const env={DB:db,AI:{async run(model,{text,source_lang,target_lang}){
+    calls.push({model,text,source_lang,target_lang});
+    return{translated_text:target_lang+': '+text};
+  }}};
+  const admin={id:'owner'};
+  const save=async(locale,value)=>editPublicSite(request('POST','/api/admin/site-content',{locale,key:'hero_title',value}),env,base,helpers,admin);
+  const first=await save('ar','مرحبًا بالطلاب');
+  const firstBody=await first.json();
+  assert.deepEqual(firstBody.translationStatus,{en:'auto',fr:'auto'});
+  assert.equal(firstBody.translations.en,'en: مرحبًا بالطلاب');
+  assert.deepEqual(calls.map(call=>call.target_lang),['en','fr']);
+  await save('en','My approved manual headline');
+  calls.length=0;
+  const second=await save('ar','عنوان عربي جديد');
+  const secondBody=await second.json();
+  assert.deepEqual(secondBody.translationStatus,{en:'manual',fr:'auto'});
+  assert.deepEqual(calls.map(call=>call.target_lang),['fr']);
+  const result=await (await editPublicSite(request('GET','/api/site-edits'),env,base,helpers)).json();
+  assert.equal(result.texts.ar.hero_title,'عنوان عربي جديد');
+  assert.equal(result.texts.en.hero_title,'My approved manual headline');
+  assert.equal(result.texts.fr.hero_title,'fr: عنوان عربي جديد');
+});
+
+test('translation service errors do not undo the Arabic edit',async()=>{
+  const env={DB:database(),AI:{run:async()=>{throw Error('provider unavailable')}}};
+  const response=await editPublicSite(request('POST','/api/admin/site-content',{locale:'ar',key:'hero_title',value:'نص جديد'}),env,base,helpers,{id:'owner'});
+  const body=await response.json();
+  assert.equal(body.edit.value,'نص جديد');
+  assert.deepEqual(body.translationStatus,{en:'needs_translation',fr:'needs_translation'});
+  assert.match(body.translationMessage,/تعذر تحديث/);
+});
+
+test('daily translation budget fails closed and leaves translations marked pending',async()=>{
+  const db=database();
+  const originalPrepare=db.prepare.bind(db);
+  db.prepare=sql=>{
+    const statement=originalPrepare(sql);
+    if(sql.startsWith('INSERT INTO audit_log'))return{bind(...values){return{run:async()=>({meta:{changes:0}})}}};
+    return statement;
+  };
+  let calls=0;
+  const env={DB:db,AI:{run:async()=>{calls++;return{translated_text:'translated'}}}};
+  const response=await editPublicSite(request('POST','/api/admin/site-content',{locale:'ar',key:'hero_title',value:'نص'}),env,base,helpers,{id:'owner'});
+  const body=await response.json();
+  assert.equal(calls,0);
+  assert.deepEqual(body.translationStatus,{en:'needs_translation',fr:'needs_translation'});
 });
