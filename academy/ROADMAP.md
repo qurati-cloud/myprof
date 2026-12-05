@@ -295,3 +295,12 @@ Implementation, tests, security checks, deployment verification, human approval 
 - Student listening activities now present a large Listen/Pause button and collapsible voice, speed and seeking controls. Editor preview continues to show the full player.
 
 - Exercise feedback now explains empty submissions, missing vowel marks and responses that require teacher review. Learners can turn off automatic activity advancement, and changing an answer cancels any pending auto-advance.
+
+### 2026-12-05 account access and curriculum inventory
+
+- Production account activation was completed for the owner's learner login using an administrator-issued link. A permanent free grant for all languages was created in the authenticated administration panel and verified on the account page. The grant does not depend on starting the three-day trial. Administrator login and learner login remain separate sessions, even when they use the same email address.
+- The production account page reports the permanent grant, and the Academy student page opens the published lessons under the same browser session. Email registration and password-reset delivery remain disabled because no email sender is configured. New learners still need an administrator-created account and activation link.
+- Audited the current curriculum inventory. There are 101 approved and published lessons, all in adult level 1 (49) and child preparatory level 1 (52). Adult levels 2–9 and child levels 2–15 have level names and planned structure, but no published lessons yet. Help translations cover instructional text for the first seven reading units. Lesson titles and block instructions in units 8–18 still need translation review.
+- `node --test academy/*.test.mjs` passed 21 tests on commit `075390a`. No paid service was activated.
+- Before this inventory audit, preserved the workspace's local uncommitted changes on a stash and a local backup branch, then synchronized the working branch to the latest fetched `origin/main` commit. No production deployment was made in this step.
+- Added five-language labels for the unit and lesson titles in the adult and child Arabic reading units 8–10. The Arabic exercise directions and lesson bodies in units 8–18 remain untranslated, so these title translations do not complete multilingual beginner instruction.
