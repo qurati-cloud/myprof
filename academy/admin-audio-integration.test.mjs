@@ -17,3 +17,11 @@ test('academy lesson editor exposes independent Arabic and five target-language 
   assert.ok(ADMIN_JS.includes('result.translation'));
   assert.ok(ADMIN_JS.includes('result.translationMessage'));
 });
+
+test('bulk lesson translation persists a resume point and can be stopped',()=>{
+  assert.match(ADMIN_HTML,/id="academy-translate-all"/);
+  assert.match(ADMIN_HTML,/id="academy-translate-stop"/);
+  assert.ok(ADMIN_JS.includes('myprof-academy-translation-queue-v1'));
+  assert.ok(ADMIN_JS.includes('savedTranslationQueue'));
+  assert.ok(ADMIN_JS.includes('stopBulkTranslation'));
+});

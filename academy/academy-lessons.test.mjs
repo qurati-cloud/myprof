@@ -74,6 +74,18 @@ test('manual lesson translation is isolated when Arabic source changes',async()=
   assert.equal(result.edit.translations.en.title,'en: عنوان أحدث');
 });
 
+test('bulk reruns skip already translated unchanged lessons without consuming more AI budget',async()=>{
+  let calls=0;
+  const env={DB:database(),AI:{async run(_model,{text,target_lang}){calls++;return{translated_text:`${target_lang}: ${text}`};}}};
+  const payload={...arabic,locale:'ar'};
+  const first=await academyLessons(request('POST',payload),env,curriculum,helpers,admin);
+  assert.equal((await first.json()).translationStatus.tr,'auto');
+  const firstCallCount=calls;
+  const second=await academyLessons(request('POST',payload),env,curriculum,helpers,admin);
+  assert.equal((await second.json()).translationStatus.tr,'auto');
+  assert.equal(calls,firstCallCount);
+});
+
 test('unavailable AI keeps Arabic source but does not expose Arabic as a fake translation',async()=>{
   const env={DB:database(),AI:{run:async()=>{throw Error('unavailable');}}};
   const response=await academyLessons(request('POST',{...arabic,locale:'ar'}),env,curriculum,helpers,admin);

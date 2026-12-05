@@ -66,6 +66,11 @@ function translationBase(lesson,edit,locale) {
       :{id:block.id,content:edit.blocks[index].content}),status:'auto'};
 }
 
+function sameSource(left,right) {
+  return left?.title===right.title&&left?.image===right.image&&left?.imageAlt===right.imageAlt&&
+    JSON.stringify(left?.blocks||[])===JSON.stringify(right.blocks);
+}
+
 async function loadEdits(db,lessons) {
   const [{results:sourceRows},{results:translationRows}]=await Promise.all([
     db.prepare('SELECT id,body_json FROM site_content WHERE content_type=?').bind(editType).all(),
@@ -120,8 +125,10 @@ export async function academyLessons(request,env,curriculum,helpers,admin) {
   const stored=await loadEdits(env.DB,lessons);const existing=stored.get(lesson.id)||{id:lesson.id,translations:{}};
   const translations={...(existing.translations||{})};const status={};const pending=[];
   const entries=sourceStrings(edit,lesson);
+  const sourceUnchanged=sameSource(existing,edit);
   for(const target of targets) {
     if(translations[target]?.status==='manual'){status[target]='manual';continue;}
+    if(sourceUnchanged&&translations[target]?.status==='auto'){status[target]='auto';continue;}
     const estimate=entries.reduce((sum,item)=>sum+Math.ceil((item.value.length*.12+8)*Math.ceil(item.value.length/400)),0);
     let reserved=false;
     if(env.AI&&estimate)try{reserved=await reserveTranslationBudget(env.DB,admin,'academy:'+lesson.id+':'+target,estimate);}catch{reserved=false;}
