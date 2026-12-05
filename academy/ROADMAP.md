@@ -283,3 +283,5 @@ Implementation, tests, security checks, deployment verification, human approval 
 - Added previous and next lesson navigation, a return action to the relevant lesson list, and a shortcut from the last trial lesson to the final assessment. Navigation labels are localized in all five explanation languages.
 
 - Lessons now open in a dedicated reading view with a persistent back control, a single activity at a time, progress through the activity sequence, and lesson navigation at the ends. Leaving an activity pauses its audio and releases an active microphone recording. Applied to the public catalog and guided trial.
+
+- The resume button restores the last activity that was open in the current browser, including when a learner goes back to review. Regular lesson opening retains the first-unfinished behavior, and a removed activity falls back safely.

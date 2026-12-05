@@ -97,7 +97,7 @@ const approved=published.map(lesson=>{
       ...(update.prompt===block.spec.prompt && translations ? {translations} : {})
     }};
   })};
-});let level=1;let state={};try{state=JSON.parse(localStorage.getItem(progressKey)||'{}')}catch{};function button(t,fn){const b=document.createElement('button');b.textContent=t;b.onclick=fn;return b}function p(root,t){const e=document.createElement('p');e.textContent=t;root.append(e)}function open(l,scroll=true){if(!activeLesson) lessonOpener=document.activeElement;activeLesson=l;
+});let level=1;let state={};try{state=JSON.parse(localStorage.getItem(progressKey)||'{}')}catch{};function button(t,fn){const b=document.createElement('button');b.textContent=t;b.onclick=fn;return b}function p(root,t){const e=document.createElement('p');e.textContent=t;root.append(e)}function open(l,scroll=true,resumeActivity=false){if(!activeLesson) lessonOpener=document.activeElement;activeLesson=l;
 try { localStorage.setItem(progressKey + ':last:' + l.track, l.id); } catch {}
 renderEntryActions();lessonLifetime?.abort();lessonLifetime=new AbortController();const root=$('lesson');$('student-dashboard').hidden=true;root.hidden=false;root.replaceChildren();
 const toolbar=document.createElement('div');
@@ -181,7 +181,7 @@ if (sources.length) {
   }
 }
 else p(s,bilingual('نموذج للقراءة مع المدرّس. التسجيل قيد التجهيز.'));}
-else {const label={reading:'اقرأ',freeExpression:'تدرّب مع المدرّس',animatedBoard:'انظر إلى المثال',handwriting:'تدرّب على الكتابة'}[b.type];renderLessonBlock(s,b,label ? bilingual(label) : undefined);if(b.content===originalBlock?.content || (l.id==='ar-adult-01-u01-l01' && b.id==='explain' && b.content===liveIntro))helpText(s,translations?.[b.id]);}}appendLessonNavigation(root,l);if(scroll){heading.tabIndex=-1;heading.focus({preventScroll:true});window.scrollTo(0,0)}}
+else {const label={reading:'اقرأ',freeExpression:'تدرّب مع المدرّس',animatedBoard:'انظر إلى المثال',handwriting:'تدرّب على الكتابة'}[b.type];renderLessonBlock(s,b,label ? bilingual(label) : undefined);if(b.content===originalBlock?.content || (l.id==='ar-adult-01-u01-l01' && b.id==='explain' && b.content===liveIntro))helpText(s,translations?.[b.id]);}}appendLessonNavigation(root,l,resumeActivity);if(scroll){heading.tabIndex=-1;heading.focus({preventScroll:true});window.scrollTo(0,0)}}
 function renderLevelOutline(track) {
   const root = $('level-outline');
   const outline = track.levelOutlines?.find(item => item.level === level);
@@ -294,7 +294,7 @@ function closeLesson(target = lessonOpener) {
   focus.scrollIntoView({block:'nearest'});
 }
 
-function appendLessonNavigation(root, lesson) {
+function appendLessonNavigation(root, lesson, resumeActivity) {
   const lessons = guidedTrial ? visibleTrialLessons(lesson.track) :
     approved.filter(item => item.track === lesson.track && item.level === lesson.level);
   const index = lessons.findIndex(item => item.id === lesson.id);
@@ -306,6 +306,7 @@ function appendLessonNavigation(root, lesson) {
   counter.className = 'lesson-step-counter';
   counter.setAttribute('aria-live','polite');
   const activityKey = progressKey + ':activities:' + lesson.id;
+  const positionKey = activityKey + ':current';
   let completed = new Set();
   try {
     const saved = JSON.parse(localStorage.getItem(activityKey) || '[]');
@@ -367,6 +368,9 @@ function appendLessonNavigation(root, lesson) {
       departing.dispatchEvent(new Event('lesson-step-hidden'));
     }
     current = position;
+    if (steps[current]) {
+      try { localStorage.setItem(positionKey, steps[current].dataset.activityId); } catch {}
+    }
     steps.forEach((step,i)=>{ step.hidden = i !== current; });
     counter.textContent = steps.length ? bilingual('النشاط') + ' ' + (current + 1) + ' / ' + steps.length : '';
     previous.textContent = bilingual(current > 0 ? 'النشاط السابق' : 'الدرس السابق');
@@ -384,7 +388,12 @@ function appendLessonNavigation(root, lesson) {
   controls.append(previous,counter,next);
   root.append(controls);
   const firstUnfinished = steps.findIndex(step => !completed.has(step.dataset.activityId));
-  showStep(Math.max(0, firstUnfinished), false);
+  let savedActivity;
+  if (resumeActivity) {
+    try { savedActivity = localStorage.getItem(positionKey); } catch {}
+  }
+  const savedPosition = steps.findIndex(step => step.dataset.activityId === savedActivity);
+  showStep(savedPosition >= 0 ? savedPosition : Math.max(0, firstUnfinished), false);
 }
 
 function renderGuidedTrial() {
@@ -460,7 +469,7 @@ function renderEntryActions() {
       level = previous.level;
       render();
     }
-    open(previous);
+    open(previous,true,true);
   });
   resume.append(action);
 }
