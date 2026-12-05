@@ -1,10 +1,10 @@
 import { mountReadingAttempt } from './reading-attempt.js?v=20261205-auto-step';
 import { mountReadingFinish } from './reading-finish.js?v=20261203-writing-draft';
 import { mountReadingPractice } from './reading-practice.js?v=20261203-related-lesson';
-import { beginnerUi, beginnerBlocks, extraLessonHints, helpLanguages, helpIndexes } from './beginner-help.js?v=20261205-listening';
+import { beginnerUi, beginnerBlocks, extraLessonHints, helpLanguages, helpIndexes } from './beginner-help.js?v=20261205-feedback';
 import { mountUnitAssessment } from './unit-assessment.js?v=20261204-trial-feedback';
 import { renderLessonBlock, mountRecordingPlayer } from './studio-lesson.js?v=20261205-listening';
-import{mountExercise}from './exercises.js?v=20261203';import{dueReviews,skillReport,recordAttempt}from './progress.mjs';const $=id=>document.getElementById(id);const cfg=await fetch('./curriculum.json?v=20261202-unit-search',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('تعذر تحميل المنهج');return r.json()});const published=cfg.lessons.filter(l=>l.reviewStatus==='approved'&&l.published===true);
+import{mountExercise}from './exercises.js?v=20261205-feedback';import{dueReviews,skillReport,recordAttempt}from './progress.mjs';const $=id=>document.getElementById(id);const cfg=await fetch('./curriculum.json?v=20261202-unit-search',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('تعذر تحميل المنهج');return r.json()});const published=cfg.lessons.filter(l=>l.reviewStatus==='approved'&&l.published===true);
 const audioOrigin = 'https://myprof-ai-api.quraaty.workers.dev';
 const recordingsPromise = (async () => {
   try {
@@ -74,6 +74,11 @@ const modelWordTimings = {
 };
 const guidedTrial = new URLSearchParams(location.search).get('trial') === 'beginner';
 const progressKey = guidedTrial ? 'academy-trial-progress' : 'academy-student-progress';
+const autoAdvance = $('auto-advance');
+try { autoAdvance.checked = localStorage.getItem('academy-auto-advance') !== 'off'; } catch {}
+autoAdvance.addEventListener('change', () => {
+  try { localStorage.setItem('academy-auto-advance',autoAdvance.checked ? 'on' : 'off'); } catch {}
+});
 let activeLesson;
 let lessonLifetime;
 let lessonOpener;
@@ -367,14 +372,18 @@ function appendLessonNavigation(root, lesson, resumeActivity) {
   }
 
   steps.forEach((step, position) => {
+    step.addEventListener('exercise-answer-check', () => {
+      if (current === position) clearTimeout(pendingAdvance);
+    });
     step.addEventListener('lesson-step-complete', () => {
       if (signal.aborted || current !== position) return;
       markComplete(step);
+      if (!autoAdvance.checked) return;
       if (position === steps.length - 1 && !lessons[index + 1]) return;
       clearTimeout(pendingAdvance);
       pendingAdvance = setTimeout(() => {
-        if (!signal.aborted && current === position) advance();
-      }, 850);
+        if (!signal.aborted && autoAdvance.checked && current === position) advance();
+      }, 1400);
     });
   });
 

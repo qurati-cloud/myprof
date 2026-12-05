@@ -293,3 +293,5 @@ Implementation, tests, security checks, deployment verification, human approval 
 - Public lessons now have direct links. Reloading a lesson restores its saved activity on the same browser, and browser Back returns to the catalog when the lesson was opened from it. Trial navigation still follows the guided assessment flow.
 
 - Student listening activities now present a large Listen/Pause button and collapsible voice, speed and seeking controls. Editor preview continues to show the full player.
+
+- Exercise feedback now explains empty submissions, missing vowel marks and responses that require teacher review. Learners can turn off automatic activity advancement, and changing an answer cancels any pending auto-advance.

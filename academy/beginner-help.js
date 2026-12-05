@@ -1,4 +1,5 @@
 export const beginnerUi = {
+  'انتقل تلقائيًا بعد الإجابة الصحيحة أو انتهاء الاستماع': ['Continue automatically after a correct answer or when audio ends','Avance automatiquement après une bonne réponse ou à la fin de l’audio','Avanza automáticamente al acertar o al terminar el audio','Teruskan secara automatik selepas jawapan betul atau selepas audio tamat','Doğru yanıttan veya ses kaydı bittikten sonra otomatik ilerle'],
   "أوقف الاستماع مؤقتًا": ["Pause", "Mettre en pause", "Pausar", "Jeda", "Duraklat"],
   "خيارات الاستماع": ["Listening settings", "Options d’écoute", "Opciones de audio", "Tetapan audio", "Dinleme ayarları"],
   "تعذّر تشغيل التسجيل.": ["Could not play the recording.", "Impossible de lire l’enregistrement.", "No se pudo reproducir la grabación.", "Rakaman tidak dapat dimainkan.", "Kayıt oynatılamadı."],
