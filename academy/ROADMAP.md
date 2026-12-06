@@ -363,3 +363,8 @@ Implementation, tests, security checks, deployment verification, human approval 
 - Added independent teacher-review criteria for oral and written expression and a spaced memorisation checklist to every lesson. This curriculum metadata and the lesson activities do not yet enforce advancement through a server-side oral/writing gate; that remains a separate product task.
 - Added level-two integrity tests. `node --test academy/*.test.mjs` passes 49 tests; `python3 scripts/build.py` and `git diff --check` pass. The local headless Chromium launcher is unavailable in this environment (the wrapper points to a missing system binary); desktop and phone visual checks are pending a browser with an installed runtime.
 - Remaining: adult level 2 still needs the remaining planned units; adult levels 3–9 and all 15 children's levels have not been authored as complete curricula. The five-language help is a learner aid around Arabic study, not independent curricula for those languages. No new paid service, recording or deployment was used in this batch.
+
+### Learner page startup reliability (2026-12-06)
+
+- Browser verification of the published curriculum batch found that the student page could remain visually empty while optional administrator overrides and audio metadata requests were awaited. Changed those requests to load in the background and refresh the current lesson/list when available; the static curriculum is no longer held behind these optional calls.
+- Added a startup regression test. Local verification: 50 Academy/Worker tests, static build, JavaScript syntax check and `git diff --check` pass. The fix still requires a fresh production deploy and a repeat live-page check before the learner view can be called verified.

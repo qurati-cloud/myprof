@@ -26,18 +26,22 @@ const recordingsPromise = (async () => {
   return new Set();
 })();
 const overrides=new Map();
-try {
-  const response=await fetch('https://myprof-ai-api.quraaty.workers.dev/api/academy/lesson-edits',{signal:AbortSignal.timeout(3000)});
-  if (response.ok) { const data=await response.json(); if(Array.isArray(data.edits)) for (const edit of data.edits) if(edit && typeof edit.id==='string' && (Array.isArray(edit.blocks)||edit.translations)) overrides.set(edit.id,edit); }
-} catch {
-  // A network problem leaves the last GitHub Pages edition available.
-}
+const overridesPromise = fetch('https://myprof-ai-api.quraaty.workers.dev/api/academy/lesson-edits',{signal:AbortSignal.timeout(3000)})
+  .then(async response => response.ok ? response.json() : null)
+  .then(data => { if(Array.isArray(data?.edits)) for (const edit of data.edits) if(edit && typeof edit.id==='string' && (Array.isArray(edit.blocks)||edit.translations)) overrides.set(edit.id,edit); })
+  .catch(() => {}); // A network problem leaves the last GitHub Pages edition available.
 const bundledAudio = './audio-synth-v1/';
 const bundledRecordingsPromise = fetch(bundledAudio + 'files.json',{signal:AbortSignal.timeout(2500)})
   .then(response => response.ok ? response.json() : [])
   .then(files => new Set(Array.isArray(files) ? files : []))
   .catch(() => new Set());
-const [liveRecordings,bundledRecordings] = await Promise.all([recordingsPromise,bundledRecordingsPromise]);
+const liveRecordings=new Set();
+const bundledRecordings=new Set();
+Promise.all([recordingsPromise,bundledRecordingsPromise]).then(([live,bundled])=>{
+  live.forEach(file=>liveRecordings.add(file));
+  bundled.forEach(file=>bundledRecordings.add(file));
+  if(activeLesson) open(activeLesson,false);
+}).catch(()=>{});
 const supportedHelp = helpLanguages;
 const help = $('help-language');
 const browserLanguage = navigator.language.split('-')[0];
@@ -96,10 +100,10 @@ help.addEventListener('change',()=>{
   if (current) open(current,false);
 });
 
-const approved=published.map(lesson=>{
+function buildApproved(){return published.map(lesson=>{
   const edit=overrides.get(lesson.id);
   if (!edit) return lesson;
-  const editedBlocks=Array.isArray(edit.blocks) ? lesson.blocks.map((block,index)=>{
+  const editedBlocks=Array.isArray(edit.blocks) ? lesson.blocks.map(block=>{
     const update=edit.blocks.find(item=>item?.id===block.id);
     if (update?.id!==block.id) return block;
     if (!block.spec) return {...block,content:update.content};
@@ -114,6 +118,13 @@ const approved=published.map(lesson=>{
     title:typeof edit.title==='string'&&edit.title.trim()?edit.title:lesson.title,
     image:edit.image??lesson.image,imageAlt:edit.imageAlt??lesson.imageAlt,blocks:editedBlocks,
   } : {}),translations:edit.translations||{}};
+});}
+let approved=buildApproved();
+overridesPromise.then(()=>{
+  const current=activeLesson;
+  approved=buildApproved();
+  render();
+  if(current) open(approved.find(item=>item.id===current.id)||current,false);
 });;let level=1;let state={};try{state=JSON.parse(localStorage.getItem(progressKey)||'{}')}catch{};function button(t,fn){const b=document.createElement('button');b.textContent=t;b.onclick=fn;return b}function p(root,t){const e=document.createElement('p');e.textContent=t;root.append(e)}function open(l,scroll=true,resumeActivity=false,syncUrl=true){
 if (syncUrl && !guidedTrial) {
   const url = new URL(location.href);
