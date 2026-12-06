@@ -376,3 +376,7 @@ Implementation, tests, security checks, deployment verification, human approval 
 - Root cause: the static Pages build copied the new lesson translation module into the repository but omitted it from its explicit Academy asset list. That missing ES module prevented the browser from evaluating the entire student application.
 - Added the module to the public build and made the build fail if a student, studio, lab, exercise, meeting, or review entry point imports a local module that was not copied. Local build now contains the missing module.
 - The production fix still needs to be published and checked on the live learner page at desktop and phone widths.
+
+- A live lesson review exposed poor stored machine translations overriding the reviewed beginner-language tables. The display now prefers administrator-approved/manual text, then curated lesson translations, and only then automatic text. This prevents a generated fallback from masking an available reviewed translation.
+- Added a regression test for translation priority. Local test suite now has 55 passing tests; the revised static build includes a module-graph check.
+- The second fix still needs to be published and checked with all five interface languages on the live page. Mobile device emulation is not available in the current browser session; responsive behavior can be checked from the page layout and source, but device-specific touch behavior remains unverified.

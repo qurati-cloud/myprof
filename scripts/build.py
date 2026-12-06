@@ -10,7 +10,7 @@ shutil.copytree(root/'assets',out/'assets')
 # Publish only the public academy preview assets, never tests or private drafts.
 academy=out/'academy'
 academy.mkdir()
-for name in ['preview.html','student.html','student.js','unit-assessment.js','trial-report.mjs','lab.html','lab.js','exercises.html','exercises.js','index.html','studio.js','studio-unit.js','studio-lesson.js','review.js','curriculum.json','progress.mjs','language.js','beginner-help.js','beginner-level-help.js','beginner-content-help.js','adult-level2-help.js','audio-editor.mjs','reading-practice.js','reading-finish.js','reading-attempt.js','recall.mjs','recall.html','speech.js','foundation.mjs','recordings.mjs','recording-scripts-ar.csv','ui.css','ui.js','meet.html','meet.js','peer.mjs']:
+for name in ['preview.html','student.html','student.js','unit-assessment.js','translation-display.mjs','trial-report.mjs','lab.html','lab.js','exercises.html','exercises.js','index.html','studio.js','studio-unit.js','studio-lesson.js','review.js','curriculum.json','progress.mjs','language.js','beginner-help.js','beginner-level-help.js','beginner-content-help.js','adult-level2-help.js','audio-editor.mjs','reading-practice.js','reading-finish.js','reading-attempt.js','recall.mjs','recall.html','speech.js','foundation.mjs','recordings.mjs','recording-scripts-ar.csv','ui.css','ui.js','meet.html','meet.js','peer.mjs']:
     shutil.copy2(root/'academy'/name,academy/name)
 assert (academy/'preview.html').is_file()
 # Fail the deploy build when an Academy entry point imports a module that is
