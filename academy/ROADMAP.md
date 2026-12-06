@@ -1,5 +1,5 @@
 # Academy implementation roadmap
-Updated 2026-12-01
+Updated 2026-12-06
 ## Constraints
 Arabic first; independent adult and child curricula for ar,en,fr,es,ms,tr. No new paid services without owner approval. Human Arabic audio; reviewed synthetic audio elsewhere. Only approved content published.
 ## Delivery priorities
@@ -368,3 +368,11 @@ Implementation, tests, security checks, deployment verification, human approval 
 
 - Browser verification of the published curriculum batch found that the student page could remain visually empty while optional administrator overrides and audio metadata requests were awaited. Changed those requests to load in the background and refresh the current lesson/list when available; the static curriculum is no longer held behind these optional calls.
 - Added a startup regression test. Local verification: 50 Academy/Worker tests, static build, JavaScript syntax check and `git diff --check` pass. The fix still requires a fresh production deploy and a repeat live-page check before the learner view can be called verified.
+
+
+### 2026-12-06 learner page startup fix
+
+- The live `student.html` shell and `curriculum.json` loaded, but the learner list remained empty. Directly checking the served module URLs found `adult-level2-help.js` returned HTTP 404.
+- Root cause: the static Pages build copied the new lesson translation module into the repository but omitted it from its explicit Academy asset list. That missing ES module prevented the browser from evaluating the entire student application.
+- Added the module to the public build and made the build fail if a student, studio, lab, exercise, meeting, or review entry point imports a local module that was not copied. Local build now contains the missing module.
+- The production fix still needs to be published and checked on the live learner page at desktop and phone widths.
