@@ -20,13 +20,13 @@ function validScore(value, total) {
 
 let formSequence = 0;
 
-function makeForm(questions, title, includeDiacritics, visualSkill, labelText, onSave) {
+function makeForm(questions, title, includeDiacritics, visualSkill, labelText, onSave, helpLanguage='en') {
   const form = el('form','');
   const formId = ++formSequence;
   const status = el('p','');
   status.setAttribute('role','status');
   form.append(el('h4',title));
-  questions.forEach(({answer,choices,passage,prompt:questionPrompt},index) => {
+  questions.forEach(({answer,choices,passage,passageTranslations,prompt:questionPrompt},index) => {
     const group = el('fieldset','');
     const prompt = el('legend',labelText(visualSkill ? 'النموذج المطلوب' : includeDiacritics ? 'الحرف بحركته' : 'الحرف المطلوب') + ' · ');
     const model = el('span',includeDiacritics ? answer : answer.replace(/[\u064B-\u0652]/gu,''));
@@ -37,6 +37,8 @@ function makeForm(questions, title, includeDiacritics, visualSkill, labelText, o
       text.id = 'reading-passage-' + formId + '-' + index;
       group.setAttribute('aria-describedby', text.id);
       group.append(prompt, text);
+      const translatedPassage = passageTranslations?.[helpLanguage];
+      if (translatedPassage) { const translation = el('p',translatedPassage); translation.lang = helpLanguage; translation.dir = 'auto'; translation.className = 'translated-help'; group.append(translation); }
     } else {
       prompt.append(model);
       group.append(prompt);
@@ -63,9 +65,9 @@ function makeForm(questions, title, includeDiacritics, visualSkill, labelText, o
   return form;
 }
 
-export function mountUnitAssessment(root, unit, label = text => text, { guidedExit, onBaseline } = {}) {
+export function mountUnitAssessment(root, unit, label = text => text, { guidedExit, onBaseline, helpLanguage='en' } = {}) {
   const includeDiacritics = unit.includeDiacritics === true;
-  const comprehension = unit.kind === 'comprehension';
+  const comprehension = ['comprehension','mixed'].includes(unit.kind);
   const skill = comprehension ? 'فهم المقروء' : unit.visualSkill || (includeDiacritics ? 'تمييز الحركات القصيرة بصريًا' : 'تمييز الحروف بصريًا');
   const key = (guidedExit ? 'trial:' : '') + unit.id + ':' + unit.revision;
   const total = unit.baseline.length;
@@ -108,13 +110,13 @@ export function mountUnitAssessment(root, unit, label = text => text, { guidedEx
     root.replaceChildren(el('h3',label('قياس تقدّم الوحدة')),
       el('p',label(instruction)),el('p',label(teacherReview)));
     if (!hasBaseline) {
-      root.append(makeForm(unit.baseline,label('القياس القبلي'),includeDiacritics,unit.visualSkill,label,correct => remember('baseline',correct)));
+      root.append(makeForm(unit.baseline,label('القياس القبلي'),includeDiacritics,unit.visualSkill,label,correct => remember('baseline',correct),helpLanguage));
     } else {
       root.append(el('p',label('القياس القبلي') + ' · ' + labelResult(baseline)));
       if (!hasExit) {
         const followup = el('details','');
         followup.append(el('summary',label('افتح القياس الختامي بعد دراسة الوحدة')),
-          makeForm(unit.exit,label('القياس الختامي'),includeDiacritics,unit.visualSkill,label,correct => remember('exit',correct)));
+          makeForm(unit.exit,label('القياس الختامي'),includeDiacritics,unit.visualSkill,label,correct => remember('exit',correct),helpLanguage));
         (guidedExit || root).append(followup);
       } else {
         root.append(el('p',label('القياس الختامي') + ' · ' + labelResult(exit)));

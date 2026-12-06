@@ -4,10 +4,14 @@ import { mountReadingPractice } from './reading-practice.js?v=20261203-related-l
 import { beginnerUi, beginnerBlocks, extraLessonHints, helpLanguages, helpIndexes } from './beginner-help.js?v=20261205-feedback';
 import { beginnerLevelHelp } from './beginner-level-help.js?v=20261205-translated-titles';
 import { beginnerContentHelp } from './beginner-content-help.js?v=20261205-content-u8-adult-u9-u10';
+import { adultLevel2Ui, adultLevel2ContentHelp } from './adult-level2-help.js?v=20261206-adult-level2';
+Object.assign(beginnerUi, adultLevel2Ui);
+Object.assign(beginnerContentHelp, adultLevel2ContentHelp);
 Object.assign(beginnerUi, beginnerLevelHelp);
 import { mountUnitAssessment } from './unit-assessment.js?v=20261204-trial-feedback';
 import { renderLessonBlock, mountRecordingPlayer } from './studio-lesson.js?v=20261205-listening';
-import{mountExercise}from './exercises.js?v=20261205-feedback';import{dueReviews,skillReport,recordAttempt}from './progress.mjs';const $=id=>document.getElementById(id);const cfg=await fetch('./curriculum.json?v=20261202-unit-search',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('تعذر تحميل المنهج');return r.json()});const published=cfg.lessons.filter(l=>l.reviewStatus==='approved'&&l.published===true);
+import{mountExercise}from './exercises.js?v=20261205-feedback';import{dueReviews,skillReport,recordAttempt}from './progress.mjs';const $=id=>document.getElementById(id);const cfg=await fetch('./curriculum.json?v=20261202-unit-search',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('تعذر تحميل المنهج');return r.json()});for (const lesson of cfg.lessons.filter(item => item.track==='adult' && item.level===2)) for (const block of lesson.blocks || []) if (block.spec?.prompt && adultLevel2ContentHelp[lesson.id]?.[block.id]) beginnerUi[block.spec.prompt] = adultLevel2ContentHelp[lesson.id][block.id];
+const published=cfg.lessons.filter(l=>l.reviewStatus==='approved'&&l.published===true);
 const audioOrigin = 'https://myprof-ai-api.quraaty.workers.dev';
 const recordingsPromise = (async () => {
   try {
@@ -304,7 +308,9 @@ function renderLessonList(root, lessons) {
     const summary = document.createElement('summary');
     summary.textContent = bilingual('القياس القبلي والختامي');
     const content = document.createElement('div');
-    mountUnitAssessment(content,assessment,bilingual);
+    const localizedAssessment = {...assessment};
+    for (const stage of ['baseline','exit']) localizedAssessment[stage] = (assessment[stage] || []).map(question => ({...question, passageTranslations: adultLevel2ContentHelp[question.lessonId]?.read ? Object.fromEntries(Object.entries(helpIndexes).map(([language,index]) => [language, adultLevel2ContentHelp[question.lessonId].read[index]])) : question.passageTranslations}));
+    mountUnitAssessment(content,localizedAssessment,bilingual,{helpLanguage:help.value});
     panel.append(summary,content);
     group.append(panel);
   }
