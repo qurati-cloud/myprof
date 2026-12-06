@@ -70,6 +70,9 @@ export const beginnerUi = {
 
 export const beginnerBlocks = {
   'ar-adult-01-u01-l01': {
+    show:['Look at the Arabic letters بَ and تَ. The first has one dot below; the second has two dots above.','Observe les lettres arabes بَ et تَ. La première a un point en dessous ; la seconde a deux points au-dessus.','Observa las letras árabes بَ y تَ. La primera tiene un punto debajo y la segunda, dos puntos encima.','Lihat huruf Arab بَ dan تَ. Huruf pertama mempunyai satu titik di bawah; huruf kedua mempunyai dua titik di atas.','بَ ve تَ Arap harflerine bak. İlk harfin altında bir nokta, ikinci harfin üstünde iki nokta vardır.'],
+    'listen-ba':['Listen to the short sound of bāʾ with fatḥa: بَ.','Écoute le son bref de bāʾ avec fatḥa : بَ.','Escucha el sonido breve de bāʾ con fatḥa: بَ.','Dengar bunyi pendek bāʾ dengan fathah: بَ.','Fethalı bā harfinin kısa sesini dinle: بَ.'],
+    'listen-ta':['Listen to the short sound of tāʾ with fatḥa: تَ.','Écoute le son bref de tāʾ avec fatḥa : تَ.','Escucha el sonido breve de tāʾ con fatḥa: تَ.','Dengar bunyi pendek tāʾ dengan fathah: تَ.','Fethalı tā harfinin kısa sesini dinle: تَ.'],
     explain:['Bāʾ has one dot below the letter. Tāʾ has two dots above it. The small slanted mark above the letter is called a fatḥa. Read بَ and تَ with a short vowel.','Bāʾ a un point sous la lettre. Tāʾ a deux points au-dessus. Le petit trait incliné au-dessus de la lettre s’appelle la fatḥa. Lis بَ et تَ avec une voyelle brève.'],
     dots:['Which letter has one dot underneath?','Quelle lettre a un point en dessous ?'],
     above:['Which letter has two dots above it?','Quelle lettre a deux points au-dessus ?'],

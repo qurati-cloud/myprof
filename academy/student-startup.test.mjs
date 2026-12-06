@@ -7,7 +7,7 @@ const page = readFileSync(new URL('./student.html', import.meta.url), 'utf8');
 const build = readFileSync(new URL('../scripts/build.py', import.meta.url), 'utf8');
 
 test('optional audio and administrator overrides do not hold the learner screen startup', () => {
-  assert.match(page, /student\.js\?v=20261206-reviewed-translation-priority/);
+  assert.match(page, /student\.js\?v=20261206-reviewed-only-translations/);
   assert.match(source, /unit-assessment\.js\?v=20261206-comprehension-forms/);
   assert.match(source, /const overridesPromise\s*=\s*fetch\(/);
   assert.match(source, /overridesPromise\.then\(/);
@@ -23,6 +23,6 @@ test('static Academy build publishes every local module imported by the learner 
 });
 
 test('learner uses reviewed copies before machine translations', () => {
-  assert.match(source, /preferReviewedTranslation\(\{manual:lessonTranslation\?\.status==='manual'\?lessonTranslation\.title:'',curated:staticTitle,automatic:/);
-  assert.match(source, /curated:curatedContent,automatic:/);
+  assert.match(source, /const useLessonTranslation=lessonTranslation\?\.status==='manual' \? lessonTranslation : null/);
+  assert.match(source, /preferReviewedTranslation\(\{manual:lessonTranslation\?\.status==='manual'\?lessonTranslation\.title:'',curated:staticTitle\}\)/);
 });
