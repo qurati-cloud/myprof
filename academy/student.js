@@ -8,7 +8,7 @@ import { adultLevel2Ui, adultLevel2ContentHelp } from './adult-level2-help.js?v=
 Object.assign(beginnerUi, adultLevel2Ui);
 Object.assign(beginnerContentHelp, adultLevel2ContentHelp);
 Object.assign(beginnerUi, beginnerLevelHelp);
-import { mountUnitAssessment } from './unit-assessment.js?v=20261204-trial-feedback';
+import { mountUnitAssessment } from './unit-assessment.js?v=20261206-comprehension-forms';
 import { renderLessonBlock, mountRecordingPlayer } from './studio-lesson.js?v=20261205-listening';
 import{mountExercise}from './exercises.js?v=20261205-feedback';import{dueReviews,skillReport,recordAttempt}from './progress.mjs';const $=id=>document.getElementById(id);const cfg=await fetch('./curriculum.json?v=20261202-unit-search',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('تعذر تحميل المنهج');return r.json()});for (const lesson of cfg.lessons.filter(item => item.track==='adult' && item.level===2)) for (const block of lesson.blocks || []) if (block.spec?.prompt && adultLevel2ContentHelp[lesson.id]?.[block.id]) beginnerUi[block.spec.prompt] = adultLevel2ContentHelp[lesson.id][block.id];
 const published=cfg.lessons.filter(l=>l.reviewStatus==='approved'&&l.published===true);
