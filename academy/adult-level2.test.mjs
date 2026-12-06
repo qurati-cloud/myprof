@@ -19,6 +19,7 @@ test('adult level two is a sequenced, approved set of four authored units', () =
     assert.equal(lesson.expressionAssessment.speaking.required, true);
     assert.equal(lesson.expressionAssessment.writing.required, true);
     assert.equal(lesson.memorizationRequirement.required, true);
+    assert(lesson.memorizationRequirement.items.every(item => item.trim()), lesson.id + ':memorization items');
   }
 });
 
@@ -31,7 +32,7 @@ test('beginner-facing titles, lesson directions, and reading translations cover 
     for (const block of lesson.blocks.filter(block => block.spec)) {
       assert(help?.[block.id]?.every(value => value.trim()), lesson.id + ':' + block.id);
     }
-    for (const block of lesson.blocks.filter(block => ['handwriting','freeExpression'].includes(block.type))) {
+    for (const block of lesson.blocks.filter(block => ['handwriting','freeExpression','dialogue'].includes(block.type))) {
       assert(help?.[block.id]?.every(value => value.trim()), lesson.id + ':' + block.id);
     }
     for (const index of indexes) assert(lesson.title && adultLevel2Ui[lesson.title][index]);
