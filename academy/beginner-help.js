@@ -1,2369 +1,6 @@
-export const beginnerUi = {
-  'Ø§Ù†ØªÙ‚Ù„ ØªÙ„Ù‚Ø§Ø¦ÙŠÙ‹Ø§ Ø¨Ø¹Ø¯ Ø§Ù„Ø¥Ø¬Ø§Ø¨Ø© Ø§Ù„ØµØ­ÙŠØ­Ø© Ø£Ùˆ Ø§Ù†ØªÙ‡Ø§Ø¡ Ø§Ù„Ø§Ø³ØªÙ…Ø§Ø¹': ['Continue automatically after a correct answer or when audio ends','Avance automatiquement aprÃ¨s une bonne rÃ©ponse ou Ã  la fin de lâ€™audio','Avanza automÃ¡ticamente al acertar o al terminar el audio','Teruskan secara automatik selepas jawapan betul atau selepas audio tamat','DoÄŸru yanÄ±ttan veya ses kaydÄ± bittikten sonra otomatik ilerle'],
-  "Ø£ÙˆÙ‚Ù Ø§Ù„Ø§Ø³ØªÙ…Ø§Ø¹ Ù…Ø¤Ù‚ØªÙ‹Ø§": ["Pause", "Mettre en pause", "Pausar", "Jeda", "Duraklat"],
-  "Ø®ÙŠØ§Ø±Ø§Øª Ø§Ù„Ø§Ø³ØªÙ…Ø§Ø¹": ["Listening settings", "Options dâ€™Ã©coute", "Opciones de audio", "Tetapan audio", "Dinleme ayarlarÄ±"],
-  "ØªØ¹Ø°Ù‘Ø± ØªØ´ØºÙŠÙ„ Ø§Ù„ØªØ³Ø¬ÙŠÙ„.": ["Could not play the recording.", "Impossible de lire lâ€™enregistrement.", "No se pudo reproducir la grabaciÃ³n.", "Rakaman tidak dapat dimainkan.", "KayÄ±t oynatÄ±lamadÄ±."],
-  "Ø§Ù„ØµÙˆØª": ["Voice", "Voix", "Voz", "Suara", "Ses"],
-  "Ø³Ø±Ø¹Ø© Ø§Ù„Ø§Ø³ØªÙ…Ø§Ø¹": ["Playback speed", "Vitesse de lecture", "Velocidad de reproducciÃ³n", "Kelajuan main balik", "Oynatma hÄ±zÄ±"],
-  "Ù…ØªÙˆØ³Ø·Ø©": ["Normal", "Normale", "Normal", "Biasa", "Normal"],
-  "Ø¨Ø·ÙŠØ¦Ø©": ["Slow", "Lente", "Lenta", "Perlahan", "YavaÅŸ"],
-  "Ø¨Ø·ÙŠØ¦Ø© Ø¬Ø¯Ù‹Ø§": ["Very slow", "TrÃ¨s lente", "Muy lenta", "Sangat perlahan", "Ã‡ok yavaÅŸ"],
-  "Ø§Ù„Ø£Ø¨Ø·Ø£": ["Slowest", "La plus lente", "MÃ­nima", "Paling perlahan", "En yavaÅŸ"],
-  'Ø§Ø¨Ø¯Ø£ Ø§Ù„Ø¯Ø±Ø³ Ø§Ù„Ø£ÙˆÙ„': ['Start the first lesson','Commence la premiÃ¨re leÃ§on','Empieza la primera lecciÃ³n','Mulakan pelajaran pertama','Ä°lk derse baÅŸla'],
-  'Ø§Ù„Ø¨Ø¯Ø§ÙŠØ©': ['Home','Accueil','Inicio','Mula','Ana sayfa'],
-  'ØªÙ‚Ø¯Ù…ÙŠ': ['My progress','Ma progression','Mi progreso','Kemajuan saya','Ä°lerlemem'],
-  'ØªØ«Ø¨ÙŠØª Ø§Ù„Ø£ÙƒØ§Ø¯ÙŠÙ…ÙŠØ©': ['Install Academy','Installer lâ€™acadÃ©mie','Instalar la academia','Pasang Akademi','Akademiyi yÃ¼kle'],
-  'Ø£ÙØ¶ÙŠÙØª Ø§Ù„Ø£ÙƒØ§Ø¯ÙŠÙ…ÙŠØ© Ø¥Ù„Ù‰ Ø§Ù„Ø¬Ù‡Ø§Ø².': ['Academy was added to this device.','Lâ€™acadÃ©mie a Ã©tÃ© ajoutÃ©e Ã  cet appareil.','La academia se aÃ±adiÃ³ a este dispositivo.','Akademi telah ditambahkan ke peranti ini.','Akademi bu cihaza eklendi.'],
-  'Ø¹Ù„Ù‰ iPhone Ø£Ùˆ iPad: Ø§ÙØªØ­ Ø§Ù„ØµÙØ­Ø© ÙÙŠ SafariØŒ Ø«Ù… Ø§Ø®ØªØ± Ù…Ø´Ø§Ø±ÙƒØ© Ø«Ù… Ø¥Ø¶Ø§ÙØ© Ø¥Ù„Ù‰ Ø§Ù„Ø´Ø§Ø´Ø© Ø§Ù„Ø±Ø¦ÙŠØ³ÙŠØ©.': ['On iPhone or iPad, open this page in Safari, then choose Share and Add to Home Screen.','Sur iPhone ou iPad, ouvrez cette page dans Safari, puis choisissez Partager et Sur lâ€™Ã©cran dâ€™accueil.','En iPhone o iPad, abre esta pÃ¡gina en Safari y elige Compartir y AÃ±adir a pantalla de inicio.','Pada iPhone atau iPad, buka halaman ini dalam Safari, kemudian pilih Kongsi dan Tambah ke Skrin Utama.','iPhone veya iPadâ€™de bu sayfayÄ± Safariâ€™de aÃ§Ä±n, ardÄ±ndan PaylaÅŸ ve Ana Ekrana Ekleâ€™yi seÃ§in.'],
-  'Ø§ÙØªØ­ Ù‚Ø§Ø¦Ù…Ø© Ø§Ù„Ù…ØªØµÙØ­ ÙˆØ§Ø®ØªØ± ØªØ«Ø¨ÙŠØª Ø§Ù„ØªØ·Ø¨ÙŠÙ‚ Ø£Ùˆ Ø¥Ø¶Ø§ÙØªÙ‡ Ø¥Ù„Ù‰ Ø§Ù„Ø´Ø§Ø´Ø© Ø§Ù„Ø±Ø¦ÙŠØ³ÙŠØ©.': ['Open your browser menu and choose Install app or Add to Home Screen.','Ouvrez le menu du navigateur et choisissez Installer lâ€™application ou Ajouter Ã  lâ€™Ã©cran dâ€™accueil.','Abre el menÃº del navegador y elige Instalar aplicaciÃ³n o AÃ±adir a pantalla de inicio.','Buka menu pelayar dan pilih Pasang aplikasi atau Tambah ke Skrin Utama.','TarayÄ±cÄ± menÃ¼sÃ¼nÃ¼ aÃ§Ä±p UygulamayÄ± yÃ¼kle veya Ana ekrana ekleâ€™yi seÃ§in.'],
-  "Ø£Ù†Ø´Ø·Ø© Ø§Ù„Ø¯Ø±Ø³": ["Lesson activities", "ActivitÃ©s de la leÃ§on", "Actividades de la lecciÃ³n", "Aktiviti pelajaran", "Ders etkinlikleri"],
-  "Ø§Ø³ØªÙ…Ø¹": ["Listen", "Ã‰coute", "Escucha", "Dengar", "Dinle"],
-  "ØªÙ…Ø±ÙŠÙ†": ["Exercise", "Exercice", "Ejercicio", "Latihan", "AlÄ±ÅŸtÄ±rma"],
-  'Ø§Ù„Ù†Ø´Ø§Ø·': ['Activity','ActivitÃ©','Actividad','Aktiviti','Etkinlik'],
-  'Ø§Ù„Ù†Ø´Ø§Ø· Ø§Ù„Ø³Ø§Ø¨Ù‚': ['Previous activity','ActivitÃ© prÃ©cÃ©dente','Actividad anterior','Aktiviti sebelumnya','Ã–nceki etkinlik'],
-  'Ø§Ù„Ù†Ø´Ø§Ø· Ø§Ù„ØªØ§Ù„ÙŠ': ['Next activity','ActivitÃ© suivante','Actividad siguiente','Aktiviti seterusnya','Sonraki etkinlik'],
-  'Ø§Ù„ØªÙ†Ù‚Ù‘Ù„ Ø¨ÙŠÙ† Ø§Ù„Ø¯Ø±ÙˆØ³': ['Lesson navigation','Navigation des leÃ§ons','NavegaciÃ³n entre lecciones','Navigasi pelajaran','Dersler arasÄ±nda gezinme'],
-  'Ø§Ù„Ø¹ÙˆØ¯Ø© Ø¥Ù„Ù‰ Ù…Ø³Ø§Ø± Ø§Ù„ØªØ¬Ø±Ø¨Ø©': ['Back to the trial path','Retour au parcours dâ€™essai','Volver a la ruta de prueba','Kembali ke laluan percubaan','Deneme yoluna dÃ¶n'],
-  'Ø§Ù„Ø¹ÙˆØ¯Ø© Ø¥Ù„Ù‰ Ù‚Ø§Ø¦Ù…Ø© Ø§Ù„Ø¯Ø±ÙˆØ³': ['Back to the lesson list','Retour Ã  la liste des leÃ§ons','Volver a la lista de lecciones','Kembali ke senarai pelajaran','Ders listesine dÃ¶n'],
-  'Ø§Ù„Ø¯Ø±Ø³ Ø§Ù„Ø³Ø§Ø¨Ù‚': ['Previous lesson','LeÃ§on prÃ©cÃ©dente','LecciÃ³n anterior','Pelajaran sebelumnya','Ã–nceki ders'],
-  'Ø§Ù„Ø¯Ø±Ø³ Ø§Ù„ØªØ§Ù„ÙŠ': ['Next lesson','LeÃ§on suivante','Siguiente lecciÃ³n','Pelajaran seterusnya','Sonraki ders'],
-  'Ø§Ø°Ù‡Ø¨ Ø¥Ù„Ù‰ Ø§Ù„Ù‚ÙŠØ§Ø³ Ø§Ù„Ø®ØªØ§Ù…ÙŠ': ['Go to the final assessment','AccÃ©der Ã  lâ€™Ã©valuation finale','Ir a la evaluaciÃ³n final','Pergi ke penilaian akhir','Son deÄŸerlendirmeye git'],
-  'ØªØ¹Ù„Ù‘Ù… Ø§Ù„Ø¹Ø±Ø¨ÙŠØ© Ø®Ø·ÙˆØ© Ø®Ø·ÙˆØ©': ['Learn Arabic step by step','Apprends lâ€™arabe pas Ã  pas','Aprende Ã¡rabe paso a paso','Belajar bahasa Arab langkah demi langkah','ArapÃ§ayÄ± adÄ±m adÄ±m Ã¶ÄŸren'],
-  'ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø¯Ø®ÙˆÙ„': ['Sign in','Connexion','Iniciar sesiÃ³n','Log masuk','GiriÅŸ yap'],
-  'Ø§Ù„ØªØ¬Ø±Ø¨Ø© Ø§Ù„Ù…Ø¬Ø§Ù†ÙŠØ©': ['Free trial','Essai gratuit','Prueba gratuita','Percubaan percuma','Ãœcretsiz deneme'],
-  'Ø£ÙƒÙ…Ù„ Ù…Ù† Ø­ÙŠØ« ØªÙˆÙ‚ÙØª': ['Continue where you left off','Reprends lÃ  oÃ¹ tu tâ€™es arrÃªtÃ©','ContinÃºa donde lo dejaste','Sambung dari tempat anda berhenti','KaldÄ±ÄŸÄ±n yerden devam et'],
-  'Ø±Ø§Ø¬Ø¹ Ù‡Ø°Ù‡ Ø§Ù„Ø¨Ø·Ø§Ù‚Ø§Øª ÙÙŠ Ø§Ù„Ø¯Ø±Ø³ Ø§Ù„Ù…Ù‚ØªØ±Ø­': ['Review these cards in the suggested lesson','Revois ces cartes dans la leÃ§on conseillÃ©e','Repasa estas tarjetas en la lecciÃ³n sugerida','Ulang kaji kad ini dalam pelajaran yang disyorkan','Bu kartlarÄ± Ã¶nerilen derste tekrar et'],
-  'Ø±Ø§Ø¬Ø¹ Ù‡Ø°Ù‡ Ø§Ù„Ø¨Ø·Ø§Ù‚Ø§Øª Ø¨Ø¹Ø¯ Ø§Ù„Ù‚ÙŠØ§Ø³ Ø§Ù„Ø®ØªØ§Ù…ÙŠ': ['Review these cards after the final assessment','Revois ces cartes aprÃ¨s lâ€™Ã©valuation finale','Repasa estas tarjetas despuÃ©s de la evaluaciÃ³n final','Ulang kaji kad ini selepas penilaian akhir','Son deÄŸerlendirmeden sonra bu kartlarÄ± tekrar et'],
-  'Ø§Ù„Ø¯Ø±Ø³ Ø§Ù„Ù…Ù‚ØªØ±Ø­': ['Suggested lesson','LeÃ§on conseillÃ©e','LecciÃ³n sugerida','Pelajaran disyorkan','Ã–nerilen ders'],
-  'Ø§Ø¨Ø¯Ø£ Ø¨Ø§Ù„Ø¯Ø±Ø³ Ø§Ù„Ø£ÙˆÙ„ ÙˆØ±Ø§Ø¬Ø¹ Ø§Ù„Ø­Ø±ÙˆÙ Ø¨Ø§Ù„ØªØ¯Ø±Ù‘Ø¬.': ['Start with the first lesson and review the letters step by step.','Commence par la premiÃ¨re leÃ§on et rÃ©vise les lettres progressivement.','Empieza por la primera lecciÃ³n y repasa las letras paso a paso.','Mulakan dengan pelajaran pertama dan ulang kaji huruf secara berperingkat.','Ä°lk dersten baÅŸla ve harfleri adÄ±m adÄ±m tekrar et.'],
-  'Ø·Ø§Ø¨Ù‚Øª Ø¬Ù…ÙŠØ¹ Ø§Ù„Ø¨Ø·Ø§Ù‚Ø§Øª. Ø¬Ø±Ù‘Ø¨ Ø§Ù„Ø¯Ø±Ø³ Ø§Ù„Ø£Ø®ÙŠØ± Ù…Ù† Ø§Ù„ÙˆØ­Ø¯Ø©ØŒ ÙˆÙŠÙ…ÙƒÙ†Ùƒ Ù…Ø±Ø§Ø¬Ø¹Ø© Ø§Ù„Ø¯Ø±ÙˆØ³ Ø§Ù„Ø³Ø§Ø¨Ù‚Ø©.': ['You matched all the cards. Try the last lesson in the unit. You can still review the earlier lessons.','Tu as associÃ© toutes les cartes. Essaie la derniÃ¨re leÃ§on de lâ€™unitÃ©. Tu peux aussi revoir les leÃ§ons prÃ©cÃ©dentes.','Emparejaste todas las tarjetas. Prueba la Ãºltima lecciÃ³n de la unidad. Puedes repasar las lecciones anteriores.','Anda memadankan semua kad. Cuba pelajaran terakhir dalam unit ini. Anda masih boleh mengulang kaji pelajaran sebelumnya.','TÃ¼m kartlarÄ± eÅŸleÅŸtirdin. Ãœnitenin son dersini dene. Ã–nceki dersleri de tekrar edebilirsin.'],
-  'Ù…Ø³Ø§Ø± Ø§Ù„Ø¨Ø¯Ø§ÙŠØ© ÙÙŠ Ø§Ù„ØªØ¬Ø±Ø¨Ø© Ø§Ù„Ù…Ø¬Ø§Ù†ÙŠØ©': ['Free trial: beginner path','Parcours dÃ©butant de lâ€™essai gratuit','Ruta inicial de la prueba gratuita','Laluan pemula percubaan percuma','Ãœcretsiz deneme baÅŸlangÄ±Ã§ yolu'],
-  'Ø§Ø¨Ø¯Ø£ Ø¨Ø§Ù„Ù‚ÙŠØ§Ø³ Ø§Ù„Ù‚Ø¨Ù„ÙŠØŒ Ø«Ù… Ø§Ø¯Ø±Ø³ Ø§Ù„Ø¯Ø±ÙˆØ³ ÙˆØ£Ø¬Ø±Ù Ø§Ù„Ù‚ÙŠØ§Ø³ Ø§Ù„Ø®ØªØ§Ù…ÙŠ.': ['Take the initial assessment, study the lessons, then take the final assessment.','Fais lâ€™Ã©valuation initiale, Ã©tudie les leÃ§ons, puis fais lâ€™Ã©valuation finale.','Haz la evaluaciÃ³n inicial, estudia las lecciones y realiza la evaluaciÃ³n final.','Buat penilaian awal, pelajari pelajaran dan buat penilaian akhir.','Ã–n deÄŸerlendirmeyi tamamla, dersleri Ã§alÄ±ÅŸ, sonra son deÄŸerlendirmeyi yap.'],
-  "Ø³Ø¬Ù‘Ù„ Ù‚Ø±Ø§Ø¡ØªÙƒ": ["Record your reading", "Enregistrez votre lecture", "Graba tu lectura", "Rakam bacaan anda", "OkumanÄ± kaydet"],
-  "Ø£ÙˆÙ‚Ù Ø§Ù„ØªØ³Ø¬ÙŠÙ„": ["Stop recording", "ArrÃªter lâ€™enregistrement", "DetÃ©n la grabaciÃ³n", "Hentikan rakaman", "KaydÄ± durdur"],
-  "Ø§Ù„ØªØ³Ø¬ÙŠÙ„ Ø¬Ø§Ø±Ù.": ["Recordingâ€¦", "Enregistrement en coursâ€¦", "Grabandoâ€¦", "Sedang merakamâ€¦", "KayÄ±t yapÄ±lÄ±yorâ€¦"],
-  "Ø§Ù„ØªØ³Ø¬ÙŠÙ„ ØºÙŠØ± Ù…ØªØ§Ø­ ÙÙŠ Ù‡Ø°Ø§ Ø§Ù„Ù…ØªØµÙØ­.": ["Recording is unavailable in this browser.", "Lâ€™enregistrement est indisponible dans ce navigateur.", "No se puede grabar en este navegador.", "Rakaman tidak tersedia dalam pelayar ini.", "Bu tarayÄ±cÄ±da kayÄ±t yapÄ±lamÄ±yor."],
-  "ØªØ¹Ø°Ù‘Ø± Ø§Ù„ØªØ³Ø¬ÙŠÙ„.": ["Recording failed.", "Ã‰chec de lâ€™enregistrement.", "No se pudo grabar.", "Rakaman gagal.", "KayÄ±t baÅŸarÄ±sÄ±z oldu."],
-  "ØªØ¹Ø°Ù‘Ø± ÙØªØ­ Ø§Ù„Ù…ÙŠÙƒØ±ÙˆÙÙˆÙ†.": ["Could not access the microphone.", "Impossible dâ€™accÃ©der au microphone.", "No se pudo acceder al micrÃ³fono.", "Mikrofon tidak dapat diakses.", "Mikrofona eriÅŸilemedi."],
-  "Ø§Ø³ØªÙ…Ø¹ Ø¥Ù„Ù‰ Ù…Ø­Ø§ÙˆÙ„ØªÙƒ ÙˆÙ‚Ø§Ø±Ù†Ù‡Ø§ Ø¨Ø§Ù„Ù†Ù…ÙˆØ°Ø¬.": ["Listen to your attempt and compare it with the model.", "Ã‰coutez votre essai et comparez-le au modÃ¨le.", "Escucha tu intento y compÃ¡ralo con el modelo.", "Dengar percubaan anda dan bandingkan dengan contoh.", "Denemeni dinle ve Ã¶rnekle karÅŸÄ±laÅŸtÄ±r."],
-  'Ø§Ù„Ø¯Ø±ÙˆØ³': ['Lessons','LeÃ§ons','Lecciones','Pelajaran','Dersler'],
-  'Ù…Ø­ÙÙˆØ¸Ø§ØªÙŠ': ['My memorisation','Mes textes Ã  mÃ©moriser','Mis textos para memorizar','Hafalan saya','Ezberlerim'],
-  'Ø§Ù„Ù…Ø³Ø§Ø±': ['Track','Parcours'],
-  'Ø§Ù„ÙƒØ¨Ø§Ø±': ['Adults','Adultes'],
-  'Ø§Ù„ØµØºØ§Ø±': ['Children','Enfants'],
-  'Ø§Ù„Ù…Ø³ØªÙˆÙŠØ§Øª': ['Levels','Niveaux'],
-  'Ø§Ù†Ø¸Ø± Ø¥Ù„Ù‰ Ø§Ù„Ù…Ø«Ø§Ù„': ['Look at the example','Regarde lâ€™exemple'],
-  'Ø§Ù‚Ø±Ø£': ['Read','Lis'],
-  'ØªØ¯Ø±Ù‘Ø¨ Ù…Ø¹ Ø§Ù„Ù…Ø¯Ø±Ù‘Ø³': ['Practise with your teacher','EntraÃ®ne-toi avec ton enseignant'],
-  'ØªØ¯Ø±Ù‘Ø¨ Ø¹Ù„Ù‰ Ø§Ù„ÙƒØªØ§Ø¨Ø©': ['Practise writing','EntraÃ®ne-toi Ã  Ã©crire'],
-  'Ø£Ø¸Ù‡Ø± Ø§Ù„ØªÙ„Ù…ÙŠØ­': ['Show the hint','Afficher lâ€™indice'],
-  'ØµÙˆØª Ø§Ù„Ø±Ø¬Ù„': ['Male voice','Voix masculine'],
-  'ØµÙˆØª Ø§Ù„Ù…Ø±Ø£Ø©': ['Female voice','Voix fÃ©minine'],
-  'Ù†Ù…ÙˆØ°Ø¬ Ù„Ù„Ù‚Ø±Ø§Ø¡Ø© Ù…Ø¹ Ø§Ù„Ù…Ø¯Ø±Ù‘Ø³. Ø§Ù„ØªØ³Ø¬ÙŠÙ„ Ù‚ÙŠØ¯ Ø§Ù„ØªØ¬Ù‡ÙŠØ².': ['Read the example with your teacher. The recording is being prepared.','Lis le modÃ¨le avec ton enseignant. Lâ€™enregistrement est en prÃ©paration.'],
-  'Ø§Ù„Ø¨Ø§Ø¡ ÙˆØ§Ù„ØªØ§Ø¡ Ù…Ø¹ Ø§Ù„ÙØªØ­Ø©': ['BÄÊ¾ and tÄÊ¾ with fatá¸¥a','BÄÊ¾ et tÄÊ¾ avec la fatá¸¥a'],
-  'Ø§Ù„Ø«Ø§Ø¡ Ø¨ÙŠÙ† Ø§Ù„Ø¨Ø§Ø¡ ÙˆØ§Ù„ØªØ§Ø¡': ['Distinguishing thÄÊ¾ from bÄÊ¾ and tÄÊ¾','Distinguer thÄÊ¾ de bÄÊ¾ et tÄÊ¾'],
-  'Ù…Ù† Ø§Ù„Ø­Ø±ÙˆÙ Ø§Ù„Ù…ÙØµÙˆÙ„Ø© Ø¥Ù„Ù‰ Ø§Ù„Ù‚Ø±Ø§Ø¡Ø© Ø§Ù„Ù…ØªØµÙ„Ø©': ['From separate letters to connected reading','Des lettres sÃ©parÃ©es Ã  la lecture liÃ©e'],
-  'Ù…Ø¹ Ù…Ø­Ù…Ø¯ Ù†Ø¨Ø­Ø« Ø¹Ù† Ù†Ù‚Ø·Ø© Ø§Ù„Ø¨Ø§Ø¡': ['Find the dot of bÄÊ¾ with Muhammad','Trouve le point de bÄÊ¾ avec Muhammad'],
-  'Ù…Ø¹ Ø­Ø¨ÙŠØ¨Ø© Ù†Ø¹Ø¯Ù‘Ù Ù†Ù‚Ø·ØªÙÙŠ Ø§Ù„ØªØ§Ø¡': ['Count the two dots of tÄÊ¾ with Habiba','Compte les deux points de tÄÊ¾ avec Habiba'],
-  'Ù†Ø³Ù…Ø¹ Ø¨Ù ÙˆØªÙ ÙˆÙ†Ø®ØªØ§Ø±': ['Listen to Ø¨Ù and ØªÙ and choose','Ã‰coute Ø¨Ù et ØªÙ puis choisis'],
-};
-
-export const beginnerBlocks = {
-  'ar-adult-01-u01-l01': {
-    explain:['BÄÊ¾ has one dot below the letter. TÄÊ¾ has two dots above it. The small slanted mark above the letter is called a fatá¸¥a. Read Ø¨Ù and ØªÙ with a short vowel.','BÄÊ¾ a un point sous la lettre. TÄÊ¾ a deux points au-dessus. Le petit trait inclinÃ© au-dessus de la lettre sâ€™appelle la fatá¸¥a. Lis Ø¨Ù et ØªÙ avec une voyelle brÃ¨ve.'],
-    dots:['Which letter has one dot underneath?','Quelle lettre a un point en dessous ?'],
-    above:['Which letter has two dots above it?','Quelle lettre a deux points au-dessus ?'],
-    trace:['Write Ø¨Ù and ØªÙ. Add the dots, then the fatá¸¥a. Compare your writing with the example.','Ã‰cris Ø¨Ù et ØªÙ. Ajoute les points, puis la fatá¸¥a. Compare ton Ã©criture au modÃ¨le.'],
-    say:['Read ØªÙØŒ Ø¨ÙØŒ ØªÙ to your teacher. Then point to bÄÊ¾ and say with your teacher: Ù‡ÙØ°ÙÙ‡Ù Ø¨ÙØ§Ø¡ÙŒ (This is bÄÊ¾).','Lis ØªÙØŒ Ø¨ÙØŒ ØªÙ Ã  ton enseignant. Montre ensuite bÄÊ¾ et dis avec lui : Ù‡ÙØ°ÙÙ‡Ù Ø¨ÙØ§Ø¡ÙŒ (Voici bÄÊ¾).'],
-    'dots:hint':['Look below the letter.','Regarde sous la lettre.'],
-    'above:hint':['Count the dots above the letter.','Compte les points au-dessus de la lettre.'],
-  },
-  'ar-adult-01-u01-l02': {
-    rule:['ThÄÊ¾ has three dots above it. Look at the dots first, then read the letter with fatá¸¥a.','ThÄÊ¾ a trois points au-dessus. Regarde les points, puis lis la lettre avec la fatá¸¥a.'],
-    identify:['Which letter has three dots above it?','Quelle lettre a trois points au-dessus ?'],
-    compare:['Choose tÄÊ¾ with fatá¸¥a.','Choisis tÄÊ¾ avec la fatá¸¥a.'],
-    trace:['Copy from right to left: Ø«ÙØŒ Ø¨ÙØŒ ØªÙ. Check where each dot goes.','Recopie de droite Ã  gauche : Ø«ÙØŒ Ø¨ÙØŒ ØªÙ. VÃ©rifie la place de chaque point.'],
-    say:['Read Ø¨ÙØŒ Ø«ÙØŒ ØªÙ and say with your teacher: Ù‡ÙØ°ÙÙ‡Ù Ø«ÙØ§Ø¡ÙŒ (This is thÄÊ¾).','Lis Ø¨ÙØŒ Ø«ÙØŒ ØªÙ, puis dis avec ton enseignant : Ù‡ÙØ°ÙÙ‡Ù Ø«ÙØ§Ø¡ÙŒ (Voici thÄÊ¾).'],
-    'identify:hint':['Count the dots above the letter.','Compte les points au-dessus de la lettre.'],
-    'compare:hint':['TÄÊ¾ has two dots above it.','TÄÊ¾ a deux points au-dessus.'],
-  },
-  'ar-adult-01-u01-l03': {
-    compare:['Compare Ø¨Ù with Ø¨ÙÙ€, then ØªÙ with ØªÙÙ€, and Ø«Ù with Ø«ÙÙ€. A letterâ€™s main shape may change when it joins another letter. Its identifying dots stay the same.','Compare Ø¨Ù et Ø¨ÙÙ€, puis ØªÙ et ØªÙÙ€, puis Ø«Ù et Ø«ÙÙ€. La forme de la lettre peut changer quand elle se lie Ã  une autre. Ses points distinctifs restent les mÃªmes.'],
-    start:['What is the first letter in Ø«ÙØ¨ÙØªÙ?','Quelle est la premiÃ¨re lettre de Ø«ÙØ¨ÙØªÙ ?'],
-    middle:['What is the middle letter in Ø«ÙØ¨ÙØªÙ?','Quelle est la lettre du milieu dans Ø«ÙØ¨ÙØªÙ ?'],
-    read:['Read the sounds in order, then read the whole word. Pause between sounds if you need to. Listen to your teacher use the word in a sentence.','Lis les sons dans lâ€™ordre, puis le mot entier. Fais une pause entre les sons si nÃ©cessaire. Ã‰coute ton enseignant employer le mot dans une phrase.'],
-    write:['Copy Ø«ÙØ¨ÙØªÙ and underline the joined bÄÊ¾. Write ØªÙ on its own to compare the shapes.','Recopie Ø«ÙØ¨ÙØªÙ et souligne le bÄÊ¾ liÃ©. Ã‰cris ØªÙ sÃ©parÃ©ment pour comparer les formes.'],
-    'start:hint':['Start at the far right and count the dots.','Commence tout Ã  droite et compte les points.'],
-    'middle:hint':['Look for the dot below the letter.','Cherche le point sous la lettre.'],
-  },
-  'ar-child-01-u01-l01': {
-    dialog:['Muhammad asked, â€œWhere is the dot of bÄÊ¾?â€ Habiba said, â€œUnder the letter.â€','Muhammad demande : Â« OÃ¹ est le point de bÄÊ¾ ? Â» Habiba rÃ©pond : Â« Sous la lettre. Â»'],
-    find:['Where is bÄÊ¾?','OÃ¹ est bÄÊ¾ ?'],
-    trace:['Trace bÄÊ¾ with your finger. Put one dot underneath it.','Suis la forme de bÄÊ¾ avec ton doigt. Place un point en dessous.'],
-    say:['Point to bÄÊ¾ and say: Ù‡ÙØ°ÙÙ‡Ù Ø¨ÙØ§Ø¡ÙŒ (This is bÄÊ¾).','Montre bÄÊ¾ et dis : Ù‡ÙØ°ÙÙ‡Ù Ø¨ÙØ§Ø¡ÙŒ (Voici bÄÊ¾).'],
-    'find:hint':['Look for a shape with one dot underneath.','Cherche une forme avec un point en dessous.'],
-  },
-  'ar-child-01-u01-l02': {
-    story:['Habiba said, â€œTÄÊ¾ has two dots above it.â€ Muhammad counted the dots: one, two.','Habiba dit : Â« TÄÊ¾ a deux points au-dessus. Â» Muhammad compte les points : un, deux.'],
-    above:['Choose the letter with two dots above it.','Choisis la lettre qui a deux points au-dessus.'],
-    below:['Choose the letter with one dot underneath.','Choisis la lettre qui a un point en dessous.'],
-    trace:['Draw bÄÊ¾ and then tÄÊ¾. Use one colour for all the dots.','Dessine bÄÊ¾, puis tÄÊ¾. Utilise une seule couleur pour les points.'],
-    say:['Point to a letter and say: Ù‡ÙØ°ÙÙ‡Ù Ø¨ÙØ§Ø¡ÙŒ or Ù‡ÙØ°ÙÙ‡Ù ØªÙØ§Ø¡ÙŒ (This is bÄÊ¾ or this is tÄÊ¾).','Montre une lettre et dis : Ù‡ÙØ°ÙÙ‡Ù Ø¨ÙØ§Ø¡ÙŒ ou Ù‡ÙØ°ÙÙ‡Ù ØªÙØ§Ø¡ÙŒ (Voici bÄÊ¾ ou voici tÄÊ¾).'],
-    'above:hint':['Count the dots above the letter.','Compte les points au-dessus de la lettre.'],
-    'below:hint':['Look under the letter.','Regarde sous la lettre.'],
-  },
-  'ar-child-01-u01-l03': {
-    game:['Your teacher reads Ø¨Ù or ØªÙ. Put your hand on the matching card, then repeat the sound.','Ton enseignant lit Ø¨Ù ou ØªÙ. Pose ta main sur la carte correspondante, puis rÃ©pÃ¨te le son.'],
-    compare:['Find bÄÊ¾ with fatá¸¥a.','Trouve bÄÊ¾ avec la fatá¸¥a.'],
-    write:['Put a fatá¸¥a over bÄÊ¾ and tÄÊ¾. Read with your teacher.','Mets une fatá¸¥a au-dessus de bÄÊ¾ et de tÄÊ¾. Lis avec ton enseignant.'],
-    'compare:hint':['BÄÊ¾ has one dot underneath.','BÄÊ¾ a un point en dessous.'],
-  },
-};
-
-export const helpLanguages = {ar:'Ø§Ù„Ø¹Ø±Ø¨ÙŠØ©',en:'English',fr:'FranÃ§ais',es:'EspaÃ±ol',ms:'Bahasa Melayu',tr:'TÃ¼rkÃ§e'};
-export const helpIndexes = {en:0,fr:1,es:2,ms:3,tr:4};
-
-const extraUi = {
-  'Ø§Ù„Ù…Ø³Ø§Ø±':['Ruta','Laluan','Ã–ÄŸrenim yolu'],
-  'Ø§Ù„ÙƒØ¨Ø§Ø±':['Adultos','Dewasa','YetiÅŸkinler'],
-  'Ø§Ù„ØµØºØ§Ø±':['NiÃ±os','Kanak-kanak','Ã‡ocuklar'],
-  'Ø§Ù„Ù…Ø³ØªÙˆÙŠØ§Øª':['Niveles','Tahap','DÃ¼zeyler'],
-  'Ø§Ù†Ø¸Ø± Ø¥Ù„Ù‰ Ø§Ù„Ù…Ø«Ø§Ù„':['Mira el ejemplo','Lihat contoh','Ã–rneÄŸe bak'],
-  'Ø§Ù‚Ø±Ø£':['Lee','Baca','Oku'],
-  'ØªØ¯Ø±Ù‘Ø¨ Ù…Ø¹ Ø§Ù„Ù…Ø¯Ø±Ù‘Ø³':['Practica con tu docente','Berlatih dengan guru','Ã–ÄŸretmeninle Ã§alÄ±ÅŸ'],
-  'ØªØ¯Ø±Ù‘Ø¨ Ø¹Ù„Ù‰ Ø§Ù„ÙƒØªØ§Ø¨Ø©':['Practica la escritura','Berlatih menulis','Yazma alÄ±ÅŸtÄ±rmasÄ± yap'],
-  'Ø£Ø¸Ù‡Ø± Ø§Ù„ØªÙ„Ù…ÙŠØ­':['Mostrar pista','Tunjukkan petunjuk','Ä°pucunu gÃ¶ster'],
-  'ØµÙˆØª Ø§Ù„Ø±Ø¬Ù„':['Voz masculina','Suara lelaki','Erkek sesi'],
-  'ØµÙˆØª Ø§Ù„Ù…Ø±Ø£Ø©':['Voz femenina','Suara wanita','KadÄ±n sesi'],
-  'Ù†Ù…ÙˆØ°Ø¬ Ù„Ù„Ù‚Ø±Ø§Ø¡Ø© Ù…Ø¹ Ø§Ù„Ù…Ø¯Ø±Ù‘Ø³. Ø§Ù„ØªØ³Ø¬ÙŠÙ„ Ù‚ÙŠØ¯ Ø§Ù„ØªØ¬Ù‡ÙŠØ².':['Lee el ejemplo con tu docente. La grabaciÃ³n estÃ¡ en preparaciÃ³n.','Baca contoh bersama guru. Rakaman sedang disediakan.','Ã–rneÄŸi Ã¶ÄŸretmeninle oku. KayÄ±t hazÄ±rlanÄ±yor.'],
-  'Ø§Ù„Ø¨Ø§Ø¡ ÙˆØ§Ù„ØªØ§Ø¡ Ù…Ø¹ Ø§Ù„ÙØªØ­Ø©':['BÄÊ¾ y tÄÊ¾ con fatá¸¥a','BÄÊ¾ dan tÄÊ¾ dengan fatá¸¥ah','Fetha ile bÄ ve tÄ'],
-  'Ù…Ø¹ Ù…Ø­Ù…Ø¯ Ù†Ø¨Ø­Ø« Ø¹Ù† Ù†Ù‚Ø·Ø© Ø§Ù„Ø¨Ø§Ø¡':['Busca el punto de bÄÊ¾ con Muhammad','Cari titik bÄÊ¾ bersama Muhammad','Muhammed ile bÄ harfinin noktasÄ±nÄ± bul'],
-};
-for (const [label,translations] of Object.entries(extraUi)) beginnerUi[label].push(...translations);
-
-const extraBlocks = {
-  'ar-adult-01-u01-l01': {
-    explain:['BÄÊ¾ tiene un punto debajo. TÄÊ¾ tiene dos puntos encima. La pequeÃ±a raya inclinada encima se llama fatá¸¥a. Lee Ø¨Ù y ØªÙ con una vocal breve.','BÄÊ¾ mempunyai satu titik di bawah. TÄÊ¾ mempunyai dua titik di atas. Garis kecil serong di atas itu dipanggil fatá¸¥ah. Baca Ø¨Ù dan ØªÙ dengan vokal pendek.','BÄ harfinin altÄ±nda bir nokta, tÄ harfinin Ã¼stÃ¼nde iki nokta vardÄ±r. Harfin Ã¼stÃ¼ndeki kÃ¼Ã§Ã¼k eÄŸik Ã§izgiye fetha denir. Ø¨Ù ve ØªÙ harflerini kÄ±sa Ã¼nlÃ¼yle oku.'],
-    dots:['Â¿QuÃ© letra tiene un punto debajo?','Huruf manakah yang mempunyai satu titik di bawah?','Hangi harfin altÄ±nda bir nokta var?'],
-    above:['Â¿QuÃ© letra tiene dos puntos encima?','Huruf manakah yang mempunyai dua titik di atas?','Hangi harfin Ã¼stÃ¼nde iki nokta var?'],
-    trace:['Escribe Ø¨Ù y ØªÙ. AÃ±ade los puntos y luego la fatá¸¥a. Compara con el ejemplo.','Tulis Ø¨Ù dan ØªÙ. Tambahkan titik, kemudian fatá¸¥ah. Bandingkan dengan contoh.','Ø¨Ù ve ØªÙ harflerini yaz. Ã–nce noktalarÄ±, sonra fethayÄ± ekle. YazÄ±nÄ± Ã¶rnekle karÅŸÄ±laÅŸtÄ±r.'],
-    say:['Lee ØªÙØŒ Ø¨ÙØŒ ØªÙ a tu docente. SeÃ±ala bÄÊ¾ y di con Ã©l: Ù‡ÙØ°ÙÙ‡Ù Ø¨ÙØ§Ø¡ÙŒ (Esta es bÄÊ¾).','Baca ØªÙØŒ Ø¨ÙØŒ ØªÙ kepada guru. Tunjuk bÄÊ¾ dan sebut bersama guru: Ù‡ÙØ°ÙÙ‡Ù Ø¨ÙØ§Ø¡ÙŒ (Ini bÄÊ¾).','Ã–ÄŸretmenine ØªÙØŒ Ø¨ÙØŒ ØªÙ diye oku. BÄ harfini gÃ¶ster ve Ã¶ÄŸretmeninle Ù‡ÙØ°ÙÙ‡Ù Ø¨ÙØ§Ø¡ÙŒ (Bu bÄ harfidir) de.'],
-    'dots:hint':['Mira debajo de la letra.','Lihat di bawah huruf.','Harfin altÄ±na bak.'],
-    'above:hint':['Cuenta los puntos encima de la letra.','Kira titik di atas huruf.','Harfin Ã¼stÃ¼ndeki noktalarÄ± say.'],
-  },
-  'ar-child-01-u01-l01': {
-    dialog:['Muhammad preguntÃ³: Â¿DÃ³nde estÃ¡ el punto de bÄÊ¾? Habiba respondiÃ³: Debajo de la letra.','Muhammad bertanya: Di manakah titik bÄÊ¾? Habiba menjawab: Di bawah huruf.','Muhammed sordu: BÄ harfinin noktasÄ± nerede? Habibe cevap verdi: Harfin altÄ±nda.'],
-    find:['Â¿DÃ³nde estÃ¡ bÄÊ¾?','Di manakah bÄÊ¾?','BÄ harfi nerede?'],
-    trace:['Traza bÄÊ¾ con el dedo. Pon un punto debajo.','Surih bentuk bÄÊ¾ dengan jari. Letakkan satu titik di bawahnya.','BÄ harfini parmaÄŸÄ±nla Ã§iz. AltÄ±na bir nokta koy.'],
-    say:['SeÃ±ala bÄÊ¾ y di: Ù‡ÙØ°ÙÙ‡Ù Ø¨ÙØ§Ø¡ÙŒ (Esta es bÄÊ¾).','Tunjuk bÄÊ¾ dan sebut: Ù‡ÙØ°ÙÙ‡Ù Ø¨ÙØ§Ø¡ÙŒ (Ini bÄÊ¾).','BÄ harfini gÃ¶ster ve Ù‡ÙØ°ÙÙ‡Ù Ø¨ÙØ§Ø¡ÙŒ (Bu bÄ harfidir) de.'],
-    'find:hint':['Busca una forma con un punto debajo.','Cari bentuk yang mempunyai satu titik di bawah.','AltÄ±nda bir nokta olan ÅŸekli bul.'],
-  },
-};
-for (const [lesson,blocks] of Object.entries(extraBlocks)) {
-  for (const [block,translations] of Object.entries(blocks)) beginnerBlocks[lesson][block].push(...translations);
-}
-
-Object.assign(beginnerUi, {
-  'Ø§Ù„Ø¬ÙŠÙ… ÙˆØ§Ù„Ø­Ø§Ø¡ Ù…Ø¹ Ø§Ù„ÙØªØ­Ø©':['JÄ«m and á¸¥ÄÊ¾ with fatá¸¥a','JÄ«m et á¸¥ÄÊ¾ avec la fatá¸¥a'],
-  'Ø§Ù„Ø®Ø§Ø¡ Ø¥Ù„Ù‰ Ø¬Ø§Ù†Ø¨ Ø§Ù„Ø¬ÙŠÙ… ÙˆØ§Ù„Ø­Ø§Ø¡':['Comparing khÄÊ¾, jÄ«m and á¸¥ÄÊ¾','Comparer khÄÊ¾, jÄ«m et á¸¥ÄÊ¾'],
-  'Ù‚Ø±Ø§Ø¡Ø© Ø¨ÙØ­ÙØ«Ù ÙˆØ«ÙØ¨ÙØªÙ':['Reading Ø¨ÙØ­ÙØ«Ù and Ø«ÙØ¨ÙØªÙ','Lire Ø¨ÙØ­ÙØ«Ù et Ø«ÙØ¨ÙØªÙ'],
-  'Ù†Ø¹Ø¯Ù‘Ù Ù†Ù‚Ø§Ø· Ø§Ù„Ø«Ø§Ø¡ Ù…Ø¹ Ø­Ø¨ÙŠØ¨Ø©':['Count the dots of thÄÊ¾ with Habiba','Compte les points de thÄÊ¾ avec Habiba'],
-  'Ù†Ø³Ù…Ø¹ Ø«Ù ÙˆÙ†Ø®ØªØ§Ø± Ø§Ù„Ø¨Ø·Ø§Ù‚Ø©':['Listen to Ø«Ù and choose a card','Ã‰coute Ø«Ù et choisis une carte'],
-  'Ù„Ø¹Ø¨Ø© Ø¨Ø·Ø§Ù‚Ø§Øª Ø§Ù„Ø¨Ø§Ø¡ ÙˆØ§Ù„ØªØ§Ø¡ ÙˆØ§Ù„Ø«Ø§Ø¡':['BÄÊ¾, tÄÊ¾ and thÄÊ¾ card game','Jeu de cartes de bÄÊ¾, tÄÊ¾ et thÄÊ¾'],
-});
-Object.assign(beginnerBlocks, {
-  'ar-adult-01-u02-l01':{
-    rule:['JÄ«m has a dot underneath. á¸¤ÄÊ¾ has no dot. Their shape can change when they join other letters. Read each letter with a short fatá¸¥a.','JÄ«m a un point en dessous. á¸¤ÄÊ¾ nâ€™a pas de point. Leur forme peut changer quand elles se lient Ã  dâ€™autres lettres. Lis chaque lettre avec une fatá¸¥a brÃ¨ve.'],
-    choose:['Choose á¸¥ÄÊ¾ with fatá¸¥a.','Choisis á¸¥ÄÊ¾ avec la fatá¸¥a.'],
-    'choose:hint':['á¸¤ÄÊ¾ has no dot.','á¸¤ÄÊ¾ nâ€™a pas de point.'],
-    write:['Copy Ø¬Ù and Ø­Ù, then write their joined shapes as shown.','Recopie Ø¬Ù et Ø­Ù, puis Ã©cris leurs formes liÃ©es comme dans le modÃ¨le.'],
-    oral:['Read Ø¬ÙØŒ Ø­ÙØŒ Ø¬Ù to your teacher. With their help, compare the two shapes in a short sentence.','Lis Ø¬ÙØŒ Ø­ÙØŒ Ø¬Ù Ã  ton enseignant. Avec son aide, compare les deux formes dans une phrase courte.'],
-  },
-  'ar-adult-01-u02-l02':{
-    look:['Look at the letter shape and find its dot. JÄ«m has its dot below, á¸¥ÄÊ¾ has no dot, and khÄÊ¾ has its dot above.','Observe la forme et cherche le point. JÄ«m a son point en dessous, á¸¥ÄÊ¾ nâ€™en a pas et khÄÊ¾ lâ€™a au-dessus.'],
-    dots:['Which of these letters has its dot above?','Laquelle de ces lettres a son point au-dessus ?'],
-    'dots:hint':['Look above the letter shape.','Regarde au-dessus de la forme de la lettre.'],
-    plain:['Which of these letters has no dot?','Laquelle de ces lettres nâ€™a pas de point ?'],
-    'plain:hint':['Compare all three letters.','Compare les trois lettres.'],
-    write:['Copy Ø®ÙØŒ Ø¬ÙØŒ Ø­Ù. Check the dot position before comparing the fatá¸¥a marks.','Recopie Ø®ÙØŒ Ø¬ÙØŒ Ø­Ù. VÃ©rifie la place du point avant de comparer les fatá¸¥as.'],
-    oral:['Read Ø®ÙØŒ Ø­ÙØŒ Ø¬Ù, then explain the difference between two letters chosen by your teacher.','Lis Ø®ÙØŒ Ø­ÙØŒ Ø¬Ù, puis explique la diffÃ©rence entre deux lettres choisies par ton enseignant.'],
-  },
-  'ar-adult-01-u02-l03':{
-    meaning:['Ø¨ÙØ­ÙØ«Ù means â€œlooked for.â€ In the example, the student looked for the book. Read the word Ø¨ÙØ­ÙØ«Ù by itself.','Ø¨ÙØ­ÙØ«Ù signifie Â« a cherchÃ© Â». Dans lâ€™exemple, lâ€™Ã©lÃ¨ve a cherchÃ© le livre. Lis le mot Ø¨ÙØ­ÙØ«Ù seul.'],
-    middle:['Which letter is in the middle of Ø¨ÙØ­ÙØ«Ù?','Quelle lettre est au milieu de Ø¨ÙØ­ÙØ«Ù ?'],
-    'middle:hint':['Start from the right and find the letter without a dot.','Commence Ã  droite et trouve la lettre sans point.'],
-    practice:['Read Ø¨ÙØ­ÙØ«Ù and Ø«ÙØ¨ÙØªÙ. Use Ø¨ÙØ­ÙØ«Ù in a sentence with your teacherâ€™s help.','Lis Ø¨ÙØ­ÙØ«Ù et Ø«ÙØ¨ÙØªÙ. Emploie Ø¨ÙØ­ÙØ«Ù dans une phrase avec lâ€™aide de ton enseignant.'],
-    write:['Copy both words, then underline the second letter in each.','Recopie les deux mots, puis souligne la deuxiÃ¨me lettre de chacun.'],
-  },
-  'ar-child-01-u02-l01':{
-    story:['Habiba said: ThÄÊ¾ has three dots above it. Muhammad counted them: one, two, three.','Habiba dit : ThÄÊ¾ a trois points au-dessus. Muhammad les compte : un, deux, trois.'],
-    count:['Where is the letter with three dots above it?','OÃ¹ est la lettre qui a trois points au-dessus ?'],
-    'count:hint':['Count the dots above the letter.','Compte les points au-dessus de la lettre.'],
-    paint:['Draw three dots above the shape of thÄÊ¾.','Dessine trois points au-dessus de la forme de thÄÊ¾.'],
-    say:['Point to thÄÊ¾ and say Ù‡ÙØ°ÙÙ‡Ù Ø«ÙØ§Ø¡ÙŒ (This is thÄÊ¾).','Montre thÄÊ¾ et dis Ù‡ÙØ°ÙÙ‡Ù Ø«ÙØ§Ø¡ÙŒ (Voici thÄÊ¾).'],
-  },
-  'ar-child-01-u02-l02':{
-    task:['Your teacher reads ØªÙ or Ø«Ù. Pick the matching card, then repeat the sound.','Ton enseignant lit ØªÙ ou Ø«Ù. Choisis la bonne carte, puis rÃ©pÃ¨te le son.'],
-    pick:['Where is thÄÊ¾ with fatá¸¥a?','OÃ¹ est thÄÊ¾ avec la fatá¸¥a ?'],
-    'pick:hint':['ThÄÊ¾ has three dots above it.','ThÄÊ¾ a trois points au-dessus.'],
-    draw:['Put a fatá¸¥a above a thÄÊ¾ written by your teacher.','Mets une fatá¸¥a au-dessus dâ€™un thÄÊ¾ Ã©crit par ton enseignant.'],
-  },
-  'ar-child-01-u02-l03':{
-    story:['Muhammad put down three cards. Habiba said: Point to bÄÊ¾, then to thÄÊ¾.','Muhammad pose trois cartes. Habiba dit : Montre bÄÊ¾, puis thÄÊ¾.'],
-    ba:['Where is bÄÊ¾?','OÃ¹ est bÄÊ¾ ?'],
-    'ba:hint':['BÄÊ¾ has one dot underneath.','BÄÊ¾ a un point en dessous.'],
-    ta:['Where is tÄÊ¾?','OÃ¹ est tÄÊ¾ ?'],
-    'ta:hint':['TÄÊ¾ has two dots above it.','TÄÊ¾ a deux points au-dessus.'],
-    play:['Shuffle the cards. Listen and choose, then name a card for your teacher.','MÃ©lange les cartes. Ã‰coute et choisis, puis nomme une carte Ã  ton enseignant.'],
-    draw:['Draw one dot below bÄÊ¾, two above tÄÊ¾ and three above thÄÊ¾.','Dessine un point sous bÄÊ¾, deux au-dessus de tÄÊ¾ et trois au-dessus de thÄÊ¾.'],
-  },
-});
-
-Object.assign(beginnerUi, {
-  'Ù…Ø­ÙÙˆØ¸Ø§ØªÙŠ':['My memorisation','Mes textes Ã  mÃ©moriser','Mis textos para memorizar','Hafalan saya','Ezberlerim'],
-  'Ø¨Ø·Ø§Ù‚Ø© Ø§Ù„Ø­ÙØ¸':['Recall card','Carte de mÃ©morisation','Tarjeta de memorizaciÃ³n','Kad hafalan','Ezber kartÄ±'],
-  'Ø£Ø®ÙÙ Ø§Ù„Ù†Øµ Ù„Ù„Ø§Ø³ØªØ¸Ù‡Ø§Ø±':['Hide the text to recall it','Masquer le texte pour le rÃ©citer','Ocultar el texto para recordarlo','Sembunyikan teks untuk menghafal','Ezberden yazmak iÃ§in metni gizle'],
-  'Ø£Ø¸Ù‡Ø± Ø§Ù„Ù†Øµ':['Show the text','Afficher le texte','Mostrar el texto','Tunjukkan teks','Metni gÃ¶ster'],
-  'Ø§ÙƒØªØ¨ Ù…Ù† Ø­ÙØ¸Ùƒ':['Write from memory','Ã‰cris de mÃ©moire','Escribe de memoria','Tulis daripada ingatan','Ezberden yaz'],
-  'ØªØ­Ù‚Ù‚ Ù…Ù† Ø§Ù„Ø­ÙØ¸ Ø§Ù„ÙƒØªØ§Ø¨ÙŠ':['Check written recall','VÃ©rifier le rappel Ã©crit','Comprobar la escritura de memoria','Semak hafalan bertulis','YazÄ±lÄ± ezberi kontrol et'],
-  'Ø­Ø§Ù† ÙˆÙ‚Øª Ø§Ù„Ù…Ø±Ø§Ø¬Ø¹Ø©':['Review is due','RÃ©vision Ã  faire','Toca repasar','Masa untuk mengulang kaji','Tekrar zamanÄ±'],
-  'Ø§Ù„Ù…Ø±Ø§Ø¬Ø¹Ø© Ø§Ù„ØªØ§Ù„ÙŠØ©':['Next review','Prochaine rÃ©vision','PrÃ³ximo repaso','Ulang kaji seterusnya','Sonraki tekrar'],
-  'Ù…Ø±Ø§Ø¬Ø¹Ø© Ø¬Ø¯ÙŠØ¯Ø©':['New practice','Nouvelle rÃ©vision','Nueva prÃ¡ctica','Latihan baharu','Yeni Ã§alÄ±ÅŸma'],
-  'Ø·Ø§Ø¨Ù‚ Ø§Ù„Ù†Øµ ÙÙŠ Ø§Ù„Ø§Ø³ØªØ¸Ù‡Ø§Ø± Ø§Ù„ÙƒØªØ§Ø¨ÙŠ':['Written recall matches','Le rappel Ã©crit correspond','La escritura coincide con el texto','Hafalan bertulis sepadan','YazÄ±lÄ± ezber metinle eÅŸleÅŸiyor'],
-  'Ø±Ø§Ø¬Ø¹ Ø§Ù„Ù†Øµ Ø«Ù… Ø­Ø§ÙˆÙ„ Ù…Ø±Ø© Ø£Ø®Ø±Ù‰':['Review the text and try again','Relis le texte et rÃ©essaie','Repasa el texto y vuelve a intentarlo','Semak teks dan cuba lagi','Metni gÃ¶zden geÃ§ir ve yeniden dene'],
-  'Ù…Ø¹Ø§ÙŠÙŠØ± Ø§Ø¬ØªÙŠØ§Ø² Ø§Ù„Ù‚Ø±Ø§Ø¡Ø©':['Reading completion criteria','CritÃ¨res de validation en lecture','Criterios para superar la lectura','Kriteria kelulusan bacaan','Okuma baÅŸarÄ± Ã¶lÃ§Ã¼tleri'],
-  'Ø§Ù„Ù‚Ø±Ø§Ø¡Ø© ÙˆØ§Ù„ÙÙ‡Ù… ÙˆØ§Ù„ØªØ¹Ø¨ÙŠØ± Ø§Ù„Ø´ÙÙ‡ÙŠ ÙˆØ§Ù„ÙƒØªØ§Ø¨ÙŠ: Ù¨Ù Ùª Ø¹Ù„Ù‰ Ø§Ù„Ø£Ù‚Ù„ ÙÙŠ ÙƒÙ„ Ù…Ù‡Ø§Ø±Ø©. ÙŠÙ‚ÙŠÙ‘Ù… Ø§Ù„Ù…Ø¯Ø±Ù‘Ø³ Ø§Ù„ØªØ¹Ø¨ÙŠØ± Ø§Ù„Ø´ÙÙ‡ÙŠ ÙˆØ§Ù„ÙƒØªØ§Ø¨ÙŠ ÙƒÙ„Ù‘Ù‹Ø§ Ø¹Ù„Ù‰ Ø­Ø¯Ø©.':['Reading, comprehension, speaking and writing: at least 80% in each skill. The teacher assesses speaking and writing separately.','Lecture, comprÃ©hension, expression orale et Ã©crite : au moins 80 % dans chaque compÃ©tence. Lâ€™enseignant Ã©value sÃ©parÃ©ment lâ€™oral et lâ€™Ã©crit.','Lectura, comprensiÃ³n, expresiÃ³n oral y escrita: al menos un 80 % en cada destreza. El docente evalÃºa por separado la expresiÃ³n oral y escrita.','Bacaan, kefahaman, pertuturan dan penulisan: sekurang-kurangnya 80% bagi setiap kemahiran. Guru menilai pertuturan dan penulisan secara berasingan.','Okuma, anlama, konuÅŸma ve yazma: her beceride en az %80. Ã–ÄŸretmen konuÅŸmayÄ± ve yazmayÄ± ayrÄ± ayrÄ± deÄŸerlendirir.'],
-  'ÙŠØ±Ø§Ø¬Ø¹ Ø§Ù„Ù…Ø¯Ø±Ù‘Ø³ Ø§Ù„Ø§Ø³ØªØ¸Ù‡Ø§Ø± Ø§Ù„Ø´ÙÙ‡ÙŠ ÙˆØ§Ù„ÙƒØªØ§Ø¨ÙŠ ÙˆÙÙ‡Ù… Ø§Ù„Ù†Øµ ÙˆØªØ·Ø¨ÙŠÙ‚Ù‡. ØªÙØ­ÙØ¸ Ù…ÙˆØ§Ø¹ÙŠØ¯ Ø§Ù„ØªØ¯Ø±ÙŠØ¨ ÙÙŠ Ù‡Ø°Ø§ Ø§Ù„Ù…ØªØµÙØ­.':['The teacher reviews oral and written recall, understanding and application. Practice dates are stored in this browser.','Lâ€™enseignant vÃ©rifie le rappel oral et Ã©crit, la comprÃ©hension et lâ€™application. Les dates de rÃ©vision sont conservÃ©es dans ce navigateur.','El docente revisa el recuerdo oral y escrito, la comprensiÃ³n y la aplicaciÃ³n. Las fechas de repaso se guardan en este navegador.','Guru menyemak hafalan lisan dan bertulis, kefahaman serta penggunaan. Tarikh latihan disimpan dalam pelayar ini.','Ã–ÄŸretmen sÃ¶zlÃ¼ ve yazÄ±lÄ± ezberi, anlamayÄ± ve uygulamayÄ± deÄŸerlendirir. Ã‡alÄ±ÅŸma tarihleri bu tarayÄ±cÄ±da saklanÄ±r.'],
-});
-
-Object.assign(beginnerUi, {
-  'Ø§Ù„Ù‚ÙŠØ§Ø³ Ø§Ù„Ù‚Ø¨Ù„ÙŠ ÙˆØ§Ù„Ø®ØªØ§Ù…ÙŠ':['Before and after the unit','Avant et aprÃ¨s lâ€™unitÃ©','Antes y despuÃ©s de la unidad','Sebelum dan selepas unit','Ãœnite Ã¶ncesi ve sonrasÄ±'],
-  'Ù‚ÙŠØ§Ø³ ØªÙ‚Ø¯Ù‘Ù… Ø§Ù„ÙˆØ­Ø¯Ø©':['Unit progress check','Bilan de lâ€™unitÃ©','EvaluaciÃ³n del progreso','Semakan kemajuan unit','Ãœnite ilerleme deÄŸerlendirmesi'],
-  'Ø§Ù„Ù‚ÙŠØ§Ø³ Ø§Ù„Ù‚Ø¨Ù„ÙŠ':['Before the unit','Avant lâ€™unitÃ©','Antes de la unidad','Sebelum unit','Ãœnite Ã¶ncesi'],
-  'Ø§Ù„Ù‚ÙŠØ§Ø³ Ø§Ù„Ø®ØªØ§Ù…ÙŠ':['After the unit','AprÃ¨s lâ€™unitÃ©','DespuÃ©s de la unidad','Selepas unit','Ãœnite sonrasÄ±'],
-  'Ø§ÙØªØ­ Ø§Ù„Ù‚ÙŠØ§Ø³ Ø§Ù„Ø®ØªØ§Ù…ÙŠ Ø¨Ø¹Ø¯ Ø¯Ø±Ø§Ø³Ø© Ø§Ù„ÙˆØ­Ø¯Ø©':['Open the final check after studying the unit','Ouvre le bilan final aprÃ¨s avoir Ã©tudiÃ© lâ€™unitÃ©','Abre la evaluaciÃ³n final despuÃ©s de estudiar la unidad','Buka semakan akhir selepas mempelajari unit','Ãœniteyi Ã§alÄ±ÅŸtÄ±ktan sonra son deÄŸerlendirmeyi aÃ§'],
-  'Ø§Ø­ÙØ¸ Ø§Ù„Ù†ØªÙŠØ¬Ø©':['Save score','Enregistrer le rÃ©sultat','Guardar el resultado','Simpan markah','Sonucu kaydet'],
-  'Ø§Ù„Ù†Ù…ÙˆØ°Ø¬ Ø§Ù„Ù…Ø·Ù„ÙˆØ¨':['Model to match','ModÃ¨le Ã  retrouver','Modelo que debes identificar','Contoh untuk dipadankan','EÅŸleÅŸtirilecek Ã¶rnek'],
-  'Ø§Ù„Ø­Ø±Ù Ø¨Ø­Ø±ÙƒØªÙ‡':['Letter and vowel mark','Lettre et signe vocalique','Letra y signo vocÃ¡lico','Huruf dan tanda vokal','Harf ve harekesi'],
-  'Ø§Ù„Ø­Ø±Ù Ø§Ù„Ù…Ø·Ù„ÙˆØ¨':['Letter to match','Lettre Ã  retrouver','Letra que debes identificar','Huruf untuk dipadankan','EÅŸleÅŸtirilecek harf'],
-  'Ø§Ù‚Ø±Ø£ ÙƒÙ„ Ù†Øµ Ù‚ØµÙŠØ± Ø«Ù… Ø§Ø®ØªØ± Ø¥Ø¬Ø§Ø¨Ø© Ø§Ù„Ø³Ø¤Ø§Ù„ Ø¹Ù†Ù‡.':['Read each short text and choose the answer.','Lis chaque texte court et choisis la rÃ©ponse.','Lee cada texto breve y elige la respuesta.','Baca setiap teks pendek dan pilih jawapan.','Her kÄ±sa metni oku ve doÄŸru yanÄ±tÄ± seÃ§.'],
-  'Ø§Ø®ØªØ± Ø§Ù„Ø¨Ø·Ø§Ù‚Ø© Ø§Ù„Ù…Ø·Ø§Ø¨Ù‚Ø© Ù„Ù„Ù†Ù…ÙˆØ°Ø¬ Ø§Ù„Ù…Ø¹Ø±ÙˆØ¶.':['Choose the card that matches the model.','Choisis la carte qui correspond au modÃ¨le.','Elige la tarjeta que coincide con el modelo.','Pilih kad yang sepadan dengan contoh.','Ã–rneÄŸe uyan kartÄ± seÃ§.'],
-  'Ø§Ø®ØªØ± Ø§Ù„Ø¨Ø·Ø§Ù‚Ø© Ø§Ù„Ù…Ø·Ø§Ø¨Ù‚Ø© Ù„Ù„Ø­Ø±Ù ÙˆØ­Ø±ÙƒØªÙ‡.':['Choose the matching letter and vowel mark.','Choisis la lettre et le signe vocalique correspondants.','Elige la letra y el signo vocÃ¡lico correspondientes.','Pilih huruf dan tanda vokal yang sepadan.','GÃ¶sterilen harf ve harekeye uyan kartÄ± seÃ§.'],
-  'Ø§Ø®ØªØ± Ø§Ù„Ø¨Ø·Ø§Ù‚Ø© Ø§Ù„Ù…Ø·Ø§Ø¨Ù‚Ø© Ù„Ù„Ø­Ø±Ù Ø§Ù„Ù…Ø¹Ø±ÙˆØ¶.':['Choose the card with the matching letter.','Choisis la carte avec la mÃªme lettre.','Elige la tarjeta con la misma letra.','Pilih kad dengan huruf yang sama.','GÃ¶sterilen harfle eÅŸleÅŸen kartÄ± seÃ§.'],
-  'ÙŠØ±Ø§Ø¬Ø¹ Ø§Ù„Ù…Ø¯Ø±Ù‘Ø³ Ø§Ù„Ù†Ø·Ù‚ ÙˆØ§Ù„ÙƒØªØ§Ø¨Ø© Ø¨ØµÙˆØ±Ø© Ù…Ù†ÙØµÙ„Ø©.':['Your teacher reviews pronunciation and writing separately.','Ton enseignant vÃ©rifie sÃ©parÃ©ment la prononciation et lâ€™Ã©criture.','Tu docente revisa la pronunciaciÃ³n y la escritura por separado.','Guru menyemak sebutan dan tulisan secara berasingan.','Ã–ÄŸretmenin telaffuzu ve yazmayÄ± ayrÄ± ayrÄ± deÄŸerlendirir.'],
-  'ÙŠØ±Ø§Ø¬Ø¹ Ø§Ù„Ù…Ø¯Ø±Ù‘Ø³ Ø§Ù„ØªØ¹Ø¨ÙŠØ± ÙˆØ§Ù„Ù†Ø·Ù‚ ÙˆØ§Ù„ÙƒØªØ§Ø¨Ø© Ø¨ØµÙˆØ±Ø© Ù…Ù†ÙØµÙ„Ø©.':['Your teacher reviews expression, pronunciation and writing separately.','Ton enseignant Ã©value sÃ©parÃ©ment lâ€™expression, la prononciation et lâ€™Ã©criture.','Tu docente revisa por separado la expresiÃ³n, la pronunciaciÃ³n y la escritura.','Guru menilai pengungkapan, sebutan dan tulisan secara berasingan.','Ã–ÄŸretmenin anlatÄ±mÄ±, telaffuzu ve yazmayÄ± ayrÄ± ayrÄ± deÄŸerlendirir.'],
-  'Ø­ÙÙØ¸Øª Ø§Ù„Ù†ØªÙŠØ¬Ø© ÙÙŠ Ù‡Ø°Ø§ Ø§Ù„Ù…ØªØµÙØ­.':['The score was saved in this browser.','Le rÃ©sultat a Ã©tÃ© enregistrÃ© dans ce navigateur.','El resultado se guardÃ³ en este navegador.','Markah disimpan dalam pelayar ini.','SonuÃ§ bu tarayÄ±cÄ±ya kaydedildi.'],
-  'Ø§Ù„Ù†ØªÙŠØ¬Ø© Ù…ØªØ§Ø­Ø© Ø­ØªÙ‰ Ø¥ØºÙ„Ø§Ù‚ Ø§Ù„ØµÙØ­Ø©.':['The score is available until you close the page.','Le rÃ©sultat est disponible jusquâ€™Ã  la fermeture de la page.','El resultado estÃ¡ disponible hasta que cierres la pÃ¡gina.','Markah tersedia sehingga halaman ditutup.','SonuÃ§ sayfayÄ± kapatana kadar kullanÄ±labilir.'],
-  'Ø¨Ù‚ÙŠØª Ø§Ù„Ù†ØªÙŠØ¬Ø© ÙƒÙ…Ø§ Ù‡ÙŠ.':['The score stayed the same.','Le rÃ©sultat est restÃ© identique.','El resultado se mantuvo igual.','Markah kekal sama.','SonuÃ§ deÄŸiÅŸmedi.'],
-  'Ø²ÙŠØ§Ø¯Ø© Ø¨Ø§Ù„Ù†Ù‚Ø§Ø· Ø§Ù„Ù…Ø¦ÙˆÙŠØ©':['Increase in percentage points','Hausse en points de pourcentage','Aumento en puntos porcentuales','Kenaikan dalam mata peratusan','YÃ¼zde puan artÄ±ÅŸÄ±'],
-  'Ø§Ù†Ø®ÙØ§Ø¶ Ø¨Ø§Ù„Ù†Ù‚Ø§Ø· Ø§Ù„Ù…Ø¦ÙˆÙŠØ©':['Decrease in percentage points','Baisse en points de pourcentage','Descenso en puntos porcentuales','Penurunan dalam mata peratusan','YÃ¼zde puan dÃ¼ÅŸÃ¼ÅŸÃ¼'],
-  'Ø¨Ø·Ø§Ù‚Ø§Øª Ø­Ø§Ù† ÙˆÙ‚Øª Ù…Ø±Ø§Ø¬Ø¹ØªÙ‡Ø§':['Cards due for review','Cartes Ã  rÃ©viser','Tarjetas pendientes de repaso','Kad yang perlu diulang kaji','Tekrar zamanÄ± gelen kartlar'],
-});
-
-Object.assign(beginnerUi, {
-  "Ù…ÙØ§Ø°ÙØ§ Ø£ÙØ®ÙØ°Ù Ø¹ÙÙ…ÙØ±ÙØŸ": [
-    "What did Omar take?",
-    "Quâ€™a pris Omar ?",
-    "Â¿QuÃ© tomÃ³ Omar?",
-    "Apakah yang diambil Omar?",
-    "Ã–mer ne aldÄ±?"
-  ],
-  "Ù…ÙØ§Ø°ÙØ§ Ø·ÙÙ„ÙØ¨ÙØªÙ’ Ù…ÙØ±Ù’ÙŠÙÙ…ÙØŸ": [
-    "What did Maryam ask for?",
-    "Quâ€™a demandÃ© Maryam ?",
-    "Â¿QuÃ© pidiÃ³ Maryam?",
-    "Apakah yang diminta Maryam?",
-    "Meryem ne istedi?"
-  ],
-  "Ø£ÙÙŠÙ’Ù†Ù ÙˆÙØ¶ÙØ¹Ù Ø¹ÙÙ…ÙØ±Ù Ø§Ù„Ù’ÙƒÙØªÙØ§Ø¨ÙØŸ": [
-    "Where did Omar put the book?",
-    "OÃ¹ Omar a-t-il mis le livre ?",
-    "Â¿DÃ³nde puso Omar el libro?",
-    "Di manakah Omar meletakkan buku itu?",
-    "Ã–mer kitabÄ± nereye koydu?"
-  ],
-  "Ù…ÙØ§Ø°ÙØ§ Ø£ÙØ®ÙØ°ÙØªÙ’ Ø³ÙØ¹ÙØ§Ø¯ÙØŸ": [
-    "What did Suad take?",
-    "Quâ€™a pris Souad ?",
-    "Â¿QuÃ© tomÃ³ Suad?",
-    "Apakah yang diambil Suad?",
-    "Suad ne aldÄ±?"
-  ],
-  "Ù…ÙØ§Ø°ÙØ§ Ø·ÙÙ„ÙØ¨Ù Ø³ÙØ¹ÙÙŠØ¯ÙŒØŸ": [
-    "What did Said ask for?",
-    "Quâ€™a demandÃ© SaÃ¯d ?",
-    "Â¿QuÃ© pidiÃ³ Said?",
-    "Apakah yang diminta Said?",
-    "Said ne istedi?"
-  ],
-  "Ø£ÙÙŠÙ’Ù†Ù ÙˆÙØ¶ÙØ¹ÙØªÙ’ Ø³ÙØ¹ÙØ§Ø¯Ù Ø§Ù„Ø¯Ù‘ÙÙÙ’ØªÙØ±ÙØŸ": [
-    "Where did Suad put the notebook?",
-    "OÃ¹ Souad a-t-elle mis le cahier ?",
-    "Â¿DÃ³nde puso Suad el cuaderno?",
-    "Di manakah Suad meletakkan buku nota itu?",
-    "Suad defteri nereye koydu?"
-  ],
-  "Ø£ÙÙŠÙ’Ù†Ù ÙˆÙÙ‚ÙÙÙ Ø¹ÙÙ…ÙØ±ÙØŸ": [
-    "Where did Omar stand?",
-    "OÃ¹ Omar sâ€™est-il tenu ?",
-    "Â¿DÃ³nde se puso Omar de pie?",
-    "Di manakah Omar berdiri?",
-    "Ã–mer nerede durdu?"
-  ],
-  "Ø£ÙÙŠÙ’Ù†Ù Ø§Ù„Ù’Ù…ÙØ¯Ù’Ø±ÙØ³ÙØ©ÙØŸ": [
-    "Where is the school?",
-    "OÃ¹ est lâ€™Ã©cole ?",
-    "Â¿DÃ³nde estÃ¡ la escuela?",
-    "Di manakah sekolah itu?",
-    "Okul nerede?"
-  ],
-  "Ù…ÙØ§Ø°ÙØ§ ÙÙØ¹ÙÙ„Ù Ù…ÙØ¨ÙØ§Ø´ÙØ±ÙØ©Ù‹ Ù‚ÙØ¨Ù’Ù„Ù Ø£ÙÙ†Ù’ ÙŠÙÙ‚Ù’Ø±ÙØ£ÙØŸ": [
-    "What did he do just before reading?",
-    "Quâ€™a-t-il fait juste avant de lire ?",
-    "Â¿QuÃ© hizo justo antes de leer?",
-    "Apakah yang dilakukannya sejurus sebelum membaca?",
-    "Okumadan hemen Ã¶nce ne yaptÄ±?"
-  ],
-  "Ø£ÙÙŠÙ’Ù†Ù Ø¬ÙÙ„ÙØ³ÙØªÙ’ Ø³ÙØ¹ÙØ§Ø¯ÙØŸ": [
-    "Where did Suad sit?",
-    "OÃ¹ Souad sâ€™est-elle assise ?",
-    "Â¿DÃ³nde se sentÃ³ Suad?",
-    "Di manakah Suad duduk?",
-    "Suad nereye oturdu?"
-  ],
-  "Ø£ÙÙŠÙ’Ù†Ù Ø§Ù„Ù’Ù…ÙÙƒÙ’ØªÙØ¨ÙØ©ÙØŸ": [
-    "Where is the library?",
-    "OÃ¹ est la bibliothÃ¨que ?",
-    "Â¿DÃ³nde estÃ¡ la biblioteca?",
-    "Di manakah perpustakaan itu?",
-    "KÃ¼tÃ¼phane nerede?"
-  ],
-  "Ù…ÙØ§Ø°ÙØ§ ÙÙØ¹ÙÙ„ÙØªÙ’ Ù…ÙØ¨ÙØ§Ø´ÙØ±ÙØ©Ù‹ Ù‚ÙØ¨Ù’Ù„Ù Ø£ÙÙ†Ù’ ØªÙÙƒÙ’ØªÙØ¨ÙØŸ": [
-    "What did she do just before writing?",
-    "Quâ€™a-t-elle fait juste avant dâ€™Ã©crire ?",
-    "Â¿QuÃ© hizo justo antes de escribir?",
-    "Apakah yang dilakukannya sejurus sebelum menulis?",
-    "Yazmadan hemen Ã¶nce ne yaptÄ±?"
-  ],
-  "Ù…ÙØ§ Ù‡ÙØ°ÙØ§ØŸ": [
-    "What is this?",
-    "Quâ€™est-ce que câ€™est ?",
-    "Â¿QuÃ© es esto?",
-    "Apakah ini?",
-    "Bu nedir?"
-  ],
-  "Ù…ÙØ§Ø°ÙØ§ Ø±ÙØ³ÙÙ…ÙØªÙ’ Ø­ÙØ¨ÙÙŠØ¨ÙØ©ÙØŸ": [
-    "What did Habiba draw?",
-    "Quâ€™a dessinÃ© Habiba ?",
-    "Â¿QuÃ© dibujÃ³ Habiba?",
-    "Apakah yang dilukis Habiba?",
-    "Habibe ne Ã§izdi?"
-  ],
-  "Ø£ÙÙŠÙ’Ù†Ù Ø§Ù„Ù’Ù‚ÙÙ„ÙÙ…ÙØŸ": [
-    "Where is the pen?",
-    "OÃ¹ est le stylo ?",
-    "Â¿DÃ³nde estÃ¡ el bolÃ­grafo?",
-    "Di manakah pen itu?",
-    "Kalem nerede?"
-  ],
-  "Ù…ÙØ§Ø°ÙØ§ Ø±ÙØ³ÙÙ…Ù Ù…ÙØ­ÙÙ…Ù‘ÙØ¯ÙŒØŸ": [
-    "What did Muhammad draw?",
-    "Quâ€™a dessinÃ© Muhammad ?",
-    "Â¿QuÃ© dibujÃ³ Muhammad?",
-    "Apakah yang dilukis Muhammad?",
-    "Muhammed ne Ã§izdi?"
-  ],
-  "Ø£ÙÙŠÙ’Ù†Ù Ø§Ù„Ø¯Ù‘ÙÙÙ’ØªÙØ±ÙØŸ": [
-    "Where is the notebook?",
-    "OÃ¹ est le cahier ?",
-    "Â¿DÃ³nde estÃ¡ el cuaderno?",
-    "Di manakah buku nota itu?",
-    "Defter nerede?"
-  ],
-  "ÙƒÙÙ…Ù’ Ù‚ÙÙ„ÙÙ…Ù‹Ø§ ÙˆÙØ¬ÙØ¯ÙØŸ": [
-    "How many pens did he find?",
-    "Combien de stylos a-t-il trouvÃ©s ?",
-    "Â¿CuÃ¡ntos bolÃ­grafos encontrÃ³?",
-    "Berapa batang pen yang dijumpainya?",
-    "KaÃ§ kalem buldu?"
-  ],
-  "Ù…ÙØ§Ø°ÙØ§ Ø­ÙÙ…ÙÙ„ÙØªÙ’ Ø­ÙØ¨ÙÙŠØ¨ÙØ©ÙØŸ": [
-    "What did Habiba carry?",
-    "Quâ€™a portÃ© Habiba ?",
-    "Â¿QuÃ© llevÃ³ Habiba?",
-    "Apakah yang dibawa Habiba?",
-    "Habibe ne taÅŸÄ±dÄ±?"
-  ],
-  "Ù…ÙØ§Ø°ÙØ§ ÙˆÙØ¶ÙØ¹Ù Ù…ÙØ­ÙÙ…Ù‘ÙØ¯ÙŒ Ø£ÙÙˆÙ‘ÙÙ„Ù‹Ø§ØŸ": [
-    "What did Muhammad put in first?",
-    "Quâ€™est-ce que Muhammad a mis en premier ?",
-    "Â¿QuÃ© puso Muhammad primero?",
-    "Apakah yang Muhammad letakkan dahulu?",
-    "Muhammed Ã¶nce neyi koydu?"
-  ],
-  "ÙƒÙÙ…Ù’ Ø¯ÙÙÙ’ØªÙØ±Ù‹Ø§ ÙˆÙØ¬ÙØ¯ÙØªÙ’ØŸ": [
-    "How many notebooks did she find?",
-    "Combien de cahiers a-t-elle trouvÃ©s ?",
-    "Â¿CuÃ¡ntos cuadernos encontrÃ³?",
-    "Berapa buah buku nota yang dijumpainya?",
-    "KaÃ§ defter buldu?"
-  ],
-  "Ù…ÙØ§Ø°ÙØ§ Ø­ÙÙ…ÙÙ„Ù Ù…ÙØ­ÙÙ…Ù‘ÙØ¯ÙŒØŸ": [
-    "What did Muhammad carry?",
-    "Quâ€™a portÃ© Muhammad ?",
-    "Â¿QuÃ© llevÃ³ Muhammad?",
-    "Apakah yang dibawa Muhammad?",
-    "Muhammed ne taÅŸÄ±dÄ±?"
-  ],
-  "Ù…ÙØ§Ø°ÙØ§ ÙˆÙØ¶ÙØ¹ÙØªÙ’ Ø­ÙØ¨ÙÙŠØ¨ÙØ©Ù Ø£ÙÙˆÙ‘ÙÙ„Ù‹Ø§ØŸ": [
-    "What did Habiba put in first?",
-    "Quâ€™est-ce que Habiba a mis en premier ?",
-    "Â¿QuÃ© puso Habiba primero?",
-    "Apakah yang Habiba letakkan dahulu?",
-    "Habibe Ã¶nce neyi koydu?"
-  ],
-  "Ù…ÙØªÙÙ‰ ÙŠÙØ¨Ù’Ø¯ÙØ£Ù Ø§Ù„ÙØ§Ø¬Ù’ØªÙÙ…ÙØ§Ø¹ÙØŸ": [
-    "When does the meeting begin?",
-    "Quand commence la rÃ©union ?",
-    "Â¿CuÃ¡ndo empieza la reuniÃ³n?",
-    "Bilakah mesyuarat bermula?",
-    "ToplantÄ± ne zaman baÅŸlÄ±yor?"
-  ],
-  "Ø£ÙÙŠÙ’Ù†Ù Ø³ÙÙŠÙÙ†Ù’ØªÙØ¸ÙØ±Ù Ø¹ÙÙ…ÙØ±ÙØŸ": [
-    "Where will Omar wait?",
-    "OÃ¹ Omar attendra-t-il ?",
-    "Â¿DÃ³nde esperarÃ¡ Omar?",
-    "Di manakah Omar akan menunggu?",
-    "Ã–mer nerede bekleyecek?"
-  ],
-  "Ù…ÙØªÙÙ‰ ÙŠÙØ¨Ù’Ø¯ÙØ£Ù Ø§Ù„Ù„Ù‘ÙÙ‚ÙØ§Ø¡ÙØŸ": [
-    "When does the gathering begin?",
-    "Quand commence la rencontre ?",
-    "Â¿CuÃ¡ndo empieza el encuentro?",
-    "Bilakah pertemuan bermula?",
-    "BuluÅŸma ne zaman baÅŸlÄ±yor?"
-  ],
-  "Ø£ÙÙŠÙ’Ù†Ù Ø³ÙØªÙÙ†Ù’ØªÙØ¸ÙØ±Ù Ø³ÙØ¹ÙØ§Ø¯ÙØŸ": [
-    "Where will Suad wait?",
-    "OÃ¹ Souad attendra-t-elle ?",
-    "Â¿DÃ³nde esperarÃ¡ Suad?",
-    "Di manakah Suad akan menunggu?",
-    "Suad nerede bekleyecek?"
-  ],
-  "Ø£ÙÙŠÙ‘Ù Ù‚ÙÙ„ÙÙ…Ù Ø§Ø®Ù’ØªÙØ§Ø±ÙØŸ": [
-    "Which pen did he choose?",
-    "Quel stylo a-t-il choisi ?",
-    "Â¿QuÃ© bolÃ­grafo eligiÃ³?",
-    "Pen yang manakah dipilihnya?",
-    "Hangi kalemi seÃ§ti?"
-  ],
-  "ÙƒÙÙ…Ù’ Ø«ÙÙ…ÙÙ†Ù Ø§Ù„Ø¯Ù‘ÙÙÙ’ØªÙØ±ÙØŸ": [
-    "How much does the notebook cost?",
-    "Combien coÃ»te le cahier ?",
-    "Â¿CuÃ¡nto cuesta el cuaderno?",
-    "Berapakah harga buku nota itu?",
-    "Defterin fiyatÄ± ne kadar?"
-  ],
-  "Ø£ÙÙŠÙ‘Ù Ø­ÙÙ‚ÙÙŠØ¨ÙØ©Ù Ø§Ø®Ù’ØªÙØ§Ø±ÙØªÙ’ØŸ": [
-    "Which bag did she choose?",
-    "Quel sac a-t-elle choisi ?",
-    "Â¿QuÃ© bolso eligiÃ³?",
-    "Beg yang manakah dipilihnya?",
-    "Hangi Ã§antayÄ± seÃ§ti?"
-  ],
-  "ÙƒÙÙ…Ù’ Ø«ÙÙ…ÙÙ†Ù Ø§Ù„Ù’ÙƒÙØªÙØ§Ø¨ÙØŸ": [
-    "How much does the book cost?",
-    "Combien coÃ»te le livre ?",
-    "Â¿CuÃ¡nto cuesta el libro?",
-    "Berapakah harga buku itu?",
-    "KitabÄ±n fiyatÄ± ne kadar?"
-  ],
-  "Ø£ÙÙŠÙ’Ù†Ù ÙƒÙØ±ÙØªÙÙ‡ÙØŸ": [
-    "Where is his ball?",
-    "OÃ¹ est son ballon ?",
-    "Â¿DÃ³nde estÃ¡ su pelota?",
-    "Di manakah bolanya?",
-    "Onun topu nerede?"
-  ],
-  "Ø£ÙÙŠÙ’Ù†Ù Ø¯ÙÙÙ’ØªÙØ±ÙÙ‡ÙØ§ØŸ": [
-    "Where is her notebook?",
-    "OÃ¹ est son cahier ?",
-    "Â¿DÃ³nde estÃ¡ su cuaderno?",
-    "Di manakah buku notanya?",
-    "Onun defteri nerede?"
-  ],
-  "Ø£ÙÙŠÙ’Ù†Ù Ø³ÙÙ‚ÙØ·ÙØªÙ Ø§Ù„Ù’ÙˆÙØ±ÙÙ‚ÙØ©ÙØŸ": [
-    "Where did the sheet of paper fall?",
-    "OÃ¹ la feuille est-elle tombÃ©e ?",
-    "Â¿DÃ³nde cayÃ³ la hoja de papel?",
-    "Di manakah kertas itu jatuh?",
-    "KÃ¢ÄŸÄ±t nereye dÃ¼ÅŸtÃ¼?"
-  ],
-  "Ù…ÙØ§Ø°ÙØ§ ÙÙØ¹ÙÙ„Ù Ø§Ù„Ù’Ù‚ÙØ·Ù‘ÙØŸ": [
-    "What did the cat do?",
-    "Quâ€™a fait le chat ?",
-    "Â¿QuÃ© hizo el gato?",
-    "Apakah yang dilakukan oleh kucing itu?",
-    "Kedi ne yaptÄ±?"
-  ],
-  "Ø£ÙÙŠÙ’Ù†Ù ØµÙØ§Ø±ÙØªÙ Ø§Ù„Ù’ÙƒÙØ±ÙØ©ÙØŸ": [
-    "Where did the ball end up?",
-    "OÃ¹ le ballon sâ€™est-il retrouvÃ© ?",
-    "Â¿DÃ³nde terminÃ³ la pelota?",
-    "Di manakah bola itu akhirnya berada?",
-    "Top sonunda nereye gitti?"
-  ]
-});
-
-beginnerUi['Ø§ÙØªØ­ Ø§Ù„Ø¯Ø±Ø³ Ø§Ù„Ù…Ø±ØªØ¨Ø·'] = ['Open related lesson','Ouvrir la leÃ§on associÃ©e','Abrir la lecciÃ³n relacionada','Buka pelajaran berkaitan','Ä°lgili dersi aÃ§'];
-
-Object.assign(beginnerUi, {
-  "Ø§Ù‚Ø±Ø£ Ø§Ù„Ù†Øµ Ø¹Ù„Ù‰ Ù…Ù‡Ù„ Ø«Ù… Ø£Ø¬Ø¨.": [
-    "Read at your own pace, then answer.",
-    "Lis Ã  ton rythme, puis rÃ©ponds.",
-    "Lee a tu ritmo y luego responde.",
-    "Baca mengikut kemampuan, kemudian jawab.",
-    "Metni kendi hÄ±zÄ±nda oku, sonra cevapla."
-  ],
-  "ØªØ¯Ø±ÙŠØ¨ Ø®ØªØ§Ù…ÙŠ ÙÙŠ Ø§Ù„Ù‚Ø±Ø§Ø¡Ø© ÙˆØ§Ù„ØªØ¹Ø¨ÙŠØ±": [
-    "Final reading and expression practice",
-    "EntraÃ®nement final de lecture et dâ€™expression",
-    "PrÃ¡ctica final de lectura y expresiÃ³n",
-    "Latihan akhir bacaan dan ungkapan",
-    "Son okuma ve anlatÄ±m alÄ±ÅŸtÄ±rmasÄ±"
-  ],
-  "Ø§Ù„ØªØ¹Ø¨ÙŠØ± Ø§Ù„Ø´ÙÙ‡ÙŠ": [
-    "Speaking",
-    "Expression orale",
-    "ExpresiÃ³n oral",
-    "Pertuturan",
-    "SÃ¶zlÃ¼ anlatÄ±m"
-  ],
-  "Ø§Ù„ØªØ¹Ø¨ÙŠØ± Ø§Ù„ÙƒØªØ§Ø¨ÙŠ": [
-    "Writing",
-    "Expression Ã©crite",
-    "ExpresiÃ³n escrita",
-    "Penulisan",
-    "YazÄ±lÄ± anlatÄ±m"
-  ],
-  "Ù†ØªÙŠØ¬Ø© ÙÙ‡Ù… Ø§Ù„Ù…Ù‚Ø±ÙˆØ¡ ÙÙŠ Ù‡Ø°Ø§ Ø§Ù„ØªØ¯Ø±ÙŠØ¨": [
-    "Comprehension score for this practice",
-    "RÃ©sultat de comprÃ©hension de cet exercice",
-    "Resultado de comprensiÃ³n de esta prÃ¡ctica",
-    "Markah kefahaman latihan ini",
-    "Bu alÄ±ÅŸtÄ±rmanÄ±n anlama puanÄ±"
-  ],
-  "Ø§Ø¹Ø±Ø¶ Ø¥Ø¬Ø§Ø¨ØªÙƒ Ø¹Ù„Ù‰ Ù…Ø¹Ù„Ù‘Ù…Ùƒ Ù„Ù…Ø±Ø§Ø¬Ø¹Ø© Ø§Ù„ØªØ¹Ø¨ÙŠØ±.": [
-    "Show your answer to your teacher for feedback.",
-    "Montre ta rÃ©ponse Ã  ton enseignant pour obtenir un retour.",
-    "Muestra tu respuesta al docente para que la revise.",
-    "Tunjukkan jawapan kepada guru untuk disemak.",
-    "Geri bildirim iÃ§in yanÄ±tÄ±nÄ± Ã¶ÄŸretmenine gÃ¶ster."
-  ],
-  "Ù…ÙØªÙÙ‰ ÙˆÙØµÙÙ„ÙØªÙ’ Ù„ÙÙŠÙ’Ù„ÙÙ‰ØŸ": [
-    "When did Layla arrive?",
-    "Quand Layla est-elle arrivÃ©e ?",
-    "Â¿CuÃ¡ndo llegÃ³ Layla?",
-    "Bilakah Layla tiba?",
-    "Leyla ne zaman geldi?"
-  ],
-  "Ø£ÙÙŠÙ’Ù†Ù ÙˆÙØ¬ÙØ¯ÙØªÙ’ Ù„ÙÙŠÙ’Ù„ÙÙ‰ Ø§Ù„Ù’ÙƒÙØªÙØ§Ø¨ÙØŸ": [
-    "Where did Layla find the book?",
-    "OÃ¹ Layla a-t-elle trouvÃ© le livre ?",
-    "Â¿DÃ³nde encontrÃ³ Layla el libro?",
-    "Di manakah Layla menjumpai buku itu?",
-    "Leyla kitabÄ± nerede buldu?"
-  ],
-  "Ù…ÙØ§Ø°ÙØ§ ÙÙØ¹ÙÙ„ÙØªÙ’ Ø¨ÙØ¹Ù’Ø¯Ù Ø£ÙÙ†Ù’ ÙˆÙØ¬ÙØ¯ÙØªÙ Ø§Ù„Ù’ÙƒÙØªÙØ§Ø¨ÙØŸ": [
-    "What did she do after finding the book?",
-    "Quâ€™a-t-elle fait aprÃ¨s avoir trouvÃ© le livre ?",
-    "Â¿QuÃ© hizo despuÃ©s de encontrar el libro?",
-    "Apakah yang dilakukannya selepas menjumpai buku itu?",
-    "KitabÄ± bulduktan sonra ne yaptÄ±?"
-  ],
-  "Ø£ÙÙŠÙ’Ù†Ù Ø°ÙÙ‡ÙØ¨Ù Ù…ÙØ­ÙÙ…Ù‘ÙØ¯ÙŒ ÙˆÙØ­ÙØ¨ÙÙŠØ¨ÙØ©ÙØŸ": [
-    "Where did Muhammad and Habiba go?",
-    "OÃ¹ sont allÃ©s Muhammad et Habiba ?",
-    "Â¿AdÃ³nde fueron Muhammad y Habiba?",
-    "Ke manakah Muhammad dan Habiba pergi?",
-    "Muhammed ve Habibe nereye gitti?"
-  ],
-  "Ø£ÙÙŠÙ’Ù†Ù ÙˆÙØ¶ÙØ¹Ù Ù…ÙØ­ÙÙ…Ù‘ÙØ¯ÙŒ Ø§Ù„Ù’ÙƒÙØ±ÙØ©ÙØŸ": [
-    "Where did Muhammad put the ball?",
-    "OÃ¹ Muhammad a-t-il mis le ballon ?",
-    "Â¿DÃ³nde puso Muhammad la pelota?",
-    "Di manakah Muhammad meletakkan bola?",
-    "Muhammed topu nereye koydu?"
-  ],
-  "Ù…ÙØ§Ø°ÙØ§ ÙÙØ¹ÙÙ„Ù Ø§Ù„Ù’Ø¹ÙØµÙ’ÙÙÙˆØ±ÙØŸ": [
-    "What did the bird do?",
-    "Quâ€™a fait lâ€™oiseau ?",
-    "Â¿QuÃ© hizo el pÃ¡jaro?",
-    "Apakah yang dilakukan burung itu?",
-    "KuÅŸ ne yaptÄ±?"
-  ],
-  "Ø§Ø­ÙƒÙ Ù„Ù…Ø¹Ù„Ù‘Ù…Ùƒ Ù…Ø§Ø°Ø§ ÙØ¹Ù„Øª Ù„ÙŠÙ„Ù‰ØŒ Ø«Ù… ØµÙ ÙÙŠ Ø¬Ù…Ù„ØªÙŠÙ† Ø²ÙŠØ§Ø±Ø© Ø¥Ù„Ù‰ Ù…ÙƒØªØ¨Ø©.": [
-    "Tell your teacher what Layla did, then describe a library visit in two sentences.",
-    "Raconte Ã  ton enseignant ce que Layla a fait, puis dÃ©cris une visite Ã  la bibliothÃ¨que en deux phrases.",
-    "Cuenta al docente quÃ© hizo Layla y describe una visita a la biblioteca en dos frases.",
-    "Ceritakan kepada guru apa yang Layla lakukan, kemudian huraikan lawatan ke perpustakaan dalam dua ayat.",
-    "Ã–ÄŸretmenine Leylaâ€™nÄ±n ne yaptÄ±ÄŸÄ±nÄ± anlat, sonra bir kÃ¼tÃ¼phane ziyaretini iki cÃ¼mleyle betimle."
-  ],
-  "Ø£Ù„Ù‘Ù Ø«Ù„Ø§Ø« Ø¬Ù…Ù„ Ø¹Ù† Ø²ÙŠØ§Ø±Ø© Ø¥Ù„Ù‰ Ù…ÙƒØªØ¨Ø©. Ø§Ø°ÙƒØ± ÙˆÙ‚Øª Ø§Ù„ÙˆØµÙˆÙ„ ÙˆÙ…Ø§ Ø¨Ø­Ø«Øª Ø¹Ù†Ù‡ ÙˆÙ…Ø§ ÙØ¹Ù„ØªÙ‡ ÙÙŠ Ø§Ù„Ù†Ù‡Ø§ÙŠØ©.": [
-    "Write three sentences about a library visit. Include when you arrived, what you looked for and what you did at the end.",
-    "Ã‰cris trois phrases sur une visite Ã  la bibliothÃ¨que. Indique ton heure dâ€™arrivÃ©e, ce que tu as cherchÃ© et ce que tu as fait Ã  la fin.",
-    "Escribe tres frases sobre una visita a la biblioteca. Di a quÃ© hora llegaste, quÃ© buscaste y quÃ© hiciste al final.",
-    "Tulis tiga ayat tentang lawatan ke perpustakaan. Nyatakan waktu tiba, perkara yang dicari dan apa yang kamu lakukan pada akhirnya.",
-    "Bir kÃ¼tÃ¼phane ziyareti hakkÄ±nda Ã¼Ã§ cÃ¼mle yaz. VarÄ±ÅŸ saatini, ne aradÄ±ÄŸÄ±nÄ± ve sonunda ne yaptÄ±ÄŸÄ±nÄ± belirt."
-  ],
-  "Ø§ÙØ­Ù’ÙƒÙ Ù„ÙÙ…ÙØ¹ÙÙ„Ù‘ÙÙ…ÙÙƒÙ ÙÙÙŠ Ø¬ÙÙ…Ù’Ù„ÙØªÙÙŠÙ’Ù†Ù Ù…ÙØ§Ø°ÙØ§ ÙÙØ¹ÙÙ„Ù Ù…ÙØ­ÙÙ…Ù‘ÙØ¯ÙŒ ÙˆÙÙ…ÙØ§Ø°ÙØ§ Ø±ÙØ£ÙØªÙ’ Ø­ÙØ¨ÙÙŠØ¨ÙØ©Ù.": [
-    "In two sentences, tell your teacher what Muhammad did and what Habiba saw.",
-    "Dis Ã  ton enseignant en deux phrases ce que Muhammad a fait et ce que Habiba a vu.",
-    "Cuenta al docente en dos frases quÃ© hizo Muhammad y quÃ© vio Habiba.",
-    "Dalam dua ayat, beritahu guru apa yang dilakukan Muhammad dan apa yang dilihat Habiba.",
-    "Ã–ÄŸretmenine iki cÃ¼mleyle Muhammedâ€™in ne yaptÄ±ÄŸÄ±nÄ± ve Habibeâ€™nin ne gÃ¶rdÃ¼ÄŸÃ¼nÃ¼ anlat."
-  ],
-  "Ø£ÙÙ„Ù‘ÙÙÙ’ Ø¬ÙÙ…Ù’Ù„ÙØªÙÙŠÙ’Ù†Ù Ø¹ÙÙ†Ù’ Ø´ÙÙŠÙ’Ø¦ÙÙŠÙ’Ù†Ù ØªÙØ±ÙØ§Ù‡ÙÙ…ÙØ§ ÙÙÙŠ Ø§Ù„Ù’Ø­ÙØ¯ÙÙŠÙ‚ÙØ©Ù.": [
-    "Write two sentences about two things you see in the garden.",
-    "Ã‰cris deux phrases sur deux choses que tu vois dans le jardin.",
-    "Escribe dos frases sobre dos cosas que ves en el jardÃ­n.",
-    "Tulis dua ayat tentang dua benda yang kamu lihat di taman.",
-    "BahÃ§ede gÃ¶rdÃ¼ÄŸÃ¼n iki ÅŸey hakkÄ±nda iki cÃ¼mle yaz."
-  ]
-});
-
-beginnerUi["Ø§Ù„Ø«Ø§Ø¡ Ø¨ÙŠÙ† Ø§Ù„Ø¨Ø§Ø¡ ÙˆØ§Ù„ØªØ§Ø¡"].push(...["Distinguir thÄÊ¾ de bÄÊ¾ y tÄÊ¾", "Bezakan thÄÊ¾ daripada bÄÊ¾ dan tÄÊ¾", "ThÄ harfini bÄ ve tÄ harflerinden ayÄ±r"]);
-beginnerBlocks["ar-adult-01-u01-l02"]["rule"].push(...["ThÄÊ¾ tiene tres puntos encima. Mira primero los puntos y lee la letra con fatá¸¥a.", "ThÄÊ¾ mempunyai tiga titik di atas. Lihat titik dahulu, kemudian baca huruf dengan fatá¸¥ah.", "ThÄ harfinin Ã¼stÃ¼nde Ã¼Ã§ nokta var. Ã–nce noktalara bak, sonra harfi fetha ile oku."]);
-beginnerBlocks["ar-adult-01-u01-l02"]["identify"].push(...["Â¿QuÃ© letra tiene tres puntos encima?", "Huruf manakah yang mempunyai tiga titik di atas?", "Hangi harfin Ã¼stÃ¼nde Ã¼Ã§ nokta var?"]);
-beginnerBlocks["ar-adult-01-u01-l02"]["compare"].push(...["Elige tÄÊ¾ con fatá¸¥a.", "Pilih tÄÊ¾ dengan fatá¸¥ah.", "FethalÄ± tÄ harfini seÃ§."]);
-beginnerBlocks["ar-adult-01-u01-l02"]["trace"].push(...["Copia de derecha a izquierda: Ø«ÙØŒ Ø¨ÙØŒ ØªÙ. Revisa la posiciÃ³n de cada punto.", "Salin dari kanan ke kiri: Ø«ÙØŒ Ø¨ÙØŒ ØªÙ. Semak kedudukan setiap titik.", "SaÄŸdan sola Ø«ÙØŒ Ø¨ÙØŒ ØªÙ harflerini kopyala. Her noktanÄ±n yerini kontrol et."]);
-beginnerBlocks["ar-adult-01-u01-l02"]["say"].push(...["Lee Ø¨ÙØŒ Ø«ÙØŒ ØªÙ y di con tu docente: Ù‡ÙØ°ÙÙ‡Ù Ø«ÙØ§Ø¡ÙŒ (Esta es thÄÊ¾).", "Baca Ø¨ÙØŒ Ø«ÙØŒ ØªÙ dan sebut bersama guru: Ù‡ÙØ°ÙÙ‡Ù Ø«ÙØ§Ø¡ÙŒ (Ini thÄÊ¾).", "Ø¨ÙØŒ Ø«ÙØŒ ØªÙ harflerini oku, sonra Ã¶ÄŸretmeninle Ù‡ÙØ°ÙÙ‡Ù Ø«ÙØ§Ø¡ÙŒ (Bu thÄ harfidir) de."]);
-beginnerBlocks["ar-adult-01-u01-l02"]["identify:hint"].push(...["Cuenta los puntos encima de la letra.", "Kira titik di atas huruf.", "Harfin Ã¼stÃ¼ndeki noktalarÄ± say."]);
-beginnerBlocks["ar-adult-01-u01-l02"]["compare:hint"].push(...["TÄÊ¾ tiene dos puntos encima.", "TÄÊ¾ mempunyai dua titik di atas.", "TÄ harfinin Ã¼stÃ¼nde iki nokta var."]);
-
-beginnerUi["Ù…Ø¹ Ø­Ø¨ÙŠØ¨Ø© Ù†Ø¹Ø¯Ù‘Ù Ù†Ù‚Ø·ØªÙÙŠ Ø§Ù„ØªØ§Ø¡"].push(...["Cuenta los dos puntos de tÄÊ¾ con Habiba", "Kira dua titik tÄÊ¾ bersama Habiba", "Habibe ile tÄ harfinin iki noktasÄ±nÄ± say"]);
-beginnerBlocks["ar-child-01-u01-l02"]["story"].push(...["Habiba dijo: TÄÊ¾ tiene dos puntos encima. Muhammad los contÃ³: uno, dos.", "Habiba berkata: TÄÊ¾ mempunyai dua titik di atas. Muhammad mengiranya: satu, dua.", "Habibe, â€œTÄ harfinin Ã¼stÃ¼nde iki nokta var,â€ dedi. Muhammed saydÄ±: bir, iki."]);
-beginnerBlocks["ar-child-01-u01-l02"]["above"].push(...["Elige la letra con dos puntos encima.", "Pilih huruf dengan dua titik di atas.", "ÃœstÃ¼nde iki nokta olan harfi seÃ§."]);
-beginnerBlocks["ar-child-01-u01-l02"]["below"].push(...["Elige la letra con un punto debajo.", "Pilih huruf dengan satu titik di bawah.", "AltÄ±nda bir nokta olan harfi seÃ§."]);
-beginnerBlocks["ar-child-01-u01-l02"]["trace"].push(...["Dibuja bÄÊ¾ y luego tÄÊ¾. Usa un solo color para los puntos.", "Lukis bÄÊ¾, kemudian tÄÊ¾. Gunakan satu warna untuk semua titik.", "Ã–nce bÄ, sonra tÄ harfini Ã§iz. Noktalar iÃ§in tek renk kullan."]);
-beginnerBlocks["ar-child-01-u01-l02"]["say"].push(...["SeÃ±ala una letra y di: Ù‡ÙØ°ÙÙ‡Ù Ø¨ÙØ§Ø¡ÙŒ o Ù‡ÙØ°ÙÙ‡Ù ØªÙØ§Ø¡ÙŒ.", "Tunjuk satu huruf dan sebut: Ù‡ÙØ°ÙÙ‡Ù Ø¨ÙØ§Ø¡ÙŒ atau Ù‡ÙØ°ÙÙ‡Ù ØªÙØ§Ø¡ÙŒ.", "Bir harfi gÃ¶ster ve Ù‡ÙØ°ÙÙ‡Ù Ø¨ÙØ§Ø¡ÙŒ ya da Ù‡ÙØ°ÙÙ‡Ù ØªÙØ§Ø¡ÙŒ de."]);
-beginnerBlocks["ar-child-01-u01-l02"]["above:hint"].push(...["Cuenta los puntos encima de la letra.", "Kira titik di atas huruf.", "Harfin Ã¼stÃ¼ndeki noktalarÄ± say."]);
-beginnerBlocks["ar-child-01-u01-l02"]["below:hint"].push(...["Mira debajo de la letra.", "Lihat di bawah huruf.", "Harfin altÄ±na bak."]);
-
-Object.assign(beginnerUi, {
-  'Ù…Ù† Ø§Ù„Ø­Ø±ÙˆÙ Ø§Ù„Ù…ÙØµÙˆÙ„Ø© Ø¥Ù„Ù‰ Ø§Ù„Ù‚Ø±Ø§Ø¡Ø© Ø§Ù„Ù…ØªØµÙ„Ø©':['From separate letters to connected reading','Des lettres sÃ©parÃ©es Ã  la lecture liÃ©e','De las letras separadas a la lectura ligada','Daripada huruf terpisah kepada bacaan bersambung','AyrÄ± harflerden bitiÅŸik okumaya'],
-  'Ù†Ø³Ù…Ø¹ Ø¨Ù ÙˆØªÙ ÙˆÙ†Ø®ØªØ§Ø±':['Listen to Ø¨Ù and ØªÙ and choose','Ã‰coute Ø¨Ù et ØªÙ puis choisis','Escucha Ø¨Ù y ØªÙ y elige','Dengar Ø¨Ù dan ØªÙ lalu pilih','Ø¨Ù ve ØªÙ seslerini dinle ve seÃ§'],
-  'Ø§Ø­ÙØ¸ Ù…Ø³ÙˆØ¯Ø© Ø§Ù„ØªØ¹Ø¨ÙŠØ±':['Save writing draft','Enregistrer le brouillon','Guardar el borrador','Simpan draf penulisan','YazÄ± taslaÄŸÄ±nÄ± kaydet'],
-  'Ø­ÙÙØ¸Øª Ø§Ù„Ù…Ø³ÙˆØ¯Ø© ÙÙŠ Ù‡Ø°Ø§ Ø§Ù„Ù…ØªØµÙØ­.':['Draft saved in this browser.','Brouillon enregistrÃ© dans ce navigateur.','Borrador guardado en este navegador.','Draf disimpan dalam pelayar ini.','Taslak bu tarayÄ±cÄ±ya kaydedildi.'],
-  'ØªØ¹Ø°Ù‘Ø± Ø­ÙØ¸ Ø§Ù„Ù…Ø³ÙˆØ¯Ø© ÙÙŠ Ù‡Ø°Ø§ Ø§Ù„Ù…ØªØµÙØ­.':['The draft could not be saved in this browser.','Impossible dâ€™enregistrer le brouillon dans ce navigateur.','No se pudo guardar el borrador en este navegador.','Draf tidak dapat disimpan dalam pelayar ini.','Taslak bu tarayÄ±cÄ±ya kaydedilemedi.'],
-});
-const thirdLessonHelp = {
-  'ar-adult-01-u01-l03':{
-    compare:['Compara Ø¨Ù con Ø¨ÙÙ€, ØªÙ con ØªÙÙ€ y Ø«Ù con Ø«ÙÙ€. Al unir una letra, su forma puede cambiar, pero sus puntos se mantienen.','Bandingkan Ø¨Ù dengan Ø¨ÙÙ€, ØªÙ dengan ØªÙÙ€ dan Ø«Ù dengan Ø«ÙÙ€. Bentuk huruf boleh berubah apabila disambung, tetapi titiknya kekal.','Ø¨Ù ile Ø¨ÙÙ€, ØªÙ ile ØªÙÙ€ ve Ø«Ù ile Ø«ÙÙ€ biÃ§imlerini karÅŸÄ±laÅŸtÄ±r. Harf birleÅŸince biÃ§imi deÄŸiÅŸebilir, ancak noktalarÄ± aynÄ± kalÄ±r.'],
-    start:['Â¿CuÃ¡l es la primera letra de Ø«ÙØ¨ÙØªÙ?','Apakah huruf pertama dalam Ø«ÙØ¨ÙØªÙ?','Ø«ÙØ¨ÙØªÙ kelimesinin ilk harfi nedir?'],
-    middle:['Â¿CuÃ¡l es la letra del medio de Ø«ÙØ¨ÙØªÙ?','Apakah huruf di tengah Ø«ÙØ¨ÙØªÙ?','Ø«ÙØ¨ÙØªÙ kelimesinin ortasÄ±ndaki harf nedir?'],
-    read:['Lee los sonidos en orden y luego la palabra entera. Haz pausas si lo necesitas. Escucha cÃ³mo tu docente usa la palabra en una frase.','Baca bunyi mengikut urutan, kemudian baca seluruh perkataan. Berhenti seketika jika perlu. Dengar guru menggunakan perkataan itu dalam ayat.','Sesleri sÄ±rayla oku, sonra kelimenin tamamÄ±nÄ± oku. Gerekirse durakla. Ã–ÄŸretmeninin kelimeyi bir cÃ¼mlede kullanmasÄ±nÄ± dinle.'],
-    write:['Copia Ø«ÙØ¨ÙØªÙ y subraya la bÄÊ¾ unida. Escribe ØªÙ sola para comparar las formas.','Salin Ø«ÙØ¨ÙØªÙ dan gariskan bÄÊ¾ yang bersambung. Tulis ØªÙ secara berasingan untuk membandingkan bentuknya.','Ø«ÙØ¨ÙØªÙ kelimesini kopyala ve bitiÅŸik bÄ harfinin altÄ±nÄ± Ã§iz. BiÃ§imleri karÅŸÄ±laÅŸtÄ±rmak iÃ§in ØªÙ harfini tek baÅŸÄ±na yaz.'],
-    'start:hint':['Empieza por la derecha y cuenta los puntos.','Mulakan dari sebelah kanan dan kira titik.','En saÄŸdan baÅŸla ve noktalarÄ± say.'],
-    'middle:hint':['Busca el punto debajo de la letra.','Cari titik di bawah huruf.','Harfin altÄ±ndaki noktayÄ± bul.'],
-  },
-  'ar-child-01-u01-l03':{
-    game:['Tu docente lee Ø¨Ù o ØªÙ. Pon la mano sobre la tarjeta correspondiente y repite el sonido.','Guru membaca Ø¨Ù atau ØªÙ. Letakkan tangan pada kad yang sepadan, kemudian ulang bunyi itu.','Ã–ÄŸretmenin Ø¨Ù veya ØªÙ sesini okur. Elini uygun kartÄ±n Ã¼stÃ¼ne koy, sonra sesi tekrarla.'],
-    compare:['Busca bÄÊ¾ con fatá¸¥a.','Cari bÄÊ¾ dengan fatá¸¥ah.','FethalÄ± bÄ harfini bul.'],
-    write:['Coloca una fatá¸¥a sobre bÄÊ¾ y tÄÊ¾. Lee con tu docente.','Letakkan fatá¸¥ah di atas bÄÊ¾ dan tÄÊ¾. Baca bersama guru.','BÄ ve tÄ harflerinin Ã¼stÃ¼ne fetha koy. Ã–ÄŸretmeninle oku.'],
-    'compare:hint':['BÄÊ¾ tiene un punto debajo.','BÄÊ¾ mempunyai satu titik di bawah.','BÄ harfinin altÄ±nda bir nokta var.'],
-  },
-};
-for (const [lesson,blocks] of Object.entries(thirdLessonHelp)) {
-  for (const [block,translations] of Object.entries(blocks)) beginnerBlocks[lesson][block].push(...translations);
-}
-
-const secondUnitTitles = {
-  "Ø§Ù„Ø¬ÙŠÙ… ÙˆØ§Ù„Ø­Ø§Ø¡ Ù…Ø¹ Ø§Ù„ÙØªØ­Ø©": [
-    "JÄ«m y á¸¥ÄÊ¾ con fatá¸¥a",
-    "JÄ«m dan á¸¥ÄÊ¾ dengan fatá¸¥ah",
-    "FethalÄ± cÃ®m ve á¸¥Ã¢"
-  ],
-  "Ø§Ù„Ø®Ø§Ø¡ Ø¥Ù„Ù‰ Ø¬Ø§Ù†Ø¨ Ø§Ù„Ø¬ÙŠÙ… ÙˆØ§Ù„Ø­Ø§Ø¡": [
-    "Comparar khÄÊ¾, jÄ«m y á¸¥ÄÊ¾",
-    "Bandingkan khÄÊ¾, jÄ«m dan á¸¥ÄÊ¾",
-    "á¸ªÃ¢, cÃ®m ve á¸¥Ã¢ harflerini karÅŸÄ±laÅŸtÄ±r"
-  ],
-  "Ù‚Ø±Ø§Ø¡Ø© Ø¨ÙØ­ÙØ«Ù ÙˆØ«ÙØ¨ÙØªÙ": [
-    "Leer Ø¨ÙØ­ÙØ«Ù y Ø«ÙØ¨ÙØªÙ",
-    "Membaca Ø¨ÙØ­ÙØ«Ù dan Ø«ÙØ¨ÙØªÙ",
-    "Ø¨ÙØ­ÙØ«Ù ve Ø«ÙØ¨ÙØªÙ kelimelerini okuma"
-  ],
-  "Ù†Ø¹Ø¯Ù‘Ù Ù†Ù‚Ø§Ø· Ø§Ù„Ø«Ø§Ø¡ Ù…Ø¹ Ø­Ø¨ÙŠØ¨Ø©": [
-    "Cuenta los puntos de thÄÊ¾ con Habiba",
-    "Kira titik thÄÊ¾ bersama Habiba",
-    "Habibe ile thÄ harfinin noktalarÄ±nÄ± say"
-  ],
-  "Ù†Ø³Ù…Ø¹ Ø«Ù ÙˆÙ†Ø®ØªØ§Ø± Ø§Ù„Ø¨Ø·Ø§Ù‚Ø©": [
-    "Escucha Ø«Ù y elige la tarjeta",
-    "Dengar Ø«Ù dan pilih kad",
-    "Ø«Ù sesini dinle ve kartÄ± seÃ§"
-  ],
-  "Ù„Ø¹Ø¨Ø© Ø¨Ø·Ø§Ù‚Ø§Øª Ø§Ù„Ø¨Ø§Ø¡ ÙˆØ§Ù„ØªØ§Ø¡ ÙˆØ§Ù„Ø«Ø§Ø¡": [
-    "Juego de tarjetas de bÄÊ¾, tÄÊ¾ y thÄÊ¾",
-    "Permainan kad bÄÊ¾, tÄÊ¾ dan thÄÊ¾",
-    "BÄ, tÄ ve thÄ kart oyunu"
-  ]
-};
-for (const [title, translations] of Object.entries(secondUnitTitles)) beginnerUi[title].push(...translations);
-const secondUnitHelp = {
-  "ar-adult-01-u02-l01": {
-    "rule": [
-      "JÄ«m tiene un punto debajo; á¸¥ÄÊ¾ no tiene punto. Su forma puede cambiar al unirse. Lee cada letra con una fatá¸¥a breve.",
-      "JÄ«m mempunyai satu titik di bawah, manakala á¸¥ÄÊ¾ tiada titik. Bentuknya boleh berubah apabila disambung. Baca setiap huruf dengan fatá¸¥ah pendek.",
-      "CÃ®m harfinin altÄ±nda bir nokta vardÄ±r, á¸¥Ã¢ noktasÄ±zdÄ±r. Harfler birleÅŸirken biÃ§imleri deÄŸiÅŸebilir. Her harfi kÄ±sa fetha ile oku."
-    ],
-    "choose": [
-      "Elige á¸¥ÄÊ¾ con fatá¸¥a.",
-      "Pilih á¸¥ÄÊ¾ dengan fatá¸¥ah.",
-      "FethalÄ± á¸¥Ã¢ harfini seÃ§."
-    ],
-    "choose:hint": [
-      "á¸¤ÄÊ¾ no tiene punto.",
-      "á¸¤ÄÊ¾ tiada titik.",
-      "á¸¤Ã¢ harfi noktasÄ±zdÄ±r."
-    ],
-    "write": [
-      "Copia Ø¬Ù y Ø­Ù. Luego escribe sus formas unidas como en el ejemplo.",
-      "Salin Ø¬Ù dan Ø­Ù. Kemudian tulis bentuk bersambungnya seperti dalam contoh.",
-      "Ø¬Ù ve Ø­Ù harflerini kopyala. Sonra Ã¶rnekteki bitiÅŸik biÃ§imlerini yaz."
-    ],
-    "oral": [
-      "Lee Ø¬ÙØŒ Ø­ÙØŒ Ø¬Ù a tu docente. Con su ayuda, compara las dos formas en una frase corta.",
-      "Baca Ø¬ÙØŒ Ø­ÙØŒ Ø¬Ù kepada guru. Dengan bantuannya, bandingkan kedua-dua bentuk dalam satu ayat pendek.",
-      "Ã–ÄŸretmenine Ø¬ÙØŒ Ø­ÙØŒ Ø¬Ù diye oku. Onun yardÄ±mÄ±yla iki biÃ§imi kÄ±sa bir cÃ¼mlede karÅŸÄ±laÅŸtÄ±r."
-    ]
-  },
-  "ar-adult-01-u02-l02": {
-    "look": [
-      "Mira la forma y busca el punto. JÄ«m lo tiene debajo, á¸¥ÄÊ¾ no tiene punto y khÄÊ¾ lo tiene encima.",
-      "Lihat bentuk huruf dan cari titiknya. Titik jÄ«m di bawah, á¸¥ÄÊ¾ tiada titik, dan titik khÄÊ¾ di atas.",
-      "Harfin biÃ§imine bak ve noktasÄ±nÄ± bul. CÃ®min noktasÄ± altta, á¸¥Ã¢ noktasÄ±z, á¸«Ã¢nÄ±n noktasÄ± Ã¼sttedir."
-    ],
-    "dots": [
-      "Â¿CuÃ¡l de estas letras tiene el punto encima?",
-      "Huruf manakah yang mempunyai titik di atas?",
-      "Bu harflerden hangisinin noktasÄ± Ã¼stte?"
-    ],
-    "dots:hint": [
-      "Mira por encima de la letra.",
-      "Lihat di atas bentuk huruf.",
-      "Harfin Ã¼stÃ¼ne bak."
-    ],
-    "plain": [
-      "Â¿CuÃ¡l de estas letras no tiene punto?",
-      "Huruf manakah yang tiada titik?",
-      "Bu harflerden hangisi noktasÄ±z?"
-    ],
-    "plain:hint": [
-      "Compara las tres letras.",
-      "Bandingkan ketiga-tiga huruf.",
-      "ÃœÃ§ harfi karÅŸÄ±laÅŸtÄ±r."
-    ],
-    "write": [
-      "Copia Ø®ÙØŒ Ø¬ÙØŒ Ø­Ù. Revisa la posiciÃ³n del punto antes de comparar las fatá¸¥as.",
-      "Salin Ø®ÙØŒ Ø¬ÙØŒ Ø­Ù. Semak kedudukan titik sebelum membandingkan fatá¸¥ah.",
-      "Ø®ÙØŒ Ø¬ÙØŒ Ø­Ù harflerini kopyala. FethalarÄ± karÅŸÄ±laÅŸtÄ±rmadan Ã¶nce noktalarÄ±n yerini kontrol et."
-    ],
-    "oral": [
-      "Lee Ø®ÙØŒ Ø­ÙØŒ Ø¬Ù. Explica la diferencia entre dos letras que elija tu docente.",
-      "Baca Ø®ÙØŒ Ø­ÙØŒ Ø¬Ù. Terangkan perbezaan antara dua huruf yang dipilih oleh guru.",
-      "Ø®ÙØŒ Ø­ÙØŒ Ø¬Ù harflerini oku. Ã–ÄŸretmeninin seÃ§tiÄŸi iki harf arasÄ±ndaki farkÄ± aÃ§Ä±kla."
-    ]
-  },
-  "ar-adult-01-u02-l03": {
-    "meaning": [
-      "Ø¨ÙØ­ÙØ«Ù significa Â«buscÃ³Â». En el ejemplo, el estudiante buscÃ³ el libro. Lee solo la palabra Ø¨ÙØ­ÙØ«Ù.",
-      "Ø¨ÙØ­ÙØ«Ù bermaksud Â«mencariÂ». Dalam contoh, pelajar mencari buku itu. Baca perkataan Ø¨ÙØ­ÙØ«Ù sahaja.",
-      "Ø¨ÙØ­ÙØ«Ù â€œaradÄ±â€ demektir. Ã–rnekte Ã¶ÄŸrenci kitabÄ± aradÄ±. YalnÄ±zca Ø¨ÙØ­ÙØ«Ù kelimesini oku."
-    ],
-    "middle": [
-      "Â¿CuÃ¡l es la letra del medio en Ø¨ÙØ­ÙØ«Ù?",
-      "Apakah huruf di tengah Ø¨ÙØ­ÙØ«Ù?",
-      "Ø¨ÙØ­ÙØ«Ù kelimesinin ortasÄ±ndaki harf nedir?"
-    ],
-    "middle:hint": [
-      "Empieza por la derecha y busca la letra sin punto.",
-      "Mulakan dari kanan dan cari huruf tanpa titik.",
-      "SaÄŸdan baÅŸla ve noktasÄ±z harfi bul."
-    ],
-    "practice": [
-      "Lee Ø¨ÙØ­ÙØ«Ù y Ø«ÙØ¨ÙØªÙ. Usa Ø¨ÙØ­ÙØ«Ù en una frase con ayuda de tu docente.",
-      "Baca Ø¨ÙØ­ÙØ«Ù dan Ø«ÙØ¨ÙØªÙ. Gunakan Ø¨ÙØ­ÙØ«Ù dalam ayat dengan bantuan guru.",
-      "Ø¨ÙØ­ÙØ«Ù ve Ø«ÙØ¨ÙØªÙ kelimelerini oku. Ã–ÄŸretmeninin yardÄ±mÄ±yla Ø¨ÙØ­ÙØ«Ù kelimesini bir cÃ¼mlede kullan."
-    ],
-    "write": [
-      "Copia las dos palabras y subraya la segunda letra de cada una.",
-      "Salin kedua-dua perkataan, kemudian gariskan huruf kedua bagi setiap perkataan.",
-      "Ä°ki kelimeyi kopyala, sonra her birinin ikinci harfinin altÄ±nÄ± Ã§iz."
-    ]
-  },
-  "ar-child-01-u02-l01": {
-    "story": [
-      "Habiba dijo: ThÄÊ¾ tiene tres puntos encima. Muhammad contÃ³ los puntos: uno, dos, tres.",
-      "Habiba berkata: ThÄÊ¾ mempunyai tiga titik di atas. Muhammad mengira titiknya: satu, dua, tiga.",
-      "Habibe, â€œThÄ harfinin Ã¼stÃ¼nde Ã¼Ã§ nokta var,â€ dedi. Muhammed noktalarÄ± saydÄ±: bir, iki, Ã¼Ã§."
-    ],
-    "count": [
-      "Â¿DÃ³nde estÃ¡ la letra con tres puntos encima?",
-      "Di manakah huruf dengan tiga titik di atas?",
-      "ÃœstÃ¼nde Ã¼Ã§ nokta olan harf nerede?"
-    ],
-    "count:hint": [
-      "Cuenta los puntos encima de la letra.",
-      "Kira titik di atas huruf.",
-      "Harfin Ã¼stÃ¼ndeki noktalarÄ± say."
-    ],
-    "paint": [
-      "Dibuja tres puntos encima de la forma de thÄÊ¾.",
-      "Lukis tiga titik di atas bentuk thÄÊ¾.",
-      "ThÄ harfinin Ã¼stÃ¼ne Ã¼Ã§ nokta Ã§iz."
-    ],
-    "say": [
-      "SeÃ±ala thÄÊ¾ y di: Ù‡ÙØ°ÙÙ‡Ù Ø«ÙØ§Ø¡ÙŒ (Esta es thÄÊ¾).",
-      "Tunjuk thÄÊ¾ dan sebut: Ù‡ÙØ°ÙÙ‡Ù Ø«ÙØ§Ø¡ÙŒ (Ini thÄÊ¾).",
-      "ThÄ harfini gÃ¶ster ve Ù‡ÙØ°ÙÙ‡Ù Ø«ÙØ§Ø¡ÙŒ (Bu thÄ harfidir) de."
-    ]
-  },
-  "ar-child-01-u02-l02": {
-    "task": [
-      "Tu docente lee ØªÙ o Ø«Ù. Elige la tarjeta correspondiente y repite el sonido.",
-      "Guru membaca ØªÙ atau Ø«Ù. Pilih kad yang sepadan, kemudian ulang bunyi itu.",
-      "Ã–ÄŸretmenin ØªÙ veya Ø«Ù sesini okur. Uygun kartÄ± seÃ§, sonra sesi tekrarla."
-    ],
-    "pick": [
-      "Â¿DÃ³nde estÃ¡ thÄÊ¾ con fatá¸¥a?",
-      "Di manakah thÄÊ¾ dengan fatá¸¥ah?",
-      "FethalÄ± thÄ harfi nerede?"
-    ],
-    "pick:hint": [
-      "ThÄÊ¾ tiene tres puntos encima.",
-      "ThÄÊ¾ mempunyai tiga titik di atas.",
-      "ThÄ harfinin Ã¼stÃ¼nde Ã¼Ã§ nokta var."
-    ],
-    "draw": [
-      "Pon una fatá¸¥a sobre una thÄÊ¾ escrita por tu docente.",
-      "Letakkan fatá¸¥ah di atas thÄÊ¾ yang ditulis oleh guru.",
-      "Ã–ÄŸretmeninin yazdÄ±ÄŸÄ± thÄ harfinin Ã¼stÃ¼ne fetha koy."
-    ]
-  },
-  "ar-child-01-u02-l03": {
-    "story": [
-      "Muhammad puso tres tarjetas. Habiba dijo: SeÃ±ala bÄÊ¾ y luego thÄÊ¾.",
-      "Muhammad meletakkan tiga kad. Habiba berkata: Tunjuk bÄÊ¾, kemudian thÄÊ¾.",
-      "Muhammed Ã¼Ã§ kart koydu. Habibe, â€œÃ–nce bÄ, sonra thÄ harfini gÃ¶ster,â€ dedi."
-    ],
-    "ba": [
-      "Â¿DÃ³nde estÃ¡ bÄÊ¾?",
-      "Di manakah bÄÊ¾?",
-      "BÄ harfi nerede?"
-    ],
-    "ba:hint": [
-      "BÄÊ¾ tiene un punto debajo.",
-      "BÄÊ¾ mempunyai satu titik di bawah.",
-      "BÄ harfinin altÄ±nda bir nokta var."
-    ],
-    "ta": [
-      "Â¿DÃ³nde estÃ¡ tÄÊ¾?",
-      "Di manakah tÄÊ¾?",
-      "TÄ harfi nerede?"
-    ],
-    "ta:hint": [
-      "TÄÊ¾ tiene dos puntos encima.",
-      "TÄÊ¾ mempunyai dua titik di atas.",
-      "TÄ harfinin Ã¼stÃ¼nde iki nokta var."
-    ],
-    "play": [
-      "Cambia el orden de las tarjetas. Escucha y elige; despuÃ©s, di a tu docente el nombre de una tarjeta.",
-      "Ubah susunan kad. Dengar dan pilih, kemudian namakan satu kad kepada guru.",
-      "KartlarÄ±n sÄ±rasÄ±nÄ± deÄŸiÅŸtir. Dinle ve seÃ§, sonra bir kartÄ±n adÄ±nÄ± Ã¶ÄŸretmenine sÃ¶yle."
-    ],
-    "draw": [
-      "Dibuja un punto debajo de bÄÊ¾, dos encima de tÄÊ¾ y tres encima de thÄÊ¾.",
-      "Lukis satu titik di bawah bÄÊ¾, dua di atas tÄÊ¾ dan tiga di atas thÄÊ¾.",
-      "BÄ harfinin altÄ±na bir, tÄ harfinin Ã¼stÃ¼ne iki ve thÄ harfinin Ã¼stÃ¼ne Ã¼Ã§ nokta Ã§iz."
-    ]
-  }
-};
-for (const [lesson, blocks] of Object.entries(secondUnitHelp)) {
-  for (const [block, translations] of Object.entries(blocks)) beginnerBlocks[lesson][block].push(...translations);
-}
-
-Object.assign(beginnerUi, {
-  "Ø§Ù„Ø¯Ø§Ù„ ÙˆØ§Ù„Ø°Ø§Ù„ Ù…Ø¹ Ø§Ù„ÙØªØ­Ø©": [
-    "DÄl and dhÄl with fatá¸¥a",
-    "DÄl et dhÄl avec la fatá¸¥a",
-    "DÄl y dhÄl con fatá¸¥a",
-    "DÄl dan dhÄl dengan fatá¸¥ah",
-    "FethalÄ± dÃ¢l ve zÃ¢l"
-  ],
-  "Ø§Ù„Ø±Ø§Ø¡ ÙˆØ§Ù„Ø²Ø§ÙŠ Ù…Ø¹ Ø§Ù„ÙØªØ­Ø©": [
-    "RÄÊ¾ and zÄy with fatá¸¥a",
-    "RÄÊ¾ et zÄy avec la fatá¸¥a",
-    "RÄÊ¾ y zÄy con fatá¸¥a",
-    "RÄÊ¾ dan zÄy dengan fatá¸¥ah",
-    "FethalÄ± rÃ¢ ve ze"
-  ],
-  "Ø§Ù„Ù‚Ø±Ø§Ø¡Ø© Ø§Ù„Ù…ØªØµÙ„Ø© Ù…Ø¹ Ø­Ø±ÙˆÙ Ù„Ø§ ØªØªØµÙ„ Ø¨Ù…Ø§ Ø¨Ø¹Ø¯Ù‡Ø§": [
-    "Reading words with letters that do not join on the left",
-    "Lire des mots avec des lettres qui ne se lient pas Ã  gauche",
-    "Leer palabras con letras que no se unen hacia la izquierda",
-    "Membaca perkataan dengan huruf yang tidak bersambung ke kiri",
-    "Sola birleÅŸmeyen harflerle kelime okuma"
-  ],
-  "Ù…Ø­Ù…Ø¯ ÙŠØ¬Ø¯ Ù†Ù‚Ø·Ø© Ø§Ù„Ø¬ÙŠÙ…": [
-    "Muhammad finds the dot of jÄ«m",
-    "Muhammad trouve le point de jÄ«m",
-    "Muhammad encuentra el punto de jÄ«m",
-    "Muhammad menjumpai titik jÄ«m",
-    "Muhammed cÃ®min noktasÄ±nÄ± buluyor"
-  ],
-  "Ø­Ø¨ÙŠØ¨Ø© ØªØ®ØªØ§Ø± Ø§Ù„Ø­Ø§Ø¡": [
-    "Habiba chooses á¸¥ÄÊ¾",
-    "Habiba choisit á¸¥ÄÊ¾",
-    "Habiba elige á¸¥ÄÊ¾",
-    "Habiba memilih á¸¥ÄÊ¾",
-    "Habibe á¸¥Ã¢yÄ± seÃ§iyor"
-  ],
-  "Ø£ÙŠÙ† Ù†Ù‚Ø·Ø© Ø§Ù„Ø®Ø§Ø¡ØŸ": [
-    "Where is the dot of khÄÊ¾?",
-    "OÃ¹ est le point de khÄÊ¾ ?",
-    "Â¿DÃ³nde estÃ¡ el punto de khÄÊ¾?",
-    "Di manakah titik khÄÊ¾?",
-    "á¸ªÃ¢ harfinin noktasÄ± nerede?"
-  ]
-});
-
-Object.assign(beginnerBlocks, {
-  "ar-adult-01-u03-l01": {
-    "reading": [
-      "DÄl has no dot. DhÄl has a dot above it. In writing, either can join the preceding letter on the right.",
-      "DÄl nâ€™a pas de point. DhÄl a un point au-dessus. Ã€ lâ€™Ã©crit, ces deux lettres peuvent se lier Ã  la lettre prÃ©cÃ©dente, Ã  droite.",
-      "DÄl no tiene punto. DhÄl tiene un punto encima. Al escribir, ambas pueden unirse a la letra anterior, a la derecha.",
-      "DÄl tiada titik. DhÄl ada satu titik di atas. Kedua-duanya boleh disambungkan kepada huruf sebelumnya di sebelah kanan.",
-      "DÃ¢l noktasÄ±zdÄ±r. ZÃ¢lÄ±n Ã¼stÃ¼nde bir nokta vardÄ±r. Ä°kisi de saÄŸdaki Ã¶nceki harfe birleÅŸebilir."
-    ],
-    "check": [
-      "Choose dhÄl with fatá¸¥a.",
-      "Choisis dhÄl avec la fatá¸¥a.",
-      "Elige dhÄl con fatá¸¥a.",
-      "Pilih dhÄl dengan fatá¸¥ah.",
-      "FethalÄ± zÃ¢lÄ± seÃ§."
-    ],
-    "check:hint": [
-      "Look at the dot above the letter.",
-      "Regarde le point au-dessus de la lettre.",
-      "Mira el punto encima de la letra.",
-      "Lihat titik di atas huruf.",
-      "Harfin Ã¼stÃ¼ndeki noktaya bak."
-    ],
-    "write": [
-      "Copy Ø°Ù, then Ø¯Ù. Check the position of the dot and the fatá¸¥a.",
-      "Recopie Ø°Ù puis Ø¯Ù. VÃ©rifie la place du point et de la fatá¸¥a.",
-      "Copia Ø°Ù y luego Ø¯Ù. Revisa la posiciÃ³n del punto y de la fatá¸¥a.",
-      "Salin Ø°Ù, kemudian Ø¯Ù. Semak kedudukan titik dan fatá¸¥ah.",
-      "Ã–nce Ø°Ù, sonra Ø¯Ù yaz. NoktanÄ±n ve fethanÄ±n yerini kontrol et."
-    ],
-    "oral": [
-      "Read Ø¯ÙØŒ Ø°ÙØŒ Ø°ÙØŒ Ø¯Ù, then tell your teacher how to distinguish the letters.",
-      "Lis Ø¯ÙØŒ Ø°ÙØŒ Ø°ÙØŒ Ø¯Ù, puis explique Ã  ton enseignant comment distinguer les lettres.",
-      "Lee Ø¯ÙØŒ Ø°ÙØŒ Ø°ÙØŒ Ø¯Ù y explica a tu docente cÃ³mo distinguir las letras.",
-      "Baca Ø¯ÙØŒ Ø°ÙØŒ Ø°ÙØŒ Ø¯Ù, kemudian terangkan kepada guru cara membezakan huruf itu.",
-      "Ø¯ÙØŒ Ø°ÙØŒ Ø°ÙØŒ Ø¯Ù dizisini oku, sonra harfleri nasÄ±l ayÄ±rt ettiÄŸini Ã¶ÄŸretmenine anlat."
-    ]
-  },
-  "ar-adult-01-u03-l02": {
-    "reading": [
-      "RÄÊ¾ has no dot. ZÄy has one above it. Compare rÄÊ¾ with dÄl to identify the letter shape before counting dots.",
-      "RÄÊ¾ nâ€™a pas de point. ZÄy a un point au-dessus. Compare la forme de rÄÊ¾ Ã  celle de dÄl avant de compter les points.",
-      "RÄÊ¾ no tiene punto. ZÄy tiene uno encima. Compara la forma de rÄÊ¾ con la de dÄl antes de contar los puntos.",
-      "RÄÊ¾ tiada titik. ZÄy ada satu titik di atas. Bandingkan bentuk rÄÊ¾ dengan dÄl sebelum mengira titik.",
-      "RÃ¢ noktasÄ±zdÄ±r. Zenin Ã¼stÃ¼nde bir nokta vardÄ±r. NoktalarÄ± saymadan Ã¶nce rÃ¢ ve dÃ¢lÄ±n biÃ§imlerini karÅŸÄ±laÅŸtÄ±r."
-    ],
-    "check": [
-      "Choose zÄy with fatá¸¥a.",
-      "Choisis zÄy avec la fatá¸¥a.",
-      "Elige zÄy con fatá¸¥a.",
-      "Pilih zÄy dengan fatá¸¥ah.",
-      "FethalÄ± ze harfini seÃ§."
-    ],
-    "check:hint": [
-      "Look for the shape of rÄÊ¾ with a dot above it.",
-      "Cherche la forme de rÄÊ¾ avec un point au-dessus.",
-      "Busca la forma de rÄÊ¾ con un punto encima.",
-      "Cari bentuk rÄÊ¾ dengan satu titik di atas.",
-      "ÃœstÃ¼nde nokta olan rÃ¢ biÃ§imini bul."
-    ],
-    "write": [
-      "Copy Ø±ÙØŒ Ø²ÙØŒ Ø°Ù. Point out which letters have a dot.",
-      "Recopie Ø±ÙØŒ Ø²ÙØŒ Ø°Ù. Indique quelles lettres ont un point.",
-      "Copia Ø±ÙØŒ Ø²ÙØŒ Ø°Ù. Indica quÃ© letras tienen punto.",
-      "Salin Ø±ÙØŒ Ø²ÙØŒ Ø°Ù. Tunjukkan huruf yang bertitik.",
-      "Ø±ÙØŒ Ø²ÙØŒ Ø°Ù harflerini kopyala. NoktalÄ± olanlarÄ± gÃ¶ster."
-    ],
-    "oral": [
-      "Your teacher points to one of the letters. Read it, then say its name.",
-      "Ton enseignant montre une lettre du groupe. Lis-la, puis dis son nom.",
-      "Tu docente seÃ±ala una letra del grupo. LÃ©ela y di su nombre.",
-      "Guru menunjuk satu huruf. Baca huruf itu, kemudian sebut namanya.",
-      "Ã–ÄŸretmenin gruptan bir harfi gÃ¶sterir. Ã–nce oku, sonra adÄ±nÄ± sÃ¶yle."
-    ]
-  },
-  "ar-adult-01-u03-l03": {
-    "reading": [
-      "In Ø¨ÙØ±ÙØ¯Ù, bÄÊ¾ joins rÄÊ¾, but the following dÄl is separate. Say the sounds in order, then read the whole word.",
-      "Dans Ø¨ÙØ±ÙØ¯Ù, bÄÊ¾ se lie Ã  rÄÊ¾, mais le dÄl qui suit reste sÃ©parÃ©. Prononce les sons dans lâ€™ordre, puis lis le mot entier.",
-      "En Ø¨ÙØ±ÙØ¯Ù, bÄÊ¾ se une a rÄÊ¾, pero la dÄl siguiente queda separada. Pronuncia los sonidos en orden y lee la palabra entera.",
-      "Dalam Ø¨ÙØ±ÙØ¯Ù, bÄÊ¾ bersambung dengan rÄÊ¾, tetapi dÄl selepasnya terpisah. Sebut bunyi mengikut turutan, kemudian baca seluruh perkataan.",
-      "Ø¨ÙØ±ÙØ¯Ù kelimesinde bÄ rÃ¢ya birleÅŸir, ancak sonraki dÃ¢l ayrÄ± yazÄ±lÄ±r. Sesleri sÄ±rayla sÃ¶yle, sonra kelimenin tamamÄ±nÄ± oku."
-    ],
-    "check": [
-      "What is the second letter in Ø¨ÙØ±ÙØ¯Ù?",
-      "Quelle est la deuxiÃ¨me lettre de Ø¨ÙØ±ÙØ¯Ù ?",
-      "Â¿CuÃ¡l es la segunda letra de Ø¨ÙØ±ÙØ¯Ù?",
-      "Apakah huruf kedua dalam Ø¨ÙØ±ÙØ¯Ù?",
-      "Ø¨ÙØ±ÙØ¯Ù kelimesinin ikinci harfi nedir?"
-    ],
-    "check:hint": [
-      "Start on the right and find the letter after bÄÊ¾.",
-      "Commence Ã  droite et trouve la lettre qui suit bÄÊ¾.",
-      "Empieza por la derecha y busca la letra que sigue a bÄÊ¾.",
-      "Mulakan dari kanan dan cari huruf selepas bÄÊ¾.",
-      "SaÄŸdan baÅŸla ve bÄdan sonraki harfi bul."
-    ],
-    "write": [
-      "Copy Ø¨ÙØ±ÙØ¯Ù and underline rÄÊ¾. Leave a gap between rÄÊ¾ and dÄl.",
-      "Recopie Ø¨ÙØ±ÙØ¯Ù et souligne rÄÊ¾. Laisse rÄÊ¾ et dÄl sÃ©parÃ©s.",
-      "Copia Ø¨ÙØ±ÙØ¯Ù y subraya rÄÊ¾. Deja rÄÊ¾ y dÄl separadas.",
-      "Salin Ø¨ÙØ±ÙØ¯Ù dan gariskan rÄÊ¾. Biarkan rÄÊ¾ dan dÄl terpisah.",
-      "Ø¨ÙØ±ÙØ¯Ù kelimesini kopyala ve rÃ¢nÄ±n altÄ±nÄ± Ã§iz. RÃ¢ ile dÃ¢lÄ± ayrÄ± yaz."
-    ],
-    "oral": [
-      "Read Ø¨ÙØ±ÙØ¯Ù. Listen to your teacher say Ø¨ÙØ±ÙØ¯Ù Ø§Ù„Ù’Ù…ÙØ§Ø¡Ù (The water cooled), then use that sentence to answer: What happened to the water?",
-      "Lis Ø¨ÙØ±ÙØ¯Ù. Ã‰coute ton enseignant dire Ø¨ÙØ±ÙØ¯Ù Ø§Ù„Ù’Ù…ÙØ§Ø¡Ù (Lâ€™eau a refroidi), puis utilise cette phrase pour rÃ©pondre : quâ€™est-il arrivÃ© Ã  lâ€™eau ?",
-      "Lee Ø¨ÙØ±ÙØ¯Ù. Escucha a tu docente decir Ø¨ÙØ±ÙØ¯Ù Ø§Ù„Ù’Ù…ÙØ§Ø¡Ù (El agua se enfriÃ³) y usa la frase para responder: Â¿quÃ© le pasÃ³ al agua?",
-      "Baca Ø¨ÙØ±ÙØ¯Ù. Dengar guru menyebut Ø¨ÙØ±ÙØ¯Ù Ø§Ù„Ù’Ù…ÙØ§Ø¡Ù (Air menjadi sejuk), kemudian gunakan ayat itu untuk menjawab: Apakah yang berlaku kepada air?",
-      "Ø¨ÙØ±ÙØ¯Ù kelimesini oku. Ã–ÄŸretmeninin Ø¨ÙØ±ÙØ¯Ù Ø§Ù„Ù’Ù…ÙØ§Ø¡Ù (Su soÄŸudu) dediÄŸini dinle. Bu cÃ¼mleyle â€œSuya ne oldu?â€ sorusunu yanÄ±tla."
-    ]
-  },
-  "ar-child-01-u03-l01": {
-    "reading": [
-      "Muhammad said: This is jÄ«m. Its dot is at the bottom. Habiba pointed to á¸¥ÄÊ¾: It has no dot.",
-      "Muhammad dit : Voici jÄ«m. Son point est en bas. Habiba montre á¸¥ÄÊ¾ : Elle nâ€™a pas de point.",
-      "Muhammad dijo: Esta es jÄ«m. Tiene un punto abajo. Habiba seÃ±alÃ³ á¸¥ÄÊ¾: No tiene punto.",
-      "Muhammad berkata: Ini jÄ«m. Titiknya di bahagian bawah. Habiba menunjuk á¸¥ÄÊ¾: Huruf ini tiada titik.",
-      "Muhammed, â€œBu cÃ®m. NoktasÄ± altta,â€ dedi. Habibe á¸¥Ã¢yÄ± gÃ¶sterdi: â€œBunun noktasÄ± yok.â€"
-    ],
-    "check": [
-      "Where is jÄ«m?",
-      "OÃ¹ est jÄ«m ?",
-      "Â¿DÃ³nde estÃ¡ jÄ«m?",
-      "Di manakah jÄ«m?",
-      "CÃ®m harfi nerede?"
-    ],
-    "check:hint": [
-      "Look at the shape of á¸¥ÄÊ¾, then find the dot of jÄ«m.",
-      "Observe la forme de á¸¥ÄÊ¾, puis cherche le point de jÄ«m.",
-      "Mira la forma de á¸¥ÄÊ¾ y busca el punto de jÄ«m.",
-      "Lihat bentuk á¸¥ÄÊ¾, kemudian cari titik jÄ«m.",
-      "á¸¤Ã¢nÄ±n biÃ§imine bak, sonra cÃ®min noktasÄ±nÄ± bul."
-    ],
-    "write": [
-      "Draw the shape of jÄ«m, then add its dot.",
-      "Dessine la forme de jÄ«m, puis ajoute son point.",
-      "Dibuja la forma de jÄ«m y aÃ±ade su punto.",
-      "Lukis bentuk jÄ«m, kemudian tambah titiknya.",
-      "CÃ®m harfinin biÃ§imini Ã§iz, sonra noktasÄ±nÄ± ekle."
-    ],
-    "oral": [
-      "Point to the jÄ«m card and say: Ù‡ÙØ°ÙÙ‡Ù Ø¬ÙÙŠÙ…ÙŒ (This is jÄ«m).",
-      "Montre la carte de jÄ«m et dis : Ù‡ÙØ°ÙÙ‡Ù Ø¬ÙÙŠÙ…ÙŒ (Voici jÄ«m).",
-      "SeÃ±ala la tarjeta de jÄ«m y di: Ù‡ÙØ°ÙÙ‡Ù Ø¬ÙÙŠÙ…ÙŒ (Esta es jÄ«m).",
-      "Tunjuk kad jÄ«m dan sebut: Ù‡ÙØ°ÙÙ‡Ù Ø¬ÙÙŠÙ…ÙŒ (Ini jÄ«m).",
-      "CÃ®m kartÄ±nÄ± gÃ¶ster ve Ù‡ÙØ°ÙÙ‡Ù Ø¬ÙÙŠÙ…ÙŒ (Bu cÃ®m harfidir) de."
-    ]
-  },
-  "ar-child-01-u03-l02": {
-    "reading": [
-      "Habiba said: This is á¸¥ÄÊ¾. Do you see a dot? Muhammad said: No, it has no dot.",
-      "Habiba dit : Voici á¸¥ÄÊ¾. Vois-tu un point ? Muhammad rÃ©pond : Non, elle nâ€™a pas de point.",
-      "Habiba dijo: Esta es á¸¥ÄÊ¾. Â¿Ves un punto? Muhammad respondiÃ³: No, no tiene punto.",
-      "Habiba berkata: Ini á¸¥ÄÊ¾. Adakah kamu nampak titik? Muhammad menjawab: Tidak, huruf itu tiada titik.",
-      "Habibe, â€œBu á¸¥Ã¢. Nokta gÃ¶rÃ¼yor musun?â€ dedi. Muhammed, â€œHayÄ±r, noktasÄ± yok,â€ dedi."
-    ],
-    "check": [
-      "Where is á¸¥ÄÊ¾ with fatá¸¥a?",
-      "OÃ¹ est á¸¥ÄÊ¾ avec la fatá¸¥a ?",
-      "Â¿DÃ³nde estÃ¡ á¸¥ÄÊ¾ con fatá¸¥a?",
-      "Di manakah á¸¥ÄÊ¾ dengan fatá¸¥ah?",
-      "FethalÄ± á¸¥Ã¢ nerede?"
-    ],
-    "check:hint": [
-      "Choose the letter with no dot.",
-      "Choisis la lettre sans point.",
-      "Elige la letra sin punto.",
-      "Pilih huruf tanpa titik.",
-      "NoktasÄ±z harfi seÃ§."
-    ],
-    "write": [
-      "Draw á¸¥ÄÊ¾ and put a fatá¸¥a above it.",
-      "Dessine á¸¥ÄÊ¾ et ajoute une fatá¸¥a au-dessus.",
-      "Dibuja á¸¥ÄÊ¾ y pon una fatá¸¥a encima.",
-      "Lukis á¸¥ÄÊ¾ dan letakkan fatá¸¥ah di atasnya.",
-      "á¸¤Ã¢ harfini Ã§iz ve Ã¼stÃ¼ne fetha koy."
-    ],
-    "oral": [
-      "Your teacher reads Ø¬Ù or Ø­Ù. Choose the matching card and repeat the sound.",
-      "Ton enseignant lit Ø¬Ù ou Ø­Ù. Choisis la carte correspondante et rÃ©pÃ¨te le son.",
-      "Tu docente lee Ø¬Ù o Ø­Ù. Elige la tarjeta correspondiente y repite el sonido.",
-      "Guru membaca Ø¬Ù atau Ø­Ù. Pilih kad yang sepadan dan ulang bunyinya.",
-      "Ã–ÄŸretmenin Ø¬Ù veya Ø­Ù okur. Uygun kartÄ± seÃ§ ve sesi tekrarla."
-    ]
-  },
-  "ar-child-01-u03-l03": {
-    "reading": [
-      "Muhammad said: I found a dot above the letter. Habiba said: This is khÄÊ¾.",
-      "Muhammad dit : Jâ€™ai trouvÃ© un point au-dessus de la lettre. Habiba rÃ©pond : Voici khÄÊ¾.",
-      "Muhammad dijo: EncontrÃ© un punto encima de la letra. Habiba respondiÃ³: Esta es khÄÊ¾.",
-      "Muhammad berkata: Saya menjumpai titik di atas huruf. Habiba menjawab: Ini khÄÊ¾.",
-      "Muhammed, â€œHarfin Ã¼stÃ¼nde bir nokta buldum,â€ dedi. Habibe, â€œBu á¸«Ã¢,â€ dedi."
-    ],
-    "check": [
-      "Where is khÄÊ¾?",
-      "OÃ¹ est khÄÊ¾ ?",
-      "Â¿DÃ³nde estÃ¡ khÄÊ¾?",
-      "Di manakah khÄÊ¾?",
-      "á¸ªÃ¢ harfi nerede?"
-    ],
-    "check:hint": [
-      "Look above the letter shape.",
-      "Regarde au-dessus de la forme de la lettre.",
-      "Mira por encima de la letra.",
-      "Lihat di atas bentuk huruf.",
-      "Harfin Ã¼stÃ¼ne bak."
-    ],
-    "write": [
-      "Draw the shape of á¸¥ÄÊ¾, then add a dot above it to make khÄÊ¾.",
-      "Dessine á¸¥ÄÊ¾, puis ajoute un point au-dessus pour Ã©crire khÄÊ¾.",
-      "Dibuja á¸¥ÄÊ¾ y aÃ±ade un punto encima para escribir khÄÊ¾.",
-      "Lukis á¸¥ÄÊ¾, kemudian tambah titik di atasnya untuk menulis khÄÊ¾.",
-      "á¸¤Ã¢yÄ± Ã§iz, sonra Ã¼stÃ¼ne bir nokta ekleyerek á¸«Ã¢ yaz."
-    ],
-    "oral": [
-      "Listen to Ø¬Ù, Ø­Ù or Ø®Ù. Choose the matching card and repeat what your teacher read.",
-      "Ã‰coute Ø¬Ù, Ø­Ù ou Ø®Ù. Choisis la carte, puis rÃ©pÃ¨te ce que ton enseignant a lu.",
-      "Escucha Ø¬Ù, Ø­Ù o Ø®Ù. Elige la tarjeta y repite lo que leyÃ³ tu docente.",
-      "Dengar Ø¬Ù, Ø­Ù atau Ø®Ù. Pilih kad yang sepadan dan ulang apa yang dibaca oleh guru.",
-      "Ø¬Ù, Ø­Ù veya Ø®Ù sesini dinle. Uygun kartÄ± seÃ§, sonra Ã¶ÄŸretmeninin okuduÄŸunu tekrarla."
-    ]
-  }
-});
-
-Object.assign(beginnerUi, {
-  "Ø§Ù„Ø¨Ø§Ø¡ ÙˆØ§Ù„ØªØ§Ø¡ ÙˆØ§Ù„Ø«Ø§Ø¡ Ù…Ù† Ø§Ù„ØµÙˆØª Ø¥Ù„Ù‰ Ø§Ù„Ù‚Ø±Ø§Ø¡Ø©": [
-    "BÄÊ¾, tÄÊ¾ and thÄÊ¾: from sounds to reading",
-    "BÄÊ¾, tÄÊ¾ et thÄÊ¾ : des sons Ã  la lecture",
-    "BÄÊ¾, tÄÊ¾ y thÄÊ¾: de los sonidos a la lectura",
-    "BÄÊ¾, tÄÊ¾ dan thÄÊ¾: daripada bunyi kepada bacaan",
-    "BÃ¢, tÃ¢ ve sÃ¢: sesten okumaya"
-  ],
-  "Ø§Ù„Ø¬ÙŠÙ… ÙˆØ§Ù„Ø­Ø§Ø¡ ÙˆØ§Ù„Ø®Ø§Ø¡ ÙˆØ§Ù„Ù‚Ø±Ø§Ø¡Ø© Ø§Ù„Ù…ØªØµÙ„Ø©": [
-    "JÄ«m, á¸¥ÄÊ¾ and khÄÊ¾: reading joined letters",
-    "JÄ«m, á¸¥ÄÊ¾ et khÄÊ¾ : lire les lettres liÃ©es",
-    "JÄ«m, á¸¥ÄÊ¾ y khÄÊ¾: lectura de letras unidas",
-    "JÄ«m, á¸¥ÄÊ¾ dan khÄÊ¾: membaca huruf bersambung",
-    "CÃ®m, hÃ¢ ve hÄ±: bitiÅŸik harfleri okuma"
-  ],
-  "Ø§Ù„Ø¯Ø§Ù„ ÙˆØ§Ù„Ø°Ø§Ù„ ÙˆØ§Ù„Ø±Ø§Ø¡ ÙˆØ§Ù„Ø²Ø§ÙŠ": [
-    "DÄl, dhÄl, rÄÊ¾ and zÄy",
-    "DÄl, dhÄl, rÄÊ¾ et zÄy",
-    "DÄl, dhÄl, rÄÊ¾ y zÄy",
-    "DÄl, dhÄl, rÄÊ¾ dan zÄy",
-    "DÃ¢l, zÃ¢l, rÃ¢ ve ze"
-  ],
-  "Ø§Ù„Ø³ÙŠÙ† ÙˆØ§Ù„Ø´ÙŠÙ† ÙˆØ§Ù„ØµØ§Ø¯ ÙˆØ§Ù„Ø¶Ø§Ø¯": [
-    "SÄ«n, shÄ«n, á¹£Äd and á¸Äd",
-    "SÄ«n, shÄ«n, á¹£Äd et á¸Äd",
-    "SÄ«n, shÄ«n, á¹£Äd y á¸Äd",
-    "SÄ«n, shÄ«n, á¹£Äd dan á¸Äd",
-    "SÃ®n, ÅŸÃ®n, sÃ¢d ve dÃ¢d"
-  ],
-  "Ø§Ù„Ø·Ø§Ø¡ ÙˆØ§Ù„Ø¸Ø§Ø¡ ÙˆØ§Ù„Ø¹ÙŠÙ† ÙˆØ§Ù„ØºÙŠÙ†": [
-    "á¹¬ÄÊ¾, áº“ÄÊ¾, Ê¿ayn and ghayn",
-    "á¹¬ÄÊ¾, áº“ÄÊ¾, Ê¿ayn et ghayn",
-    "á¹¬ÄÊ¾, áº“ÄÊ¾, Ê¿ayn y ghayn",
-    "á¹¬ÄÊ¾, áº“ÄÊ¾, Ê¿ayn dan ghayn",
-    "TÄ±, zÄ±, ayn ve gayn"
-  ],
-  "Ø§Ù„ÙØ§Ø¡ ÙˆØ§Ù„Ù‚Ø§Ù ÙˆØ§Ù„ÙƒØ§Ù ÙˆØ§Ù„Ù„Ø§Ù… ÙˆØ§Ù„Ù…ÙŠÙ… ÙˆØ§Ù„Ù†ÙˆÙ†": [
-    "FÄÊ¾, qÄf, kÄf, lÄm, mÄ«m and nÅ«n",
-    "FÄÊ¾, qÄf, kÄf, lÄm, mÄ«m et nÅ«n",
-    "FÄÊ¾, qÄf, kÄf, lÄm, mÄ«m y nÅ«n",
-    "FÄÊ¾, qÄf, kÄf, lÄm, mÄ«m dan nÅ«n",
-    "Fe, kaf, kef, lÃ¢m, mÃ®m ve nÃ»n"
-  ],
-  "Ø§Ù„Ù‡Ø§Ø¡ ÙˆØ§Ù„ÙˆØ§Ùˆ ÙˆØ§Ù„ÙŠØ§Ø¡ ÙˆØ§Ù„Ù‡Ù…Ø²Ø© Ø§Ù„Ù…ÙØªÙˆØ­Ø©": [
-    "HÄÊ¾, wÄw, yÄÊ¾ and hamza with fatá¸¥a",
-    "HÄÊ¾, wÄw, yÄÊ¾ et hamza avec fatá¸¥a",
-    "HÄÊ¾, wÄw, yÄÊ¾ y hamza con fatá¸¥a",
-    "HÄÊ¾, wÄw, yÄÊ¾ dan hamzah berfatá¸¥ah",
-    "He, vav, ye ve fethalÄ± hemze"
-  ],
-  "Ø§Ù„ÙØªØ­Ø© ÙˆØ§Ù„ÙƒØ³Ø±Ø© ÙˆØ§Ù„Ø¶Ù…Ø©": [
-    "Fatá¸¥a, kasra and á¸amma",
-    "Fatá¸¥a, kasra et á¸amma",
-    "Fatá¸¥a, kasra y á¸amma",
-    "Fatá¸¥ah, kasrah dan á¸ammah",
-    "Fetha, kesre ve damme"
-  ],
-  "Ø§Ù„Ø³ÙƒÙˆÙ† ÙˆÙ‚Ø±Ø§Ø¡Ø© Ø§Ù„Ù…Ù‚Ø§Ø·Ø¹": [
-    "SukÅ«n and reading syllables",
-    "SukÅ«n et lecture des syllabes",
-    "SukÅ«n y lectura de sÃ­labas",
-    "Sukun dan bacaan suku kata",
-    "SÃ¼kÃ»n ve hece okuma"
-  ],
-  "Ø§Ù„Ù…Ø¯Ù‘ Ø¨Ø§Ù„Ø£Ù„Ù ÙˆØ§Ù„ÙˆØ§Ùˆ ÙˆØ§Ù„ÙŠØ§Ø¡": [
-    "Long vowels with alif, wÄw and yÄÊ¾",
-    "Voyelles longues avec alif, wÄw et yÄÊ¾",
-    "Vocales largas con alif, wÄw y yÄÊ¾",
-    "Vokal panjang dengan alif, wÄw dan yÄÊ¾",
-    "Elif, vav ve ye ile uzun Ã¼nlÃ¼ler"
-  ],
-  "Ø§Ù„ØªÙ†ÙˆÙŠÙ† ÙÙŠ Ø¢Ø®Ø± Ø§Ù„Ø§Ø³Ù…": [
-    "TanwÄ«n at the end of nouns",
-    "Le tanwÄ«n en fin de nom",
-    "El tanwÄ«n al final de los sustantivos",
-    "Tanwin pada akhir kata nama",
-    "Ä°simlerin sonundaki tenvin"
-  ],
-  "Ø§Ù„Ø´Ø¯Ø© Ù…Ø¹ Ø§Ù„Ø­Ø±ÙƒØ§Øª": [
-    "Shadda with vowel marks",
-    "Shadda et signes vocaliques",
-    "Shadda con signos vocÃ¡licos",
-    "Syaddah dengan tanda vokal",
-    "Åedde ve harekeler"
-  ],
-  "Ù‚Ø±Ø§Ø¡Ø© ÙˆØ¸ÙŠÙÙŠØ© ÙˆÙ…Ø±Ø§Ø¬Ø¹Ø© Ø§Ù„Ø¶Ø¨Ø·": [
-    "Everyday reading and a review of diacritics",
-    "Lecture pratique et rÃ©vision des signes diacritiques",
-    "Lectura prÃ¡ctica y repaso de los signos diacrÃ­ticos",
-    "Bacaan harian dan ulang kaji tanda bacaan",
-    "GÃ¼nlÃ¼k okuma ve hareke tekrarÄ±"
-  ],
-  "ÙÙŠ Ø§Ù„ØµÙ: Ù…Ù† Ø§Ù„Ø¬Ù…Ù„Ø© Ø¥Ù„Ù‰ Ø§Ù„Ù…Ø¹Ù†Ù‰": [
-    "In class: from sentence to meaning",
-    "En classe : de la phrase au sens",
-    "En clase: de la frase al significado",
-    "Di kelas: daripada ayat kepada makna",
-    "SÄ±nÄ±fta: cÃ¼mleden anlama"
-  ],
-  "ÙÙŠ Ø§Ù„Ø·Ø±ÙŠÙ‚: Ø§Ù„Ù…ÙƒØ§Ù† ÙˆØ§Ù„ØªØ±ØªÙŠØ¨": [
-    "On the way: places and sequence",
-    "En chemin : les lieux et lâ€™ordre des Ã©vÃ©nements",
-    "En camino: lugares y orden de los hechos",
-    "Dalam perjalanan: tempat dan urutan peristiwa",
-    "Yolda: yerler ve olaylarÄ±n sÄ±rasÄ±"
-  ],
-  "Ø§Ù„Ù…ÙˆØ§Ø¹ÙŠØ¯ ÙˆØ§Ù„ÙˆÙ‚Øª": [
-    "Appointments and time",
-    "Rendez-vous et heures",
-    "Citas y horarios",
-    "Janji temu dan masa",
-    "Randevular ve saatler"
-  ],
-  "ÙÙŠ Ø§Ù„Ù…ØªØ¬Ø±: Ø§Ù„Ø³Ø¤Ø§Ù„ ÙˆØ§Ù„Ø§Ø®ØªÙŠØ§Ø±": [
-    "At the shop: asking and choosing",
-    "Au magasin : demander et choisir",
-    "En la tienda: preguntar y elegir",
-    "Di kedai: bertanya dan memilih",
-    "MaÄŸazada: soru sorma ve seÃ§me"
-  ],
-  "Ù†Ù„Ø¹Ø¨ Ù…Ø¹ Ø§Ù„Ø¨Ø§Ø¡ ÙˆØ§Ù„ØªØ§Ø¡": [
-    "Letâ€™s play with bÄÊ¾ and tÄÊ¾",
-    "Jouons avec bÄÊ¾ et tÄÊ¾",
-    "Juguemos con bÄÊ¾ y tÄÊ¾",
-    "Mari bermain dengan bÄÊ¾ dan tÄÊ¾",
-    "BÃ¢ ve tÃ¢ ile oynayalÄ±m"
-  ],
-  "Ù†Ù„Ø¹Ø¨ Ù…Ø¹ Ø§Ù„Ø«Ø§Ø¡ ÙˆÙ†Ø±Ø§Ø¬Ø¹ Ø§Ù„Ø­Ø±ÙˆÙ Ø§Ù„Ø«Ù„Ø§Ø«Ø©": [
-    "Play with thÄÊ¾ and review the three letters",
-    "Jouons avec thÄÊ¾ et rÃ©visons les trois lettres",
-    "Juguemos con thÄÊ¾ y repasemos las tres letras",
-    "Bermain dengan thÄÊ¾ dan mengulang kaji tiga huruf",
-    "SÃ¢ ile oynayalÄ±m ve Ã¼Ã§ harfi tekrar edelim"
-  ],
-  "Ù†ØªØ¹Ø±Ù‘Ù Ø¥Ù„Ù‰ Ø§Ù„Ø¬ÙŠÙ… ÙˆØ§Ù„Ø­Ø§Ø¡ ÙˆØ§Ù„Ø®Ø§Ø¡": [
-    "Meet jÄ«m, á¸¥ÄÊ¾ and khÄÊ¾",
-    "DÃ©couvrons jÄ«m, á¸¥ÄÊ¾ et khÄÊ¾",
-    "Conozcamos jÄ«m, á¸¥ÄÊ¾ y khÄÊ¾",
-    "Mari kenali jÄ«m, á¸¥ÄÊ¾ dan khÄÊ¾",
-    "CÃ®m, hÃ¢ ve hÄ±yÄ± tanÄ±yalÄ±m"
-  ],
-  "Ø§Ù„ÙØ§Ø¡ ÙˆØ§Ù„Ù‚Ø§Ù ÙˆØ§Ù„ÙƒØ§Ù ÙˆØ§Ù„Ù„Ø§Ù…": [
-    "FÄÊ¾, qÄf, kÄf and lÄm",
-    "FÄÊ¾, qÄf, kÄf et lÄm",
-    "FÄÊ¾, qÄf, kÄf y lÄm",
-    "FÄÊ¾, qÄf, kÄf dan lÄm",
-    "Fe, kaf, kef ve lÃ¢m"
-  ],
-  "Ø§Ù„Ù…ÙŠÙ… ÙˆØ§Ù„Ù†ÙˆÙ† ÙˆØ§Ù„Ù‡Ø§Ø¡": [
-    "MÄ«m, nÅ«n and hÄÊ¾",
-    "MÄ«m, nÅ«n et hÄÊ¾",
-    "MÄ«m, nÅ«n y hÄÊ¾",
-    "MÄ«m, nÅ«n dan hÄÊ¾",
-    "MÃ®m, nÃ»n ve he"
-  ],
-  "Ø§Ù„ÙˆØ§Ùˆ ÙˆØ§Ù„ÙŠØ§Ø¡ ÙˆØ§Ù„Ù‡Ù…Ø²Ø© Ø§Ù„Ù…ÙØªÙˆØ­Ø©": [
-    "WÄw, yÄÊ¾ and hamza with fatá¸¥a",
-    "WÄw, yÄÊ¾ et hamza avec fatá¸¥a",
-    "WÄw, yÄÊ¾ y hamza con fatá¸¥a",
-    "WÄw, yÄÊ¾ dan hamzah berfatá¸¥ah",
-    "Vav, ye ve fethalÄ± hemze"
-  ],
-  "Ù†Ù‚Ø±Ø£ Ø§Ù„Ø­Ø±ÙƒØ§Øª Ø§Ù„Ù‚ØµÙŠØ±Ø©": [
-    "We read short vowels",
-    "Lisons les voyelles brÃ¨ves",
-    "Leemos las vocales breves",
-    "Mari baca vokal pendek",
-    "KÄ±sa Ã¼nlÃ¼leri okuyalÄ±m"
-  ],
-  "Ù†Ù‚Ø±Ø£ Ø§Ù„Ø­Ø±Ù Ø§Ù„Ø³Ø§ÙƒÙ†": [
-    "We read a letter with sukÅ«n",
-    "Lisons une lettre portant un sukÅ«n",
-    "Leemos una letra con sukÅ«n",
-    "Mari baca huruf bertanda sukun",
-    "SÃ¼kÃ»nlu harfi okuyalÄ±m"
-  ],
-  "Ø£Ù…Ø¯Ù‘ ØµÙˆØª Ø§Ù„Ø­Ø±Ù": [
-    "I make the vowel longer",
-    "Jâ€™allonge la voyelle",
-    "Alargo la vocal",
-    "Saya panjangkan bunyi vokal",
-    "ÃœnlÃ¼yÃ¼ uzatÄ±yorum"
-  ],
-  "Ø¹Ù„Ø§Ù…Ø§Øª Ø§Ù„ØªÙ†ÙˆÙŠÙ†": [
-    "TanwÄ«n marks",
-    "Les signes du tanwÄ«n",
-    "Los signos del tanwÄ«n",
-    "Tanda-tanda tanwin",
-    "Tenvin iÅŸaretleri"
-  ],
-  "Ø£Ù‚Ø±Ø£ Ø§Ù„Ø­Ø±Ù Ø§Ù„Ù…Ø´Ø¯Ù‘Ø¯": [
-    "I read a letter with shadda",
-    "Je lis une lettre avec shadda",
-    "Leo una letra con shadda",
-    "Saya baca huruf bertanda syaddah",
-    "Åeddeli harfi okuyorum"
-  ],
-  "Ø£Ù‚Ø±Ø£ ÙˆØ£Ø¬ÙŠØ¨ ÙÙŠ Ø§Ù„ØµÙ": [
-    "I read and answer in class",
-    "Je lis et je rÃ©ponds en classe",
-    "Leo y respondo en clase",
-    "Saya membaca dan menjawab di kelas",
-    "SÄ±nÄ±fta okuyorum ve cevaplÄ±yorum"
-  ],
-  "Ø£Ø­ÙƒÙŠ Ù…Ø§ ÙØ¹Ù„Øª": [
-    "I tell what I did",
-    "Je raconte ce que jâ€™ai fait",
-    "Cuento lo que hice",
-    "Saya ceritakan apa yang saya lakukan",
-    "Ne yaptÄ±ÄŸÄ±mÄ± anlatÄ±yorum"
-  ],
-  "ÙÙŠ Ø§Ù„Ø¨ÙŠØª: Ø£ÙŠÙ† Ø£Ø¶Ø¹ Ø§Ù„Ø£Ø´ÙŠØ§Ø¡ØŸ": [
-    "At home: where do I put things?",
-    "Ã€ la maison : oÃ¹ est-ce que je range mes affaires ?",
-    "En casa: Â¿dÃ³nde pongo las cosas?",
-    "Di rumah: di manakah saya letakkan barang?",
-    "Evde: eÅŸyalarÄ± nereye koyuyorum?"
-  ],
-  "ÙÙŠ Ø§Ù„Ø­Ø¯ÙŠÙ‚Ø©: Ù…Ø§Ø°Ø§ Ø­Ø¯Ø«ØŸ": [
-    "In the garden: what happened?",
-    "Dans le jardin : que sâ€™est-il passÃ© ?",
-    "En el jardÃ­n: Â¿quÃ© pasÃ³?",
-    "Di taman: apakah yang berlaku?",
-    "BahÃ§ede: ne oldu?"
-  ],
-  "Ø§Ø¨Ø­Ø« Ø¹Ù† ÙˆØ­Ø¯Ø© Ø£Ùˆ Ø¯Ø±Ø³": [
-    "Search for a unit or lesson",
-    "Chercher une unitÃ© ou une leÃ§on",
-    "Buscar una unidad o lecciÃ³n",
-    "Cari unit atau pelajaran",
-    "Ãœnite veya ders ara"
-  ],
-  "Ø§Ù„Ù…Ø±Ø§Ø¬Ø¹Ø© ÙˆØ§Ù„Ù…Ù‡Ø§Ø±Ø§Øª": [
-    "Review and skills",
-    "RÃ©vision et compÃ©tences",
-    "Repaso y destrezas",
-    "Ulang kaji dan kemahiran",
-    "Tekrar ve beceriler"
-  ],
-  "ØªÙØ­ÙØ¸ Ù†ØªØ§Ø¦Ø¬ Ø§Ù„ØªÙ…Ø§Ø±ÙŠÙ† ÙÙŠ Ù‡Ø°Ø§ Ø§Ù„Ù…ØªØµÙØ­.": [
-    "Exercise results are saved in this browser.",
-    "Les rÃ©sultats sont conservÃ©s dans ce navigateur.",
-    "Los resultados se guardan en este navegador.",
-    "Keputusan latihan disimpan dalam pelayar ini.",
-    "AlÄ±ÅŸtÄ±rma sonuÃ§larÄ± bu tarayÄ±cÄ±da saklanÄ±r."
-  ]
-});
-
-export const extraLessonHints = {
-  "Ù‚Ø§Ø±Ù† Ø§Ù„Ø³ÙŠÙ† ÙˆØ§Ù„Ø´ÙŠÙ† Ø£ÙˆÙ„Ù‹Ø§.": [
-    "Compare sÄ«n and shÄ«n first.",
-    "Compare dâ€™abord sÄ«n et shÄ«n.",
-    "Compara primero sÄ«n y shÄ«n.",
-    "Bandingkan sÄ«n dan shÄ«n dahulu.",
-    "Ã–nce sÃ®n ile ÅŸÃ®ni karÅŸÄ±laÅŸtÄ±r."
-  ],
-  "Ø§Ù†Ø¸Ø± Ø¥Ù„Ù‰ Ø´ÙƒÙ„ Ø§Ù„Ø¬Ø³Ù… Ø«Ù… Ù…ÙˆØ¶Ø¹ Ø§Ù„Ù†Ù‚Ø·Ø©.": [
-    "Look at the letter shape, then at the position of the dot.",
-    "Observe la forme de la lettre, puis la place du point.",
-    "Mira la forma de la letra y luego la posiciÃ³n del punto.",
-    "Lihat bentuk huruf, kemudian kedudukan titik.",
-    "Ã–nce harfin biÃ§imine, sonra noktanÄ±n yerine bak."
-  ],
-  "Ø§Ø¨Ø¯Ø£ Ù…Ù† ÙŠÙ…ÙŠÙ† ÙƒÙ„ ÙƒÙ„Ù…Ø©.": [
-    "Start on the right of each word.",
-    "Commence Ã  droite de chaque mot.",
-    "Empieza por la derecha de cada palabra.",
-    "Mulakan dari sebelah kanan setiap perkataan.",
-    "Her kelimeye saÄŸdan baÅŸla."
-  ],
-  "Ø§Ù‚Ø±Ø£ Ù…Ù† Ø§Ù„ÙŠÙ…ÙŠÙ†. Ø§Ù„Ø­Ø±Ù Ø§Ù„Ø«Ø§Ù†ÙŠ Ù„Ù‡ Ù†Ù‚Ø·Ø© ÙÙˆÙ‚Ù‡.": [
-    "Read from the right. The second letter has a dot above it.",
-    "Lis en partant de la droite. La deuxiÃ¨me lettre a un point au-dessus.",
-    "Lee desde la derecha. La segunda letra tiene un punto encima.",
-    "Baca dari kanan. Huruf kedua mempunyai satu titik di atas.",
-    "SaÄŸdan oku. Ä°kinci harfin Ã¼stÃ¼nde bir nokta var."
-  ],
-  "Ø§Ø¨Ø¯Ø£ Ù…Ù† Ø§Ù„ÙŠÙ…ÙŠÙ†ØŒ ÙˆØ§Ø¨Ø­Ø« Ø¹Ù† Ø§Ù„Ø­Ø±Ù Ø§Ù„Ø°ÙŠ ÙÙˆÙ‚Ù‡ Ù†Ù‚Ø·Ø©.": [
-    "Start from the right and look for the letter with a dot above it.",
-    "Commence Ã  droite et cherche la lettre qui a un point au-dessus.",
-    "Empieza por la derecha y busca la letra con un punto encima.",
-    "Mulakan dari kanan dan cari huruf dengan satu titik di atas.",
-    "SaÄŸdan baÅŸla ve Ã¼stÃ¼nde bir nokta olan harfi bul."
-  ],
-  "Ø£ÙˆÙ„ Ø­Ø±Ù Ù‡Ùˆ Ø§Ù„Ø°ÙŠ ÙÙŠ Ø£Ù‚ØµÙ‰ ÙŠÙ…ÙŠÙ† Ø§Ù„ÙƒÙ„Ù…Ø©.": [
-    "The first letter is the one at the far right of the word.",
-    "La premiÃ¨re lettre est celle qui se trouve tout Ã  droite du mot.",
-    "La primera letra estÃ¡ en el extremo derecho de la palabra.",
-    "Huruf pertama berada di hujung kanan perkataan.",
-    "Ä°lk harf, kelimenin en saÄŸÄ±ndaki harftir."
-  ],
-  "Ø¹Ø¯Ù‘ Ø§Ù„Ù†Ù‚Ø· ÙÙˆÙ‚ Ø§Ù„Ø­Ø±Ù Ø§Ù„Ø£ÙˆÙ„.": [
-    "Count the dots above the first letter.",
-    "Compte les points au-dessus de la premiÃ¨re lettre.",
-    "Cuenta los puntos encima de la primera letra.",
-    "Kira titik di atas huruf pertama.",
-    "Ä°lk harfin Ã¼stÃ¼ndeki noktalarÄ± say."
-  ],
-  "Ø§Ø¨Ø¯Ø£ Ù…Ù† Ø§Ù„ÙŠÙ…ÙŠÙ†ØŒ Ø«Ù… Ù‚Ø§Ø±Ù† Ø£ÙˆÙ„ Ø­Ø±Ù Ø¨Ø§Ù„Ù…Ø«Ø§Ù„.": [
-    "Start from the right, then compare the first letter with the model.",
-    "Commence Ã  droite, puis compare la premiÃ¨re lettre au modÃ¨le.",
-    "Empieza por la derecha y compara la primera letra con el modelo.",
-    "Mulakan dari kanan, kemudian bandingkan huruf pertama dengan contoh.",
-    "SaÄŸdan baÅŸla, sonra ilk harfi Ã¶rnekle karÅŸÄ±laÅŸtÄ±r."
-  ],
-  "Ø§Ø¨Ø­Ø« Ø¹Ù† Ø§Ù„Ù†Ù‚Ø·Ø© ÙÙˆÙ‚ Ø§Ù„Ø­Ø±Ù Ø§Ù„Ø£ÙˆÙ„.": [
-    "Look for the dot above the first letter.",
-    "Cherche le point au-dessus de la premiÃ¨re lettre.",
-    "Busca el punto encima de la primera letra.",
-    "Cari titik di atas huruf pertama.",
-    "Ä°lk harfin Ã¼stÃ¼ndeki noktayÄ± bul."
-  ],
-  "Ø§ÙÙ†Ù’Ø¸ÙØ±Ù’ ÙÙÙˆÙ’Ù‚Ù Ø§Ù„Ù’Ø­ÙØ±Ù’ÙÙ.": [
-    "Look above the letter.",
-    "Regarde au-dessus de la lettre.",
-    "Mira encima de la letra.",
-    "Lihat di atas huruf.",
-    "Harfin Ã¼stÃ¼ne bak."
-  ],
-  "Ø§ÙØ¨Ù’Ø­ÙØ«Ù’ Ø¹ÙÙ†Ù’ Ø´ÙÙƒÙ’Ù„Ù Ø§Ù„Ø±Ù‘ÙØ§Ø¡Ù ÙˆÙÙÙÙˆÙ’Ù‚ÙÙ‡Ù Ù†ÙÙ‚Ù’Ø·ÙØ©ÙŒ.": [
-    "Look for the shape of rÄÊ¾ with a dot above it.",
-    "Cherche la forme de rÄÊ¾ avec un point au-dessus.",
-    "Busca la forma de rÄÊ¾ con un punto encima.",
-    "Cari bentuk rÄÊ¾ dengan satu titik di atas.",
-    "ÃœstÃ¼nde bir nokta olan rÃ¢ biÃ§imini bul."
-  ],
-  "Ø§Ù„Ø±Ù‘ÙØ§Ø¡Ù Ù„ÙØ§ Ù†ÙÙ‚Ù’Ø·ÙØ©Ù Ù„ÙÙ‡ÙØ§ØŒ ÙˆÙØ´ÙÙƒÙ’Ù„ÙÙ‡ÙØ§ ÙƒÙØ¬ÙØ³Ù’Ù…Ù Ø§Ù„Ø²Ù‘ÙØ§ÙŠÙ.": [
-    "RÄÊ¾ has no dot and has the same basic shape as zÄy.",
-    "RÄÊ¾ nâ€™a pas de point et a la mÃªme forme de base que zÄy.",
-    "RÄÊ¾ no tiene punto y tiene la misma forma bÃ¡sica que zÄy.",
-    "RÄÊ¾ tiada titik dan bentuk asasnya sama seperti zÄy.",
-    "RÃ¢ noktasÄ±zdÄ±r ve zenin temel biÃ§imiyle aynÄ±dÄ±r."
-  ],
-  "Ø§ÙØ¨Ù’Ø­ÙØ«Ù’ Ø¹ÙÙ†Ù’ Ø«ÙÙ„ÙØ§Ø«Ù Ù†ÙÙ‚ÙØ·Ù ÙÙÙˆÙ’Ù‚Ù Ø§Ù„Ù’Ø­ÙØ±Ù’ÙÙ.": [
-    "Look for three dots above the letter.",
-    "Cherche trois points au-dessus de la lettre.",
-    "Busca tres puntos encima de la letra.",
-    "Cari tiga titik di atas huruf.",
-    "Harfin Ã¼stÃ¼nde Ã¼Ã§ nokta ara."
-  ],
-  "ÙÙÙˆÙ’Ù‚Ù Ø§Ù„Ø¶Ù‘ÙØ§Ø¯Ù Ù†ÙÙ‚Ù’Ø·ÙØ©ÙŒ ÙˆÙØ§Ø­ÙØ¯ÙØ©ÙŒ.": [
-    "á¸ŒÄd has one dot above it.",
-    "á¸ŒÄd a un point au-dessus.",
-    "á¸ŒÄd tiene un punto encima.",
-    "á¸ŒÄd mempunyai satu titik di atas.",
-    "DÃ¢dÄ±n Ã¼stÃ¼nde bir nokta var."
-  ],
-  "Ø§Ù„Ø³Ù‘ÙÙŠÙ†Ù ØªÙØ´Ù’Ø¨ÙÙ‡Ù Ø§Ù„Ø´Ù‘ÙÙŠÙ†Ù ÙˆÙÙ‡ÙÙŠÙ Ø¨ÙÙ„ÙØ§ Ù†ÙÙ‚ÙØ·Ù.": [
-    "SÄ«n looks like shÄ«n and has no dots.",
-    "SÄ«n ressemble Ã  shÄ«n et nâ€™a pas de points.",
-    "SÄ«n se parece a shÄ«n y no tiene puntos.",
-    "SÄ«n menyerupai shÄ«n dan tidak bertitik.",
-    "SÃ®n ÅŸÃ®ne benzer ve noktasÄ± yoktur."
-  ],
-  "Ø§ÙÙ†Ù’Ø¸ÙØ±Ù’ Ø¥ÙÙ„ÙÙ‰ Ø§Ù„Ù†Ù‘ÙÙ‚Ù’Ø·ÙØ©Ù ÙÙÙˆÙ’Ù‚Ù Ø§Ù„Ù’Ø­ÙØ±Ù’ÙÙ.": [
-    "Look at the dot above the letter.",
-    "Regarde le point au-dessus de la lettre.",
-    "Mira el punto encima de la letra.",
-    "Lihat titik di atas huruf.",
-    "Harfin Ã¼stÃ¼ndeki noktaya bak."
-  ],
-  "ÙÙÙˆÙ’Ù‚Ù Ø§Ù„Ù’ØºÙÙŠÙ’Ù†Ù Ù†ÙÙ‚Ù’Ø·ÙØ©ÙŒ.": [
-    "Ghayn has a dot above it.",
-    "Ghayn a un point au-dessus.",
-    "Ghayn tiene un punto encima.",
-    "Ghayn mempunyai satu titik di atas.",
-    "GaynÄ±n Ã¼stÃ¼nde bir nokta var."
-  ],
-  "Ø§Ù„Ù’Ø¹ÙÙŠÙ’Ù†Ù ØªÙØ´Ù’Ø¨ÙÙ‡Ù Ø§Ù„Ù’ØºÙÙŠÙ’Ù†Ù ÙˆÙÙ‡ÙÙŠÙ Ø¨ÙÙ„ÙØ§ Ù†ÙÙ‚Ù’Ø·ÙØ©Ù.": [
-    "Ê¿Ayn looks like ghayn and has no dot.",
-    "Ê¿Ayn ressemble Ã  ghayn et nâ€™a pas de point.",
-    "Ê¿Ayn se parece a ghayn y no tiene punto.",
-    "Ê¿Ayn menyerupai ghayn dan tidak bertitik.",
-    "Ayn gayna benzer ve noktasÄ± yoktur."
-  ]
-};
-
-// Reviewed Arabic reading support for units four and five.
-Object.assign(beginnerUi, {
-  "Ø§Ù„Ø³ÙŠÙ† ÙˆØ§Ù„Ø´ÙŠÙ†": [
-    "SÄ«n and shÄ«n",
-    "SÄ«n et shÄ«n",
-    "SÄ«n y shÄ«n",
-    "SÄ«n dan shÄ«n",
-    "SÃ®n ve ÅŸÃ®n"
-  ],
-  "Ø§Ù„ØµØ§Ø¯ ÙˆØ§Ù„Ø¶Ø§Ø¯": [
-    "á¹¢Äd and á¸Äd",
-    "á¹¢Äd et á¸Äd",
-    "á¹¢Äd y á¸Äd",
-    "á¹¢Äd dan á¸Äd",
-    "SÃ¢d ve dÃ¢d"
-  ],
-  "Ù‚Ø±Ø§Ø¡Ø© Ø³ÙØ¨ÙØ­Ù ÙˆØµÙØ¨ÙØ±Ù": [
-    "Reading Ø³ÙØ¨ÙØ­Ù and ØµÙØ¨ÙØ±Ù",
-    "Lire Ø³ÙØ¨ÙØ­Ù et ØµÙØ¨ÙØ±Ù",
-    "Leer Ø³ÙØ¨ÙØ­Ù y ØµÙØ¨ÙØ±Ù",
-    "Membaca Ø³ÙØ¨ÙØ­Ù dan ØµÙØ¨ÙØ±Ù",
-    "Ø³ÙØ¨ÙØ­Ù ve ØµÙØ¨ÙØ±Ù kelimelerini okuma"
-  ],
-  "Ø§Ù„Ø·Ø§Ø¡ ÙˆØ§Ù„Ø¸Ø§Ø¡": [
-    "á¹¬ÄÊ¾ and áº“ÄÊ¾",
-    "á¹¬ÄÊ¾ et áº“ÄÊ¾",
-    "á¹¬ÄÊ¾ y áº“ÄÊ¾",
-    "á¹¬ÄÊ¾ dan áº“ÄÊ¾",
-    "TÄ± ve zÄ±"
-  ],
-  "Ø§Ù„Ø¹ÙŠÙ† ÙˆØ§Ù„ØºÙŠÙ†": [
-    "Ê¿Ayn and ghayn",
-    "Ê¿Ayn et ghayn",
-    "Ê¿Ayn y ghayn",
-    "Ê¿Ayn dan ghayn",
-    "Ayn ve gayn"
-  ],
-  "Ù…Ø±Ø§Ø¬Ø¹Ø© Ø§Ù„Ø·Ø§Ø¡ ÙˆØ§Ù„Ø¸Ø§Ø¡ ÙˆØ§Ù„Ø¹ÙŠÙ† ÙˆØ§Ù„ØºÙŠÙ†": [
-    "Reviewing á¹­ÄÊ¾, áº“ÄÊ¾, Ê¿ayn and ghayn",
-    "RÃ©viser á¹­ÄÊ¾, áº“ÄÊ¾, Ê¿ayn et ghayn",
-    "Repasar á¹­ÄÊ¾, áº“ÄÊ¾, Ê¿ayn y ghayn",
-    "Ulang kaji á¹­ÄÊ¾, áº“ÄÊ¾, Ê¿ayn dan ghayn",
-    "TÄ±, zÄ±, ayn ve gayn tekrarÄ±"
-  ],
-  "Ø§Ù„Ø¯Ø§Ù„ ÙˆØ§Ù„Ø°Ø§Ù„ ÙÙŠ Ø¨Ø·Ø§Ù‚ØªÙŠÙ†": [
-    "Two cards for dÄl and dhÄl",
-    "Deux cartes pour dÄl et dhÄl",
-    "Dos tarjetas para dÄl y dhÄl",
-    "Dua kad untuk dÄl dan dhÄl",
-    "DÃ¢l ve zÃ¢l iÃ§in iki kart"
-  ],
-  "Ø£ÙŠÙ† Ø§Ù„Ø±Ø§Ø¡ ÙˆØ£ÙŠÙ† Ø§Ù„Ø²Ø§ÙŠØŸ": [
-    "Where are rÄÊ¾ and zÄy?",
-    "OÃ¹ sont rÄÊ¾ et zÄy ?",
-    "Â¿DÃ³nde estÃ¡n rÄÊ¾ y zÄy?",
-    "Di manakah rÄÊ¾ dan zÄy?",
-    "RÃ¢ ve zÃ¢y nerede?"
-  ],
-  "Ù„Ø¹Ø¨Ø© Ø§Ù„Ø­Ø±ÙˆÙ Ø§Ù„Ø£Ø±Ø¨Ø¹Ø©": [
-    "The four-letter game",
-    "Le jeu des quatre lettres",
-    "El juego de las cuatro letras",
-    "Permainan empat huruf",
-    "DÃ¶rt harf oyunu"
-  ],
-  "Ù…ÙØ­ÙÙ…Ù‘ÙØ¯ÙŒ ÙŠÙØ¹ÙØ¯Ù‘Ù Ù†ÙÙ‚ÙØ·Ù Ø§Ù„Ø´Ù‘ÙÙŠÙ†Ù": [
-    "Muhammad counts the dots on shÄ«n",
-    "Mohammed compte les points de shÄ«n",
-    "Muhammad cuenta los puntos de shÄ«n",
-    "Muhammad mengira titik shÄ«n",
-    "Muhammed ÅŸÃ®nin noktalarÄ±nÄ± sayÄ±yor"
-  ],
-  "Ø­ÙØ¨ÙÙŠØ¨ÙØ©Ù ØªÙØ¶ÙÙŠÙÙ Ù†ÙÙ‚Ù’Ø·ÙØ©Ù Ø§Ù„Ø¶Ù‘ÙØ§Ø¯Ù": [
-    "Habiba adds the dot to make á¸Äd",
-    "Habiba ajoute le point pour former á¸Äd",
-    "Habiba aÃ±ade el punto para formar á¸Äd",
-    "Habibah menambah titik untuk menulis á¸Äd",
-    "Habibe dÃ¢d yazmak iÃ§in nokta ekliyor"
-  ],
-  "Ø£ÙØ±Ù’Ø¨ÙØ¹Ù Ø¨ÙØ·ÙØ§Ù‚ÙØ§ØªÙ": [
-    "Four cards",
-    "Quatre cartes",
-    "Cuatro tarjetas",
-    "Empat kad",
-    "DÃ¶rt kart"
-  ]
-});
-Object.assign(beginnerBlocks, {
-  "ar-adult-01-u04-l01": {
-    "read": [
-      "SÄ«n has no dots. ShÄ«n has three dots above it. Compare each standalone letter with its shape when it joins the next letter.",
-      "SÄ«n nâ€™a pas de point. ShÄ«n porte trois points au-dessus. Compare chaque lettre isolÃ©e Ã  sa forme lorsquâ€™elle se lie Ã  la suivante.",
-      "SÄ«n no tiene puntos. ShÄ«n lleva tres puntos encima. Compara cada letra aislada con su forma al unirse a la siguiente.",
-      "SÄ«n tiada titik. ShÄ«n ada tiga titik di atas. Bandingkan bentuk setiap huruf tunggal dengan bentuknya apabila bersambung dengan huruf seterusnya.",
-      "SÃ®nin noktasÄ± yoktur. ÅÃ®nin Ã¼stÃ¼nde Ã¼Ã§ nokta vardÄ±r. Her harfin tek baÅŸÄ±na ve sonraki harfe bitiÅŸik biÃ§imini karÅŸÄ±laÅŸtÄ±r."
-    ],
-    "quiz": [
-      "Which letter looks like sÄ«n and has three dots above it?",
-      "Quelle lettre ressemble Ã  sÄ«n et porte trois points au-dessus ?",
-      "Â¿QuÃ© letra se parece a sÄ«n y lleva tres puntos encima?",
-      "Huruf manakah yang menyerupai sÄ«n dan mempunyai tiga titik di atas?",
-      "Hangi harf sÃ®ne benzer ve Ã¼stÃ¼nde Ã¼Ã§ nokta vardÄ±r?"
-    ],
-    "write": [
-      "Copy Ø³Ù and Ø´Ù. Read them to your teacher with the short fatá¸¥a sound.",
-      "Copie Ø³Ù et Ø´Ù. Lis-les Ã  ton enseignant avec le son bref de la fatá¸¥a.",
-      "Copia Ø³Ù y Ø´Ù. LÃ©elas a tu docente con el sonido breve de la fatá¸¥a.",
-      "Salin Ø³Ù dan Ø´Ù. Bacakan kepada guru dengan bunyi fatá¸¥ah yang pendek.",
-      "Ø³Ù ve Ø´Ù harflerini yaz. Ã–ÄŸretmenine kÄ±sa fetha sesiyle oku."
-    ]
-  },
-  "ar-adult-01-u04-l02": {
-    "read": [
-      "á¹¢Äd has no dot. á¸ŒÄd has one dot above it. Read both with fatá¸¥a, then compare them with the sounds from the previous lesson.",
-      "á¹¢Äd nâ€™a pas de point. á¸ŒÄd porte un point au-dessus. Lis les deux avec la fatá¸¥a, puis compare-les aux sons de la leÃ§on prÃ©cÃ©dente.",
-      "á¹¢Äd no tiene punto. á¸ŒÄd lleva un punto encima. Lee ambas con fatá¸¥a y compara sus sonidos con los de la lecciÃ³n anterior.",
-      "á¹¢Äd tiada titik. á¸ŒÄd ada satu titik di atas. Baca kedua-duanya dengan fatá¸¥ah, kemudian bandingkan dengan bunyi dalam pelajaran sebelumnya.",
-      "SÃ¢dÄ±n noktasÄ± yoktur. DÃ¢dÄ±n Ã¼stÃ¼nde bir nokta vardÄ±r. Ä°kisini fethayla oku, sonra Ã¶nceki dersteki seslerle karÅŸÄ±laÅŸtÄ±r."
-    ],
-    "quiz": [
-      "Choose the letter that looks like á¹£Äd and has a dot above it.",
-      "Choisis la lettre qui ressemble Ã  á¹£Äd et porte un point au-dessus.",
-      "Elige la letra que se parece a á¹£Äd y tiene un punto encima.",
-      "Pilih huruf yang menyerupai á¹£Äd dan mempunyai satu titik di atas.",
-      "SÃ¢da benzeyen ve Ã¼stÃ¼nde nokta olan harfi seÃ§."
-    ],
-    "write": [
-      "Copy ØµÙ and Ø¶Ù. Read Ø´Ù, ØµÙ and Ø¶Ù in the order your teacher chooses.",
-      "Copie ØµÙ et Ø¶Ù. Lis Ø´Ù, ØµÙ et Ø¶Ù dans lâ€™ordre choisi par ton enseignant.",
-      "Copia ØµÙ y Ø¶Ù. Lee Ø´Ù, ØµÙ y Ø¶Ù en el orden que indique tu docente.",
-      "Salin ØµÙ dan Ø¶Ù. Baca Ø´Ù, ØµÙ dan Ø¶Ù mengikut susunan yang ditetapkan oleh guru.",
-      "ØµÙ ve Ø¶Ù harflerini yaz. Ø´Ù, ØµÙ ve Ø¶Ù harflerini Ã¶ÄŸretmeninin seÃ§tiÄŸi sÄ±rayla oku."
-    ]
-  },
-  "ar-adult-01-u04-l03": {
-    "read": [
-      "Read the letters in each word, then read the whole word. Ø³ÙØ¨ÙØ­Ù means â€œhe swamâ€. ØµÙØ¨ÙØ±Ù means â€œhe was patientâ€.",
-      "Lis les lettres de chaque mot, puis lis le mot entier. Ø³ÙØ¨ÙØ­Ù signifie Â« il a nagÃ© Â». ØµÙØ¨ÙØ±Ù signifie Â« il a fait preuve de patience Â».",
-      "Lee las letras de cada palabra y despuÃ©s la palabra completa. Ø³ÙØ¨ÙØ­Ù significa Â«nadÃ³Â». ØµÙØ¨ÙØ±Ù significa Â«tuvo pacienciaÂ».",
-      "Baca huruf setiap perkataan, kemudian baca perkataan itu sepenuhnya. Ø³ÙØ¨ÙØ­Ù bermaksud â€œdia berenangâ€. ØµÙØ¨ÙØ±Ù bermaksud â€œdia bersabarâ€.",
-      "Her kelimenin harflerini, sonra kelimenin tamamÄ±nÄ± oku. Ø³ÙØ¨ÙØ­Ù â€œyÃ¼zdÃ¼â€, ØµÙØ¨ÙØ±Ù ise â€œsabÄ±r gÃ¶sterdiâ€ demektir."
-    ],
-    "quiz": [
-      "Which word starts with á¹£Äd?",
-      "Quel mot commence par á¹£Äd ?",
-      "Â¿QuÃ© palabra empieza por á¹£Äd?",
-      "Perkataan manakah yang bermula dengan á¹£Äd?",
-      "Hangi kelime sÃ¢d ile baÅŸlÄ±yor?"
-    ],
-    "write": [
-      "Copy and read both words. Tell your teacher about a situation in which you could use ØµÙØ¨ÙØ±Ù.",
-      "Copie et lis les deux mots. DÃ©cris Ã  ton enseignant une situation oÃ¹ tu pourrais employer ØµÙØ¨ÙØ±Ù.",
-      "Copia y lee las dos palabras. Describe a tu docente una situaciÃ³n en la que se pueda usar ØµÙØ¨ÙØ±Ù.",
-      "Salin dan baca kedua-dua perkataan. Ceritakan kepada guru satu situasi yang sesuai untuk menggunakan ØµÙØ¨ÙØ±Ù.",
-      "Ä°ki kelimeyi yaz ve oku. Ã–ÄŸretmenine ØµÙØ¨ÙØ±Ù kelimesini kullanabileceÄŸin bir durum anlat."
-    ]
-  },
-  "ar-child-01-u04-l01": {
-    "read": [
-      "Muhammad says, â€œThis is dÄl.â€ Habiba says, â€œAnd this is dhÄl. It has a dot above it.â€",
-      "Mohammed dit Â« Voici dÄl. Â» Habiba dit Â« Et voici dhÄl. Il porte un point au-dessus. Â»",
-      "Muhammad dice: Â«Esta es dÄlÂ». Habiba dice: Â«Y esta es dhÄl. Tiene un punto encimaÂ».",
-      "Muhammad berkata, â€œIni dÄl.â€ Habibah berkata, â€œDan ini dhÄl. Ada satu titik di atasnya.â€",
-      "Muhammed, â€œBu dÃ¢l,â€ der. Habibe, â€œBu da zÃ¢l. ÃœstÃ¼nde bir nokta var,â€ der."
-    ],
-    "quiz": [
-      "Which one is dhÄl?",
-      "OÃ¹ est dhÄl ?",
-      "Â¿CuÃ¡l es dhÄl?",
-      "Yang manakah dhÄl?",
-      "ZÃ¢l hangisi?"
-    ],
-    "write": [
-      "Draw dÄl. Add a dot above it to make dhÄl. Point to the card your teacher reads.",
-      "Trace dÄl. Ajoute un point au-dessus pour obtenir dhÄl. Montre la carte que ton enseignant lit.",
-      "Dibuja dÄl. AÃ±ade un punto encima para obtener dhÄl. SeÃ±ala la tarjeta que lee tu docente.",
-      "Lukis dÄl. Tambah satu titik di atasnya supaya menjadi dhÄl. Tunjuk kad yang dibaca oleh guru.",
-      "DÃ¢l harfini Ã§iz. ÃœstÃ¼ne bir nokta koyarak zÃ¢l yap. Ã–ÄŸretmeninin okuduÄŸu kartÄ± gÃ¶ster."
-    ]
-  },
-  "ar-child-01-u04-l02": {
-    "read": [
-      "Habiba lays out two cards. Muhammad says, â€œRÄÊ¾ has no dot. ZÄy has a dot above it.â€",
-      "Habiba pose deux cartes. Mohammed dit Â« RÄÊ¾ nâ€™a pas de point. ZÄy porte un point au-dessus. Â»",
-      "Habiba coloca dos tarjetas. Muhammad dice: Â«RÄÊ¾ no tiene punto. ZÄy tiene un punto encimaÂ».",
-      "Habibah meletakkan dua kad. Muhammad berkata, â€œRÄÊ¾ tiada titik. ZÄy ada satu titik di atasnya.â€",
-      "Habibe iki kart koyar. Muhammed, â€œRÃ¢nÄ±n noktasÄ± yok. ZÃ¢yÄ±n Ã¼stÃ¼nde bir nokta var,â€ der."
-    ],
-    "quiz": [
-      "Which one is zÄy?",
-      "OÃ¹ est zÄy ?",
-      "Â¿CuÃ¡l es zÄy?",
-      "Yang manakah zÄy?",
-      "ZÃ¢y hangisi?"
-    ],
-    "write": [
-      "Draw rÄÊ¾ and zÄy. Listen to one sound and hold up the matching card.",
-      "Trace rÄÊ¾ et zÄy. Ã‰coute lâ€™un des deux sons et lÃ¨ve la carte correspondante.",
-      "Dibuja rÄÊ¾ y zÄy. Escucha uno de los dos sonidos y levanta la tarjeta correspondiente.",
-      "Lukis rÄÊ¾ dan zÄy. Dengar satu daripada dua bunyi itu dan angkat kad yang sepadan.",
-      "RÃ¢ ve zÃ¢y harflerini Ã§iz. Seslerden birini dinle ve ona uygun kartÄ± kaldÄ±r."
-    ]
-  },
-  "ar-child-01-u04-l03": {
-    "read": [
-      "Habiba says, â€œIâ€™ll read a letter. Listen, then point to the card.â€ Muhammad changes the order of the cards and plays again.",
-      "Habiba dit Â« Je vais lire une lettre. Ã‰coute, puis montre la carte. Â» Mohammed change lâ€™ordre des cartes et rejoue.",
-      "Habiba dice: Â«Voy a leer una letra. Escucha y seÃ±ala la tarjetaÂ». Muhammad cambia el orden de las tarjetas y vuelve a jugar.",
-      "Habibah berkata, â€œSaya akan baca satu huruf. Dengar, kemudian tunjuk kadnya.â€ Muhammad menukar susunan kad dan bermain lagi.",
-      "Habibe, â€œBir harf okuyacaÄŸÄ±m. Dinle, sonra kartÄ± gÃ¶ster,â€ der. Muhammed kartlarÄ±n sÄ±rasÄ±nÄ± deÄŸiÅŸtirir ve yeniden oynar."
-    ],
-    "quiz": [
-      "Which one is rÄÊ¾?",
-      "OÃ¹ est rÄÊ¾ ?",
-      "Â¿CuÃ¡l es rÄÊ¾?",
-      "Yang manakah rÄÊ¾?",
-      "RÃ¢ hangisi?"
-    ],
-    "write": [
-      "Arrange your cards, then draw one of the four letters. Name it for your teacher.",
-      "Range tes cartes, puis trace lâ€™une des quatre lettres. Dis son nom Ã  ton enseignant.",
-      "Ordena tus tarjetas y dibuja una de las cuatro letras. Dile su nombre a tu docente.",
-      "Susun kad anda, kemudian lukis satu daripada empat huruf itu. Sebut nama huruf itu kepada guru.",
-      "KartlarÄ±nÄ± sÄ±rala, sonra dÃ¶rt harften birini Ã§iz. AdÄ±nÄ± Ã¶ÄŸretmenine sÃ¶yle."
-    ]
-  },
-  "ar-adult-01-u05-l01": {
-    "read": [
-      "á¹¬ÄÊ¾ has no dot. áº’ÄÊ¾ has one dot above it. Compare the two shapes and read both with short fatá¸¥a.",
-      "á¹¬ÄÊ¾ nâ€™a pas de point. áº’ÄÊ¾ porte un point au-dessus. Compare les deux formes et lis-les avec une fatá¸¥a brÃ¨ve.",
-      "á¹¬ÄÊ¾ no tiene punto. áº’ÄÊ¾ tiene un punto encima. Compara las dos formas y lÃ©elas con fatá¸¥a breve.",
-      "á¹¬ÄÊ¾ tiada titik. áº’ÄÊ¾ ada satu titik di atas. Bandingkan kedua-dua bentuk dan baca dengan fatá¸¥ah pendek.",
-      "TÄ±nÄ±n noktasÄ± yoktur. ZÄ±nÄ±n Ã¼stÃ¼nde bir nokta vardÄ±r. Ä°ki biÃ§imi karÅŸÄ±laÅŸtÄ±r ve kÄ±sa fethayla oku."
-    ],
-    "match": [
-      "What is the second letter in Ø­ÙØ¸ÙØ±Ù?",
-      "Quelle est la deuxiÃ¨me lettre de Ø­ÙØ¸ÙØ±Ù ?",
-      "Â¿CuÃ¡l es la segunda letra de Ø­ÙØ¸ÙØ±Ù?",
-      "Apakah huruf kedua dalam Ø­ÙØ¸ÙØ±Ù?",
-      "Ø­ÙØ¸ÙØ±Ù kelimesinin ikinci harfi hangisi?"
-    ],
-    "write": [
-      "Copy Ø·ÙØ±ÙØ­Ù and Ø­ÙØ¸ÙØ±Ù with their fatá¸¥a marks, then read the letters in order.",
-      "Copie Ø·ÙØ±ÙØ­Ù et Ø­ÙØ¸ÙØ±Ù avec les marques de fatá¸¥a, puis lis les lettres dans lâ€™ordre.",
-      "Copia Ø·ÙØ±ÙØ­Ù y Ø­ÙØ¸ÙØ±Ù con sus signos de fatá¸¥a y lee las letras en orden.",
-      "Salin Ø·ÙØ±ÙØ­Ù dan Ø­ÙØ¸ÙØ±Ù berserta tanda fatá¸¥ah, kemudian baca huruf mengikut urutan.",
-      "Ø·ÙØ±ÙØ­Ù ve Ø­ÙØ¸ÙØ±Ù kelimelerini fethalarÄ±yla yaz, ardÄ±ndan harfleri sÄ±rayla oku."
-    ],
-    "oral": [
-      "Read Ø·ÙØ±ÙØ­Ù and Ø­ÙØ¸ÙØ±Ù to your teacher. Ask for an example using each word.",
-      "Lis Ø·ÙØ±ÙØ­Ù et Ø­ÙØ¸ÙØ±Ù Ã  ton enseignant. Demande un exemple pour chaque mot.",
-      "Lee Ø·ÙØ±ÙØ­Ù y Ø­ÙØ¸ÙØ±Ù a tu docente. Pide un ejemplo con cada palabra.",
-      "Bacakan Ø·ÙØ±ÙØ­Ù dan Ø­ÙØ¸ÙØ±Ù kepada guru. Minta satu contoh penggunaan bagi setiap perkataan.",
-      "Ø·ÙØ±ÙØ­Ù ve Ø­ÙØ¸ÙØ±Ù kelimelerini Ã¶ÄŸretmenine oku. Her kelime iÃ§in bir kullanÄ±m Ã¶rneÄŸi iste."
-    ]
-  },
-  "ar-adult-01-u05-l02": {
-    "read": [
-      "Ê¿Ayn has no dot. Ghayn has one dot above it. Compare the forms of Ê¿ayn at the beginning, middle and end of a word: Ø¹ÙÙ€ØŒ Ù€Ø¹ÙÙ€ØŒ Ù€Ø¹Ù.",
-      "Ê¿Ayn nâ€™a pas de point. Ghayn porte un point au-dessus. Compare les formes de Ê¿ayn au dÃ©but, au milieu et Ã  la fin du mot : Ø¹ÙÙ€ØŒ Ù€Ø¹ÙÙ€ØŒ Ù€Ø¹Ù.",
-      "Ê¿Ayn no tiene punto. Ghayn lleva un punto encima. Compara las formas de Ê¿ayn al principio, en medio y al final de la palabra: Ø¹ÙÙ€ØŒ Ù€Ø¹ÙÙ€ØŒ Ù€Ø¹Ù.",
-      "Ê¿Ayn tiada titik. Ghayn ada satu titik di atas. Bandingkan bentuk Ê¿ayn di awal, tengah dan akhir perkataan: Ø¹ÙÙ€ØŒ Ù€Ø¹ÙÙ€ØŒ Ù€Ø¹Ù.",
-      "AynÄ±n noktasÄ± yoktur. GaynÄ±n Ã¼stÃ¼nde bir nokta vardÄ±r. AynÄ±n kelime baÅŸÄ±ndaki, ortasÄ±ndaki ve sonundaki biÃ§imlerini karÅŸÄ±laÅŸtÄ±r: Ø¹ÙÙ€ØŒ Ù€Ø¹ÙÙ€ØŒ Ù€Ø¹Ù."
-    ],
-    "match": [
-      "What is the first letter in ØºÙØ±ÙØ³Ù?",
-      "Quelle est la premiÃ¨re lettre de ØºÙØ±ÙØ³Ù ?",
-      "Â¿CuÃ¡l es la primera letra de ØºÙØ±ÙØ³Ù?",
-      "Apakah huruf pertama dalam ØºÙØ±ÙØ³Ù?",
-      "ØºÙØ±ÙØ³Ù kelimesinin ilk harfi hangisi?"
-    ],
-    "write": [
-      "Copy Ø¹ÙØ¨ÙØ±Ù and ØºÙØ±ÙØ³Ù with their fatá¸¥a marks, then read the letters in order.",
-      "Copie Ø¹ÙØ¨ÙØ±Ù et ØºÙØ±ÙØ³Ù avec les marques de fatá¸¥a, puis lis les lettres dans lâ€™ordre.",
-      "Copia Ø¹ÙØ¨ÙØ±Ù y ØºÙØ±ÙØ³Ù con sus signos de fatá¸¥a y lee las letras en orden.",
-      "Salin Ø¹ÙØ¨ÙØ±Ù dan ØºÙØ±ÙØ³Ù berserta tanda fatá¸¥ah, kemudian baca huruf mengikut urutan.",
-      "Ø¹ÙØ¨ÙØ±Ù ve ØºÙØ±ÙØ³Ù kelimelerini fethalarÄ±yla yaz, ardÄ±ndan harfleri sÄ±rayla oku."
-    ],
-    "oral": [
-      "Read Ø¹ÙØ¨ÙØ±Ù and ØºÙØ±ÙØ³Ù to your teacher. Ask for an example using each word.",
-      "Lis Ø¹ÙØ¨ÙØ±Ù et ØºÙØ±ÙØ³Ù Ã  ton enseignant. Demande un exemple pour chaque mot.",
-      "Lee Ø¹ÙØ¨ÙØ±Ù y ØºÙØ±ÙØ³Ù a tu docente. Pide un ejemplo con cada palabra.",
-      "Bacakan Ø¹ÙØ¨ÙØ±Ù dan ØºÙØ±ÙØ³Ù kepada guru. Minta satu contoh penggunaan bagi setiap perkataan.",
-      "Ø¹ÙØ¨ÙØ±Ù ve ØºÙØ±ÙØ³Ù kelimelerini Ã¶ÄŸretmenine oku. Her kelime iÃ§in bir kullanÄ±m Ã¶rneÄŸi iste."
-    ]
-  },
-  "ar-adult-01-u05-l03": {
-    "read": [
-      "Compare each letter with the one that looks like it. Read Ø¹ÙØ¨ÙØ±Ù and ØºÙØ±ÙØ³Ù. Then listen to Ø¹ÙØ¨ÙØ±Ù Ø§Ù„Ø±Ù‘ÙØ¬ÙÙ„Ù Ø§Ù„Ø·Ù‘ÙØ±ÙÙŠÙ‚Ù (â€œThe man crossed the roadâ€).",
-      "Compare chaque lettre Ã  celle qui lui ressemble. Lis Ø¹ÙØ¨ÙØ±Ù et ØºÙØ±ÙØ³Ù. Ã‰coute ensuite Ø¹ÙØ¨ÙØ±Ù Ø§Ù„Ø±Ù‘ÙØ¬ÙÙ„Ù Ø§Ù„Ø·Ù‘ÙØ±ÙÙŠÙ‚Ù (Â« Lâ€™homme a traversÃ© la route Â»).",
-      "Compara cada letra con la que se le parece. Lee Ø¹ÙØ¨ÙØ±Ù y ØºÙØ±ÙØ³Ù. Luego escucha Ø¹ÙØ¨ÙØ±Ù Ø§Ù„Ø±Ù‘ÙØ¬ÙÙ„Ù Ø§Ù„Ø·Ù‘ÙØ±ÙÙŠÙ‚Ù (Â«El hombre cruzÃ³ la calleÂ»).",
-      "Bandingkan setiap huruf dengan huruf yang seiras. Baca Ø¹ÙØ¨ÙØ±Ù dan ØºÙØ±ÙØ³Ù. Kemudian dengar Ø¹ÙØ¨ÙØ±Ù Ø§Ù„Ø±Ù‘ÙØ¬ÙÙ„Ù Ø§Ù„Ø·Ù‘ÙØ±ÙÙŠÙ‚Ù (â€œLelaki itu melintas jalanâ€).",
-      "Her harfi ona benzeyen harfle karÅŸÄ±laÅŸtÄ±r. Ø¹ÙØ¨ÙØ±Ù ve ØºÙØ±ÙØ³Ù kelimelerini oku. ArdÄ±ndan Ø¹ÙØ¨ÙØ±Ù Ø§Ù„Ø±Ù‘ÙØ¬ÙÙ„Ù Ø§Ù„Ø·Ù‘ÙØ±ÙÙŠÙ‚Ù (â€œAdam yolu geÃ§tiâ€) cÃ¼mlesini dinle."
-    ],
-    "match": [
-      "Which letter does Ø¹ÙØ¨ÙØ±Ù start with?",
-      "Par quelle lettre commence Ø¹ÙØ¨ÙØ±Ù ?",
-      "Â¿Por quÃ© letra empieza Ø¹ÙØ¨ÙØ±Ù?",
-      "Huruf apakah yang mengawali Ø¹ÙØ¨ÙØ±Ù?",
-      "Ø¹ÙØ¨ÙØ±Ù hangi harfle baÅŸlÄ±yor?"
-    ],
-    "write": [
-      "Copy Ø·ÙØŒ Ø¸ÙØŒ Ø¹ÙØŒ ØºÙ. Check the dots and the fatá¸¥a marks.",
-      "Copie Ø·ÙØŒ Ø¸ÙØŒ Ø¹ÙØŒ ØºÙ. VÃ©rifie les points et les marques de fatá¸¥a.",
-      "Copia Ø·ÙØŒ Ø¸ÙØŒ Ø¹ÙØŒ ØºÙ. Revisa los puntos y los signos de fatá¸¥a.",
-      "Salin Ø·ÙØŒ Ø¸ÙØŒ Ø¹ÙØŒ ØºÙ. Semak titik dan tanda fatá¸¥ah.",
-      "Ø·ÙØŒ Ø¸ÙØŒ Ø¹ÙØŒ ØºÙ harflerini yaz. NoktalarÄ±n ve fethalarÄ±n yerini kontrol et."
-    ],
-    "oral": [
-      "Read the letters and explain to your teacher how you tell two of them apart.",
-      "Lis les lettres, puis explique Ã  ton enseignant comment tu en distingues deux.",
-      "Lee las letras y explica a tu docente cÃ³mo distingues dos de ellas.",
-      "Baca huruf-huruf itu dan terangkan kepada guru cara membezakan dua daripadanya.",
-      "Harfleri oku. Ã–ÄŸretmenine bunlardan ikisini nasÄ±l ayÄ±rt ettiÄŸini anlat."
-    ]
-  },
-  "ar-child-01-u05-l01": {
-    "read": [
-      "Muhammad says, â€œThis is sÄ«n.â€ Habiba says, â€œThis is shÄ«n. It has three dots above it.â€",
-      "Mohammed dit Â« Voici sÄ«n. Â» Habiba dit Â« Voici shÄ«n. Il porte trois points au-dessus. Â»",
-      "Muhammad dice: Â«Esta es sÄ«nÂ». Habiba dice: Â«Esta es shÄ«n. Tiene tres puntos encimaÂ».",
-      "Muhammad berkata, â€œIni sÄ«n.â€ Habibah berkata, â€œIni shÄ«n. Ada tiga titik di atasnya.â€",
-      "Muhammed, â€œBu sÃ®n,â€ der. Habibe, â€œBu ÅŸÃ®n. ÃœstÃ¼nde Ã¼Ã§ nokta var,â€ der."
-    ],
-    "match": [
-      "Which one is shÄ«n?",
-      "OÃ¹ est shÄ«n ?",
-      "Â¿CuÃ¡l es shÄ«n?",
-      "Yang manakah shÄ«n?",
-      "ÅÃ®n hangisi?"
-    ],
-    "write": [
-      "Look at the cards. Draw a letter in the white space. Remember the dots and the fatá¸¥a mark.",
-      "Regarde les cartes. Trace une lettre dans lâ€™espace blanc. Pense aux points et Ã  la fatá¸¥a.",
-      "Mira las tarjetas. Dibuja una letra en el espacio en blanco. Recuerda los puntos y la fatá¸¥a.",
-      "Lihat kad-kad itu. Lukis satu huruf di ruang putih. Ingat titik dan tanda fatá¸¥ah.",
-      "Kartlara bak. Beyaz alana bir harf Ã§iz. NoktalarÄ± ve fethayÄ± unutma."
-    ],
-    "oral": [
-      "Your teacher reads a letter. Listen, choose its card and repeat the sound.",
-      "Ton enseignant lit une lettre. Ã‰coute, choisis la carte correspondante et rÃ©pÃ¨te le son.",
-      "Tu docente lee una letra. Escucha, elige la tarjeta correspondiente y repite el sonido.",
-      "Guru membaca satu huruf. Dengar, pilih kadnya, kemudian ulang bunyinya.",
-      "Ã–ÄŸretmenin bir harf okur. Dinle, kartÄ±nÄ± seÃ§ ve sesi tekrarla."
-    ]
-  },
-  "ar-child-01-u05-l02": {
-    "read": [
-      "Habiba draws á¹£Äd. Then she puts a dot above it to write á¸Äd.",
-      "Habiba trace á¹£Äd. Puis elle ajoute un point au-dessus pour Ã©crire á¸Äd.",
-      "Habiba dibuja á¹£Äd. DespuÃ©s aÃ±ade un punto encima para escribir á¸Äd.",
-      "Habibah melukis á¹£Äd. Kemudian dia menambah satu titik di atasnya untuk menulis á¸Äd.",
-      "Habibe sÃ¢d harfini Ã§izer. Sonra Ã¼stÃ¼ne bir nokta koyarak dÃ¢d yazar."
-    ],
-    "match": [
-      "Which one is á¸Äd?",
-      "OÃ¹ est á¸Äd ?",
-      "Â¿CuÃ¡l es á¸Äd?",
-      "Yang manakah á¸Äd?",
-      "DÃ¢d hangisi?"
-    ],
-    "write": [
-      "Look at the cards. Draw a letter in the white space. Remember the dots and the fatá¸¥a mark.",
-      "Regarde les cartes. Trace une lettre dans lâ€™espace blanc. Pense aux points et Ã  la fatá¸¥a.",
-      "Mira las tarjetas. Dibuja una letra en el espacio en blanco. Recuerda los puntos y la fatá¸¥a.",
-      "Lihat kad-kad itu. Lukis satu huruf di ruang putih. Ingat titik dan tanda fatá¸¥ah.",
-      "Kartlara bak. Beyaz alana bir harf Ã§iz. NoktalarÄ± ve fethayÄ± unutma."
-    ],
-    "oral": [
-      "Your teacher reads a letter. Listen, choose its card and repeat the sound.",
-      "Ton enseignant lit une lettre. Ã‰coute, choisis la carte correspondante et rÃ©pÃ¨te le son.",
-      "Tu docente lee una letra. Escucha, elige la tarjeta correspondiente y repite el sonido.",
-      "Guru membaca satu huruf. Dengar, pilih kadnya, kemudian ulang bunyinya.",
-      "Ã–ÄŸretmenin bir harf okur. Dinle, kartÄ±nÄ± seÃ§ ve sesi tekrarla."
-    ]
-  },
-  "ar-child-01-u05-l03": {
-    "read": [
-      "Muhammad lays the cards on the table. Habiba says, â€œLetâ€™s put each letter next to the one that looks like it.â€",
-      "Mohammed pose les cartes sur la table. Habiba dit Â« PlaÃ§ons chaque lettre Ã  cÃ´tÃ© de celle qui lui ressemble. Â»",
-      "Muhammad pone las tarjetas en la mesa. Habiba dice: Â«Pongamos cada letra junto a la que se le pareceÂ».",
-      "Muhammad meletakkan kad di atas meja. Habibah berkata, â€œMari letakkan setiap huruf di sebelah huruf yang seiras dengannya.â€",
-      "Muhammed kartlarÄ± masaya koyar. Habibe, â€œHer harfi ona benzeyen harfin yanÄ±na koyalÄ±m,â€ der."
-    ],
-    "match": [
-      "Which one is sÄ«n?",
-      "OÃ¹ est sÄ«n ?",
-      "Â¿CuÃ¡l es sÄ«n?",
-      "Yang manakah sÄ«n?",
-      "SÃ®n hangisi?"
-    ],
-    "write": [
-      "Look at the cards. Draw a letter in the white space. Remember the dots and the fatá¸¥a mark.",
-      "Regarde les cartes. Trace une lettre dans lâ€™espace blanc. Pense aux points et Ã  la fatá¸¥a.",
-      "Mira las tarjetas. Dibuja una letra en el espacio en blanco. Recuerda los puntos y la fatá¸¥a.",
-      "Lihat kad-kad itu. Lukis satu huruf di ruang putih. Ingat titik dan tanda fatá¸¥ah.",
-      "Kartlara bak. Beyaz alana bir harf Ã§iz. NoktalarÄ± ve fethayÄ± unutma."
-    ],
-    "oral": [
-      "Your teacher reads a letter. Listen, choose its card and repeat the sound.",
-      "Ton enseignant lit une lettre. Ã‰coute, choisis la carte correspondante et rÃ©pÃ¨te le son.",
-      "Tu docente lee una letra. Escucha, elige la tarjeta correspondiente y repite el sonido.",
-      "Guru membaca satu huruf. Dengar, pilih kadnya, kemudian ulang bunyinya.",
-      "Ã–ÄŸretmenin bir harf okur. Dinle, kartÄ±nÄ± seÃ§ ve sesi tekrarla."
-    ]
-  }
-});
-
-// Supplemental translations for Arabic reading unit six.
-Object.assign(beginnerUi, {
-  "Ø§Ù„ÙØ§Ø¡ ÙˆØ§Ù„Ù‚Ø§Ù": [
-    "FÄÊ¾ and qÄf",
-    "FÄÊ¾ et qÄf",
-    "FÄÊ¾ y qÄf",
-    "FÄÊ¾ dan qÄf",
-    "FÃ¢ ve kÄf"
-  ],
-  "Ø§Ù„ÙƒØ§Ù ÙˆØ§Ù„Ù„Ø§Ù…": [
-    "KÄf and lÄm",
-    "KÄf et lÄm",
-    "KÄf y lÄm",
-    "KÄf dan lÄm",
-    "Kef ve lÃ¢m"
-  ],
-  "Ø§Ù„Ù…ÙŠÙ… ÙˆØ§Ù„Ù†ÙˆÙ†": [
-    "MÄ«m and nÅ«n",
-    "MÄ«m et nÅ«n",
-    "MÄ«m y nÅ«n",
-    "MÄ«m dan nÅ«n",
-    "MÃ®m ve nÃ»n"
-  ],
-  "Ø¨ÙØ·ÙØ§Ù‚ÙØªÙØ§ Ø§Ù„Ø·Ù‘ÙØ§Ø¡Ù ÙˆÙØ§Ù„Ø¸Ù‘ÙØ§Ø¡Ù": [
-    "Cards for á¹­ÄÊ¾ and áº“ÄÊ¾",
-    "Les cartes de á¹­ÄÊ¾ et áº“ÄÊ¾",
-    "Las tarjetas de á¹­ÄÊ¾ y áº“ÄÊ¾",
-    "Kad á¹­ÄÊ¾ dan áº“ÄÊ¾",
-    "TÄ± ve zÄ± kartlarÄ±"
-  ],
-  "Ù†ÙØ¶ÙØ¹Ù Ù†ÙÙ‚Ù’Ø·ÙØ©Ù Ø§Ù„Ù’ØºÙÙŠÙ’Ù†Ù": [
-    "Adding the dot to make ghayn",
-    "Ajouter le point de ghayn",
-    "AÃ±adimos el punto de ghayn",
-    "Menambah titik ghayn",
-    "GaynÄ±n noktasÄ±nÄ± ekliyoruz"
-  ],
-  "Ù†ÙØ·ÙØ§Ø¨ÙÙ‚Ù Ø§Ù„Ù’Ø­ÙØ±ÙÙˆÙÙ Ø¨ÙØ§Ù„Ù’Ø¨ÙØ·ÙØ§Ù‚ÙØ§ØªÙ": [
-    "Match the letters to the cards",
-    "Associer les lettres aux cartes",
-    "Empareja las letras con las tarjetas",
-    "Padankan huruf dengan kad",
-    "Harfleri kartlarla eÅŸleÅŸtir"
-  ]
-});
-Object.assign(beginnerBlocks, {
-  "ar-adult-01-u06-l01": {
-    "read": [
-      "In the Eastern Arabic script, fÄÊ¾ has one dot above it and qÄf has two. Read both with fatá¸¥a.",
-      "Dans lâ€™Ã©criture arabe orientale, fÄÊ¾ a un point au-dessus et qÄf en a deux. Lis les deux avec la fatá¸¥a.",
-      "En la escritura Ã¡rabe oriental, fÄÊ¾ lleva un punto encima y qÄf lleva dos. Lee ambas con fatá¸¥a.",
-      "Dalam tulisan Arab Timur, fÄÊ¾ mempunyai satu titik di atas dan qÄf mempunyai dua. Baca kedua-duanya dengan fatá¸¥ah.",
-      "DoÄŸu Arap yazÄ±sÄ±nda fÃ¢nÄ±n Ã¼stÃ¼nde bir, kÄfÄ±n Ã¼stÃ¼nde iki nokta vardÄ±r. Ä°kisini de fethayla oku."
-    ],
-    "match": [
-      "Which letter does Ù‚ÙØ¹ÙØ¯Ù start with?",
-      "Par quelle lettre commence Ù‚ÙØ¹ÙØ¯Ù ?",
-      "Â¿Con quÃ© letra empieza Ù‚ÙØ¹ÙØ¯Ù?",
-      "Apakah huruf pertama dalam Ù‚ÙØ¹ÙØ¯Ù?",
-      "Ù‚ÙØ¹ÙØ¯Ù hangi harfle baÅŸlÄ±yor?"
-    ],
-    "write": [
-      "Copy ÙÙØªÙØ­Ù and Ù‚ÙØ¹ÙØ¯Ù with their fatá¸¥a marks, then read the letters in order.",
-      "Copie ÙÙØªÙØ­Ù et Ù‚ÙØ¹ÙØ¯Ù avec les fatá¸¥as, puis lis les lettres dans lâ€™ordre.",
-      "Copia ÙÙØªÙØ­Ù y Ù‚ÙØ¹ÙØ¯Ù con sus fatá¸¥as y lee las letras en orden.",
-      "Salin ÙÙØªÙØ­Ù dan Ù‚ÙØ¹ÙØ¯Ù dengan tanda fatá¸¥ah, kemudian baca huruf mengikut urutan.",
-      "ÙÙØªÙØ­Ù ve Ù‚ÙØ¹ÙØ¯Ù kelimelerini fethalarÄ±yla yaz, sonra harfleri sÄ±rayla oku."
-    ],
-    "oral": [
-      "Read ÙÙØªÙØ­Ù and Ù‚ÙØ¹ÙØ¯Ù to your teacher and ask for an example with each word.",
-      "Lis ÙÙØªÙØ­Ù et Ù‚ÙØ¹ÙØ¯Ù Ã  ton enseignant et demande un exemple pour chaque mot.",
-      "Lee ÙÙØªÙØ­Ù y Ù‚ÙØ¹ÙØ¯Ù a tu docente y pide un ejemplo con cada palabra.",
-      "Bacakan ÙÙØªÙØ­Ù dan Ù‚ÙØ¹ÙØ¯Ù kepada guru, kemudian minta satu contoh bagi setiap perkataan.",
-      "ÙÙØªÙØ­Ù ve Ù‚ÙØ¹ÙØ¯Ù kelimelerini Ã¶ÄŸretmenine oku ve her biri iÃ§in bir Ã¶rnek iste."
-    ]
-  },
-  "ar-adult-01-u06-l02": {
-    "read": [
-      "Compare kÄf alone and joined: ÙƒÙØŒ ÙƒÙÙ€. Then compare it with lÄm: Ù„ÙØŒ Ù„ÙÙ€. Look at each shape before reading.",
-      "Compare kÄf isolÃ© et liÃ© : ÙƒÙØŒ ÙƒÙÙ€. Puis compare-le Ã  lÄm : Ù„ÙØŒ Ù„ÙÙ€. Observe les formes avant de lire.",
-      "Compara kÄf aislada y enlazada: ÙƒÙØŒ ÙƒÙÙ€. Luego compÃ¡rala con lÄm: Ù„ÙØŒ Ù„ÙÙ€. FÃ­jate en la forma antes de leer.",
-      "Bandingkan bentuk kÄf tunggal dan bersambung: ÙƒÙØŒ ÙƒÙÙ€. Kemudian bandingkan dengan lÄm: Ù„ÙØŒ Ù„ÙÙ€. Perhatikan bentuk sebelum membaca.",
-      "Kefin tek baÅŸÄ±na ve bitiÅŸik biÃ§imlerini karÅŸÄ±laÅŸtÄ±r: ÙƒÙØŒ ÙƒÙÙ€. Sonra lÃ¢mla karÅŸÄ±laÅŸtÄ±r: Ù„ÙØŒ Ù„ÙÙ€. Okumadan Ã¶nce biÃ§imlerine bak."
-    ],
-    "match": [
-      "Which letter does ÙƒÙØªÙØ¨Ù start with?",
-      "Par quelle lettre commence ÙƒÙØªÙØ¨Ù ?",
-      "Â¿Con quÃ© letra empieza ÙƒÙØªÙØ¨Ù?",
-      "Apakah huruf pertama dalam ÙƒÙØªÙØ¨Ù?",
-      "ÙƒÙØªÙØ¨Ù hangi harfle baÅŸlÄ±yor?"
-    ],
-    "write": [
-      "Copy ÙƒÙØªÙØ¨Ù and Ù„ÙØ¨ÙØ«Ù with their fatá¸¥a marks, then read the letters in order.",
-      "Copie ÙƒÙØªÙØ¨Ù et Ù„ÙØ¨ÙØ«Ù avec les fatá¸¥as, puis lis les lettres dans lâ€™ordre.",
-      "Copia ÙƒÙØªÙØ¨Ù y Ù„ÙØ¨ÙØ«Ù con sus fatá¸¥as y lee las letras en orden.",
-      "Salin ÙƒÙØªÙØ¨Ù dan Ù„ÙØ¨ÙØ«Ù dengan tanda fatá¸¥ah, kemudian baca huruf mengikut urutan.",
-      "ÙƒÙØªÙØ¨Ù ve Ù„ÙØ¨ÙØ«Ù kelimelerini fethalarÄ±yla yaz, sonra harfleri sÄ±rayla oku."
-    ],
-    "oral": [
-      "Read ÙƒÙØªÙØ¨Ù and Ù„ÙØ¨ÙØ«Ù to your teacher and ask for an example with each word.",
-      "Lis ÙƒÙØªÙØ¨Ù et Ù„ÙØ¨ÙØ«Ù Ã  ton enseignant et demande un exemple pour chaque mot.",
-      "Lee ÙƒÙØªÙØ¨Ù y Ù„ÙØ¨ÙØ«Ù a tu docente y pide un ejemplo con cada palabra.",
-      "Bacakan ÙƒÙØªÙØ¨Ù dan Ù„ÙØ¨ÙØ«Ù kepada guru, kemudian minta satu contoh bagi setiap perkataan.",
-      "ÙƒÙØªÙØ¨Ù ve Ù„ÙØ¨ÙØ«Ù kelimelerini Ã¶ÄŸretmenine oku ve her biri iÃ§in bir Ã¶rnek iste."
-    ]
-  },
-  "ar-adult-01-u06-l03": {
-    "read": [
-      "Standalone nÅ«n has a dot above it. MÄ«m has no dot. Compare their joined shapes, then read Ù…ÙØ³ÙØ­Ù and Ù†ÙØ²ÙÙ„Ù.",
-      "NÅ«n isolÃ© a un point au-dessus. MÄ«m nâ€™a pas de point. Compare leurs formes liÃ©es, puis lis Ù…ÙØ³ÙØ­Ù et Ù†ÙØ²ÙÙ„Ù.",
-      "NÅ«n aislada lleva un punto encima. MÄ«m no tiene punto. Compara sus formas enlazadas y lee Ù…ÙØ³ÙØ­Ù y Ù†ÙØ²ÙÙ„Ù.",
-      "NÅ«n tunggal mempunyai satu titik di atas. MÄ«m tiada titik. Bandingkan bentuk bersambungnya, kemudian baca Ù…ÙØ³ÙØ­Ù dan Ù†ÙØ²ÙÙ„Ù.",
-      "Tek baÅŸÄ±na nÃ»nun Ã¼stÃ¼nde nokta vardÄ±r. MÃ®min noktasÄ± yoktur. BitiÅŸik biÃ§imlerini karÅŸÄ±laÅŸtÄ±r, sonra Ù…ÙØ³ÙØ­Ù ve Ù†ÙØ²ÙÙ„Ù kelimelerini oku."
-    ],
-    "match": [
-      "Which letter does Ù†ÙØ²ÙÙ„Ù start with?",
-      "Par quelle lettre commence Ù†ÙØ²ÙÙ„Ù ?",
-      "Â¿Con quÃ© letra empieza Ù†ÙØ²ÙÙ„Ù?",
-      "Apakah huruf pertama dalam Ù†ÙØ²ÙÙ„Ù?",
-      "Ù†ÙØ²ÙÙ„Ù hangi harfle baÅŸlÄ±yor?"
-    ],
-    "write": [
-      "Copy Ù…ÙØ³ÙØ­Ù and Ù†ÙØ²ÙÙ„Ù with their fatá¸¥a marks, then read the letters in order.",
-      "Copie Ù…ÙØ³ÙØ­Ù et Ù†ÙØ²ÙÙ„Ù avec les fatá¸¥as, puis lis les lettres dans lâ€™ordre.",
-      "Copia Ù…ÙØ³ÙØ­Ù y Ù†ÙØ²ÙÙ„Ù con sus fatá¸¥as y lee las letras en orden.",
-      "Salin Ù…ÙØ³ÙØ­Ù dan Ù†ÙØ²ÙÙ„Ù dengan tanda fatá¸¥ah, kemudian baca huruf mengikut urutan.",
-      "Ù…ÙØ³ÙØ­Ù ve Ù†ÙØ²ÙÙ„Ù kelimelerini fethalarÄ±yla yaz, sonra harfleri sÄ±rayla oku."
-    ],
-    "oral": [
-      "Read Ù…ÙØ³ÙØ­Ù and Ù†ÙØ²ÙÙ„Ù to your teacher and ask for an example with each word.",
-      "Lis Ù…ÙØ³ÙØ­Ù et Ù†ÙØ²ÙÙ„Ù Ã  ton enseignant et demande un exemple pour chaque mot.",
-      "Lee Ù…ÙØ³ÙØ­Ù y Ù†ÙØ²ÙÙ„Ù a tu docente y pide un ejemplo con cada palabra.",
-      "Bacakan Ù…ÙØ³ÙØ­Ù dan Ù†ÙØ²ÙÙ„Ù kepada guru, kemudian minta satu contoh bagi setiap perkataan.",
-      "Ù…ÙØ³ÙØ­Ù ve Ù†ÙØ²ÙÙ„Ù kelimelerini Ã¶ÄŸretmenine oku ve her biri iÃ§in bir Ã¶rnek iste."
-    ]
-  },
-  "ar-child-01-u06-l01": {
-    "read": [
-      "Muhammad asks, â€œWhere is the dot?â€ Habiba points at áº“ÄÊ¾ and says, â€œThere is a dot above áº“ÄÊ¾.â€",
-      "Mohammed demande oÃ¹ se trouve le point. Habiba montre áº“ÄÊ¾ et dit que le point est au-dessus de la lettre.",
-      "Muhammad pregunta: Â«Â¿DÃ³nde estÃ¡ el punto?Â». Habiba seÃ±ala áº“ÄÊ¾ y dice: Â«El punto estÃ¡ encima de áº“ÄÊ¾Â».",
-      "Muhammad bertanya, â€œDi manakah titiknya?â€ Habibah menunjuk áº“ÄÊ¾ dan berkata, â€œAda titik di atas áº“ÄÊ¾.â€",
-      "Muhammed, â€œNokta nerede?â€ diye sorar. Habibe zÄ±yÄ± gÃ¶sterir ve â€œZÄ±nÄ±n Ã¼stÃ¼nde bir nokta var,â€ der."
-    ],
-    "match": [
-      "Which one is áº“ÄÊ¾?",
-      "OÃ¹ est áº“ÄÊ¾ ?",
-      "Â¿CuÃ¡l es áº“ÄÊ¾?",
-      "Yang manakah áº“ÄÊ¾?",
-      "ZÄ± hangisi?"
-    ]
-  },
-  "ar-child-01-u06-l02": {
-    "read": [
-      "Muhammad draws Ê¿ayn. Habiba puts a dot above it to make ghayn.",
-      "Mohammed trace Ê¿ayn. Habiba ajoute un point au-dessus pour obtenir ghayn.",
-      "Muhammad dibuja Ê¿ayn. Habiba aÃ±ade un punto encima para formar ghayn.",
-      "Muhammad melukis Ê¿ayn. Habibah menambah satu titik di atasnya supaya menjadi ghayn.",
-      "Muhammed ayn Ã§izer. Habibe Ã¼stÃ¼ne bir nokta koyarak gayn yapar."
-    ],
-    "match": [
-      "Which one is ghayn?",
-      "OÃ¹ est ghayn ?",
-      "Â¿CuÃ¡l es ghayn?",
-      "Yang manakah ghayn?",
-      "Gayn hangisi?"
-    ]
-  },
-  "ar-child-01-u06-l03": {
-    "read": [
-      "Habiba says, â€œIâ€™ll point to a letter. Choose the card that matches it.â€",
-      "Habiba dit quâ€™elle va montrer une lettre. Choisis la carte qui lui correspond.",
-      "Habiba dice: Â«SeÃ±alarÃ© una letra. Elige la tarjeta que le correspondeÂ».",
-      "Habibah berkata, â€œSaya akan tunjuk satu huruf. Pilih kad yang sepadan.â€",
-      "Habibe, â€œBir harfi gÃ¶stereceÄŸim. Ona uygun kartÄ± seÃ§,â€ der."
-    ],
-    "match": [
-      "Which one is Ê¿ayn?",
-      "OÃ¹ est Ê¿ayn ?",
-      "Â¿CuÃ¡l es Ê¿ayn?",
-      "Yang manakah Ê¿ayn?",
-      "Ayn hangisi?"
-    ]
-  }
-});
-for (const id of ['l01','l02','l03']) {
-  const block = beginnerBlocks['ar-child-01-u06-' + id];
-  const shared = beginnerBlocks['ar-child-01-u05-l01'];
-  Object.assign(block, {write:shared.write, oral:shared.oral});
-}
-
-// Reviewed Arabic reading support for unit seven.
-Object.assign(beginnerUi, {
-  "Ø§Ù„Ù‡Ø§Ø¡ ÙÙŠ Ù…ÙˆØ§Ø¶Ø¹Ù‡Ø§": [
-    "HÄÊ¾ in different positions",
-    "HÄÊ¾ aux diffÃ©rentes positions",
-    "HÄÊ¾ en distintas posiciones",
-    "HÄÊ¾ dalam pelbagai kedudukan",
-    "FarklÄ± konumlarda he"
-  ],
-  "Ø§Ù„ÙˆØ§Ùˆ ÙˆØ§Ù„ÙŠØ§Ø¡": [
-    "WÄw and yÄÊ¾",
-    "WÄw et yÄÊ¾",
-    "WÄw y yÄÊ¾",
-    "WÄw dan yÄÊ¾",
-    "Vav ve ye"
-  ],
-  "Ø§Ù„Ù‡Ù…Ø²Ø© Ø§Ù„Ù…ÙØªÙˆØ­Ø© ÙˆÙ…Ø±Ø§Ø¬Ø¹Ø© Ø§Ù„Ù‚Ø±Ø§Ø¡Ø©": [
-    "Hamza with fatá¸¥a and reading review",
-    "Hamza avec fatá¸¥a et rÃ©vision de la lecture",
-    "Hamza con fatá¸¥a y repaso de lectura",
-    "Hamzah berfatá¸¥ah dan ulang kaji bacaan",
-    "FethalÄ± hemze ve okuma tekrarÄ±"
-  ],
-  "Ù†Ù‚Ø·Ø© Ø£Ùˆ Ù†Ù‚Ø·ØªØ§Ù†": [
-    "One dot or two?",
-    "Un point ou deux ?",
-    "Â¿Un punto o dos?",
-    "Satu titik atau dua?",
-    "Bir nokta mÄ±, iki mi?"
-  ],
-  "Ø§Ù„ÙƒØ§Ù ÙˆØ§Ù„Ù„Ø§Ù…": [
-    "KÄf and lÄm",
-    "KÄf et lÄm",
-    "KÄf y lÄm",
-    "KÄf dan lÄm",
-    "Kef ve lÃ¢m"
-  ],
-  "Ø£Ø³Ù…Ø¹ ÙˆØ£Ù‚Ø±Ø£ ÙˆØ£Ø´ÙŠØ±": [
-    "Listen, read and point",
-    "Ã‰couter, lire et montrer",
-    "Escucha, lee y seÃ±ala",
-    "Dengar, baca dan tunjuk",
-    "Dinle, oku ve gÃ¶ster"
-  ]
-});
-Object.assign(beginnerBlocks, {
-  "ar-adult-01-u07-l01": {
-    "read": [
-      "HÄÊ¾ joins the letter that follows it. Look at its position in Ù‡ÙØ¬ÙÙ…Ù, Ø³ÙÙ‡ÙØ±Ù and ÙÙÙ‡ÙÙ…Ù.",
-      "HÄÊ¾ se lie Ã  la lettre qui suit. Observe sa place dans Ù‡ÙØ¬ÙÙ…ÙØŒ Ø³ÙÙ‡ÙØ±Ù et ÙÙÙ‡ÙÙ…Ù.",
-      "HÄÊ¾ se une a la letra siguiente. Observa su posiciÃ³n en Ù‡ÙØ¬ÙÙ…ÙØŒ Ø³ÙÙ‡ÙØ±Ù y ÙÙÙ‡ÙÙ…Ù.",
-      "HÄÊ¾ bersambung dengan huruf selepasnya. Perhatikan kedudukannya dalam Ù‡ÙØ¬ÙÙ…ÙØŒ Ø³ÙÙ‡ÙØ±Ù dan ÙÙÙ‡ÙÙ…Ù.",
-      "He kendisinden sonraki harfe birleÅŸir. Ù‡ÙØ¬ÙÙ…ÙØŒ Ø³ÙÙ‡ÙØ±Ù ve ÙÙÙ‡ÙÙ…Ù kelimelerindeki yerine bak."
-    ],
-    "match": [
-      "Which letter is in the middle of Ø³ÙÙ‡ÙØ±Ù?",
-      "Quelle lettre se trouve au milieu de Ø³ÙÙ‡ÙØ±Ù ?",
-      "Â¿QuÃ© letra estÃ¡ en medio de Ø³ÙÙ‡ÙØ±Ù?",
-      "Apakah huruf di tengah Ø³ÙÙ‡ÙØ±Ù?",
-      "Ø³ÙÙ‡ÙØ±Ù kelimesinin ortasÄ±ndaki harf hangisi?"
-    ],
-    "write": [
-      "Copy Ø³ÙÙ‡ÙØ±Ù and circle hÄÊ¾.",
-      "Copie Ø³ÙÙ‡ÙØ±Ù et entoure hÄÊ¾.",
-      "Copia Ø³ÙÙ‡ÙØ±Ù y rodea hÄÊ¾.",
-      "Salin Ø³ÙÙ‡ÙØ±Ù dan bulatkan hÄÊ¾.",
-      "Ø³ÙÙ‡ÙØ±Ù kelimesini yaz ve heyi daire iÃ§ine al."
-    ],
-    "oral": [
-      "Read Ù‡ÙØ¬ÙÙ…Ù and Ø³ÙÙ‡ÙØ±Ù. Tell your teacher what you do when you stay up late.",
-      "Lis Ù‡ÙØ¬ÙÙ…Ù et Ø³ÙÙ‡ÙØ±Ù. Dis Ã  ton enseignant ce que tu fais quand tu veilles tard.",
-      "Lee Ù‡ÙØ¬ÙÙ…Ù y Ø³ÙÙ‡ÙØ±Ù. Cuenta a tu docente quÃ© haces cuando te quedas despierto hasta tarde.",
-      "Baca Ù‡ÙØ¬ÙÙ…Ù dan Ø³ÙÙ‡ÙØ±Ù. Ceritakan kepada guru apa yang anda lakukan apabila berjaga hingga lewat malam.",
-      "Ù‡ÙØ¬ÙÙ…Ù ve Ø³ÙÙ‡ÙØ±Ù kelimelerini oku. Gece geÃ§ saate kadar uyanÄ±k kaldÄ±ÄŸÄ±nda ne yaptÄ±ÄŸÄ±nÄ± Ã¶ÄŸretmenine anlat."
-    ]
-  },
-  "ar-adult-01-u07-l02": {
-    "read": [
-      "WÄw can join the preceding letter if that letter permits joining. WÄw never joins the next letter. Compare ÙˆÙØ¬ÙØ¯Ù and ÙŠÙØ¨ÙØ³Ù.",
-      "WÄw peut se lier Ã  la lettre prÃ©cÃ©dente si celle-ci le permet. WÄw ne se lie jamais Ã  la suivante. Compare ÙˆÙØ¬ÙØ¯Ù et ÙŠÙØ¨ÙØ³Ù.",
-      "WÄw puede unirse a la letra anterior si esta admite la uniÃ³n. WÄw nunca se une a la letra siguiente. Compara ÙˆÙØ¬ÙØ¯Ù y ÙŠÙØ¨ÙØ³Ù.",
-      "WÄw boleh bersambung dengan huruf sebelumnya jika huruf itu boleh disambung. WÄw tidak bersambung dengan huruf selepasnya. Bandingkan ÙˆÙØ¬ÙØ¯Ù dan ÙŠÙØ¨ÙØ³Ù.",
-      "Vav, birleÅŸmeye elveriÅŸli bir Ã¶nceki harfle birleÅŸebilir. Sonraki harfle birleÅŸmez. ÙˆÙØ¬ÙØ¯Ù ve ÙŠÙØ¨ÙØ³Ù kelimelerini karÅŸÄ±laÅŸtÄ±r."
-    ],
-    "match": [
-      "Which letter does ÙŠÙØ¨ÙØ³Ù start with?",
-      "Par quelle lettre commence ÙŠÙØ¨ÙØ³Ù ?",
-      "Â¿Con quÃ© letra empieza ÙŠÙØ¨ÙØ³Ù?",
-      "Apakah huruf pertama dalam ÙŠÙØ¨ÙØ³Ù?",
-      "ÙŠÙØ¨ÙØ³Ù hangi harfle baÅŸlÄ±yor?"
-    ],
-    "write": [
-      "Copy ÙˆÙØ¬ÙØ¯Ù and ÙŠÙØ¨ÙØ³Ù. Point out the gap between the unjoined letters in ÙˆÙØ¬ÙØ¯Ù.",
-      "Copie ÙˆÙØ¬ÙØ¯Ù et ÙŠÙØ¨ÙØ³Ù. Indique oÃ¹ les lettres ne se lient pas dans ÙˆÙØ¬ÙØ¯Ù.",
-      "Copia ÙˆÙØ¬ÙØ¯Ù y ÙŠÙØ¨ÙØ³Ù. SeÃ±ala dÃ³nde quedan separadas las letras de ÙˆÙØ¬ÙØ¯Ù.",
-      "Salin ÙˆÙØ¬ÙØ¯Ù dan ÙŠÙØ¨ÙØ³Ù. Tunjukkan tempat huruf tidak bersambung dalam ÙˆÙØ¬ÙØ¯Ù.",
-      "ÙˆÙØ¬ÙØ¯Ù ve ÙŠÙØ¨ÙØ³Ù kelimelerini yaz. ÙˆÙØ¬ÙØ¯Ù kelimesinde harflerin nerede ayrÄ± yazÄ±ldÄ±ÄŸÄ±nÄ± gÃ¶ster."
-    ],
-    "oral": [
-      "Read the two words with fatá¸¥a. Say a sentence using ÙˆÙØ¬ÙØ¯Ù with help from your teacher.",
-      "Lis les deux mots avec la fatá¸¥a. Avec lâ€™aide de ton enseignant, dis une phrase contenant ÙˆÙØ¬ÙØ¯Ù.",
-      "Lee las dos palabras con fatá¸¥a. Di una frase con ÙˆÙØ¬ÙØ¯Ù con ayuda de tu docente.",
-      "Baca kedua-dua perkataan dengan fatá¸¥ah. Sebut satu ayat menggunakan ÙˆÙØ¬ÙØ¯Ù dengan bantuan guru.",
-      "Ä°ki kelimeyi fethayla oku. Ã–ÄŸretmeninin yardÄ±mÄ±yla ÙˆÙØ¬ÙØ¯Ù kelimesini bir cÃ¼mlede kullan."
-    ]
-  },
-  "ar-adult-01-u07-l03": {
-    "read": [
-      "At the start of Ø£ÙÙƒÙÙ„Ù, a hamza sits on an alif and carries a fatá¸¥a. Read it as Ø£Ù. Read Ø£ÙÙƒÙÙ„Ù, then Ø¬ÙÙ„ÙØ³Ù ÙˆÙÙƒÙØªÙØ¨Ù.",
-      "Au dÃ©but de Ø£ÙÙƒÙÙ„Ù, une hamza est placÃ©e sur lâ€™alif et porte une fatá¸¥a. Lis-la Ø£Ù. Lis Ø£ÙÙƒÙÙ„Ù, puis Ø¬ÙÙ„ÙØ³Ù ÙˆÙÙƒÙØªÙØ¨Ù.",
-      "Al comienzo de Ø£ÙÙƒÙÙ„Ù, la hamza va sobre el alif y lleva fatá¸¥a. LÃ©ela como Ø£Ù. Lee Ø£ÙÙƒÙÙ„Ù y luego Ø¬ÙÙ„ÙØ³Ù ÙˆÙÙƒÙØªÙØ¨Ù.",
-      "Pada awal Ø£ÙÙƒÙÙ„Ù, hamzah berada di atas alif dan bertanda fatá¸¥ah. Bunyinya Ø£Ù. Baca Ø£ÙÙƒÙÙ„Ù, kemudian Ø¬ÙÙ„ÙØ³Ù ÙˆÙÙƒÙØªÙØ¨Ù.",
-      "Ø£ÙÙƒÙÙ„Ù kelimesinin baÅŸÄ±nda elifin Ã¼stÃ¼nde fethalÄ± bir hemze vardÄ±r. Ø£Ù diye oku. Ã–nce Ø£ÙÙƒÙÙ„Ù, sonra Ø¬ÙÙ„ÙØ³Ù ÙˆÙÙƒÙØªÙØ¨Ù oku."
-    ],
-    "match": [
-      "Choose the beginning of Ø£ÙÙ…ÙØ±Ù.",
-      "Choisis le dÃ©but de Ø£ÙÙ…ÙØ±Ù.",
-      "Elige el comienzo de Ø£ÙÙ…ÙØ±Ù.",
-      "Pilih bahagian awal Ø£ÙÙ…ÙØ±Ù.",
-      "Ø£ÙÙ…ÙØ±Ù kelimesinin baÅŸlangÄ±cÄ±nÄ± seÃ§."
-    ],
-    "write": [
-      "Copy Ø£ÙÙƒÙÙ„Ù, then Ø¬ÙÙ„ÙØ³Ù ÙˆÙÙƒÙØªÙØ¨Ù. Add the fatá¸¥a marks.",
-      "Copie Ø£ÙÙƒÙÙ„Ù, puis Ø¬ÙÙ„ÙØ³Ù ÙˆÙÙƒÙØªÙØ¨Ù. Ajoute les fatá¸¥as.",
-      "Copia Ø£ÙÙƒÙÙ„Ù y luego Ø¬ÙÙ„ÙØ³Ù ÙˆÙÙƒÙØªÙØ¨Ù. Pon las fatá¸¥as.",
-      "Salin Ø£ÙÙƒÙÙ„Ù, kemudian Ø¬ÙÙ„ÙØ³Ù ÙˆÙÙƒÙØªÙØ¨Ù. Letakkan tanda fatá¸¥ah.",
-      "Ø£ÙÙƒÙÙ„Ù, ardÄ±ndan Ø¬ÙÙ„ÙØ³Ù ÙˆÙÙƒÙØªÙØ¨Ù yaz. FethalarÄ± ekle."
-    ],
-    "oral": [
-      "Read Ø¬ÙÙ„ÙØ³Ù ÙˆÙÙƒÙØªÙØ¨Ù. With your teacherâ€™s help, tell what you did before the lesson.",
-      "Lis Ø¬ÙÙ„ÙØ³Ù ÙˆÙÙƒÙØªÙØ¨Ù. Avec lâ€™aide de ton enseignant, raconte ce que tu as fait avant la leÃ§on.",
-      "Lee Ø¬ÙÙ„ÙØ³Ù ÙˆÙÙƒÙØªÙØ¨Ù. Con ayuda de tu docente, cuenta quÃ© hiciste antes de la lecciÃ³n.",
-      "Baca Ø¬ÙÙ„ÙØ³Ù ÙˆÙÙƒÙØªÙØ¨Ù. Dengan bantuan guru, ceritakan apa yang anda lakukan sebelum pelajaran.",
-      "Ø¬ÙÙ„ÙØ³Ù ÙˆÙÙƒÙØªÙØ¨Ù ifadesini oku. Ã–ÄŸretmeninin yardÄ±mÄ±yla dersten Ã¶nce ne yaptÄ±ÄŸÄ±nÄ± anlat."
-    ]
-  },
-  "ar-child-01-u07-l01": {
-    "read": [
-      "FÄÊ¾ has one dot above it. QÄf has two.",
-      "FÄÊ¾ a un point au-dessus. QÄf en a deux.",
-      "FÄÊ¾ tiene un punto encima. QÄf tiene dos.",
-      "FÄÊ¾ ada satu titik di atas. QÄf ada dua.",
-      "FÃ¢nÄ±n Ã¼stÃ¼nde bir, kÄfÄ±n Ã¼stÃ¼nde iki nokta var."
-    ],
-    "match": [
-      "Which letter has two dots above it?",
-      "Quelle lettre a deux points au-dessus ?",
-      "Â¿QuÃ© letra tiene dos puntos encima?",
-      "Huruf manakah yang ada dua titik di atas?",
-      "Hangi harfin Ã¼stÃ¼nde iki nokta var?"
-    ],
-    "write": [
-      "Draw ÙÙ and Ù‚Ù, then add the dots.",
-      "Trace ÙÙ et Ù‚Ù, puis ajoute les points.",
-      "Dibuja ÙÙ y Ù‚Ù y aÃ±ade los puntos.",
-      "Lukis ÙÙ dan Ù‚Ù, kemudian letakkan titik.",
-      "ÙÙ ve Ù‚Ù harflerini Ã§iz, sonra noktalarÄ± koy."
-    ],
-    "oral": [
-      "Muhammad asks, â€œWhat did the cat do?â€ Habiba says, â€œIt jumped!â€ Say Ù‚ÙÙÙØ²Ù.",
-      "Mohammed demande ce que le chat a fait. Habiba rÃ©pond quâ€™il a sautÃ©. Dis Ù‚ÙÙÙØ²Ù.",
-      "Muhammad pregunta quÃ© hizo el gato. Habiba responde que saltÃ³. Di Ù‚ÙÙÙØ²Ù.",
-      "Muhammad bertanya apa yang dilakukan oleh kucing. Habibah menjawab bahawa kucing itu melompat. Sebut Ù‚ÙÙÙØ²Ù.",
-      "Muhammed kedinin ne yaptÄ±ÄŸÄ±nÄ± sorar. Habibe kedinin zÄ±pladÄ±ÄŸÄ±nÄ± sÃ¶yler. Ù‚ÙÙÙØ²Ù de."
-    ]
-  },
-  "ar-child-01-u07-l02": {
-    "read": [
-      "Look at kÄf and lÄm at the start of a word. Say ÙƒÙ, then Ù„Ù.",
-      "Regarde kÄf et lÄm au dÃ©but dâ€™un mot. Dis ÙƒÙ, puis Ù„Ù.",
-      "Mira kÄf y lÄm al inicio de una palabra. Di ÙƒÙ y luego Ù„Ù.",
-      "Lihat bentuk kÄf dan lÄm pada awal perkataan. Sebut ÙƒÙ, kemudian Ù„Ù.",
-      "Kef ve lÃ¢mÄ±n kelime baÅŸÄ±ndaki biÃ§imine bak. Ã–nce ÙƒÙ, sonra Ù„Ù de."
-    ],
-    "match": [
-      "Which letter does Ù„ÙÙ…ÙØ³Ù start with?",
-      "Par quelle lettre commence Ù„ÙÙ…ÙØ³Ù ?",
-      "Â¿Con quÃ© letra empieza Ù„ÙÙ…ÙØ³Ù?",
-      "Apakah huruf pertama dalam Ù„ÙÙ…ÙØ³Ù?",
-      "Ù„ÙÙ…ÙØ³Ù hangi harfle baÅŸlÄ±yor?"
-    ],
-    "write": [
-      "Copy ÙƒÙ and Ù„Ù, then write the first letter of Ù„ÙÙ…ÙØ³Ù.",
-      "Copie ÙƒÙ et Ù„Ù, puis Ã©cris la premiÃ¨re lettre de Ù„ÙÙ…ÙØ³Ù.",
-      "Copia ÙƒÙ y Ù„Ù y escribe la primera letra de Ù„ÙÙ…ÙØ³Ù.",
-      "Salin ÙƒÙ dan Ù„Ù, kemudian tulis huruf pertama dalam Ù„ÙÙ…ÙØ³Ù.",
-      "ÙƒÙ ve Ù„Ù harflerini yaz, sonra Ù„ÙÙ…ÙØ³Ù kelimesinin ilk harfini yaz."
-    ],
-    "oral": [
-      "Habiba asks, â€œWhat did you touch?â€ Muhammad says, â€œI touched the ball.â€ Answer Habiba in your own sentence.",
-      "Habiba demande ce que Mohammed a touchÃ©. Il rÃ©pond quâ€™il a touchÃ© le ballon. RÃ©ponds Ã  Habiba avec ta propre phrase.",
-      "Habiba pregunta quÃ© tocÃ³ Muhammad. Ã‰l dice que tocÃ³ la pelota. Responde a Habiba con tu propia frase.",
-      "Habibah bertanya apa yang disentuh oleh Muhammad. Muhammad menjawab bahawa dia menyentuh bola. Jawab soalan Habibah dengan ayat sendiri.",
-      "Habibe, Muhammedâ€™e neye dokunduÄŸunu sorar. O da topa dokunduÄŸunu sÃ¶yler. Habibeâ€™ye kendi cÃ¼mlenle cevap ver."
-    ]
-  },
-  "ar-child-01-u07-l03": {
-    "read": [
-      "Read the word and point to its first letter. Act out the action with your teacher.",
-      "Lis le mot et montre sa premiÃ¨re lettre. Mime lâ€™action avec ton enseignant.",
-      "Lee la palabra y seÃ±ala su primera letra. Representa la acciÃ³n con tu docente.",
-      "Baca perkataan dan tunjuk huruf pertamanya. Lakonkan perbuatan itu bersama guru.",
-      "Kelimeyi oku ve ilk harfini gÃ¶ster. Eylemi Ã¶ÄŸretmeninle canlandÄ±r."
-    ],
-    "match": [
-      "Which word starts with fÄÊ¾?",
-      "Quel mot commence par fÄÊ¾ ?",
-      "Â¿QuÃ© palabra empieza con fÄÊ¾?",
-      "Perkataan manakah yang bermula dengan fÄÊ¾?",
-      "Hangi kelime fÃ¢ ile baÅŸlÄ±yor?"
-    ],
-    "write": [
-      "Copy ÙÙØªÙØ­Ù and circle fÄÊ¾.",
-      "Copie ÙÙØªÙØ­Ù et entoure fÄÊ¾.",
-      "Copia ÙÙØªÙØ­Ù y rodea fÄÊ¾.",
-      "Salin ÙÙØªÙØ­Ù dan bulatkan fÄÊ¾.",
-      "ÙÙØªÙØ­Ù kelimesini yaz ve fÃ¢yÄ± daire iÃ§ine al."
-    ],
-    "oral": [
-      "Choose an action verb and act it out. Then tell your teacher what you did.",
-      "Choisis un verbe dâ€™action et mime-le. Dis ensuite Ã  ton enseignant ce que tu as fait.",
-      "Elige un verbo de acciÃ³n y represÃ©ntalo. Luego cuenta a tu docente quÃ© hiciste.",
-      "Pilih satu kata kerja dan lakonkan perbuatan itu. Kemudian beritahu guru apa yang anda lakukan.",
-      "Bir eylem seÃ§ ve canlandÄ±r. Sonra ne yaptÄ±ÄŸÄ±nÄ± Ã¶ÄŸretmenine sÃ¶yle."
-    ]
-  }
-});
+YªçŠx-®éÜj×¢ëiºÚ+Š§j[h‘éÜ¢éíã¾7õ:-jZ.¶›­–)Ş³VW‡÷'B6öç7B&Vv–ææW%V’Ò°¢}Š}˜mŠ­˜-˜BŠ­˜M˜-Š}Šm˜­˜½ŠrŠ‹ŠòŠ}˜MŠ]ŠÍŠ}ŠŠ’Š}˜M‹]Šİ˜­ŠİŠ’Š=˜‚Š}˜mŠ­˜}Š}ŠŠ}˜MŠ}‹=Š­˜]Š}‹’s¢²t6öçF–çVRWFöÖF–6ÆÇ’gFW"6÷'&V7Bç7vW"÷"v†VâVF–òVæG2rÂtfæ6RWFöÖF—VVÖVçB,:‡2VæR&öææR,:—öç6R÷R:Æf–âFRÎ(	–VF–òrÂtfç¦WFöÜ:F–6ÖVçFRÂ6W'F"òÂFW&Ö–æ"VÂVF–òrÂuFW'W6¶â6V6&WFöÖF–²6VÆW2¦vâ&WGVÂFR6VÆW2VF–òFÖBrÂtFüI÷'R–ìKGFâfW–6W2¶–LK&—GF–·FVâ6öç&÷FöÖF–²–ÆW&ÆRuÒÀ¢-Š=˜˜-˜Š}˜MŠ}‹=Š­˜]Š}‹’˜]ŠM˜-Š­˜½Šr#¢²%W6R"Â$ÖWGG&RVâW6R"Â%W6""Â$¦VF"Â$GW&¶ÆB%ÒÀ¢-Ší˜­Š}‹Š}Š¢Š}˜MŠ}‹=Š­˜]Š}‹’#¢²$Æ—7FVæ–ær6WGF–æw2"Â$÷F–öç2N(	œ:–6÷WFR"Â$÷6–öæW2FRVF–ò"Â%FWFâVF–ò"Â$F–æÆVÖR–&Æ,K%ÒÀ¢-Š­‹‹™‹Š­‹M‹­˜­˜BŠ}˜MŠ­‹=ŠÍ˜­˜Bâ#¢²$6÷VÆBæ÷BÆ’F†R&V6÷&F–ærâ"Â$–×÷76–&ÆRFRÆ—&RÎ(	–Vç&Vv—7G&VÖVçBâ"Â$æò6RVFò&W&öGV6—"Æw&&6œ;6ââ"Â%&¶ÖâF–F²FBF–Ö–æ¶ââ"Â$¶œKB÷–æLKÆÖLKâ%ÒÀ¢-Š}˜M‹]˜Š¢#¢²%fö–6R"Â%fö—‚"Â%f÷¢"Â%7V&"Â%6W2%ÒÀ¢-‹=‹‹Š’Š}˜MŠ}‹=Š­˜]Š}‹’#¢²%Æ–&6²7VVB"Â%f—FW76RFRÆV7GW&R"Â%fVÆö6–FBFR&W&öGV66œ;6â"Â$¶VÆ§VâÖ–â&Æ–²"Â$÷–æFÖŒK¬K%ÒÀ¢-˜]Š­˜‹=‹}Š’#¢²$æ÷&ÖÂ"Â$æ÷&ÖÆR"Â$æ÷&ÖÂ"Â$&–6"Â$æ÷&ÖÂ%ÒÀ¢-Š‹}˜­ŠmŠ’#¢²%6Æ÷r"Â$ÆVçFR"Â$ÆVçF"Â%W&Æ†â"Â%–fYò%ÒÀ¢-Š‹}˜­ŠmŠ’ŠÍŠı˜½Šr#¢²%fW'’6Æ÷r"Â%G,:‡2ÆVçFR"Â$×W’ÆVçF"Â%6ævBW&Æ†â"Â,8vö²–fYò%ÒÀ¢-Š}˜MŠ=Š‹}Š2#¢²%6Æ÷vW7B"Â$ÆÇW2ÆVçFR"Â$Ü:Öæ–Ö"Â%Æ–ærW&Æ†â"Â$Vâ–fYò%ÒÀ¢}Š}ŠŠıŠ2Š}˜MŠı‹‹2Š}˜MŠ=˜˜Bs¢²u7F'BF†Rf—'7BÆW76öârÂt6öÖÖVæ6RÆ&VÖœ:‡&RÆ\:vöârÂtV×–W¦Æ&–ÖW&ÆV66œ;6ârÂt×VÆ¶âVÆ¦&âW'FÖrÂ|KÆ²FW'6R&YöÆuÒÀ¢}Š}˜MŠŠıŠ}˜­Š’s¢²t†öÖRrÂt67VV–ÂrÂt–æ–6–òrÂt×VÆrÂtæ6–fuÒÀ¢}Š­˜-Šı˜]˜¢s¢²t×’&öw&W72rÂtÖ&öw&W76–öârÂtÖ’&öw&W6òrÂt¶VÖ§Vâ6–rÂ|KÆW&ÆVÖVÒuÒÀ¢}Š­Š½Š˜­Š¢Š}˜MŠ=˜=Š}Šı˜­˜]˜­Š’s¢²t–ç7FÆÂ6FV×’rÂt–ç7FÆÆW"Î(	–6L:–Ö–RrÂt–ç7FÆ"Æ6FVÖ–rÂu6ær¶FVÖ’rÂt¶FVÖ—–’œ;Æ¶ÆRuÒÀ¢}Š=˜ı‹m˜­˜Š¢Š}˜MŠ=˜=Š}Šı˜­˜]˜­Š’Š]˜M˜’Š}˜MŠÍ˜}Š}‹"âs¢²t6FV×’v2FFVBFòF†—2FWf–6RârÂtÎ(	–6L:–Ö–R:—L:’¦÷WL:–R:6WB&V–ÂârÂtÆ6FVÖ–6R;Fœ;2W7FRF—7÷6—F—fòârÂt¶FVÖ’FVÆ‚F—FÖ&†¶â¶RW&çF’–æ’ârÂt¶FVÖ’'R6–†¦V¶ÆVæF’âuÒÀ¢}‹˜M˜’•†öæRŠ=˜‚•C¢Š}˜Š­ŠÒŠ}˜M‹]˜ŠİŠ’˜˜¢6f&ˆÂŠ½˜RŠ}ŠíŠ­‹˜]‹MŠ}‹˜=Š’Š½˜RŠ]‹mŠ}˜Š’Š]˜M˜’Š}˜M‹MŠ}‹MŠ’Š}˜M‹Šm˜­‹=˜­Š’âs¢²töâ•†öæR÷"•BÂ÷VâF†—2vR–â6f&’ÂF†Vâ6†ö÷6R6†&RæBFBFò†öÖR67&VVâârÂu7W"•†öæR÷R•BÂ÷Wg&W¢6WGFRvRFç26f&’ÂV—26†ö—6—76W¢'FvW"WB7W"Î(	œ:–7&âN(	–67VV–ÂârÂtVâ•†öæRò•BÂ'&RW7F:v–æVâ6f&’’VÆ–vR6ö×'F—"’;F—"çFÆÆFR–æ–6–òârÂuF•†öæRFR•BÂ'V¶†ÆÖâ–æ’FÆÒ6f&’Â¶V×VF–â–Æ–‚¶öæw6’FâFÖ&‚¶R6·&–âWFÖârÂv•†öæRfW–•N(	–FR'R6–fœK6f&(	–FR:|KâÂ&LKæFâ–ÆYòfRæV·&æV¶Æ^(	—–’6\:v–ââuÒÀ¢}Š}˜Š­ŠÒ˜-Š}Šm˜]Š’Š}˜M˜]Š­‹]˜ŠÒ˜Š}ŠíŠ­‹Š­Š½Š˜­Š¢Š}˜MŠ­‹}Š˜­˜"Š=˜‚Š]‹mŠ}˜Š­˜rŠ]˜M˜’Š}˜M‹MŠ}‹MŠ’Š}˜M‹Šm˜­‹=˜­Š’âs¢²t÷Vâ–÷W"'&÷w6W"ÖVçRæB6†ö÷6R–ç7FÆÂ÷"FBFò†öÖR67&VVâârÂt÷Wg&W¢ÆRÖVçRGRæf–vFWW"WB6†ö—6—76W¢–ç7FÆÆW"Î(	–Æ–6F–öâ÷R¦÷WFW":Î(	œ:–7&âN(	–67VV–ÂârÂt'&RVÂÖVì;¢FVÂæfVvF÷"’VÆ–vR–ç7FÆ"Æ–66œ;6âò;F—"çFÆÆFR–æ–6–òârÂt'V¶ÖVçRVÆ–"Fâ–Æ–‚6ærÆ–¶6’FRFÖ&‚¶R6·&–âWFÖârÂuF&œK<KÖVì;Ç<;Æì;Â:|KW–wVÆÖœKœ;Æ¶ÆRfW–æV·&æV¶Æ^(	—–’6\:v–ââuÒÀ¢-Š=˜m‹M‹}Š’Š}˜MŠı‹‹2#¢²$ÆW76öâ7F—f—F–W2"Â$7F—f—L:—2FRÆÆ\:vöâ"Â$7F—f–FFW2FRÆÆV66œ;6â"Â$·F—f—F’VÆ¦&â"Â$FW'2WF¶–æÆ–¶ÆW&’%ÒÀ¢-Š}‹=Š­˜]‹’#¢²$Æ—7FVâ"Â,8–6÷WFR"Â$W67V6†"Â$FVæv""Â$F–æÆR%ÒÀ¢-Š­˜]‹˜­˜b#¢²$W†W&6—6R"Â$W†W&6–6R"Â$V¦W&6–6–ò"Â$ÆF–†â"Â$ÌKY÷LK&Ö%ÒÀ¢}Š}˜M˜m‹MŠ}‹rs¢²t7F—f—G’rÂt7F—f—L:’rÂt7F—f–FBrÂt·F—f—F’rÂtWF¶–æÆ–²uÒÀ¢}Š}˜M˜m‹MŠ}‹rŠ}˜M‹=Š}Š˜"s¢²u&Wf–÷W27F—f—G’rÂt7F—f—L:’,:–<:–FVçFRrÂt7F—f–FBçFW&–÷"rÂt·F—f—F’6V&VÇVÖç–rÂ|9fæ6V¶’WF¶–æÆ–²uÒÀ¢}Š}˜M˜m‹MŠ}‹rŠ}˜MŠ­Š}˜M˜¢s¢²tæW‡B7F—f—G’rÂt7F—f—L:’7V—fçFRrÂt7F—f–FB6–wV–VçFRrÂt·F—f—F’6WFW'W6ç–rÂu6öç&¶’WF¶–æÆ–²uÒÀ¢}Š}˜MŠ­˜m˜-™˜BŠ˜­˜bŠ}˜MŠı‹˜‹2s¢²tÆW76öâæf–vF–öârÂtæf–vF–öâFW2Æ\:vöç2rÂtæfVv6œ;6âVçG&RÆV66–öæW2rÂtæf–v6’VÆ¦&ârÂtFW'6ÆW"&<KæFvW¦–æÖRuÒÀ¢}Š}˜M‹˜ŠıŠ’Š]˜M˜’˜]‹=Š}‹Š}˜MŠ­ŠÍ‹ŠŠ’s¢²t&6²FòF†RG&–ÂF‚rÂu&WF÷W"R&6÷W'2N(	–W76’rÂuföÇfW"Æ'WFFR'VV&rÂt¶VÖ&Æ’¶RÆÇVâW&7V&ârÂtFVæVÖR–öÇVæL;fâuÒÀ¢}Š}˜M‹˜ŠıŠ’Š]˜M˜’˜-Š}Šm˜]Š’Š}˜MŠı‹˜‹2s¢²t&6²FòF†RÆW76öâÆ—7BrÂu&WF÷W":ÆÆ—7FRFW2Æ\:vöç2rÂuföÇfW"ÆÆ—7FFRÆV66–öæW2rÂt¶VÖ&Æ’¶R6Væ&’VÆ¦&ârÂtFW'2Æ—7FW6–æRL;fâuÒÀ¢}Š}˜MŠı‹‹2Š}˜M‹=Š}Š˜"s¢²u&Wf–÷W2ÆW76öârÂtÆ\:vöâ,:–<:–FVçFRrÂtÆV66œ;6âçFW&–÷"rÂuVÆ¦&â6V&VÇVÖç–rÂ|9fæ6V¶’FW'2uÒÀ¢}Š}˜MŠı‹‹2Š}˜MŠ­Š}˜M˜¢s¢²tæW‡BÆW76öârÂtÆ\:vöâ7V—fçFRrÂu6–wV–VçFRÆV66œ;6ârÂuVÆ¦&â6WFW'W6ç–rÂu6öç&¶’FW'2uÒÀ¢}Š}‹˜}Š‚Š]˜M˜’Š}˜M˜-˜­Š}‹2Š}˜MŠíŠ­Š}˜]˜¢s¢²tvòFòF†Rf–æÂ76W76ÖVçBrÂt6<:–FW":Î(	œ:—fÇVF–öâf–æÆRrÂt—"ÆWfÇV6œ;6âf–æÂrÂuW&v’¶RVæ–Æ–â¶†—"rÂu6öâF\IöW&ÆVæF—&ÖW–Rv—BuÒÀ¢}Š­‹˜M™˜RŠ}˜M‹‹Š˜­Š’Ší‹}˜Š’Ší‹}˜Š’s¢²tÆV&â&&–27FW'’7FWrÂt&VæG2Î(	–&&R2:2rÂt&VæFR:&&R6ò6òrÂt&VÆ¦"&†6&"Ææv¶‚FVÖ’Ææv¶‚rÂt&:vœKLKÒLKÒ;lI÷&VâuÒÀ¢}Š­‹=ŠÍ˜­˜BŠ}˜MŠıŠí˜˜Bs¢²u6–vâ–ârÂt6öææW†–öârÂt–æ–6–"6W6œ;6ârÂtÆörÖ7V²rÂtv—&œYò–uÒÀ¢}Š}˜MŠ­ŠÍ‹ŠŠ’Š}˜M˜]ŠÍŠ}˜m˜­Š’s¢²tg&VRG&–ÂrÂtW76’w&GV—BrÂu'VV&w&GV—FrÂuW&7V&âW&7VÖrÂ|9Æ7&WG6—¢FVæVÖRuÒÀ¢}Š=˜=˜]˜B˜]˜bŠİ˜­Š²Š­˜˜-˜Š¢s¢²t6öçF–çVRv†W&R–÷RÆVgBöfbrÂu&W&VæG2Ì:ü;’GRN(	–W2',:§L:’rÂt6öçF–ì;¦FöæFRÆòFV¦7FRrÂu6Ö'VærF&’FV×BæF&W&†VçF’rÂt¶ÆLKIüKâ–W&FVâFWfÒWBuÒÀ¢}‹Š}ŠÍ‹’˜}‹˜rŠ}˜MŠ‹}Š}˜-Š}Š¢˜˜¢Š}˜MŠı‹‹2Š}˜M˜]˜-Š­‹ŠÒs¢²u&Wf–WrF†W6R6&G2–âF†R7VvvW7FVBÆW76öârÂu&Wfö—26W26'FW2Fç2ÆÆ\:vöâ6öç6V–ÆÌ:–RrÂu&W6W7F2F&¦WF2VâÆÆV66œ;6â7VvW&–FrÂuVÆær¶¦’¶B–æ’FÆÒVÆ¦&â–ærF—7–÷&¶ârÂt'R¶'FÆ,K;fæW&–ÆVâFW'7FRFV·&"WBuÒÀ¢}‹Š}ŠÍ‹’˜}‹˜rŠ}˜MŠ‹}Š}˜-Š}Š¢Š‹ŠòŠ}˜M˜-˜­Š}‹2Š}˜MŠíŠ­Š}˜]˜¢s¢²u&Wf–WrF†W6R6&G2gFW"F†Rf–æÂ76W76ÖVçBrÂu&Wfö—26W26'FW2,:‡2Î(	œ:—fÇVF–öâf–æÆRrÂu&W6W7F2F&¦WF2FW7\:—2FRÆWfÇV6œ;6âf–æÂrÂuVÆær¶¦’¶B–æ’6VÆW2Væ–Æ–â¶†—"rÂu6öâF\IöW&ÆVæF—&ÖVFVâ6öç&'R¶'FÆ,KFV·&"WBuÒÀ¢}Š}˜MŠı‹‹2Š}˜M˜]˜-Š­‹ŠÒs¢²u7VvvW7FVBÆW76öârÂtÆ\:vöâ6öç6V–ÆÌ:–RrÂtÆV66œ;6â7VvW&–FrÂuVÆ¦&âF—7–÷&¶ârÂ|9fæW&–ÆVâFW'2uÒÀ¢}Š}ŠŠıŠ2ŠŠ}˜MŠı‹‹2Š}˜MŠ=˜˜B˜‹Š}ŠÍ‹’Š}˜MŠİ‹˜˜ŠŠ}˜MŠ­Šı‹™ŠÂâs¢²u7F'Bv—F‚F†Rf—'7BÆW76öâæB&Wf–WrF†RÆWGFW'27FW'’7FWârÂt6öÖÖVæ6R"Æ&VÖœ:‡&RÆ\:vöâWB,:—f—6RÆW2ÆWGG&W2&öw&W76—fVÖVçBârÂtV×–W¦÷"Æ&–ÖW&ÆV66œ;6â’&W6Æ2ÆWG&26ò6òârÂt×VÆ¶âFVævâVÆ¦&âW'FÖFâVÆær¶¦’‡W'Vb6V6&&W'W&–æv¶BârÂ|KÆ²FW'7FVâ&YöÆfR†&fÆW&’LKÒLKÒFV·&"WBâuÒÀ¢}‹}Š}Š˜-Š¢ŠÍ˜]˜­‹’Š}˜MŠ‹}Š}˜-Š}Š¢âŠÍ‹™Š‚Š}˜MŠı‹‹2Š}˜MŠ=Ší˜­‹˜]˜bŠ}˜M˜ŠİŠıŠˆÂ˜˜­˜]˜=˜m˜2˜]‹Š}ŠÍ‹Š’Š}˜MŠı‹˜‹2Š}˜M‹=Š}Š˜-Š’âs¢²u–÷RÖF6†VBÆÂF†R6&G2âG'’F†RÆ7BÆW76öâ–âF†RVæ—Bâ–÷R6â7F–ÆÂ&Wf–WrF†RV&Æ–W"ÆW76öç2ârÂuGR276ö6œ:’F÷WFW2ÆW26'FW2âW76–RÆFW&æœ:‡&RÆ\:vöâFRÎ(	—Væ—L:’âGRWW‚W76’&Wfö—"ÆW2Æ\:vöç2,:–<:–FVçFW2ârÂtV×&V¦7FRFöF2Æ2F&¦WF2â'VV&Æ;¦ÇF–ÖÆV66œ;6âFRÆVæ–FBâVVFW2&W6"Æ2ÆV66–öæW2çFW&–÷&W2ârÂtæFÖVÖFæ¶â6V×V¶Bâ7V&VÆ¦&âFW&¶†—"FÆÒVæ—B–æ’âæFÖ6–‚&öÆV‚ÖVæwVÆær¶¦’VÆ¦&â6V&VÇVÖç–ârÂuL;ÆÒ¶'FÆ,K\YöÆ\Y÷F—&F–ââ9Ææ—FVæ–â6öâFW'6–æ’FVæRâ9fæ6V¶’FW'6ÆW&’FRFV·&"VFV&–Æ—'6–ââuÒÀ¢}˜]‹=Š}‹Š}˜MŠŠıŠ}˜­Š’˜˜¢Š}˜MŠ­ŠÍ‹ŠŠ’Š}˜M˜]ŠÍŠ}˜m˜­Š’s¢²tg&VRG&–Ã¢&Vv–ææW"F‚rÂu&6÷W'2L:–'WFçBFRÎ(	–W76’w&GV—BrÂu'WF–æ–6–ÂFRÆ'VV&w&GV—FrÂtÆÇVâV×VÆW&7V&âW&7VÖrÂ|9Æ7&WG6—¢FVæVÖR&YöÆæ|K:r–öÇRuÒÀ¢}Š}ŠŠıŠ2ŠŠ}˜M˜-˜­Š}‹2Š}˜M˜-Š˜M˜­ˆÂŠ½˜RŠ}Šı‹‹2Š}˜MŠı‹˜‹2˜Š=ŠÍ‹™Š}˜M˜-˜­Š}‹2Š}˜MŠíŠ­Š}˜]˜¢âs¢²uF¶RF†R–æ—F–Â76W76ÖVçBÂ7GVG’F†RÆW76öç2ÂF†VâF¶RF†Rf–æÂ76W76ÖVçBârÂtf—2Î(	œ:—fÇVF–öâ–æ—F–ÆRÂ:—GVF–RÆW2Æ\:vöç2ÂV—2f—2Î(	œ:—fÇVF–öâf–æÆRârÂt†¢ÆWfÇV6œ;6â–æ–6–ÂÂW7GVF–Æ2ÆV66–öæW2’&VÆ—¦ÆWfÇV6œ;6âf–æÂârÂt'VBVæ–Æ–âvÂÂVÆ¦&’VÆ¦&âFâ'VBVæ–Æ–â¶†—"ârÂ|9fâF\IöW&ÆVæF—&ÖW–’FÖÖÆÂFW'6ÆW&’:vÌKYòÂ6öç&6öâF\IöW&ÆVæF—&ÖW–’–âuÒÀ¢-‹=ŠÍ™˜B˜-‹Š}ŠŠ­˜2#¢²%&V6÷&B–÷W"&VF–ær"Â$Vç&Vv—7G&W¢f÷G&RÆV7GW&R"Â$w&&GRÆV7GW&"Â%&¶Ò&6âæF"Â$ö·VÖìK¶–FWB%ÒÀ¢-Š=˜˜-˜Š}˜MŠ­‹=ŠÍ˜­˜B#¢²%7F÷&V6÷&F–ær"Â$',:§FW"Î(	–Vç&Vv—7G&VÖVçB"Â$FWL:–âÆw&&6œ;6â"Â$†VçF–¶â&¶Öâ"Â$¶–LKGW&GW"%ÒÀ¢-Š}˜MŠ­‹=ŠÍ˜­˜BŠÍŠ}‹˜Òâ#¢²%&V6÷&F–æ~(
+b"Â$Vç&Vv—7G&VÖVçBVâ6÷W'>(
+b"Â$w&&æFş(
+b"Â%6VFærÖW&¶Ş(
+b"Â$¶œKB–KÌK–÷.(
+b%ÒÀ¢-Š}˜MŠ­‹=ŠÍ˜­˜B‹­˜­‹˜]Š­Š}ŠÒ˜˜¢˜}‹ŠrŠ}˜M˜]Š­‹]˜ŠÒâ#¢²%&V6÷&F–ær—2Væf–Æ&ÆR–âF†—2'&÷w6W"â"Â$Î(	–Vç&Vv—7G&VÖVçBW7B–æF—7öæ–&ÆRFç26Ræf–vFWW"â"Â$æò6RVVFRw&&"VâW7FRæfVvF÷"â"Â%&¶ÖâF–F²FW'6VF–FÆÒVÆ–"–æ’â"Â$'RF&œK<KF¶œKB–KÆÜK–÷"â%ÒÀ¢-Š­‹‹™‹Š}˜MŠ­‹=ŠÍ˜­˜Bâ#¢²%&V6÷&F–ærf–ÆVBâ"Â,8–6†V2FRÎ(	–Vç&Vv—7G&VÖVçBâ"Â$æò6RVFòw&&"â"Â%&¶ÖâvvÂâ"Â$¶œKB&Yö,K<K¢öÆGRâ%ÒÀ¢-Š­‹‹™‹˜Š­ŠÒŠ}˜M˜]˜­˜=‹˜˜˜˜bâ#¢²$6÷VÆBæ÷B66W72F†RÖ–7&÷†öæRâ"Â$–×÷76–&ÆRN(	–6<:–FW"RÖ–7&÷†öæRâ"Â$æò6RVFò66VFW"ÂÖ–7,;6föæòâ"Â$Ö–·&öföâF–F²FBF–·6W2â"Â$Ö–·&öföæW&œYö–ÆVÖVF’â%ÒÀ¢-Š}‹=Š­˜]‹’Š]˜M˜’˜]ŠİŠ}˜˜MŠ­˜2˜˜-Š}‹˜m˜}ŠrŠŠ}˜M˜m˜]˜‹ŠÂâ#¢²$Æ—7FVâFò–÷W"GFV×BæB6ö×&R—Bv—F‚F†RÖöFVÂâ"Â,8–6÷WFW¢f÷G&RW76’WB6ö×&W¢ÖÆRRÖöL:†ÆRâ"Â$W67V6†GR–çFVçFò’6ö×:&Æò6öâVÂÖöFVÆòâ"Â$FVæv"W&7V&âæFFâ&æF–æv¶âFVævâ6öçFö‚â"Â$FVæVÖVæ’F–æÆRfR;g&æV¶ÆR¶,YüKÆY÷LK"â%ÒÀ¢}Š}˜MŠı‹˜‹2s¢²tÆW76öç2rÂtÆ\:vöç2rÂtÆV66–öæW2rÂuVÆ¦&ârÂtFW'6ÆW"uÒÀ¢}˜]Šİ˜˜‹Š}Š­˜¢s¢²t×’ÖVÖ÷&—6F–öârÂtÖW2FW‡FW2:Ü:–Ö÷&—6W"rÂtÖ—2FW‡F÷2&ÖVÖ÷&—¦"rÂt†fÆâ6–rÂtW¦&W&ÆW&–ÒuÒÀ¢}Š}˜M˜]‹=Š}‹s¢²uG&6²rÂu&6÷W'2uÒÀ¢}Š}˜M˜=ŠŠ}‹s¢²tGVÇG2rÂtGVÇFW2uÒÀ¢}Š}˜M‹]‹­Š}‹s¢²t6†–ÆG&VârÂtVæfçG2uÒÀ¢}Š}˜M˜]‹=Š­˜˜­Š}Š¢s¢²tÆWfVÇ2rÂtæ—fVW‚uÒÀ¢}Š}˜m‹‹Š]˜M˜’Š}˜M˜]Š½Š}˜Bs¢²tÆöö²BF†RW†×ÆRrÂu&Vv&FRÎ(	–W†V×ÆRuÒÀ¢}Š}˜-‹Š2s¢²u&VBrÂtÆ—2uÒÀ¢}Š­Šı‹™Š‚˜]‹’Š}˜M˜]Šı‹™‹2s¢²u&7F—6Rv—F‚–÷W"FV6†W"rÂtVçG&:ææR×Fö’fV2FöâVç6V–væçBuÒÀ¢}Š­Šı‹™Š‚‹˜M˜’Š}˜M˜=Š­Š}ŠŠ’s¢²u&7F—6Rw&—F–ærrÂtVçG&:ææR×Fö’::–7&—&RuÒÀ¢}Š=‹˜}‹Š}˜MŠ­˜M˜]˜­ŠÒs¢²u6†÷rF†R†–çBrÂtff–6†W"Î(	––æF–6RuÒÀ¢}‹]˜Š¢Š}˜M‹ŠÍ˜Bs¢²tÖÆRfö–6RrÂufö—‚Ö67VÆ–æRuÒÀ¢}‹]˜Š¢Š}˜M˜]‹Š=Š’s¢²tfVÖÆRfö–6RrÂufö—‚l:–Ö–æ–æRuÒÀ¢}˜m˜]˜‹ŠÂ˜M˜M˜-‹Š}ŠŠ’˜]‹’Š}˜M˜]Šı‹™‹2âŠ}˜MŠ­‹=ŠÍ˜­˜B˜-˜­ŠòŠ}˜MŠ­ŠÍ˜}˜­‹"âs¢²u&VBF†RW†×ÆRv—F‚–÷W"FV6†W"âF†R&V6÷&F–ær—2&V–ær&W&VBârÂtÆ—2ÆRÖöL:†ÆRfV2FöâVç6V–væçBâÎ(	–Vç&Vv—7G&VÖVçBW7BVâ,:—&F–öââuÒÀ¢}Š}˜MŠŠ}Š˜Š}˜MŠ­Š}Š˜]‹’Š}˜M˜Š­ŠİŠ’s¢²t,H«âæBLH«âv—F‚fNŠVrÂt,H«âWBLH«âfV2ÆfNŠVuÒÀ¢}Š}˜MŠ½Š}ŠŠ˜­˜bŠ}˜MŠŠ}Š˜Š}˜MŠ­Š}Šs¢²tF—7F–æwV—6†–ærFŒH«âg&öÒ,H«âæBLH«ârÂtF—7F–æwVW"FŒH«âFR,H«âWBLH«âuÒÀ¢}˜]˜bŠ}˜MŠİ‹˜˜Š}˜M˜]˜‹]˜˜MŠ’Š]˜M˜’Š}˜M˜-‹Š}ŠŠ’Š}˜M˜]Š­‹]˜MŠ’s¢²tg&öÒ6W&FRÆWGFW'2Fò6öææV7FVB&VF–ærrÂtFW2ÆWGG&W2<:—,:–W2:ÆÆV7GW&RÆœ:–RuÒÀ¢}˜]‹’˜]Šİ˜]Šò˜mŠŠİŠ²‹˜b˜m˜-‹}Š’Š}˜MŠŠ}Šs¢²tf–æBF†RF÷Böb,H«âv—F‚×V†ÖÖBrÂuG&÷WfRÆRö–çBFR,H«âfV2×V†ÖÖBuÒÀ¢}˜]‹’ŠİŠ˜­ŠŠ’˜m‹Šı™˜ò˜m˜-‹}Š­˜í˜¢Š}˜MŠ­Š}Šs¢²t6÷VçBF†RGvòF÷G2öbLH«âv—F‚†&–&rÂt6ö×FRÆW2FWW‚ö–çG2FRLH«âfV2†&–&uÒÀ¢}˜m‹=˜]‹’Š˜â˜Š­˜â˜˜mŠíŠ­Š}‹s¢²tÆ—7FVâFòŠ˜âæBŠ­˜âæB6†ö÷6RrÂ|8–6÷WFRŠ˜âWBŠ­˜âV—26†ö—6—2uÒÀ§Ó° ¦W‡÷'B6öç7B&Vv–ææW$&Æö6·2Ò°¢v"ÖGVÇBÓ×SÖÃs¢°¢6†÷s¥²tÆöö²BF†R&&–2ÆWGFW'2Š˜âæBŠ­˜ââF†Rf—'7B†2öæRF÷B&VÆ÷s²F†R6V6öæB†2GvòF÷G2&÷fRârÂtö'6W'fRÆW2ÆWGG&W2&&W2Š˜âWBŠ­˜ââÆ&VÖœ:‡&RVâö–çBVâFW76÷W2²Æ6V6öæFRFWW‚ö–çG2RÖFW77W2ârÂtö'6W'fÆ2ÆWG&2:&&W2Š˜â’Š­˜ââÆ&–ÖW&F–VæRVâVçFòFV&¦ò’Æ6VwVæFÂF÷2VçF÷2Væ6–ÖârÂtÆ–†B‡W'Vb&"Š˜âFâŠ­˜ââ‡W'VbW'FÖÖV×Vç–’6GRF—F–²F’&vƒ²‡W'Vb¶VGVÖV×Vç–’GVF—F–²F’F2ârÂ}Š˜âfRŠ­˜â&†&fÆW&–æR&²âKÆ²†&f–âÇLKæF&—"æö·FÂ–¶–æ6’†&f–â;Ç7L;ÆæFR–¶’æö·Ff&LK"âuÒÀ¢W‡Æ–ã¥²t,H«â†2öæRF÷B&VÆ÷rF†RÆWGFW"âLH«â†2GvòF÷G2&÷fR—BâF†R6ÖÆÂ6ÆçFVBÖ&²&÷fRF†RÆWGFW"—26ÆÆVBfNŠVâ&VBŠ˜âæBŠ­˜âv—F‚6†÷'Bf÷vVÂârÂt,H«âVâö–çB6÷W2ÆÆWGG&RâLH«âFWW‚ö–çG2RÖFW77W2âÆRWF—BG&—B–æ6Æ–ì:’RÖFW77W2FRÆÆWGG&R>(	–VÆÆRÆfNŠVâÆ—2Š˜âWBŠ­˜âfV2VæRf÷–VÆÆR',:‡fRâuÒÀ¢vÆ—7FVâÖ&s¥²tÆ—7FVâFòF†R6†÷'B6÷VæBöb,H«âv—F‚fNŠV¢Š˜âârÂ|8–6÷WFRÆR6öâ'&VbFR,H«âfV2fNŠV¢Š˜âârÂtW67V6†VÂ6öæ–Fò'&WfRFR,H«â6öâfNŠV¢Š˜âârÂtFVæv"'Vç–’VæFV²,H«âFVævâfF†ƒ¢Š˜âârÂtfWF†ÌK,H†&f–æ–â¼K66W6–æ’F–æÆS¢Š˜ââuÒÀ¢vÆ—7FVâ×Fs¥²tÆ—7FVâFòF†R6†÷'B6÷VæBöbLH«âv—F‚fNŠV¢Š­˜âârÂ|8–6÷WFRÆR6öâ'&VbFRLH«âfV2fNŠV¢Š­˜âârÂtW67V6†VÂ6öæ–Fò'&WfRFRLH«â6öâfNŠV¢Š­˜âârÂtFVæv"'Vç–’VæFV²LH«âFVævâfF†ƒ¢Š­˜âârÂtfWF†ÌKLH†&f–æ–â¼K66W6–æ’F–æÆS¢Š­˜ââuÒÀ¢F÷G3¥²uv†–6‚ÆWGFW"†2öæRF÷BVæFW&æVFƒòrÂuVVÆÆRÆWGG&RVâö–çBVâFW76÷W2òuÒÀ¢&÷fS¥²uv†–6‚ÆWGFW"†2GvòF÷G2&÷fR—CòrÂuVVÆÆRÆWGG&RFWW‚ö–çG2RÖFW77W2òuÒÀ¢G&6S¥²uw&—FRŠ˜âæBŠ­˜ââFBF†RF÷G2ÂF†VâF†RfNŠVâ6ö×&R–÷W"w&—F–ærv—F‚F†RW†×ÆRârÂ|8–7&—2Š˜âWBŠ­˜ââ¦÷WFRÆW2ö–çG2ÂV—2ÆfNŠVâ6ö×&RFöâ:–7&—GW&RRÖöL:†ÆRâuÒÀ¢6“¥²u&VBŠ­˜íˆÂŠ˜íˆÂŠ­˜âFò–÷W"FV6†W"âF†Vâö–çBFò,H«âæB6’v—F‚–÷W"FV6†W#¢˜}˜í‹™˜}™Š˜íŠ}Š˜Â…F†—2—2,H«â’ârÂtÆ—2Š­˜íˆÂŠ˜íˆÂŠ­˜â:FöâVç6V–væçBâÖöçG&RVç7V—FR,H«âWBF—2fV2ÇV’¢˜}˜í‹™˜}™Š˜íŠ}Š˜Â…fö–6’,H«â’âuÒÀ¢vF÷G3¦†–çBs¥²tÆöö²&VÆ÷rF†RÆWGFW"ârÂu&Vv&FR6÷W2ÆÆWGG&RâuÒÀ¢v&÷fS¦†–çBs¥²t6÷VçBF†RF÷G2&÷fRF†RÆWGFW"ârÂt6ö×FRÆW2ö–çG2RÖFW77W2FRÆÆWGG&RâuÒÀ¢ÒÀ¢v"ÖGVÇBÓ×SÖÃ"s¢°¢'VÆS¥²uFŒH«â†2F‡&VRF÷G2&÷fR—BâÆöö²BF†RF÷G2f—'7BÂF†Vâ&VBF†RÆWGFW"v—F‚fNŠVârÂuFŒH«âG&ö—2ö–çG2RÖFW77W2â&Vv&FRÆW2ö–çG2ÂV—2Æ—2ÆÆWGG&RfV2ÆfNŠVâuÒÀ¢–FVçF–g“¥²uv†–6‚ÆWGFW"†2F‡&VRF÷G2&÷fR—CòrÂuVVÆÆRÆWGG&RG&ö—2ö–çG2RÖFW77W2òuÒÀ¢6ö×&S¥²t6†ö÷6RLH«âv—F‚fNŠVârÂt6†ö—6—2LH«âfV2ÆfNŠVâuÒÀ¢G&6S¥²t6÷’g&öÒ&–v‡BFòÆVgC¢Š½˜íˆÂŠ˜íˆÂŠ­˜ââ6†V6²v†W&RV6‚F÷BvöW2ârÂu&V6÷–RFRG&ö—FR:vV6†R¢Š½˜íˆÂŠ˜íˆÂŠ­˜ââl:—&–f–RÆÆ6RFR6†VRö–çBâuÒÀ¢6“¥²u&VBŠ˜íˆÂŠ½˜íˆÂŠ­˜âæB6’v—F‚–÷W"FV6†W#¢˜}˜í‹™˜}™Š½˜íŠ}Š˜Â…F†—2—2FŒH«â’ârÂtÆ—2Š˜íˆÂŠ½˜íˆÂŠ­˜âÂV—2F—2fV2FöâVç6V–væçB¢˜}˜í‹™˜}™Š½˜íŠ}Š˜Â…fö–6’FŒH«â’âuÒÀ¢v–FVçF–g“¦†–çBs¥²t6÷VçBF†RF÷G2&÷fRF†RÆWGFW"ârÂt6ö×FRÆW2ö–çG2RÖFW77W2FRÆÆWGG&RâuÒÀ¢v6ö×&S¦†–çBs¥²uLH«â†2GvòF÷G2&÷fR—BârÂuLH«âFWW‚ö–çG2RÖFW77W2âuÒÀ¢ÒÀ¢v"ÖGVÇBÓ×SÖÃ2s¢°¢6ö×&S¥²t6ö×&RŠ˜âv—F‚Š˜í˜ÂF†VâŠ­˜âv—F‚Š­˜í˜ÂæBŠ½˜âv—F‚Š½˜í˜âÆWGFW.(	—2Ö–â6†RÖ’6†ævRv†Vâ—B¦ö–ç2æ÷F†W"ÆWGFW"â—G2–FVçF–g––ærF÷G27F’F†R6ÖRârÂt6ö×&RŠ˜âWBŠ˜í˜ÂV—2Š­˜âWBŠ­˜í˜ÂV—2Š½˜âWBŠ½˜í˜âÆf÷&ÖRFRÆÆWGG&RWWB6†ævW"VæBVÆÆR6RÆ–R:VæRWG&Râ6W2ö–çG2F—7F–æ7F–g2&W7FVçBÆW2Ü:¦ÖW2âuÒÀ¢7F'C¥²uv†B—2F†Rf—'7BÆWGFW"–âŠ½˜íŠ˜íŠ­˜ãòrÂuVVÆÆRW7BÆ&VÖœ:‡&RÆWGG&RFRŠ½˜íŠ˜íŠ­˜âòuÒÀ¢Ö–FFÆS¥²uv†B—2F†RÖ–FFÆRÆWGFW"–âŠ½˜íŠ˜íŠ­˜ãòrÂuVVÆÆRW7BÆÆWGG&RGRÖ–Æ–WRFç2Š½˜íŠ˜íŠ­˜âòuÒÀ¢&VC¥²u&VBF†R6÷VæG2–â÷&FW"ÂF†Vâ&VBF†Rv†öÆRv÷&BâW6R&WGvVVâ6÷VæG2–b–÷RæVVBFòâÆ—7FVâFò–÷W"FV6†W"W6RF†Rv÷&B–â6VçFVæ6RârÂtÆ—2ÆW26öç2Fç2Î(	–÷&G&RÂV—2ÆRÖ÷BVçF–W"âf—2VæRW6RVçG&RÆW26öç26’ì:–6W76—&Râ8–6÷WFRFöâVç6V–væçBV×Æ÷–W"ÆRÖ÷BFç2VæR‡&6RâuÒÀ¢w&—FS¥²t6÷’Š½˜íŠ˜íŠ­˜âæBVæFW&Æ–æRF†R¦ö–æVB,H«ââw&—FRŠ­˜âöâ—G2÷vâFò6ö×&RF†R6†W2ârÂu&V6÷–RŠ½˜íŠ˜íŠ­˜âWB6÷VÆ–væRÆR,H«âÆœ:’â8–7&—2Š­˜â<:—,:–ÖVçB÷W"6ö×&W"ÆW2f÷&ÖW2âuÒÀ¢w7F'C¦†–çBs¥²u7F'BBF†Rf"&–v‡BæB6÷VçBF†RF÷G2ârÂt6öÖÖVæ6RF÷WB:G&ö—FRWB6ö×FRÆW2ö–çG2âuÒÀ¢vÖ–FFÆS¦†–çBs¥²tÆöö²f÷"F†RF÷B&VÆ÷rF†RÆWGFW"ârÂt6†W&6†RÆRö–çB6÷W2ÆÆWGG&RâuÒÀ¢ÒÀ¢v"Ö6†–ÆBÓ×SÖÃs¢°¢F–Æös¥²t×V†ÖÖB6¶VBÂ(	Åv†W&R—2F†RF÷Böb,H«ãş(	Ò†&–&6–BÂ(	ÅVæFW"F†RÆWGFW"î(	ÒrÂt×V†ÖÖBFVÖæFR¢*²ü;’W7BÆRö–çBFR,H«âò+²†&–&,:—öæB¢*²6÷W2ÆÆWGG&Râ+²uÒÀ¢f–æC¥²uv†W&R—2,H«ãòrÂtü;’W7B,H«âòuÒÀ¢G&6S¥²uG&6R,H«âv—F‚–÷W"f–ævW"âWBöæRF÷BVæFW&æVF‚—BârÂu7V—2Æf÷&ÖRFR,H«âfV2FöâFö–wBâÆ6RVâö–çBVâFW76÷W2âuÒÀ¢6“¥²uö–çBFò,H«âæB6“¢˜}˜í‹™˜}™Š˜íŠ}Š˜Â…F†—2—2,H«â’ârÂtÖöçG&R,H«âWBF—2¢˜}˜í‹™˜}™Š˜íŠ}Š˜Â…fö–6’,H«â’âuÒÀ¢vf–æC¦†–çBs¥²tÆöö²f÷"6†Rv—F‚öæRF÷BVæFW&æVF‚ârÂt6†W&6†RVæRf÷&ÖRfV2Vâö–çBVâFW76÷W2âuÒÀ¢ÒÀ¢v"Ö6†–ÆBÓ×SÖÃ"s¢°¢7F÷'“¥²t†&–&6–BÂ(	ÅLH«â†2GvòF÷G2&÷fR—Bî(	Ò×V†ÖÖB6÷VçFVBF†RF÷G3¢öæRÂGvòârÂt†&–&F—B¢*²LH«âFWW‚ö–çG2RÖFW77W2â+²×V†ÖÖB6ö×FRÆW2ö–çG2¢VâÂFWW‚âuÒÀ¢&÷fS¥²t6†ö÷6RF†RÆWGFW"v—F‚GvòF÷G2&÷fR—BârÂt6†ö—6—2ÆÆWGG&RV’FWW‚ö–çG2RÖFW77W2âuÒÀ¢&VÆ÷s¥²t6†ö÷6RF†RÆWGFW"v—F‚öæRF÷BVæFW&æVF‚ârÂt6†ö—6—2ÆÆWGG&RV’Vâö–çBVâFW76÷W2âuÒÀ¢G&6S¥²tG&r,H«âæBF†VâLH«ââW6RöæR6öÆ÷W"f÷"ÆÂF†RF÷G2ârÂtFW76–æR,H«âÂV—2LH«ââWF–Æ—6RVæR6WVÆR6÷VÆWW"÷W"ÆW2ö–çG2âuÒÀ¢6“¥²uö–çBFòÆWGFW"æB6“¢˜}˜í‹™˜}™Š˜íŠ}Š˜Â÷"˜}˜í‹™˜}™Š­˜íŠ}Š˜Â…F†—2—2,H«â÷"F†—2—2LH«â’ârÂtÖöçG&RVæRÆWGG&RWBF—2¢˜}˜í‹™˜}™Š˜íŠ}Š˜Â÷R˜}˜í‹™˜}™Š­˜íŠ}Š˜Â…fö–6’,H«â÷Rfö–6’LH«â’âuÒÀ¢v&÷fS¦†–çBs¥²t6÷VçBF†RF÷G2&÷fRF†RÆWGFW"ârÂt6ö×FRÆW2ö–çG2RÖFW77W2FRÆÆWGG&RâuÒÀ¢v&VÆ÷s¦†–çBs¥²tÆöö²VæFW"F†RÆWGFW"ârÂu&Vv&FR6÷W2ÆÆWGG&RâuÒÀ¢ÒÀ¢v"Ö6†–ÆBÓ×SÖÃ2s¢°¢vÖS¥²u–÷W"FV6†W"&VG2Š˜â÷"Š­˜ââWB–÷W"†æBöâF†RÖF6†–ær6&BÂF†Vâ&WVBF†R6÷VæBârÂuFöâVç6V–væçBÆ—BŠ˜â÷RŠ­˜ââ÷6RFÖ–â7W"Æ6'FR6÷'&W7öæFçFRÂV—2,:—:‡FRÆR6öââuÒÀ¢6ö×&S¥²tf–æB,H«âv—F‚fNŠVârÂuG&÷WfR,H«âfV2ÆfNŠVâuÒÀ¢w&—FS¥²uWBfNŠV÷fW",H«âæBLH«ââ&VBv—F‚–÷W"FV6†W"ârÂtÖWG2VæRfNŠVRÖFW77W2FR,H«âWBFRLH«ââÆ—2fV2FöâVç6V–væçBâuÒÀ¢v6ö×&S¦†–çBs¥²t,H«â†2öæRF÷BVæFW&æVF‚ârÂt,H«âVâö–çBVâFW76÷W2âuÒÀ¢ÒÀ§Ó° ¦W‡÷'B6öç7B†VÇÆæwVvW2Ò¶#¢}Š}˜M‹‹Š˜­Š’rÆVã¢tVævÆ—6‚rÆg#¢tg&ì:v—2rÆW3¢tW7;öÂrÆ×3¢t&†6ÖVÆ—RrÇG#¢uL;Ç&¼:vRwÓ°¦W‡÷'B6öç7B†VÇ–æFW†W2Ò¶Vã£Æg#£ÆW3£"Æ×3£2ÇG#£GÓ° ¦6öç7BW‡G&V’Ò°¢}Š}˜M˜]‹=Š}‹s¥²u'WFrÂtÆÇVârÂ|9lI÷&Væ–Ò–öÇRuÒÀ¢}Š}˜M˜=ŠŠ}‹s¥²tGVÇF÷2rÂtFWv6rÂu–WFœYö¶–æÆW"uÒÀ¢}Š}˜M‹]‹­Š}‹s¥²tæœ;÷2rÂt¶æ²Ö¶æ²rÂ|8vö7V¶Æ"uÒÀ¢}Š}˜M˜]‹=Š­˜˜­Š}Š¢s¥²tæ—fVÆW2rÂuF†rÂtL;Ç¦W–ÆW"uÒÀ¢}Š}˜m‹‹Š]˜M˜’Š}˜M˜]Š½Š}˜Bs¥²tÖ—&VÂV¦V×ÆòrÂtÆ–†B6öçFö‚rÂ|9g&æ\IöR&²uÒÀ¢}Š}˜-‹Š2s¥²tÆVRrÂt&6rÂtö·RuÒÀ¢}Š­Šı‹™Š‚˜]‹’Š}˜M˜]Šı‹™‹2s¥²u&7F–66öâGRFö6VçFRrÂt&W&ÆF–‚FVævâwW'RrÂ|9lI÷&WFÖVæ–æÆR:vÌKYòuÒÀ¢}Š­Šı‹™Š‚‹˜M˜’Š}˜M˜=Š­Š}ŠŠ’s¥²u&7F–6ÆW67&—GW&rÂt&W&ÆF–‚ÖVçVÆ—2rÂu–¦ÖÌKY÷LK&Ö<K–uÒÀ¢}Š=‹˜}‹Š}˜MŠ­˜M˜]˜­ŠÒs¥²tÖ÷7G&"—7FrÂuGVæ§V¶¶âWGVæ§V²rÂ|KV7VçR|;g7FW"uÒÀ¢}‹]˜Š¢Š}˜M‹ŠÍ˜Bs¥²uf÷¢Ö67VÆ–ærÂu7V&ÆVÆ¶’rÂtW&¶V²6W6’uÒÀ¢}‹]˜Š¢Š}˜M˜]‹Š=Š’s¥²uf÷¢fVÖVæ–ærÂu7V&væ—FrÂt¶LKâ6W6’uÒÀ¢}˜m˜]˜‹ŠÂ˜M˜M˜-‹Š}ŠŠ’˜]‹’Š}˜M˜]Šı‹™‹2âŠ}˜MŠ­‹=ŠÍ˜­˜B˜-˜­ŠòŠ}˜MŠ­ŠÍ˜}˜­‹"âs¥²tÆVRVÂV¦V×Æò6öâGRFö6VçFRâÆw&&6œ;6âW7L:Vâ&W&6œ;6âârÂt&66öçFö‚&W'6ÖwW'Râ&¶Öâ6VFærF—6VF–¶âârÂ|9g&æ\Iö’;lI÷&WFÖVæ–æÆRö·Râ¶œKB†¬K&ÆìK–÷"âuÒÀ¢}Š}˜MŠŠ}Š˜Š}˜MŠ­Š}Š˜]‹’Š}˜M˜Š­ŠİŠ’s¥²t,H«â’LH«â6öâfNŠVrÂt,H«âFâLH«âFVævâfNŠV‚rÂtfWF†–ÆR,HfRLHuÒÀ¢}˜]‹’˜]Šİ˜]Šò˜mŠŠİŠ²‹˜b˜m˜-‹}Š’Š}˜MŠŠ}Šs¥²t'W66VÂVçFòFR,H«â6öâ×V†ÖÖBrÂt6&’F—F–²,H«â&W'6Ö×V†ÖÖBrÂt×V†ÖÖVB–ÆR,H†&f–æ–âæö·F<KìK'VÂuÒÀ§Ó°¦f÷"†6öç7B¶Æ&VÂÇG&ç6ÆF–öç5Òöbö&¦V7BæVçG&–W2†W‡G&V’’’&Vv–ææW%V•¶Æ&VÅÒçW6‚‚ââçG&ç6ÆF–öç2“° ¦6öç7BW‡G&&Æö6·2Ò°¢v"ÖGVÇBÓ×SÖÃs¢°¢W‡Æ–ã¥²t,H«âF–VæRVâVçFòFV&¦òâLH«âF–VæRF÷2VçF÷2Væ6–ÖâÆWV\;&––æ6Æ–æFVæ6–Ö6RÆÆÖfNŠVâÆVRŠ˜â’Š­˜â6öâVæfö6Â'&WfRârÂt,H«âÖV×Vç–’6GRF—F–²F’&v‚âLH«âÖV×Vç–’GVF—F–²F’F2âv&—2¶V6–Â6W&öærF’F2—GRF—ævv–ÂfNŠV‚â&6Š˜âFâŠ­˜âFVævâfö¶ÂVæFV²ârÂt,H†&f–æ–âÇLKæF&—"æö·FÂLH†&f–æ–â;Ç7L;ÆæFR–¶’æö·Ff&LK"â†&f–â;Ç7L;ÆæFV¶’¼;Ì:|;Æ²\Iö–²:v—¦v—–RfWF†FVæ—"âŠ˜âfRŠ­˜â†&fÆW&–æ’¼K6;ÆæÌ;Ç–ÆRö·RâuÒÀ¢F÷G3¥²|+õ\:’ÆWG&F–VæRVâVçFòFV&¦óòrÂt‡W'VbÖæ¶‚–ærÖV×Vç–’6GRF—F–²F’&vƒòrÂt†æv’†&f–âÇLKæF&—"æö·Ff#òuÒÀ¢&÷fS¥²|+õ\:’ÆWG&F–VæRF÷2VçF÷2Væ6–ÖòrÂt‡W'VbÖæ¶‚–ærÖV×Vç–’GVF—F–²F’F3òrÂt†æv’†&f–â;Ç7L;ÆæFR–¶’æö·Ff#òuÒÀ¢G&6S¥²tW67&–&RŠ˜â’Š­˜ââ;FRÆ÷2VçF÷2’ÇVVvòÆfNŠVâ6ö×&6öâVÂV¦V×ÆòârÂuGVÆ—2Š˜âFâŠ­˜ââFÖ&†¶âF—F–²Â¶V×VF–âfNŠV‚â&æF–æv¶âFVævâ6öçFö‚ârÂ}Š˜âfRŠ­˜â†&fÆW&–æ’–¢â9fæ6Ræö·FÆ,KÂ6öç&fWF†œKV¶ÆRâ–¬KìK;g&æV¶ÆR¶,YüKÆY÷LK"âuÒÀ¢6“¥²tÆVRŠ­˜íˆÂŠ˜íˆÂŠ­˜âGRFö6VçFRâ6\;Æ,H«â’F’6öâ:–Ã¢˜}˜í‹™˜}™Š˜íŠ}Š˜Â„W7FW2,H«â’ârÂt&6Š­˜íˆÂŠ˜íˆÂŠ­˜â¶WFwW'RâGVæ§V²,H«âFâ6V'WB&W'6ÖwW'S¢˜}˜í‹™˜}™Š˜íŠ}Š˜Â„–æ’,H«â’ârÂ|9lI÷&WFÖVæ–æRŠ­˜íˆÂŠ˜íˆÂŠ­˜âF—–Rö·Râ,H†&f–æ’|;g7FW"fR;lI÷&WFÖVæ–æÆR˜}˜í‹™˜}™Š˜íŠ}Š˜Â„'R,H†&f–F—"’FRâuÒÀ¢vF÷G3¦†–çBs¥²tÖ—&FV&¦òFRÆÆWG&ârÂtÆ–†BF’&v‚‡W'VbârÂt†&f–âÇLKæ&²âuÒÀ¢v&÷fS¦†–çBs¥²t7VVçFÆ÷2VçF÷2Væ6–ÖFRÆÆWG&ârÂt¶—&F—F–²F’F2‡W'VbârÂt†&f–â;Ç7L;ÆæFV¶’æö·FÆ,K6’âuÒÀ¢ÒÀ¢v"Ö6†–ÆBÓ×SÖÃs¢°¢F–Æös¥²t×V†ÖÖB&VwVçL;3¢+ôL;6æFRW7L:VÂVçFòFR,H«ãò†&–&&W7öæFœ;3¢FV&¦òFRÆÆWG&ârÂt×V†ÖÖB&W'Fç–¢F’Öæ¶‚F—F–²,H«ãò†&–&ÖVæ¦v#¢F’&v‚‡W'VbârÂt×V†ÖÖVB6÷&GS¢,H†&f–æ–âæö·F<KæW&VFSò†&–&R6WffW&F“¢†&f–âÇLKæFâuÒÀ¢f–æC¥²|+ôL;6æFRW7L:,H«ãòrÂtF’Öæ¶‚,H«ãòrÂt,H†&f’æW&VFSòuÒÀ¢G&6S¥²uG&¦,H«â6öâVÂFVFòâöâVâVçFòFV&¦òârÂu7W&–‚&VçGV²,H«âFVævâ¦&’âÆWF¶¶â6GRF—F–²F’&v†ç–ârÂt,H†&f–æ’&ÖIüKæÆ:v—¢âÇLKæ&—"æö·F¶÷’âuÒÀ¢6“¥²u6\;Æ,H«â’F“¢˜}˜í‹™˜}™Š˜íŠ}Š˜Â„W7FW2,H«â’ârÂuGVæ§V²,H«âFâ6V'WC¢˜}˜í‹™˜}™Š˜íŠ}Š˜Â„–æ’,H«â’ârÂt,H†&f–æ’|;g7FW"fR˜}˜í‹™˜}™Š˜íŠ}Š˜Â„'R,H†&f–F—"’FRâuÒÀ¢vf–æC¦†–çBs¥²t'W66Væf÷&Ö6öâVâVçFòFV&¦òârÂt6&’&VçGV²–ærÖV×Vç–’6GRF—F–²F’&v‚ârÂtÇLKæF&—"æö·FöÆâYöV¶Æ’'VÂâuÒÀ¢ÒÀ§Ó°¦f÷"†6öç7B¶ÆW76öâÆ&Æö6·5Òöbö&¦V7BæVçG&–W2†W‡G&&Æö6·2’’°¢f÷"†6öç7B¶&Æö6²ÇG&ç6ÆF–öç5Òöbö&¦V7BæVçG&–W2†&Æö6·2’’&Vv–ææW$&Æö6·5¶ÆW76öåÕ¶&Æö6µÒçW6‚‚ââçG&ç6ÆF–öç2“°§Ğ ¤ö&¦V7Bæ76–vâ†&Vv–ææW%V’Â°¢}Š}˜MŠÍ˜­˜R˜Š}˜MŠİŠ}Š˜]‹’Š}˜M˜Š­ŠİŠ’s¥²t¬J¶ÒæBŠ\H«âv—F‚fNŠVrÂt¬J¶ÒWBŠ\H«âfV2ÆfNŠVuÒÀ¢}Š}˜MŠíŠ}ŠŠ]˜M˜’ŠÍŠ}˜mŠ‚Š}˜MŠÍ˜­˜R˜Š}˜MŠİŠ}Šs¥²t6ö×&–ær¶ŒH«âÂ¬J¶ÒæBŠ\H«ârÂt6ö×&W"¶ŒH«âÂ¬J¶ÒWBŠ\H«âuÒÀ¢}˜-‹Š}ŠŠ’Š˜íŠİ˜íŠ½˜â˜Š½˜íŠ˜íŠ­˜âs¥²u&VF–ærŠ˜íŠİ˜íŠ½˜âæBŠ½˜íŠ˜íŠ­˜ârÂtÆ—&RŠ˜íŠİ˜íŠ½˜âWBŠ½˜íŠ˜íŠ­˜âuÒÀ¢}˜m‹Šı™˜ò˜m˜-Š}‹rŠ}˜MŠ½Š}Š˜]‹’ŠİŠ˜­ŠŠ’s¥²t6÷VçBF†RF÷G2öbFŒH«âv—F‚†&–&rÂt6ö×FRÆW2ö–çG2FRFŒH«âfV2†&–&uÒÀ¢}˜m‹=˜]‹’Š½˜â˜˜mŠíŠ­Š}‹Š}˜MŠ‹}Š}˜-Š’s¥²tÆ—7FVâFòŠ½˜âæB6†ö÷6R6&BrÂ|8–6÷WFRŠ½˜âWB6†ö—6—2VæR6'FRuÒÀ¢}˜M‹ŠŠ’Š‹}Š}˜-Š}Š¢Š}˜MŠŠ}Š˜Š}˜MŠ­Š}Š˜Š}˜MŠ½Š}Šs¥²t,H«âÂLH«âæBFŒH«â6&BvÖRrÂt¦WRFR6'FW2FR,H«âÂLH«âWBFŒH«âuÒÀ§Ò“°¤ö&¦V7Bæ76–vâ†&Vv–ææW$&Æö6·2Â°¢v"ÖGVÇBÓ×S"ÖÃs§°¢'VÆS¥²t¬J¶Ò†2F÷BVæFW&æVF‚âŠLH«â†2æòF÷BâF†V—"6†R6â6†ævRv†VâF†W’¦ö–â÷F†W"ÆWGFW'2â&VBV6‚ÆWGFW"v—F‚6†÷'BfNŠVârÂt¬J¶ÒVâö–çBVâFW76÷W2âŠLH«âî(	–2FRö–çBâÆWW"f÷&ÖRWWB6†ævW"VæBVÆÆW26RÆ–VçB:N(	–WG&W2ÆWGG&W2âÆ—26†VRÆWGG&RfV2VæRfNŠV',:‡fRâuÒÀ¢6†ö÷6S¥²t6†ö÷6RŠ\H«âv—F‚fNŠVârÂt6†ö—6—2Š\H«âfV2ÆfNŠVâuÒÀ¢v6†ö÷6S¦†–çBs¥²~ŠLH«â†2æòF÷BârÂ~ŠLH«âî(	–2FRö–çBâuÒÀ¢w&—FS¥²t6÷’ŠÍ˜âæBŠİ˜âÂF†Vâw&—FRF†V—"¦ö–æVB6†W226†÷vâârÂu&V6÷–RŠÍ˜âWBŠİ˜âÂV—2:–7&—2ÆWW'2f÷&ÖW2Æœ:–W26öÖÖRFç2ÆRÖöL:†ÆRâuÒÀ¢÷&Ã¥²u&VBŠÍ˜íˆÂŠİ˜íˆÂŠÍ˜âFò–÷W"FV6†W"âv—F‚F†V—"†VÇÂ6ö×&RF†RGvò6†W2–â6†÷'B6VçFVæ6RârÂtÆ—2ŠÍ˜íˆÂŠİ˜íˆÂŠÍ˜â:FöâVç6V–væçBâfV26öâ–FRÂ6ö×&RÆW2FWW‚f÷&ÖW2Fç2VæR‡&6R6÷W'FRâuÒÀ¢ÒÀ¢v"ÖGVÇBÓ×S"ÖÃ"s§°¢Æöö³¥²tÆöö²BF†RÆWGFW"6†RæBf–æB—G2F÷Bâ¬J¶Ò†2—G2F÷B&VÆ÷rÂŠ\H«â†2æòF÷BÂæB¶ŒH«â†2—G2F÷B&÷fRârÂtö'6W'fRÆf÷&ÖRWB6†W&6†RÆRö–çBâ¬J¶Ò6öâö–çBVâFW76÷W2ÂŠ\H«âî(	–Vâ2WB¶ŒH«âÎ(	–RÖFW77W2âuÒÀ¢F÷G3¥²uv†–6‚öbF†W6RÆWGFW'2†2—G2F÷B&÷fSòrÂtÆVVÆÆRFR6W2ÆWGG&W26öâö–çBRÖFW77W2òuÒÀ¢vF÷G3¦†–çBs¥²tÆöö²&÷fRF†RÆWGFW"6†RârÂu&Vv&FRRÖFW77W2FRÆf÷&ÖRFRÆÆWGG&RâuÒÀ¢Æ–ã¥²uv†–6‚öbF†W6RÆWGFW'2†2æòF÷CòrÂtÆVVÆÆRFR6W2ÆWGG&W2î(	–2FRö–çBòuÒÀ¢wÆ–ã¦†–çBs¥²t6ö×&RÆÂF‡&VRÆWGFW'2ârÂt6ö×&RÆW2G&ö—2ÆWGG&W2âuÒÀ¢w&—FS¥²t6÷’Ší˜íˆÂŠÍ˜íˆÂŠİ˜ââ6†V6²F†RF÷B÷6—F–öâ&Vf÷&R6ö×&–ærF†RfNŠVÖ&·2ârÂu&V6÷–RŠí˜íˆÂŠÍ˜íˆÂŠİ˜ââl:—&–f–RÆÆ6RGRö–çBfçBFR6ö×&W"ÆW2fNŠV2âuÒÀ¢÷&Ã¥²u&VBŠí˜íˆÂŠİ˜íˆÂŠÍ˜âÂF†VâW‡Æ–âF†RF–ffW&Væ6R&WGvVVâGvòÆWGFW'26†÷6Vâ'’–÷W"FV6†W"ârÂtÆ—2Ší˜íˆÂŠİ˜íˆÂŠÍ˜âÂV—2W‡Æ—VRÆF–fl:—&Væ6RVçG&RFWW‚ÆWGG&W26†ö—6–W2"FöâVç6V–væçBâuÒÀ¢ÒÀ¢v"ÖGVÇBÓ×S"ÖÃ2s§°¢ÖVæ–æs¥²}Š˜íŠİ˜íŠ½˜âÖVç2(	ÆÆöö¶VBf÷"î(	Ò–âF†RW†×ÆRÂF†R7GVFVçBÆöö¶VBf÷"F†R&öö²â&VBF†Rv÷&BŠ˜íŠİ˜íŠ½˜â'’—G6VÆbârÂ}Š˜íŠİ˜íŠ½˜â6–væ–f–R*²6†W&6Œ:’+²âFç2Î(	–W†V×ÆRÂÎ(	œ:–Ì:‡fR6†W&6Œ:’ÆRÆ—g&RâÆ—2ÆRÖ÷BŠ˜íŠİ˜íŠ½˜â6WVÂâuÒÀ¢Ö–FFÆS¥²uv†–6‚ÆWGFW"—2–âF†RÖ–FFÆRöbŠ˜íŠİ˜íŠ½˜ãòrÂuVVÆÆRÆWGG&RW7BRÖ–Æ–WRFRŠ˜íŠİ˜íŠ½˜âòuÒÀ¢vÖ–FFÆS¦†–çBs¥²u7F'Bg&öÒF†R&–v‡BæBf–æBF†RÆWGFW"v—F†÷WBF÷BârÂt6öÖÖVæ6R:G&ö—FRWBG&÷WfRÆÆWGG&R6ç2ö–çBâuÒÀ¢&7F–6S¥²u&VBŠ˜íŠİ˜íŠ½˜âæBŠ½˜íŠ˜íŠ­˜ââW6RŠ˜íŠİ˜íŠ½˜â–â6VçFVæ6Rv—F‚–÷W"FV6†W.(	—2†VÇârÂtÆ—2Š˜íŠİ˜íŠ½˜âWBŠ½˜íŠ˜íŠ­˜ââV×Æö–RŠ˜íŠİ˜íŠ½˜âFç2VæR‡&6RfV2Î(	––FRFRFöâVç6V–væçBâuÒÀ¢w&—FS¥²t6÷’&÷F‚v÷&G2ÂF†VâVæFW&Æ–æRF†R6V6öæBÆWGFW"–âV6‚ârÂu&V6÷–RÆW2FWW‚Ö÷G2ÂV—26÷VÆ–væRÆFWW†œ:†ÖRÆWGG&RFR6†7VââuÒÀ¢ÒÀ¢v"Ö6†–ÆBÓ×S"ÖÃs§°¢7F÷'“¥²t†&–&6–C¢FŒH«â†2F‡&VRF÷G2&÷fR—Bâ×V†ÖÖB6÷VçFVBF†VÓ¢öæRÂGvòÂF‡&VRârÂt†&–&F—B¢FŒH«âG&ö—2ö–çG2RÖFW77W2â×V†ÖÖBÆW26ö×FR¢VâÂFWW‚ÂG&ö—2âuÒÀ¢6÷VçC¥²uv†W&R—2F†RÆWGFW"v—F‚F‡&VRF÷G2&÷fR—CòrÂtü;’W7BÆÆWGG&RV’G&ö—2ö–çG2RÖFW77W2òuÒÀ¢v6÷VçC¦†–çBs¥²t6÷VçBF†RF÷G2&÷fRF†RÆWGFW"ârÂt6ö×FRÆW2ö–çG2RÖFW77W2FRÆÆWGG&RâuÒÀ¢–çC¥²tG&rF‡&VRF÷G2&÷fRF†R6†RöbFŒH«âârÂtFW76–æRG&ö—2ö–çG2RÖFW77W2FRÆf÷&ÖRFRFŒH«ââuÒÀ¢6“¥²uö–çBFòFŒH«âæB6’˜}˜í‹™˜}™Š½˜íŠ}Š˜Â…F†—2—2FŒH«â’ârÂtÖöçG&RFŒH«âWBF—2˜}˜í‹™˜}™Š½˜íŠ}Š˜Â…fö–6’FŒH«â’âuÒÀ¢ÒÀ¢v"Ö6†–ÆBÓ×S"ÖÃ"s§°¢F6³¥²u–÷W"FV6†W"&VG2Š­˜â÷"Š½˜ââ–6²F†RÖF6†–ær6&BÂF†Vâ&WVBF†R6÷VæBârÂuFöâVç6V–væçBÆ—BŠ­˜â÷RŠ½˜ââ6†ö—6—2Æ&öææR6'FRÂV—2,:—:‡FRÆR6öââuÒÀ¢–6³¥²uv†W&R—2FŒH«âv—F‚fNŠVòrÂtü;’W7BFŒH«âfV2ÆfNŠVòuÒÀ¢w–6³¦†–çBs¥²uFŒH«â†2F‡&VRF÷G2&÷fR—BârÂuFŒH«âG&ö—2ö–çG2RÖFW77W2âuÒÀ¢G&s¥²uWBfNŠV&÷fRFŒH«âw&—GFVâ'’–÷W"FV6†W"ârÂtÖWG2VæRfNŠVRÖFW77W2N(	—VâFŒH«â:–7&—B"FöâVç6V–væçBâuÒÀ¢ÒÀ¢v"Ö6†–ÆBÓ×S"ÖÃ2s§°¢7F÷'“¥²t×V†ÖÖBWBF÷vâF‡&VR6&G2â†&–&6–C¢ö–çBFò,H«âÂF†VâFòFŒH«âârÂt×V†ÖÖB÷6RG&ö—26'FW2â†&–&F—B¢ÖöçG&R,H«âÂV—2FŒH«ââuÒÀ¢&¥²uv†W&R—2,H«ãòrÂtü;’W7B,H«âòuÒÀ¢v&¦†–çBs¥²t,H«â†2öæRF÷BVæFW&æVF‚ârÂt,H«âVâö–çBVâFW76÷W2âuÒÀ¢F¥²uv†W&R—2LH«ãòrÂtü;’W7BLH«âòuÒÀ¢wF¦†–çBs¥²uLH«â†2GvòF÷G2&÷fR—BârÂuLH«âFWW‚ö–çG2RÖFW77W2âuÒÀ¢Æ“¥²u6‡VffÆRF†R6&G2âÆ—7FVâæB6†ö÷6RÂF†VâæÖR6&Bf÷"–÷W"FV6†W"ârÂtÜ:–ÆævRÆW26'FW2â8–6÷WFRWB6†ö—6—2ÂV—2æöÖÖRVæR6'FR:FöâVç6V–væçBâuÒÀ¢G&s¥²tG&röæRF÷B&VÆ÷r,H«âÂGvò&÷fRLH«âæBF‡&VR&÷fRFŒH«âârÂtFW76–æRVâö–çB6÷W2,H«âÂFWW‚RÖFW77W2FRLH«âWBG&ö—2RÖFW77W2FRFŒH«ââuÒÀ¢ÒÀ§Ò“° ¤ö&¦V7Bæ76–vâ†&Vv–ææW%V’Â°¢}˜]Šİ˜˜‹Š}Š­˜¢s¥²t×’ÖVÖ÷&—6F–öârÂtÖW2FW‡FW2:Ü:–Ö÷&—6W"rÂtÖ—2FW‡F÷2&ÖVÖ÷&—¦"rÂt†fÆâ6–rÂtW¦&W&ÆW&–ÒuÒÀ¢}Š‹}Š}˜-Š’Š}˜MŠİ˜‹‚s¥²u&V6ÆÂ6&BrÂt6'FRFRÜ:–Ö÷&—6F–öârÂuF&¦WFFRÖVÖ÷&—¦6œ;6ârÂt¶B†fÆârÂtW¦&W"¶'LKuÒÀ¢}Š=Ší˜™Š}˜M˜m‹R˜M˜MŠ}‹=Š­‹˜}Š}‹s¥²t†–FRF†RFW‡BFò&V6ÆÂ—BrÂtÖ7VW"ÆRFW‡FR÷W"ÆR,:–6—FW"rÂtö7VÇF"VÂFW‡Fò&&V6÷&F&ÆòrÂu6VÖ'Vç––¶âFV·2VçGV²ÖVæv†fÂrÂtW¦&W&FVâ–¦Ö²œ:v–âÖWFæ’v—¦ÆRuÒÀ¢}Š=‹˜}‹Š}˜M˜m‹Rs¥²u6†÷rF†RFW‡BrÂtff–6†W"ÆRFW‡FRrÂtÖ÷7G&"VÂFW‡FòrÂuGVæ§V¶¶âFV·2rÂtÖWFæ’|;g7FW"uÒÀ¢}Š}˜=Š­Š‚˜]˜bŠİ˜‹˜2s¥²uw&—FRg&öÒÖVÖ÷'’rÂ|8–7&—2FRÜ:–Öö—&RrÂtW67&–&RFRÖVÖ÷&–rÂuGVÆ—2F&—F–ævFârÂtW¦&W&FVâ–¢uÒÀ¢}Š­Šİ˜-˜"˜]˜bŠ}˜MŠİ˜‹‚Š}˜M˜=Š­Š}Š˜¢s¥²t6†V6²w&—GFVâ&V6ÆÂrÂul:—&–f–W"ÆR&VÂ:–7&—BrÂt6ö×&ö&"ÆW67&—GW&FRÖVÖ÷&–rÂu6VÖ²†fÆâ&W'GVÆ—2rÂu–¬KÌKW¦&W&’¶öçG&öÂWBuÒÀ¢}ŠİŠ}˜b˜˜-Š¢Š}˜M˜]‹Š}ŠÍ‹Š’s¥²u&Wf–Wr—2GVRrÂu,:—f—6–öâ:f—&RrÂuFö6&W6"rÂtÖ6VçGV²ÖVæwVÆær¶¦’rÂuFV·&"¦ÖìKuÒÀ¢}Š}˜M˜]‹Š}ŠÍ‹Š’Š}˜MŠ­Š}˜M˜­Š’s¥²tæW‡B&Wf–WrrÂu&ö6†–æR,:—f—6–öârÂu,;7†–Öò&W6òrÂuVÆær¶¦’6WFW'W6ç–rÂu6öç&¶’FV·&"uİ»ãm¢G§²ÚîÆ­yÖfV2ÆW2Ö'VW2FRfNŠVÂV—2Æ—2ÆW2ÆWGG&W2Fç2Î(	–÷&G&Râ"À¢$6÷–‹˜íŠ˜í‹˜â’‹­˜í‹˜í‹=˜â6öâ7W26–væ÷2FRfNŠV’ÆVRÆ2ÆWG&2Vâ÷&FVââ"À¢%6Æ–â‹˜íŠ˜í‹˜âFâ‹­˜í‹˜í‹=˜â&W'6W'FFæFfNŠV‚Â¶V×VF–â&6‡W'VbÖVæv–·WBW'WFââ"À¢-‹˜íŠ˜í‹˜âfR‹­˜í‹˜í‹=˜â¶VÆ–ÖVÆW&–æ’fWF†Æ,K–Æ–¢Â&LKæFâ†&fÆW&’<K&–Æö·Râ ¢ÒÀ¢&÷&Â#¢°¢%&VB‹˜íŠ˜í‹˜âæB‹­˜í‹˜í‹=˜âFò–÷W"FV6†W"â6²f÷"âW†×ÆRW6–ærV6‚v÷&Bâ"À¢$Æ—2‹˜íŠ˜í‹˜âWB‹­˜í‹˜í‹=˜â:FöâVç6V–væçBâFVÖæFRVâW†V×ÆR÷W"6†VRÖ÷Bâ"À¢$ÆVR‹˜íŠ˜í‹˜â’‹­˜í‹˜í‹=˜âGRFö6VçFRâ–FRVâV¦V×Æò6öâ6FÆ'&â"À¢$&6¶â‹˜íŠ˜í‹˜âFâ‹­˜í‹˜í‹=˜â¶WFwW'RâÖ–çF6GR6öçFö‚VævwVæâ&v’6WF–W&¶Fââ"À¢-‹˜íŠ˜í‹˜âfR‹­˜í‹˜í‹=˜â¶VÆ–ÖVÆW&–æ’;lI÷&WFÖVæ–æRö·Râ†W"¶VÆ–ÖRœ:v–â&—"·VÆÆìKÒ;g&æ\Iö’—7FRâ ¢Ğ¢ÒÀ¢&"ÖGVÇBÓ×SRÖÃ2#¢°¢'&VB#¢°¢$6ö×&RV6‚ÆWGFW"v—F‚F†RöæRF†BÆöö·2Æ–¶R—Bâ&VB‹˜íŠ˜í‹˜âæB‹­˜í‹˜í‹=˜ââF†VâÆ—7FVâFò‹˜íŠ˜í‹˜âŠ}˜M‹™˜íŠÍ˜ı˜M˜òŠ}˜M‹}™˜í‹™˜­˜-˜â(	ÅF†RÖâ7&÷76VBF†R&öN(	Ò’â"À¢$6ö×&R6†VRÆWGG&R:6VÆÆRV’ÇV’&W76VÖ&ÆRâÆ—2‹˜íŠ˜í‹˜âWB‹­˜í‹˜í‹=˜ââ8–6÷WFRVç7V—FR‹˜íŠ˜í‹˜âŠ}˜M‹™˜íŠÍ˜ı˜M˜òŠ}˜M‹}™˜í‹™˜­˜-˜âŒ*²Î(	–†öÖÖRG&fW'<:’Æ&÷WFR+²’â"À¢$6ö×&6FÆWG&6öâÆVR6RÆR&V6RâÆVR‹˜íŠ˜í‹˜â’‹­˜í‹˜í‹=˜ââÇVVvòW67V6†‹˜íŠ˜í‹˜âŠ}˜M‹™˜íŠÍ˜ı˜M˜òŠ}˜M‹}™˜í‹™˜­˜-˜âŒ*´VÂ†öÖ'&R7'W¬;2Æ6ÆÆ\+²’â"À¢$&æF–æv¶â6WF–‡W'VbFVævâ‡W'Vb–ær6V—&2â&6‹˜íŠ˜í‹˜âFâ‹­˜í‹˜í‹=˜ââ¶V×VF–âFVæv"‹˜íŠ˜í‹˜âŠ}˜M‹™˜íŠÍ˜ı˜M˜òŠ}˜M‹}™˜í‹™˜­˜-˜â(	ÄÆVÆ¶’—GRÖVÆ–çF2¦Æî(	Ò’â"À¢$†W"†&f’öæ&Vç¦W–Vâ†&fÆR¶,YüKÆY÷LK"â‹˜íŠ˜í‹˜âfR‹­˜í‹˜í‹=˜â¶VÆ–ÖVÆW&–æ’ö·Râ&LKæFâ‹˜íŠ˜í‹˜âŠ}˜M‹™˜íŠÍ˜ı˜M˜òŠ}˜M‹}™˜í‹™˜­˜-˜â(	ÄFÒ–öÇRv\:wF(	Ò’<;ÆÖÆW6–æ’F–æÆRâ ¢ÒÀ¢&ÖF6‚#¢°¢%v†–6‚ÆWGFW"FöW2‹˜íŠ˜í‹˜â7F'Bv—Fƒò"À¢%"VVÆÆRÆWGG&R6öÖÖVæ6R‹˜íŠ˜í‹˜âò"À¢,+õ÷"\:’ÆWG&V×–W¦‹˜íŠ˜í‹˜ãò"À¢$‡W'Vb¶‚–ærÖVævvÆ’‹˜íŠ˜í‹˜ãò"À¢-‹˜íŠ˜í‹˜â†æv’†&fÆR&YöÌK–÷#ò ¢ÒÀ¢'w&—FR#¢°¢$6÷’‹}˜íˆÂ‹˜íˆÂ‹˜íˆÂ‹­˜ââ6†V6²F†RF÷G2æBF†RfNŠVÖ&·2â"À¢$6÷–R‹}˜íˆÂ‹˜íˆÂ‹˜íˆÂ‹­˜ââl:—&–f–RÆW2ö–çG2WBÆW2Ö'VW2FRfNŠVâ"À¢$6÷–‹}˜íˆÂ‹˜íˆÂ‹˜íˆÂ‹­˜ââ&Wf—6Æ÷2VçF÷2’Æ÷26–væ÷2FRfNŠVâ"À¢%6Æ–â‹}˜íˆÂ‹˜íˆÂ‹˜íˆÂ‹­˜ââ6VÖ²F—F–²FâFæFfNŠV‚â"À¢-‹}˜íˆÂ‹˜íˆÂ‹˜íˆÂ‹­˜â†&fÆW&–æ’–¢âæö·FÆ,KâfRfWF†Æ,Kâ–W&–æ’¶öçG&öÂWBâ ¢ÒÀ¢&÷&Â#¢°¢%&VBF†RÆWGFW'2æBW‡Æ–âFò–÷W"FV6†W"†÷r–÷RFVÆÂGvòöbF†VÒ'Bâ"À¢$Æ—2ÆW2ÆWGG&W2ÂV—2W‡Æ—VR:FöâVç6V–væçB6öÖÖVçBGRVâF—7F–æwVW2FWW‚â"À¢$ÆVRÆ2ÆWG&2’W‡Æ–6GRFö6VçFR<;6ÖòF—7F–æwVW2F÷2FRVÆÆ2â"À¢$&6‡W'VbÖ‡W'Vb—GRFâFW&æv¶â¶WFwW'R6&ÖVÖ&W¦¶âGVF&—Fç–â"À¢$†&fÆW&’ö·Râ9lI÷&WFÖVæ–æR'VæÆ&Fâ–¶—6–æ’æ<KÂœK'BWGFœIö–æ’æÆBâ ¢Ğ¢ÒÀ¢&"Ö6†–ÆBÓ×SRÖÃ#¢°¢'&VB#¢°¢$×V†ÖÖB6—2Â(	ÅF†—2—2<J¶âî(	Ò†&–&6—2Â(	ÅF†—2—26ŒJ¶ââ—B†2F‡&VRF÷G2&÷fR—Bî(	Ò"À¢$Öö†ÖÖVBF—B*²fö–6’<J¶ââ+²†&–&F—B*²fö–6’6ŒJ¶ââ–Â÷'FRG&ö—2ö–çG2RÖFW77W2â+²"À¢$×V†ÖÖBF–6S¢*´W7FW2<J¶ì+²â†&–&F–6S¢*´W7FW26ŒJ¶ââF–VæRG&W2VçF÷2Væ6–Ö+²â"À¢$×V†ÖÖB&W&¶FÂ(	Ä–æ’<J¶âî(	Ò†&–&‚&W&¶FÂ(	Ä–æ’6ŒJ¶ââFF–vF—F–²F’F6ç–î(	Ò"À¢$×V†ÖÖVBÂ(	Ä'R<:æâÎ(	ÒFW"â†&–&RÂ(	Ä'RYü:æââ9Ç7L;ÆæFR;Ì:ræö·Ff"Î(	ÒFW"â ¢ÒÀ¢&ÖF6‚#¢°¢%v†–6‚öæR—26ŒJ¶ãò"À¢$ü;’W7B6ŒJ¶âò"À¢,+ô7\:ÂW26ŒJ¶ãò"À¢%–ærÖæ¶‚6ŒJ¶ãò"À¢,Yì:æâ†æv—6“ò ¢ÒÀ¢'w&—FR#¢°¢$Æöö²BF†R6&G2âG&rÆWGFW"–âF†Rv†—FR76Râ&VÖVÖ&W"F†RF÷G2æBF†RfNŠVÖ&²â"À¢%&Vv&FRÆW26'FW2âG&6RVæRÆWGG&RFç2Î(	–W76R&Ææ2âVç6RW‚ö–çG2WB:ÆfNŠVâ"À¢$Ö—&Æ2F&¦WF2âF–'V¦VæÆWG&VâVÂW76–òVâ&Ææ6òâ&V7VW&FÆ÷2VçF÷2’ÆfNŠVâ"À¢$Æ–†B¶BÖ¶B—GRâÇV¶—26GR‡W'VbF’'VærWF–‚â–ævBF—F–²FâFæFfNŠV‚â"À¢$¶'FÆ&&²â&W–¢Ææ&—"†&b:v—¢âæö·FÆ,KfRfWF†œKVçWFÖâ ¢ÒÀ¢&÷&Â#¢°¢%–÷W"FV6†W"&VG2ÆWGFW"âÆ—7FVâÂ6†ö÷6R—G26&BæB&WVBF†R6÷VæBâ"À¢%FöâVç6V–væçBÆ—BVæRÆWGG&Râ8–6÷WFRÂ6†ö—6—2Æ6'FR6÷'&W7öæFçFRWB,:—:‡FRÆR6öââ"À¢%GRFö6VçFRÆVRVæÆWG&âW67V6†ÂVÆ–vRÆF&¦WF6÷'&W7öæF–VçFR’&W—FRVÂ6öæ–Fòâ"À¢$wW'RÖVÖ&66GR‡W'VbâFVæv"Â–Æ–‚¶Fç–Â¶V×VF–âVÆær'Vç––ç–â"À¢,9lI÷&WFÖVæ–â&—"†&bö·W"âF–æÆRÂ¶'LKìK6\:rfR6W6’FV·&&Æâ ¢Ğ¢ÒÀ¢&"Ö6†–ÆBÓ×SRÖÃ"#¢°¢'&VB#¢°¢$†&–&G&w2š<HBâF†Vâ6†RWG2F÷B&÷fR—BFòw&—FRˆÜHBâ"À¢$†&–&G&6Rš<HBâV—2VÆÆR¦÷WFRVâö–çBRÖFW77W2÷W":–7&—&RˆÜHBâ"À¢$†&–&F–'V¦š<HBâFW7\:—2;FRVâVçFòVæ6–Ö&W67&–&—"ˆÜHBâ"À¢$†&–&‚ÖVÇV¶—2š<HBâ¶V×VF–âF–ÖVæÖ&‚6GRF—F–²F’F6ç–VçGV²ÖVçVÆ—2ˆÜHBâ"À¢$†&–&R<:&B†&f–æ’:v—¦W"â6öç&;Ç7L;ÆæR&—"æö·F¶÷–&²L:&B–¦"â ¢ÒÀ¢&ÖF6‚#¢°¢%v†–6‚öæR—2ˆÜHCò"À¢$ü;’W7BˆÜHBò"À¢,+ô7\:ÂW2ˆÜHCò"À¢%–ærÖæ¶‚ˆÜHCò"À¢$L:&B†æv—6“ò ¢ÒÀ¢'w&—FR#¢°¢$Æöö²BF†R6&G2âG&rÆWGFW"–âF†Rv†—FR76Râ&VÖVÖ&W"F†RF÷G2æBF†RfNŠVÖ&²â"À¢%&Vv&FRÆW26'FW2âG&6RVæRÆWGG&RFç2Î(	–W76R&Ææ2âVç6RW‚ö–çG2WB:ÆfNŠVâ"À¢$Ö—&Æ2F&¦WF2âF–'V¦VæÆWG&VâVÂW76–òVâ&Ææ6òâ&V7VW&FÆ÷2VçF÷2’ÆfNŠVâ"À¢$Æ–†B¶BÖ¶B—GRâÇV¶—26GR‡W'VbF’'VærWF–‚â–ævBF—F–²FâFæFfNŠV‚â"À¢$¶'FÆ&&²â&W–¢Ææ&—"†&b:v—¢âæö·FÆ,KfRfWF†œKVçWFÖâ ¢ÒÀ¢&÷&Â#¢°¢%–÷W"FV6†W"&VG2ÆWGFW"âÆ—7FVâÂ6†ö÷6R—G26&BæB&WVBF†R6÷VæBâ"À¢%FöâVç6V–væçBÆ—BVæRÆWGG&Râ8–6÷WFRÂ6†ö—6—2Æ6'FR6÷'&W7öæFçFRWB,:—:‡FRÆR6öââ"À¢%GRFö6VçFRÆVRVæÆWG&âW67V6†ÂVÆ–vRÆF&¦WF6÷'&W7öæF–VçFR’&W—FRVÂ6öæ–Fòâ"À¢$wW'RÖVÖ&66GR‡W'VbâFVæv"Â–Æ–‚¶Fç–Â¶V×VF–âVÆær'Vç––ç–â"À¢,9lI÷&WFÖVæ–â&—"†&bö·W"âF–æÆRÂ¶'LKìK6\:rfR6W6’FV·&&Æâ ¢Ğ¢ÒÀ¢&"Ö6†–ÆBÓ×SRÖÃ2#¢°¢'&VB#¢°¢$×V†ÖÖBÆ—2F†R6&G2öâF†RF&ÆRâ†&–&6—2Â(	ÄÆWN(	—2WBV6‚ÆWGFW"æW‡BFòF†RöæRF†BÆöö·2Æ–¶R—Bî(	Ò"À¢$Öö†ÖÖVB÷6RÆW26'FW27W"ÆF&ÆRâ†&–&F—B*²Æ:vöç26†VRÆWGG&R:<;GL:’FR6VÆÆRV’ÇV’&W76VÖ&ÆRâ+²"À¢$×V†ÖÖBöæRÆ2F&¦WF2VâÆÖW6â†&–&F–6S¢*µöævÖ÷26FÆWG&§VçFòÆVR6RÆR&V6\+²â"À¢$×V†ÖÖBÖVÆWF¶¶â¶BF’F2ÖV¦â†&–&‚&W&¶FÂ(	ÄÖ&’ÆWF¶¶â6WF–‡W'VbF’6V&VÆ‚‡W'Vb–ær6V—&2FVævæç–î(	Ò"À¢$×V†ÖÖVB¶'FÆ,KÖ6–¶÷–"â†&–&RÂ(	Ä†W"†&f’öæ&Vç¦W–Vâ†&f–â–ìKæ¶÷–ÌKÒÎ(	ÒFW"â ¢ÒÀ¢&ÖF6‚#¢°¢%v†–6‚öæR—2<J¶ãò"À¢$ü;’W7B<J¶âò"À¢,+ô7\:ÂW2<J¶ãò"À¢%–ærÖæ¶‚<J¶ãò"À¢%<:æâ†æv—6“ò ¢ÒÀ¢'w&—FR#¢°¢$Æöö²BF†R6&G2âG&rÆWGFW"–âF†Rv†—FR76Râ&VÖVÖ&W"F†RF÷G2æBF†RfNŠVÖ&²â"À¢%&Vv&FRÆW26'FW2âG&6RVæRÆWGG&RFç2Î(	–W76R&Ææ2âVç6RW‚ö–çG2WB:ÆfNŠVâ"À¢$Ö—&Æ2F&¦WF2âF–'V¦VæÆWG&VâVÂW76–òVâ&Ææ6òâ&V7VW&FÆ÷2VçF÷2’ÆfNŠVâ"À¢$Æ–†B¶BÖ¶B—GRâÇV¶—26GR‡W'VbF’'VærWF–‚â–ævBF—F–²FâFæFfNŠV‚â"À¢$¶'FÆ&&²â&W–¢Ææ&—"†&b:v—¢âæö·FÆ,KfRfWF†œKVçWFÖâ ¢ÒÀ¢&÷&Â#¢°¢%–÷W"FV6†W"&VG2ÆWGFW"âÆ—7FVâÂ6†ö÷6R—G26&BæB&WVBF†R6÷VæBâ"À¢%FöâVç6V–væçBÆ—BVæRÆWGG&Râ8–6÷WFRÂ6†ö—6—2Æ6'FR6÷'&W7öæFçFRWB,:—:‡FRÆR6öââ"À¢%GRFö6VçFRÆVRVæÆWG&âW67V6†ÂVÆ–vRÆF&¦WF6÷'&W7öæF–VçFR’&W—FRVÂ6öæ–Fòâ"À¢$wW'RÖVÖ&66GR‡W'VbâFVæv"Â–Æ–‚¶Fç–Â¶V×VF–âVÆær'Vç––ç–â"À¢,9lI÷&WFÖVæ–â&—"†&bö·W"âF–æÆRÂ¶'LKìK6\:rfR6W6’FV·&&Æâ ¢Ğ¢Ğ§Ò“° ¢òò7WÆVÖVçFÂG&ç6ÆF–öç2f÷"&&–2&VF–ærVæ—B6—‚à¤ö&¦V7Bæ76–vâ†&Vv–ææW%V’Â°¢-Š}˜M˜Š}Š˜Š}˜M˜-Š}˜#¢°¢$lH«âæBHb"À¢$lH«âWBHb"À¢$lH«â’Hb"À¢$lH«âFâHb"À¢$l:"fR¼Hb ¢ÒÀ¢-Š}˜M˜=Š}˜˜Š}˜M˜MŠ}˜R#¢°¢$¼HbæBÌHÒ"À¢$¼HbWBÌHÒ"À¢$¼Hb’ÌHÒ"À¢$¼HbFâÌHÒ"À¢$¶VbfRÌ:&Ò ¢ÒÀ¢-Š}˜M˜]˜­˜R˜Š}˜M˜m˜˜b#¢°¢$ÜJ¶ÒæBìZ¶â"À¢$ÜJ¶ÒWBìZ¶â"À¢$ÜJ¶Ò’ìZ¶â"À¢$ÜJ¶ÒFâìZ¶â"À¢$Ü:æÒfRì;¶â ¢ÒÀ¢-Š™‹}˜íŠ}˜-˜íŠ­˜íŠrŠ}˜M‹}™˜íŠ}Š™˜˜íŠ}˜M‹™˜íŠ}Š™#¢°¢$6&G2f÷"šÜH«âæB©<H«â"À¢$ÆW26'FW2FRšÜH«âWB©<H«â"À¢$Æ2F&¦WF2FRšÜH«â’©<H«â"À¢$¶BšÜH«âFâ©<H«â"À¢%LKfR¬K¶'FÆ,K ¢ÒÀ¢-˜m˜í‹m˜í‹˜ò˜m˜ı˜-™-‹}˜íŠ˜âŠ}˜M™-‹­˜í˜­™-˜m™#¢°¢$FF–ærF†RF÷BFòÖ¶Rv†–â"À¢$¦÷WFW"ÆRö–çBFRv†–â"À¢$;F–Ö÷2VÂVçFòFRv†–â"À¢$ÖVæÖ&‚F—F–²v†–â"À¢$v–ìKâæö·F<KìKV¶Æ—–÷'W¢ ¢ÒÀ¢-˜m˜ı‹}˜íŠ}Š™˜-˜òŠ}˜M™-Šİ˜ı‹˜ı˜˜˜âŠ™Š}˜M™-Š™‹}˜íŠ}˜-˜íŠ}Š­™#¢°¢$ÖF6‚F†RÆWGFW'2FòF†R6&G2"À¢$76ö6–W"ÆW2ÆWGG&W2W‚6'FW2"À¢$V×&V¦Æ2ÆWG&26öâÆ2F&¦WF2"À¢%Fæ¶â‡W'VbFVævâ¶B"À¢$†&fÆW&’¶'FÆ&Æ\YöÆ\Y÷F—" ¢Ğ§Ò“°¤ö&¦V7Bæ76–vâ†&Vv–ææW$&Æö6·2Â°¢&"ÖGVÇBÓ×SbÖÃ#¢°¢'&VB#¢°¢$–âF†RV7FW&â&&–267&—BÂlH«â†2öæRF÷B&÷fR—BæBHb†2Gvòâ&VB&÷F‚v—F‚fNŠVâ"À¢$Fç2Î(	œ:–7&—GW&R&&R÷&–VçFÆRÂlH«âVâö–çBRÖFW77W2WBHbVâFWW‚âÆ—2ÆW2FWW‚fV2ÆfNŠVâ"À¢$VâÆW67&—GW&:&&R÷&–VçFÂÂlH«âÆÆWfVâVçFòVæ6–Ö’HbÆÆWfF÷2âÆVRÖ&26öâfNŠVâ"À¢$FÆÒGVÆ—6â&"F–×W"ÂlH«âÖV×Vç–’6GRF—F–²F’F2FâHbÖV×Vç–’GVâ&6¶VGVÖGVç–FVævâfNŠV‚â"À¢$FüI÷R&–¬K<KæFl:&ìKâ;Ç7L;ÆæFR&—"Â¼HlKâ;Ç7L;ÆæFR–¶’æö·Ff&LK"âK¶—6–æ’FRfWF†–Æö·Râ ¢ÒÀ¢&ÖF6‚#¢°¢%v†–6‚ÆWGFW"FöW2˜-˜í‹˜íŠı˜â7F'Bv—Fƒò"À¢%"VVÆÆRÆWGG&R6öÖÖVæ6R˜-˜í‹˜íŠı˜âò"À¢,+ô6öâ\:’ÆWG&V×–W¦˜-˜í‹˜íŠı˜ãò"À¢$¶‚‡W'VbW'FÖFÆÒ˜-˜í‹˜íŠı˜ãò"À¢-˜-˜í‹˜íŠı˜â†æv’†&fÆR&YöÌK–÷#ò ¢ÒÀ¢'w&—FR#¢°¢$6÷’˜˜íŠ­˜íŠİ˜âæB˜-˜í‹˜íŠı˜âv—F‚F†V—"fNŠVÖ&·2ÂF†Vâ&VBF†RÆWGFW'2–â÷&FW"â"À¢$6÷–R˜˜íŠ­˜íŠİ˜âWB˜-˜í‹˜íŠı˜âfV2ÆW2fNŠV2ÂV—2Æ—2ÆW2ÆWGG&W2Fç2Î(	–÷&G&Râ"À¢$6÷–˜˜íŠ­˜íŠİ˜â’˜-˜í‹˜íŠı˜â6öâ7W2fNŠV2’ÆVRÆ2ÆWG&2Vâ÷&FVââ"À¢%6Æ–â˜˜íŠ­˜íŠİ˜âFâ˜-˜í‹˜íŠı˜âFVævâFæFfNŠV‚Â¶V×VF–â&6‡W'VbÖVæv–·WBW'WFââ"À¢-˜˜íŠ­˜íŠİ˜âfR˜-˜í‹˜íŠı˜â¶VÆ–ÖVÆW&–æ’fWF†Æ,K–Æ–¢Â6öç&†&fÆW&’<K&–Æö·Râ ¢ÒÀ¢&÷&Â#¢°¢%&VB˜˜íŠ­˜íŠİ˜âæB˜-˜í‹˜íŠı˜âFò–÷W"FV6†W"æB6²f÷"âW†×ÆRv—F‚V6‚v÷&Bâ"À¢$Æ—2˜˜íŠ­˜íŠİ˜âWB˜-˜í‹˜íŠı˜â:FöâVç6V–væçBWBFVÖæFRVâW†V×ÆR÷W"6†VRÖ÷Bâ"À¢$ÆVR˜˜íŠ­˜íŠİ˜â’˜-˜í‹˜íŠı˜âGRFö6VçFR’–FRVâV¦V×Æò6öâ6FÆ'&â"À¢$&6¶â˜˜íŠ­˜íŠİ˜âFâ˜-˜í‹˜íŠı˜â¶WFwW'RÂ¶V×VF–âÖ–çF6GR6öçFö‚&v’6WF–W&¶Fââ"À¢-˜˜íŠ­˜íŠİ˜âfR˜-˜í‹˜íŠı˜â¶VÆ–ÖVÆW&–æ’;lI÷&WFÖVæ–æRö·RfR†W"&—&’œ:v–â&—";g&æV²—7FRâ ¢Ğ¢ÒÀ¢&"ÖGVÇBÓ×SbÖÃ"#¢°¢'&VB#¢°¢$6ö×&R¼HbÆöæRæB¦ö–æVC¢˜=˜íˆÂ˜=˜í˜âF†Vâ6ö×&R—Bv—F‚ÌHÓ¢˜M˜íˆÂ˜M˜í˜âÆöö²BV6‚6†R&Vf÷&R&VF–ærâ"À¢$6ö×&R¼Hb—6öÌ:’WBÆœ:’¢˜=˜íˆÂ˜=˜í˜âV—26ö×&RÖÆR:ÌHÒ¢˜M˜íˆÂ˜M˜í˜âö'6W'fRÆW2f÷&ÖW2fçBFRÆ—&Râ"À¢$6ö×&¼Hb—6ÆF’VæÆ¦F¢˜=˜íˆÂ˜=˜í˜âÇVVvò6ö×:&Æ6öâÌHÓ¢˜M˜íˆÂ˜M˜í˜âl:Ö¦FRVâÆf÷&ÖçFW2FRÆVW"â"À¢$&æF–æv¶â&VçGV²¼HbGVævvÂFâ&W'6Ö'Væs¢˜=˜íˆÂ˜=˜í˜â¶V×VF–â&æF–æv¶âFVævâÌHÓ¢˜M˜íˆÂ˜M˜í˜âW&†F–¶â&VçGV²6V&VÇVÒÖVÖ&6â"À¢$¶Vf–âFV²&YüKæfR&—FœYö–²&œ:v–ÖÆW&–æ’¶,YüKÆY÷LK#¢˜=˜íˆÂ˜=˜í˜â6öç&Ì:&ÖÆ¶,YüKÆY÷LK#¢˜M˜íˆÂ˜M˜í˜âö·VÖFâ;fæ6R&œ:v–ÖÆW&–æR&²â ¢ÒÀ¢&ÖF6‚#¢°¢%v†–6‚ÆWGFW"FöW2˜=˜íŠ­˜íŠ˜â7F'Bv—Fƒò"À¢%"VVÆÆRÆWGG&R6öÖÖVæ6R˜=˜íŠ­˜íŠ˜âò"À¢,+ô6öâ\:’ÆWG&V×–W¦˜=˜íŠ­˜íŠ˜ãò"À¢$¶‚‡W'VbW'FÖFÆÒ˜=˜íŠ­˜íŠ˜ãò"À¢-˜=˜íŠ­˜íŠ˜â†æv’†&fÆR&YöÌK–÷#ò ¢ÒÀ¢'w&—FR#¢°¢$6÷’˜=˜íŠ­˜íŠ˜âæB˜M˜íŠ˜íŠ½˜âv—F‚F†V—"fNŠVÖ&·2ÂF†Vâ&VBF†RÆWGFW'2–â÷&FW"â"À¢$6÷–R˜=˜íŠ­˜íŠ˜âWB˜M˜íŠ˜íŠ½˜âfV2ÆW2fNŠV2ÂV—2Æ—2ÆW2ÆWGG&W2Fç2Î(	–÷&G&Râ"À¢$6÷–˜=˜íŠ­˜íŠ˜â’˜M˜íŠ˜íŠ½˜â6öâ7W2fNŠV2’ÆVRÆ2ÆWG&2Vâ÷&FVââ"À¢%6Æ–â˜=˜íŠ­˜íŠ˜âFâ˜M˜íŠ˜íŠ½˜âFVævâFæFfNŠV‚Â¶V×VF–â&6‡W'VbÖVæv–·WBW'WFââ"À¢-˜=˜íŠ­˜íŠ˜âfR˜M˜íŠ˜íŠ½˜â¶VÆ–ÖVÆW&–æ’fWF†Æ,K–Æ–¢Â6öç&†&fÆW&’<K&–Æö·Râ ¢ÒÀ¢&÷&Â#¢°¢%&VB˜=˜íŠ­˜íŠ˜âæB˜M˜íŠ˜íŠ½˜âFò–÷W"FV6†W"æB6²f÷"âW†×ÆRv—F‚V6‚v÷&Bâ"À¢$Æ—2˜=˜íŠ­˜íŠ˜âWB˜M˜íŠ˜íŠ½˜â:FöâVç6V–væçBWBFVÖæFRVâW†V×ÆR÷W"6†VRÖ÷Bâ"À¢$ÆVR˜=˜íŠ­˜íŠ˜â’˜M˜íŠ˜íŠ½˜âGRFö6VçFR’–FRVâV¦V×Æò6öâ6FÆ'&â"À¢$&6¶â˜=˜íŠ­˜íŠ˜âFâ˜M˜íŠ˜íŠ½˜â¶WFwW'RÂ¶V×VF–âÖ–çF6GR6öçFö‚&v’6WF–W&¶Fââ"À¢-˜=˜íŠ­˜íŠ˜âfR˜M˜íŠ˜íŠ½˜â¶VÆ–ÖVÆW&–æ’;lI÷&WFÖVæ–æRö·RfR†W"&—&’œ:v–â&—";g&æV²—7FRâ ¢Ğ¢ÒÀ¢&"ÖGVÇBÓ×SbÖÃ2#¢°¢'&VB#¢°¢%7FæFÆöæRìZ¶â†2F÷B&÷fR—BâÜJ¶Ò†2æòF÷Bâ6ö×&RF†V—"¦ö–æVB6†W2ÂF†Vâ&VB˜]˜í‹=˜íŠİ˜âæB˜m˜í‹-˜í˜M˜ââ"À¢$ìZ¶â—6öÌ:’Vâö–çBRÖFW77W2âÜJ¶Òî(	–2FRö–çBâ6ö×&RÆWW'2f÷&ÖW2Æœ:–W2ÂV—2Æ—2˜]˜í‹=˜íŠİ˜âWB˜m˜í‹-˜í˜M˜ââ"À¢$ìZ¶â—6ÆFÆÆWfVâVçFòVæ6–ÖâÜJ¶ÒæòF–VæRVçFòâ6ö×&7W2f÷&Ö2VæÆ¦F2’ÆVR˜]˜í‹=˜íŠİ˜â’˜m˜í‹-˜í˜M˜ââ"À¢$ìZ¶âGVævvÂÖV×Vç–’6GRF—F–²F’F2âÜJ¶ÒF–FF—F–²â&æF–æv¶â&VçGV²&W'6Ö'Vævç–Â¶V×VF–â&6˜]˜í‹=˜íŠİ˜âFâ˜m˜í‹-˜í˜M˜ââ"À¢%FV²&YüKæì;¶çVâ;Ç7L;ÆæFRæö·Ff&LK"âÜ:æÖ–âæö·F<K–ö·GW"â&—FœYö–²&œ:v–ÖÆW&–æ’¶,YüKÆY÷LK"Â6öç&˜]˜í‹=˜íŠİ˜âfR˜m˜í‹-˜í˜M˜â¶VÆ–ÖVÆW&–æ’ö·Râ ¢ÒÀ¢&ÖF6‚#¢°¢%v†–6‚ÆWGFW"FöW2˜m˜í‹-˜í˜M˜â7F'Bv—Fƒò"À¢%"VVÆÆRÆWGG&R6öÖÖVæ6R˜m˜í‹-˜í˜M˜âò"À¢,+ô6öâ\:’ÆWG&V×–W¦˜m˜í‹-˜í˜M˜ãò"À¢$¶‚‡W'VbW'FÖFÆÒ˜m˜í‹-˜í˜M˜ãò"À¢-˜m˜í‹-˜í˜M˜â†æv’†&fÆR&YöÌK–÷#ò ¢ÒÀ¢'w&—FR#¢°¢$6÷’˜]˜í‹=˜íŠİ˜âæB˜m˜í‹-˜í˜M˜âv—F‚F†V—"fNŠVÖ&·2ÂF†Vâ&VBF†RÆWGFW'2–â÷&FW"â"À¢$6÷–R˜]˜í‹=˜íŠİ˜âWB˜m˜í‹-˜í˜M˜âfV2ÆW2fNŠV2ÂV—2Æ—2ÆW2ÆWGG&W2Fç2Î(	–÷&G&Râ"À¢$6÷–˜]˜í‹=˜íŠİ˜â’˜m˜í‹-˜í˜M˜â6öâ7W2fNŠV2’ÆVRÆ2ÆWG&2Vâ÷&FVââ"À¢%6Æ–â˜]˜í‹=˜íŠİ˜âFâ˜m˜í‹-˜í˜M˜âFVævâFæFfNŠV‚Â¶V×VF–â&6‡W'VbÖVæv–·WBW'WFââ"À¢-˜]˜í‹=˜íŠİ˜âfR˜m˜í‹-˜í˜M˜â¶VÆ–ÖVÆW&–æ’fWF†Æ,K–Æ–¢Â6öç&†&fÆW&’<K&–Æö·Râ ¢ÒÀ¢&÷&Â#¢°¢%&VB˜]˜í‹=˜íŠİ˜âæB˜m˜í‹-˜í˜M˜âFò–÷W"FV6†W"æB6²f÷"âW†×ÆRv—F‚V6‚v÷&Bâ"À¢$Æ—2˜]˜í‹=˜íŠİ˜âWB˜m˜í‹-˜í˜M˜â:FöâVç6V–væçBWBFVÖæFRVâW†V×ÆR÷W"6†VRÖ÷Bâ"À¢$ÆVR˜]˜í‹=˜íŠİ˜â’˜m˜í‹-˜í˜M˜âGRFö6VçFR’–FRVâV¦V×Æò6öâ6FÆ'&â"À¢$&6¶â˜]˜í‹=˜íŠİ˜âFâ˜m˜í‹-˜í˜M˜â¶WFwW'RÂ¶V×VF–âÖ–çF6GR6öçFö‚&v’6WF–W&¶Fââ"À¢-˜]˜í‹=˜íŠİ˜âfR˜m˜í‹-˜í˜M˜â¶VÆ–ÖVÆW&–æ’;lI÷&WFÖVæ–æRö·RfR†W"&—&’œ:v–â&—";g&æV²—7FRâ ¢Ğ¢ÒÀ¢&"Ö6†–ÆBÓ×SbÖÃ#¢°¢'&VB#¢°¢$×V†ÖÖB6·2Â(	Åv†W&R—2F†RF÷Cş(	Ò†&–&ö–çG2B©<H«âæB6—2Â(	ÅF†W&R—2F÷B&÷fR©<H«âî(	Ò"À¢$Öö†ÖÖVBFVÖæFRü;’6RG&÷WfRÆRö–çBâ†&–&ÖöçG&R©<H«âWBF—BVRÆRö–çBW7BRÖFW77W2FRÆÆWGG&Râ"À¢$×V†ÖÖB&VwVçF¢*¼+ôL;6æFRW7L:VÂVçFóü+²â†&–&6\;Æ©<H«â’F–6S¢*´VÂVçFòW7L:Væ6–ÖFR©<H«ì+²â"À¢$×V†ÖÖB&W'Fç–Â(	ÄF’Öæ¶‚F—F–¶ç–ş(	Ò†&–&‚ÖVçVæ§V²©<H«âFâ&W&¶FÂ(	ÄFF—F–²F’F2©<H«âî(	Ò"À¢$×V†ÖÖVBÂ(	Äæö·FæW&VFSş(	ÒF—–R6÷&"â†&–&R¬KœK|;g7FW&—"fR(	Å¬KìKâ;Ç7L;ÆæFR&—"æö·Ff"Î(	ÒFW"â ¢ÒÀ¢&ÖF6‚#¢°¢%v†–6‚öæR—2©<H«ãò"À¢$ü;’W7B©<H«âò"À¢,+ô7\:ÂW2©<H«ãò"À¢%–ærÖæ¶‚©<H«ãò"À¢%¬K†æv—6“ò ¢Ğ¢ÒÀ¢&"Ö6†–ÆBÓ×SbÖÃ"#¢°¢'&VB#¢°¢$×V†ÖÖBG&w2«ö–ââ†&–&WG2F÷B&÷fR—BFòÖ¶Rv†–ââ"À¢$Öö†ÖÖVBG&6R«ö–ââ†&–&¦÷WFRVâö–çBRÖFW77W2÷W"ö'FVæ—"v†–ââ"À¢$×V†ÖÖBF–'V¦«ö–ââ†&–&;FRVâVçFòVæ6–Ö&f÷&Ö"v†–ââ"À¢$×V†ÖÖBÖVÇV¶—2«ö–ââ†&–&‚ÖVæÖ&‚6GRF—F–²F’F6ç–7W–ÖVæ¦F’v†–ââ"À¢$×V†ÖÖVB–â:v—¦W"â†&–&R;Ç7L;ÆæR&—"æö·F¶÷–&²v–â–"â ¢ÒÀ¢&ÖF6‚#¢°¢%v†–6‚öæR—2v†–ãò"À¢$ü;’W7Bv†–âò"À¢,+ô7\:ÂW2v†–ãò"À¢%–ærÖæ¶‚v†–ãò"À¢$v–â†æv—6“ò ¢Ğ¢ÒÀ¢&"Ö6†–ÆBÓ×SbÖÃ2#¢°¢'&VB#¢°¢$†&–&6—2Â(	Ä(	–ÆÂö–çBFòÆWGFW"â6†ö÷6RF†R6&BF†BÖF6†W2—Bî(	Ò"À¢$†&–&F—B^(	–VÆÆRfÖöçG&W"VæRÆWGG&Râ6†ö—6—2Æ6'FRV’ÇV’6÷'&W7öæBâ"À¢$†&–&F–6S¢*µ6\;Æ,:’VæÆWG&âVÆ–vRÆF&¦WFVRÆR6÷'&W7öæF\+²â"À¢$†&–&‚&W&¶FÂ(	Å6–¶âGVæ§V²6GR‡W'Vbâ–Æ–‚¶B–ær6WFâî(	Ò"À¢$†&–&RÂ(	Ä&—"†&f’|;g7FW&V6\Iö–ÒâöæW–wVâ¶'LK6\:rÎ(	ÒFW"â ¢ÒÀ¢&ÖF6‚#¢°¢%v†–6‚öæR—2«ö–ãò"À¢$ü;’W7B«ö–âò"À¢,+ô7\:ÂW2«ö–ãò"À¢%–ærÖæ¶‚«ö–ãò"À¢$–â†æv—6“ò ¢Ğ¢Ğ§Ò“°¦f÷"†6öç7B–Böb²vÃrÂvÃ"rÂvÃ2uÒ’°¢6öç7B&Æö6²Ò&Vv–ææW$&Æö6·5²v"Ö6†–ÆBÓ×SbÒr²–EÓ°¢6öç7B6†&VBÒ&Vv–ææW$&Æö6·5²v"Ö6†–ÆBÓ×SRÖÃuÓ°¢ö&¦V7Bæ76–vâ†&Æö6²Â·w&—FS§6†&VBçw&—FRÂ÷&Ã§6†&VBæ÷&ÇÒ“°§Ğ ¢òò&Wf–WvVB&&–2&VF–ær7W÷'Bf÷"Væ—B6WfVâà¤ö&¦V7Bæ76–vâ†&Vv–ææW%V’Â°¢-Š}˜M˜}Š}Š˜˜¢˜]˜Š}‹m‹˜}Šr#¢°¢$ŒH«â–âF–ffW&VçB÷6—F–öç2"À¢$ŒH«âW‚F–fl:—&VçFW2÷6—F–öç2"À¢$ŒH«âVâF—7F–çF2÷6–6–öæW2"À¢$ŒH«âFÆÒVÆ&v’¶VGVGV¶â"À¢$f&¶ÌK¶öçVÖÆ&F†R ¢ÒÀ¢-Š}˜M˜Š}˜‚˜Š}˜M˜­Š}Š#¢°¢%|HræBœH«â"À¢%|HrWBœH«â"À¢%|Hr’œH«â"À¢%|HrFâœH«â"À¢%fbfR–R ¢ÒÀ¢-Š}˜M˜}˜]‹-Š’Š}˜M˜]˜Š­˜ŠİŠ’˜˜]‹Š}ŠÍ‹Š’Š}˜M˜-‹Š}ŠŠ’#¢°¢$†×¦v—F‚fNŠVæB&VF–ær&Wf–Wr"À¢$†×¦fV2fNŠVWB,:—f—6–öâFRÆÆV7GW&R"À¢$†×¦6öâfNŠV’&W6òFRÆV7GW&"À¢$†×¦‚&W&fNŠV‚FâVÆær¶¦’&6â"À¢$fWF†ÌK†V×¦RfRö·VÖFV·&,K ¢ÒÀ¢-˜m˜-‹}Š’Š=˜‚˜m˜-‹}Š­Š}˜b#¢°¢$öæRF÷B÷"Gvóò"À¢%Vâö–çB÷RFWW‚ò"À¢,+õVâVçFòòF÷3ò"À¢%6GRF—F–²FRGVò"À¢$&—"æö·FÜKÂ–¶’Ö“ò ¢ÒÀ¢-Š}˜M˜=Š}˜˜Š}˜M˜MŠ}˜R#¢°¢$¼HbæBÌHÒ"À¢$¼HbWBÌHÒ"À¢$¼Hb’ÌHÒ"À¢$¼HbFâÌHÒ"À¢$¶VbfRÌ:&Ò ¢ÒÀ¢-Š=‹=˜]‹’˜Š=˜-‹Š2˜Š=‹M˜­‹#¢°¢$Æ—7FVâÂ&VBæBö–çB"À¢,8–6÷WFW"ÂÆ—&RWBÖöçG&W""À¢$W67V6†ÂÆVR’6\;Æ"À¢$FVæv"Â&6FâGVæ§V²"À¢$F–æÆRÂö·RfR|;g7FW" ¢Ğ§Ò“°¤ö&¦V7Bæ76–vâ†&Vv–ææW$&Æö6·2Â°¢&"ÖGVÇBÓ×SrÖÃ#¢°¢'&VB#¢°¢$ŒH«â¦ö–ç2F†RÆWGFW"F†BföÆÆ÷w2—BâÆöö²B—G2÷6—F–öâ–â˜}˜íŠÍ˜í˜]˜âÂ‹=˜í˜}˜í‹˜âæB˜˜í˜}˜í˜]˜ââ"À¢$ŒH«â6RÆ–R:ÆÆWGG&RV’7V—Bâö'6W'fR6Æ6RFç2˜}˜íŠÍ˜í˜]˜íˆÂ‹=˜í˜}˜í‹˜âWB˜˜í˜}˜í˜]˜ââ"À¢$ŒH«â6RVæRÆÆWG&6–wV–VçFRâö'6W'f7R÷6–6œ;6âVâ˜}˜íŠÍ˜í˜]˜íˆÂ‹=˜í˜}˜í‹˜â’˜˜í˜}˜í˜]˜ââ"À¢$ŒH«â&W'6Ö'VærFVævâ‡W'Vb6VÆW6ç–âW&†F–¶â¶VGVGV¶æç–FÆÒ˜}˜íŠÍ˜í˜]˜íˆÂ‹=˜í˜}˜í‹˜âFâ˜˜í˜}˜í˜]˜ââ"À¢$†R¶VæF—6–æFVâ6öç&¶’†&fR&—&Æ\Yö—"â˜}˜íŠÍ˜í˜]˜íˆÂ‹=˜í˜}˜í‹˜âfR˜˜í˜}˜í˜]˜â¶VÆ–ÖVÆW&–æFV¶’–W&–æR&²â ¢ÒÀ¢&ÖF6‚#¢°¢%v†–6‚ÆWGFW"—2–âF†RÖ–FFÆRöb‹=˜í˜}˜í‹˜ãò"À¢%VVÆÆRÆWGG&R6RG&÷WfRRÖ–Æ–WRFR‹=˜í˜}˜í‹˜âò"À¢,+õ\:’ÆWG&W7L:VâÖVF–òFR‹=˜í˜}˜í‹˜ãò"À¢$¶‚‡W'VbF’FVæv‚‹=˜í˜}˜í‹˜ãò"À¢-‹=˜í˜}˜í‹˜â¶VÆ–ÖW6–æ–â÷'F<KæF¶’†&b†æv—6“ò ¢ÒÀ¢'w&—FR#¢°¢$6÷’‹=˜í˜}˜í‹˜âæB6—&6ÆRŒH«ââ"À¢$6÷–R‹=˜í˜}˜í‹˜âWBVçF÷W&RŒH«ââ"À¢$6÷–‹=˜í˜}˜í‹˜â’&öFVŒH«ââ"À¢%6Æ–â‹=˜í˜}˜í‹˜âFâ'VÆF¶âŒH«ââ"À¢-‹=˜í˜}˜í‹˜â¶VÆ–ÖW6–æ’–¢fR†W–’F—&Rœ:v–æRÂâ ¢ÒÀ¢&÷&Â#¢°¢%&VB˜}˜íŠÍ˜í˜]˜âæB‹=˜í˜}˜í‹˜ââFVÆÂ–÷W"FV6†W"v†B–÷RFòv†Vâ–÷R7F’WÆFRâ"À¢$Æ—2˜}˜íŠÍ˜í˜]˜âWB‹=˜í˜}˜í‹˜ââF—2:FöâVç6V–væçB6RVRGRf—2VæBGRfV–ÆÆW2F&Bâ"À¢$ÆVR˜}˜íŠÍ˜í˜]˜â’‹=˜í˜}˜í‹˜ââ7VVçFGRFö6VçFR\:’†6W27VæFòFRVVF2FW7–W'Fò†7FF&FRâ"À¢$&6˜}˜íŠÍ˜í˜]˜âFâ‹=˜í˜}˜í‹˜ââ6W&—F¶â¶WFwW'R–æræFÆ·V¶â&–Æ&W&¦v†–ævvÆWvBÖÆÒâ"À¢-˜}˜íŠÍ˜í˜]˜âfR‹=˜í˜}˜í‹˜â¶VÆ–ÖVÆW&–æ’ö·RâvV6Rv\:r6FR¶F"W–ìK²¶ÆLKIüKæFæR–LKIüKìK;lI÷&WFÖVæ–æRæÆBâ ¢Ğ¢ÒÀ¢&"ÖGVÇBÓ×SrÖÃ"#¢°¢'&VB#¢°¢%|Hr6â¦ö–âF†R&V6VF–ærÆWGFW"–bF†BÆWGFW"W&Ö—G2¦ö–æ–ærâ|HræWfW"¦ö–ç2F†RæW‡BÆWGFW"â6ö×&R˜˜íŠÍ˜íŠı˜âæB˜­˜íŠ˜í‹=˜ââ"À¢%|HrWWB6RÆ–W":ÆÆWGG&R,:–<:–FVçFR6’6VÆÆRÖ6’ÆRW&ÖWBâ|HræR6RÆ–R¦Ö—2:Æ7V—fçFRâ6ö×&R˜˜íŠÍ˜íŠı˜âWB˜­˜íŠ˜í‹=˜ââ"À¢%|HrVVFRVæ—'6RÆÆWG&çFW&–÷"6’W7FFÖ—FRÆVæœ;6ââ|HrçVæ66RVæRÆÆWG&6–wV–VçFRâ6ö×&˜˜íŠÍ˜íŠı˜â’˜­˜íŠ˜í‹=˜ââ"À¢%|Hr&öÆV‚&W'6Ö'VærFVævâ‡W'Vb6V&VÇVÖç–¦–¶‡W'Vb—GR&öÆV‚F—6Ö'Værâ|HrF–F²&W'6Ö'VærFVævâ‡W'Vb6VÆW6ç–â&æF–æv¶â˜˜íŠÍ˜íŠı˜âFâ˜­˜íŠ˜í‹=˜ââ"À¢%fbÂ&—&Æ\YöÖW–RVÇfW&œYöÆ’&—";fæ6V¶’†&fÆR&—&Æ\YöV&–Æ—"â6öç&¶’†&fÆR&—&Æ\YöÖW¢â˜˜íŠÍ˜íŠı˜âfR˜­˜íŠ˜í‹=˜â¶VÆ–ÖVÆW&–æ’¶,YüKÆY÷LK"â ¢ÒÀ¢&ÖF6‚#¢°¢%v†–6‚ÆWGFW"FöW2˜­˜íŠ˜í‹=˜â7F'Bv—Fƒò"À¢%"VVÆÆRÆWGG&R6öÖÖVæ6R˜­˜íŠ˜í‹=˜âò"À¢,+ô6öâ\:’ÆWG&V×–W¦˜­˜íŠ˜í‹=˜ãò"À¢$¶‚‡W'VbW'FÖFÆÒ˜­˜íŠ˜í‹=˜ãò"À¢-˜­˜íŠ˜í‹=˜â†æv’†&fÆR&YöÌK–÷#ò ¢ÒÀ¢'w&—FR#¢°¢$6÷’˜˜íŠÍ˜íŠı˜âæB˜­˜íŠ˜í‹=˜ââö–çB÷WBF†Rv&WGvVVâF†RVæ¦ö–æVBÆWGFW'2–â˜˜íŠÍ˜íŠı˜ââ"À¢$6÷–R˜˜íŠÍ˜íŠı˜âWB˜­˜íŠ˜í‹=˜ââ–æF—VRü;’ÆW2ÆWGG&W2æR6RÆ–VçB2Fç2˜˜íŠÍ˜íŠı˜ââ"À¢$6÷–˜˜íŠÍ˜íŠı˜â’˜­˜íŠ˜í‹=˜ââ6\;ÆL;6æFRVVFâ6W&F2Æ2ÆWG&2FR˜˜íŠÍ˜íŠı˜ââ"À¢%6Æ–â˜˜íŠÍ˜íŠı˜âFâ˜­˜íŠ˜í‹=˜ââGVæ§V¶¶âFV×B‡W'VbF–F²&W'6Ö'VærFÆÒ˜˜íŠÍ˜íŠı˜ââ"À¢-˜˜íŠÍ˜íŠı˜âfR˜­˜íŠ˜í‹=˜â¶VÆ–ÖVÆW&–æ’–¢â˜˜íŠÍ˜íŠı˜â¶VÆ–ÖW6–æFR†&fÆW&–âæW&VFR—,K–¬KÆLKIüKìK|;g7FW"â ¢ÒÀ¢&÷&Â#¢°¢%&VBF†RGvòv÷&G2v—F‚fNŠVâ6’6VçFVæ6RW6–ær˜˜íŠÍ˜íŠı˜âv—F‚†VÇg&öÒ–÷W"FV6†W"â"À¢$Æ—2ÆW2FWW‚Ö÷G2fV2ÆfNŠVâfV2Î(	––FRFRFöâVç6V–væçBÂF—2VæR‡&6R6öçFVæçB˜˜íŠÍ˜íŠı˜ââ"À¢$ÆVRÆ2F÷2Æ'&26öâfNŠVâF’Væg&6R6öâ˜˜íŠÍ˜íŠı˜â6öâ—VFFRGRFö6VçFRâ"À¢$&6¶VGVÖGVW&¶FâFVævâfNŠV‚â6V'WB6GR–BÖVævwVæ¶â˜˜íŠÍ˜íŠı˜âFVævâ&çGVâwW'Râ"À¢,K¶’¶VÆ–ÖW–’fWF†–Æö·Râ9lI÷&WFÖVæ–æ–â–&LKÜK–Æ˜˜íŠÍ˜íŠı˜â¶VÆ–ÖW6–æ’&—"<;ÆÖÆVFR·VÆÆââ ¢Ğ¢ÒÀ¢&"ÖGVÇBÓ×SrÖÃ2#¢°¢'&VB#¢°¢$BF†R7F'BöbŠ=˜í˜=˜í˜M˜âÂ†×¦6—G2öââÆ–bæB6'&–W2fNŠVâ&VB—B2Š=˜ââ&VBŠ=˜í˜=˜í˜M˜âÂF†VâŠÍ˜í˜M˜í‹=˜â˜˜í˜=˜íŠ­˜íŠ˜ââ"À¢$RL:–'WBFRŠ=˜í˜=˜í˜M˜âÂVæR†×¦W7BÆ<:–R7W"Î(	–Æ–bWB÷'FRVæRfNŠVâÆ—2ÖÆŠ=˜ââÆ—2Š=˜í˜=˜í˜M˜âÂV—2ŠÍ˜í˜M˜í‹=˜â˜˜í˜=˜íŠ­˜íŠ˜ââ"À¢$Â6öÖ–Vç¦òFRŠ=˜í˜=˜í˜M˜âÂÆ†×¦f6ö'&RVÂÆ–b’ÆÆWffNŠVâÌ:–VÆ6öÖòŠ=˜ââÆVRŠ=˜í˜=˜í˜M˜â’ÇVVvòŠÍ˜í˜M˜í‹=˜â˜˜í˜=˜íŠ­˜íŠ˜ââ"À¢%FvÂŠ=˜í˜=˜í˜M˜âÂ†×¦‚&W&FF’F2Æ–bFâ&W'FæFfNŠV‚â'Vç––ç–Š=˜ââ&6Š=˜í˜=˜í˜M˜âÂ¶V×VF–âŠÍ˜í˜M˜í‹=˜â˜˜í˜=˜íŠ­˜íŠ˜ââ"À¢-Š=˜í˜=˜í˜M˜â¶VÆ–ÖW6–æ–â&YüKæFVÆ–f–â;Ç7L;ÆæFRfWF†ÌK&—"†V×¦Rf&LK"âŠ=˜âF—–Rö·Râ9fæ6RŠ=˜í˜=˜í˜M˜âÂ6öç&ŠÍ˜í˜M˜í‹=˜â˜˜í˜=˜íŠ­˜íŠ˜âö·Râ ¢ÒÀ¢&ÖF6‚#¢°¢$6†ö÷6RF†R&Vv–ææ–æröbŠ=˜í˜]˜í‹˜ââ"À¢$6†ö—6—2ÆRL:–'WBFRŠ=˜í˜]˜í‹˜ââ"À¢$VÆ–vRVÂ6öÖ–Vç¦òFRŠ=˜í˜]˜í‹˜ââ"À¢%–Æ–‚&†v–âvÂŠ=˜í˜]˜í‹˜ââ"À¢-Š=˜í˜]˜í‹˜â¶VÆ–ÖW6–æ–â&YöÆæ|K<KìK6\:râ ¢ÒÀ¢'w&—FR#¢°¢$6÷’Š=˜í˜=˜í˜M˜âÂF†VâŠÍ˜í˜M˜í‹=˜â˜˜í˜=˜íŠ­˜íŠ˜ââFBF†RfNŠVÖ&·2â"À¢$6÷–RŠ=˜í˜=˜í˜M˜âÂV—2ŠÍ˜í˜M˜í‹=˜â˜˜í˜=˜íŠ­˜íŠ˜ââ¦÷WFRÆW2fNŠV2â"À¢$6÷–Š=˜í˜=˜í˜M˜â’ÇVVvòŠÍ˜í˜M˜í‹=˜â˜˜í˜=˜íŠ­˜íŠ˜ââöâÆ2fNŠV2â"À¢%6Æ–âŠ=˜í˜=˜í˜M˜âÂ¶V×VF–âŠÍ˜í˜M˜í‹=˜â˜˜í˜=˜íŠ­˜íŠ˜ââÆWF¶¶âFæFfNŠV‚â"À¢-Š=˜í˜=˜í˜M˜âÂ&LKæFâŠÍ˜í˜M˜í‹=˜â˜˜í˜=˜íŠ­˜íŠ˜â–¢âfWF†Æ,KV¶ÆRâ ¢ÒÀ¢&÷&Â#¢°¢%&VBŠÍ˜í˜M˜í‹=˜â˜˜í˜=˜íŠ­˜íŠ˜ââv—F‚–÷W"FV6†W.(	—2†VÇÂFVÆÂv†B–÷RF–B&Vf÷&RF†RÆW76öââ"À¢$Æ—2ŠÍ˜í˜M˜í‹=˜â˜˜í˜=˜íŠ­˜íŠ˜ââfV2Î(	––FRFRFöâVç6V–væçBÂ&6öçFR6RVRGR2f—BfçBÆÆ\:vöââ"À¢$ÆVRŠÍ˜í˜M˜í‹=˜â˜˜í˜=˜íŠ­˜íŠ˜ââ6öâ—VFFRGRFö6VçFRÂ7VVçF\:’†–6—7FRçFW2FRÆÆV66œ;6ââ"À¢$&6ŠÍ˜í˜M˜í‹=˜â˜˜í˜=˜íŠ­˜íŠ˜ââFVævâ&çGVâwW'RÂ6W&—F¶â–æræFÆ·V¶â6V&VÇVÒVÆ¦&ââ"À¢-ŠÍ˜í˜M˜í‹=˜â˜˜í˜=˜íŠ­˜íŠ˜â–fFW6–æ’ö·Râ9lI÷&WFÖVæ–æ–â–&LKÜK–ÆFW'7FVâ;fæ6RæR–LKIüKìKæÆBâ ¢Ğ¢ÒÀ¢&"Ö6†–ÆBÓ×SrÖÃ#¢°¢'&VB#¢°¢$lH«â†2öæRF÷B&÷fR—BâHb†2Gvòâ"À¢$lH«âVâö–çBRÖFW77W2âHbVâFWW‚â"À¢$lH«âF–VæRVâVçFòVæ6–ÖâHbF–VæRF÷2â"À¢$lH«âF6GRF—F–²F’F2âHbFGVâ"À¢$l:&ìKâ;Ç7L;ÆæFR&—"Â¼HlKâ;Ç7L;ÆæFR–¶’æö·Ff"â ¢ÒÀ¢&ÖF6‚#¢°¢%v†–6‚ÆWGFW"†2GvòF÷G2&÷fR—Cò"À¢%VVÆÆRÆWGG&RFWW‚ö–çG2RÖFW77W2ò"À¢,+õ\:’ÆWG&F–VæRF÷2VçF÷2Væ6–Öò"À¢$‡W'VbÖæ¶‚–ærFGVF—F–²F’F3ò"À¢$†æv’†&f–â;Ç7L;ÆæFR–¶’æö·Ff#ò ¢ÒÀ¢'w&—FR#¢°¢$G&r˜˜âæB˜-˜âÂF†VâFBF†RF÷G2â"À¢%G&6R˜˜âWB˜-˜âÂV—2¦÷WFRÆW2ö–çG2â"À¢$F–'V¦˜˜â’˜-˜â’;FRÆ÷2VçF÷2â"À¢$ÇV¶—2˜˜âFâ˜-˜âÂ¶V×VF–âÆWF¶¶âF—F–²â"À¢-˜˜âfR˜-˜â†&fÆW&–æ’:v—¢Â6öç&æö·FÆ,K¶÷’â ¢ÒÀ¢&÷&Â#¢°¢$×V†ÖÖB6·2Â(	Åv†BF–BF†R6BFóş(	Ò†&–&6—2Â(	Ä—B§V×VB(	Ò6’˜-˜í˜˜í‹-˜ââ"À¢$Öö†ÖÖVBFVÖæFR6RVRÆR6†Bf—Bâ†&–&,:—öæB^(	––Â6WL:’âF—2˜-˜í˜˜í‹-˜ââ"À¢$×V†ÖÖB&VwVçF\:’†—¦òVÂvFòâ†&–&&W7öæFRVR6ÇL;2âF’˜-˜í˜˜í‹-˜ââ"À¢$×V†ÖÖB&W'Fç––ærF–Æ·V¶âöÆV‚·V6–ærâ†&–&‚ÖVæ¦v"&†v·V6–ær—GRÖVÆö×Bâ6V'WB˜-˜í˜˜í‹-˜ââ"À¢$×V†ÖÖVB¶VF–æ–âæR–LKIüKìK6÷&"â†&–&R¶VF–æ–â¬KÆLKIüKìK<;g–ÆW"â˜-˜í˜˜í‹-˜âFRâ ¢Ğ¢ÒÀ¢&"Ö6†–ÆBÓ×SrÖÃ"#¢°¢'&VB#¢°¢$Æöö²B¼HbæBÌHÒBF†R7F'Böbv÷&Bâ6’˜=˜âÂF†Vâ˜M˜ââ"À¢%&Vv&FR¼HbWBÌHÒRL:–'WBN(	—VâÖ÷BâF—2˜=˜âÂV—2˜M˜ââ"À¢$Ö—&¼Hb’ÌHÒÂ–æ–6–òFRVæÆ'&âF’˜=˜â’ÇVVvò˜M˜ââ"À¢$Æ–†B&VçGV²¼HbFâÌHÒFvÂW&¶Fââ6V'WB˜=˜âÂ¶V×VF–â˜M˜ââ"À¢$¶VbfRÌ:&ÜKâ¶VÆ–ÖR&YüKæF¶’&œ:v–Ö–æR&²â9fæ6R˜=˜âÂ6öç&˜M˜âFRâ ¢ÒÀ¢&ÖF6‚#¢°¢%v†–6‚ÆWGFW"FöW2˜M˜í˜]˜í‹=˜â7F'Bv—Fƒò"À¢%"VVÆÆRÆWGG&R6öÖÖVæ6R˜M˜í˜]˜í‹=˜âò"À¢,+ô6öâ\:’ÆWG&V×–W¦˜M˜í˜]˜í‹=˜ãò"À¢$¶‚‡W'VbW'FÖFÆÒ˜M˜í˜]˜í‹=˜ãò"À¢-˜M˜í˜]˜í‹=˜â†æv’†&fÆR&YöÌK–÷#ò ¢ÒÀ¢'w&—FR#¢°¢$6÷’˜=˜âæB˜M˜âÂF†Vâw&—FRF†Rf—'7BÆWGFW"öb˜M˜í˜]˜í‹=˜ââ"À¢$6÷–R˜=˜âWB˜M˜âÂV—2:–7&—2Æ&VÖœ:‡&RÆWGG&RFR˜M˜í˜]˜í‹=˜ââ"À¢$6÷–˜=˜â’˜M˜â’W67&–&RÆ&–ÖW&ÆWG&FR˜M˜í˜]˜í‹=˜ââ"À¢%6Æ–â˜=˜âFâ˜M˜âÂ¶V×VF–âGVÆ—2‡W'VbW'FÖFÆÒ˜M˜í˜]˜í‹=˜ââ"À¢-˜=˜âfR˜M˜â†&fÆW&–æ’–¢Â6öç&˜M˜í˜]˜í‹=˜â¶VÆ–ÖW6–æ–â–Æ²†&f–æ’–¢â ¢ÒÀ¢&÷&Â#¢°¢$†&–&6·2Â(	Åv†BF–B–÷RF÷V6ƒş(	Ò×V†ÖÖB6—2Â(	Ä’F÷V6†VBF†R&ÆÂî(	Òç7vW"†&–&–â–÷W"÷vâ6VçFVæ6Râ"À¢$†&–&FVÖæFR6RVRÖö†ÖÖVBF÷V6Œ:’â–Â,:—öæB^(	––ÂF÷V6Œ:’ÆR&ÆÆöââ,:—öæG2:†&–&fV2F&÷&R‡&6Râ"À¢$†&–&&VwVçF\:’Fö<;2×V†ÖÖBâ8–ÂF–6RVRFö<;2ÆVÆ÷Fâ&W7öæFR†&–&6öâGR&÷–g&6Râ"À¢$†&–&‚&W'Fç––ærF—6VçGV‚öÆV‚×V†ÖÖBâ×V†ÖÖBÖVæ¦v"&†vF–ÖVç–VçGV‚&öÆâ¦v"6öÆâ†&–&‚FVævâ–B6VæF—&’â"À¢$†&–&RÂ×V†ÖÖVN(	–RæW–RFö·VæG\I÷VçR6÷&"âòFF÷Fö·VæG\I÷VçR<;g–ÆW"â†&–&^(	—–R¶VæF’<;ÆÖÆVæÆR6WffW"â ¢Ğ¢ÒÀ¢&"Ö6†–ÆBÓ×SrÖÃ2#¢°¢'&VB#¢°¢%&VBF†Rv÷&BæBö–çBFò—G2f—'7BÆWGFW"â7B÷WBF†R7F–öâv—F‚–÷W"FV6†W"â"À¢$Æ—2ÆRÖ÷BWBÖöçG&R6&VÖœ:‡&RÆWGG&RâÖ–ÖRÎ(	–7F–öâfV2FöâVç6V–væçBâ"À¢$ÆVRÆÆ'&’6\;Æ7R&–ÖW&ÆWG&â&W&W6VçFÆ66œ;6â6öâGRFö6VçFRâ"À¢$&6W&¶FâFâGVæ§V²‡W'VbW'FÖç–âÆ¶öæ¶âW&'VFâ—GR&W'6ÖwW'Râ"À¢$¶VÆ–ÖW–’ö·RfR–Æ²†&f–æ’|;g7FW"âW–ÆVÖ’;lI÷&WFÖVæ–æÆR6æÆæLK"â ¢ÒÀ¢&ÖF6‚#¢°¢%v†–6‚v÷&B7F'G2v—F‚lH«ãò"À¢%VVÂÖ÷B6öÖÖVæ6R"lH«âò"À¢,+õ\:’Æ'&V×–W¦6öâlH«ãò"À¢%W&¶FâÖæ¶‚–ær&W&×VÆFVævâlH«ãò"À¢$†æv’¶VÆ–ÖRl:"–ÆR&YöÌK–÷#ò ¢ÒÀ¢'w&—FR#¢°¢$6÷’˜˜íŠ­˜íŠİ˜âæB6—&6ÆRlH«ââ"À¢$6÷–R˜˜íŠ­˜íŠİ˜âWBVçF÷W&RlH«ââ"À¢$6÷–˜˜íŠ­˜íŠİ˜â’&öFVlH«ââ"À¢%6Æ–â˜˜íŠ­˜íŠİ˜âFâ'VÆF¶âlH«ââ"À¢-˜˜íŠ­˜íŠİ˜â¶VÆ–ÖW6–æ’–¢fRl:'œKF—&Rœ:v–æRÂâ ¢ÒÀ¢&÷&Â#¢°¢$6†ö÷6Râ7F–öâfW&"æB7B—B÷WBâF†VâFVÆÂ–÷W"FV6†W"v†B–÷RF–Bâ"À¢$6†ö—6—2VâfW&&RN(	–7F–öâWBÖ–ÖRÖÆRâF—2Vç7V—FR:FöâVç6V–væçB6RVRGR2f—Bâ"À¢$VÆ–vRVâfW&&òFR66œ;6â’&W&W<:–çFÆòâÇVVvò7VVçFGRFö6VçFR\:’†–6—7FRâ"À¢%–Æ–‚6GR¶F¶W&¦FâÆ¶öæ¶âW&'VFâ—GRâ¶V×VF–â&W&—F‡RwW'R–æræFÆ·V¶ââ"À¢$&—"W–ÆVÒ6\:rfR6æÆæLK"â6öç&æR–LKIüKìK;lI÷&WFÖVæ–æR<;g–ÆRâ ¢Ğ¢Ğ§Ò“°

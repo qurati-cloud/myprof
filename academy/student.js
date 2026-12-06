@@ -144,11 +144,11 @@ const toolbar=document.createElement('div');
 toolbar.className='lesson-toolbar';
 toolbar.append(button(bilingual(guidedTrial ? 'العودة إلى مسار التجربة' : 'العودة إلى قائمة الدروس'),()=>closeLesson()));
 const lessonTranslation=l.translations?.[help.value];
-const useLessonTranslation=['auto','manual'].includes(lessonTranslation?.status) ? lessonTranslation : null;
+const useLessonTranslation=lessonTranslation?.status==='manual' ? lessonTranslation : null;
 const heading=document.createElement('h2');
 heading.id='lesson-title';
 const staticTitle=translatedHelp(beginnerUi[l.title]);
-const titleTranslation=preferReviewedTranslation({manual:lessonTranslation?.status==='manual'?lessonTranslation.title:'',curated:staticTitle,automatic:lessonTranslation?.status==='auto'?lessonTranslation.title:''});
+const titleTranslation=preferReviewedTranslation({manual:lessonTranslation?.status==='manual'?lessonTranslation.title:'',curated:staticTitle});
 heading.textContent=bilingual(l.title,titleTranslation);
 toolbar.append(heading);
 root.append(toolbar);
@@ -159,10 +159,10 @@ const liveIntro = 'للباء نقطة تحت الحرف، وللتاء نقطت
 for(const [i,b] of (l.blocks||[]).entries()){const originalBlock=original?.blocks.find(item=>item.id===b.id);const localizedBlock=useLessonTranslation?.blocks?.find(item=>item.id===b.id);const staticPair=translations?.[b.id];const manual=lessonTranslation?.status==='manual';const s=document.createElement('section');s.className='lesson-step';s.dataset.activityId=b.id||String(i);s.dataset.activityType=b.type;root.append(s);if(b.spec){const wording=b.spec.prompt===originalBlock?.spec?.prompt && staticPair;
 const staticPrompt=wording ? Object.fromEntries(Object.entries(helpIndexes).filter(([,i])=>wording[i]).map(([lang,i])=>[lang,wording[i]])) : {};
 const curatedPrompt=translatedHelp(wording);
-const promptTranslation=preferReviewedTranslation({manual:manual?localizedBlock?.prompt:'',curated:curatedPrompt,automatic:!manual&&useLessonTranslation?.status==='auto'?localizedBlock?.prompt:''});
+const promptTranslation=preferReviewedTranslation({manual:manual?localizedBlock?.prompt:'',curated:curatedPrompt});
 const spec=promptTranslation ? {...b.spec,translations:{...b.spec.translations,prompt:{...b.spec.translations?.prompt,...staticPrompt,[help.value]:promptTranslation}}} : b.spec;
-mountExercise(s,spec,correct=>{state=recordAttempt(state,{lessonId:l.id,exerciseId:b.id||String(i),skill:b.skill||'تدريبات عامة',correct});try{localStorage.setItem(progressKey,JSON.stringify(state))}catch{}renderReport();if(correct)s.dispatchEvent(new Event('lesson-step-complete'))},help.value);if(b.hint){const hint=document.createElement('details'),summary=document.createElement('summary');summary.textContent=bilingual('أظهر التلميح');hint.append(summary);p(hint,b.hint);const curatedHint=translatedHelp(translations?.[b.id+':hint'] || extraLessonHints[b.hint]);const selectedHint=preferReviewedTranslation({manual:manual?localizedBlock?.hint:'',curated:curatedHint,automatic:!manual&&useLessonTranslation?.status==='auto'?localizedBlock?.hint:''});if(selectedHint)helpText(hint,selectedHint);s.append(hint)}}else if(b.type==='audio'){
-const selectedAudioText=preferReviewedTranslation({manual:manual?localizedBlock?.content:'',curated:translatedHelp(staticPair),automatic:!manual&&useLessonTranslation?.status==='auto'?localizedBlock?.content:''});
+mountExercise(s,spec,correct=>{state=recordAttempt(state,{lessonId:l.id,exerciseId:b.id||String(i),skill:b.skill||'تدريبات عامة',correct});try{localStorage.setItem(progressKey,JSON.stringify(state))}catch{}renderReport();if(correct)s.dispatchEvent(new Event('lesson-step-complete'))},help.value);if(b.hint){const hint=document.createElement('details'),summary=document.createElement('summary');summary.textContent=bilingual('أظهر التلميح');hint.append(summary);p(hint,b.hint);const curatedHint=translatedHelp(translations?.[b.id+':hint'] || extraLessonHints[b.hint]);const selectedHint=preferReviewedTranslation({manual:manual?localizedBlock?.hint:'',curated:curatedHint});if(selectedHint)helpText(hint,selectedHint);s.append(hint)}}else if(b.type==='audio'){
+const selectedAudioText=preferReviewedTranslation({manual:manual?localizedBlock?.content:'',curated:translatedHelp(staticPair)});
 if(selectedAudioText)helpText(s,selectedAudioText);
 const model = document.createElement('p');
 model.textContent = b.content || b.text || '';
@@ -234,7 +234,7 @@ if (sources.length) {
   }
 }
 else p(s,bilingual('نموذج للقراءة مع المدرّس. التسجيل قيد التجهيز.'));}
-else {const label={reading:'اقرأ',freeExpression:'تدرّب مع المدرّس',animatedBoard:'انظر إلى المثال',handwriting:'تدرّب على الكتابة'}[b.type];renderLessonBlock(s,b,label ? bilingual(label) : undefined);const curatedContent=translatedHelp(staticPair);const selectedContent=preferReviewedTranslation({manual:manual?localizedBlock?.content:'',curated:curatedContent,automatic:!manual&&useLessonTranslation?.status==='auto'?localizedBlock?.content:''});if(selectedContent && (b.content===originalBlock?.content || (l.id==='ar-adult-01-u01-l01' && b.id==='explain' && b.content===liveIntro) || localizedBlock?.content)){helpText(s,selectedContent);}}}appendLessonNavigation(root,l,resumeActivity);if(scroll){heading.tabIndex=-1;heading.focus({preventScroll:true});window.scrollTo(0,0)}}
+else {const label={reading:'اقرأ',freeExpression:'تدرّب مع المدرّس',animatedBoard:'انظر إلى المثال',handwriting:'تدرّب على الكتابة'}[b.type];renderLessonBlock(s,b,label ? bilingual(label) : undefined);const curatedContent=translatedHelp(staticPair);const selectedContent=preferReviewedTranslation({manual:manual?localizedBlock?.content:'',curated:curatedContent});if(selectedContent && (b.content===originalBlock?.content || (l.id==='ar-adult-01-u01-l01' && b.id==='explain' && b.content===liveIntro) || localizedBlock?.content)){helpText(s,selectedContent);}}}appendLessonNavigation(root,l,resumeActivity);if(scroll){heading.tabIndex=-1;heading.focus({preventScroll:true});window.scrollTo(0,0)}}
 function renderLevelOutline(track) {
   const root = $('level-outline');
   const outline = track.levelOutlines?.find(item => item.level === level);
