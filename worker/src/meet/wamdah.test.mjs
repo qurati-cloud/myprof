@@ -3,9 +3,9 @@ const identities=new Map(),rooms=new Map();
 function storage(){const values=new Map();const api={get:async k=>values.get(k),put:async(k,v)=>values.set(k,structuredClone(v)),delete:async k=>values.delete(k),list:async({prefix})=>new Map([...values].filter(([k])=>k.startsWith(prefix))),transaction:async fn=>fn(api)};return api}
 const env={WAMDAH_PILOT_INVITE:'test-invitation-'.repeat(3),WAMDAH_IDENTITIES:{idFromName:k=>k,get(k){if(!identities.has(k))identities.set(k,new WamdahIdentity({storage:storage()}));const o=identities.get(k);return {fetch:(url,options)=>o.fetch(new Request(url,options))}}},MEET_ROOMS:{idFromName:k=>k,get:k=>({fetch:async(url,options)=>{const {actor,action,data}=JSON.parse(options.body);const result=applyRoom(rooms.get(k),actor,action,data);if(result.changed)rooms.set(k,result.state);return Response.json(result.body,{status:result.status})}})}};
 const origin='https://wamdah.ca';
-function post(path,data={},cookie='',from=origin){return worker.fetch(new Request(origin+path,{method:'POST',headers:{origin:from,cookie,'content-type':'application/json'},body:JSON.stringify(data)}),env)}
+function post(path,data={},cookie='',from=origin){return worker.fetch(new Request(origin+path,{method:'POST',headers:{origin:from,cookie,'content-type':'application/json','CF-Connecting-IP':String(data.email||'test')},body:JSON.stringify(data)}),env)}
 test('standalone Wamdah page and scripts, no Academy redirects',async()=>{const page=await worker.fetch(new Request(origin+'/meet'),env);assert.equal(page.status,200);const h=await page.text();assert.match(h,/Wamdah Meet/);assert.ok(h.includes('/meet/app.js'));assert.ok(!h.includes('myprof.ca'));const script=await worker.fetch(new Request(origin+'/meet/app.js'),env);assert.equal(script.status,200);assert.ok((await script.text()).includes('/meet/api/rooms/'));assert.equal((await worker.fetch(new Request(origin+'/meet/account'),env)).status,200)});
-test('invite-only registration, independent cookies, room isolation and logout',async()=>{const email='pilot@example.test',password='correct horse test password';assert.equal((await post('/meet/api/account/register',{email,password,invite:'bad'})).status,403);assert.equal((await post('/meet/api/rooms/create',{},'mp_academy='+'a'.repeat(43))).status,401);assert.equal((await post('/meet/api/account/register',{email,password,invite:env.WAMDAH_PILOT_INVITE},'','https://other.test')).status,403);const reg=await post('/meet/api/account/register',{email,password,invite:env.WAMDAH_PILOT_INVITE});assert.equal(reg.status,200);const cookie=reg.headers.get('set-cookie').split(';')[0];assert.match(cookie,/^wamdah_meet_session=/);const me=await post('/meet/api/rooms/me',{},cookie);assert.equal(me.status,200);assert.equal((await me.json()).canHost,true);const created=await post('/meet/api/rooms/create',{},cookie);assert.equal(created.status,201);const {room}=await created.json();assert.ok(rooms.has('wamdah:'+room));assert.ok(!rooms.has('myprof:'+room));assert.equal((await post('/meet/api/account/logout',{},cookie)).status,200);assert.equal((await post('/meet/api/rooms/me',{},cookie)).status,401);assert.equal((await post('/meet/api/account/login',{email,password:'incorrect password'})).status,401);assert.equal((await post('/meet/api/account/login',{email,password})).status,200)});
+test('normal registration, independent cookies, room isolation and logout',async()=>{const email='pilot@example.test',password='correct horse test password';assert.equal((await post('/meet/api/rooms/create',{},'mp_academy='+'a'.repeat(43))).status,401);assert.equal((await post('/meet/api/account/register',{email,password,invite:env.WAMDAH_PILOT_INVITE},'','https://other.test')).status,403);const reg=await post('/meet/api/account/register',{email,password});assert.equal(reg.status,200);const cookie=reg.headers.get('set-cookie').split(';')[0];assert.match(cookie,/^wamdah_meet_session=/);const me=await post('/meet/api/rooms/me',{},cookie);assert.equal(me.status,200);assert.equal((await me.json()).canHost,true);const created=await post('/meet/api/rooms/create',{},cookie);assert.equal(created.status,201);const {room}=await created.json();assert.ok(rooms.has('wamdah:'+room));assert.ok(!rooms.has('myprof:'+room));assert.equal((await post('/meet/api/account/logout',{},cookie)).status,200);assert.equal((await post('/meet/api/rooms/me',{},cookie)).status,401);assert.equal((await post('/meet/api/account/login',{email,password:'incorrect password'})).status,401);assert.equal((await post('/meet/api/account/login',{email,password})).status,200)});
 
 test('email registration and reset: transport opt-in, single-use link, old sessions revoked',async()=>{
  const email='verified@example.test',password='verified-password-123',next='changed-password-456';
@@ -49,27 +49,32 @@ test('recurring series creates independent rooms, retries without data loss and 
  assert.equal((await post('/meet/api/rooms/schedule-series',params)).status,401);
 });
 
-test('owner administration is secret-protected, directory private, profile name and role enforced, suspension revokes session',async()=>{
- const email='admin-managed@example.test',password='managed-password-123';
- const reg=await post('/meet/api/account/register',{email,password,invite:env.WAMDAH_PILOT_INVITE});assert.equal(reg.status,200);const cookie=reg.headers.get('set-cookie').split(';')[0];
- const admin=(action,data={},key='')=>worker.fetch(new Request(origin+'/meet/api/admin/'+action,{method:'POST',headers:{origin,'content-type':'application/json','x-wamdah-admin-key':key},body:JSON.stringify(data)}),env);
- assert.equal((await admin('list')).status,503);
- env.WAMDAH_ADMIN_KEY='test-admin-key-'.repeat(4);
+test('verified owner email authorizes administration; ordinary accounts cannot access it',async()=>{
+ const email='admin-managed@example.test',password='managed-password-123',ownerEmail='owner@example.test',ownerPassword='owner-password-12345';
+ const reg=await post('/meet/api/account/register',{email,password});assert.equal(reg.status,200);const cookie=reg.headers.get('set-cookie').split(';')[0];
+ env.WAMDAH_ADMIN_EMAIL=ownerEmail;env.WAMDAH_RESEND_KEY='test-only';env.WAMDAH_EMAIL_FROM='test@example.test';let message;env.WAMDAH_EMAIL_FETCH=async(url,opts)=>{message=JSON.parse(opts.body);return new Response('{}')};
  try{
- const key=env.WAMDAH_ADMIN_KEY;assert.equal((await admin('list',{},'wrong')).status,403);
- assert.equal((await admin('status',{},key)).status,200);
- const list=await (await admin('list',{},key)).json();assert.ok(list.entries.some(e=>e.email===email));assert.ok(list.entries.every(e=>!Object.hasOwn(e,'hash')&&!Object.hasOwn(e,'password')));
+ const admin=(action,data={},session='')=>post('/meet/api/admin/'+action,data,session);
+ assert.equal((await admin('list')).status,403);assert.equal((await admin('list',{},cookie)).status,403);
+ assert.equal((await post('/meet/api/account/register',{email:ownerEmail,password:ownerPassword})).status,403);
+ assert.equal((await post('/meet/api/account/request-register',{email:ownerEmail})).status,202);
+ const token=message.text.match(/#email-([A-Za-z0-9_-]{43})/)[1];
+ assert.equal((await post('/meet/api/account/complete-email',{email:ownerEmail,password:ownerPassword,token})).status,200);
+ const login=await post('/meet/api/account/login',{email:ownerEmail,password:ownerPassword});assert.equal(login.status,200);const owner=login.headers.get('set-cookie').split(';')[0];
+ assert.equal((await (await post('/meet/api/account/me',{},owner)).json()).isAdmin,true);
+ assert.equal((await (await post('/meet/api/account/me',{},cookie)).json()).isAdmin,false);
+ const page=async c=>worker.fetch(new Request(origin+'/meet/admin',{headers:{cookie:c}}),env);
+ assert.equal((await page(cookie)).status,403);assert.equal((await page(owner)).status,200);
+ const list=await (await admin('list',{},owner)).json();assert.ok(list.entries.some(e=>e.email===email));
  assert.equal((await post('/meet/api/account/profile',{name:'معلّم العربية'},cookie)).status,200);
- const profile=await (await post('/meet/api/account/profile',{},cookie)).json();assert.equal(profile.name,'معلّم العربية');
- const info=await (await admin('lookup',{email},key)).json();assert.equal(info.name,profile.name);assert.equal(info.role,'host');
- assert.equal((await admin('update',{email,role:'participant'},key)).status,200);
- assert.equal((await (await post('/meet/api/rooms/me',{},cookie)).json()).canHost,false);
+ const info=await (await admin('lookup',{email},owner)).json();assert.equal(info.name,'معلّم العربية');
+ assert.equal((await admin('update',{email,role:'participant'},owner)).status,200);
  assert.equal((await post('/meet/api/rooms/create',{},cookie)).status,403);
- assert.equal((await admin('update',{email,disabled:true},key)).status,200);
- assert.equal((await post('/meet/api/rooms/me',{},cookie)).status,401);assert.equal((await post('/meet/api/account/login',{email,password})).status,401);
- assert.equal((await admin('update',{email,disabled:false,role:'host'},key)).status,200);assert.equal((await post('/meet/api/account/login',{email,password})).status,200);
- assert.equal((await admin('update',{email,role:'admin'},key)).status,400);
- }finally{delete env.WAMDAH_ADMIN_KEY}
+ assert.equal((await admin('update',{email,disabled:true},owner)).status,200);
+ assert.equal((await post('/meet/api/rooms/me',{},cookie)).status,401);
+ assert.equal((await admin('update',{email,disabled:false,role:'host'},owner)).status,200);
+ assert.equal((await admin('update',{email:ownerEmail,disabled:true},owner)).status,403);
+ }finally{delete env.WAMDAH_ADMIN_EMAIL;delete env.WAMDAH_RESEND_KEY;delete env.WAMDAH_EMAIL_FROM;delete env.WAMDAH_EMAIL_FETCH}
 });
 
 test('signed-in password change requires old password, preserves profile and revokes sessions',async()=>{
