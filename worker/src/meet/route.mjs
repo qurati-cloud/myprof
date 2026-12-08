@@ -1,9 +1,10 @@
+import {iceConfiguration} from './ice.mjs';
 import {roomKey} from './room.mjs';
 import {MEET_HTML,MEET_JS} from './page.mjs';
 const root='/api/academy/meet';
 const headers={'cache-control':'no-store','referrer-policy':'no-referrer','x-content-type-options':'nosniff'};
 const reply=(body,status=200)=>Response.json(body,{status,headers});
-const actions=new Set(['join','poll','admit','reject','permission','lock','end','signal','board','reset','connect','restart']);
+const actions=new Set(['join','poll','admit','reject','permission','lock','end','signal','board','reset','connect','restart','ice-config']);
 export async function meetRoute(request,env,{getCookie,sha256,randomToken,isFirstParty}){
  const path=new URL(request.url).pathname;
  if(request.method==='GET'&&path==='/academy/meet'){
@@ -25,6 +26,13 @@ export async function meetRoute(request,env,{getCookie,sha256,randomToken,isFirs
  else if(!actions.has(action))return reply({error:'not_found'},404);
  let key;try{key=roomKey(actor.product,room)}catch{return reply({error:'invalid_room'},400)}
  const stub=env.MEET_ROOMS.get(env.MEET_ROOMS.idFromName(key));
+ if(action==='ice-config'){
+  const access=await stub.fetch('https://room.internal/action',{method:'POST',body:JSON.stringify({actor,action:'poll',data:{client:data.client}})});
+  if(!access.ok)return access;
+  const state=await access.json();
+  if(state.status!=='admitted'||!state.activeClient)return reply({error:'not_admitted'},403);
+  return reply(await iceConfiguration(env,actor));
+ }
  const result=await stub.fetch('https://room.internal/action',{method:'POST',body:JSON.stringify({actor,action,data})});
  if(action==='create'&&result.ok)return reply({room},201);
  return result;
