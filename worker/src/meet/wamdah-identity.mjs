@@ -55,20 +55,22 @@ export class WamdahIdentity{
     if(account)return {error:'account_unavailable',status:409};
     const salt=randomToken(),hash=await passwordHash(password,salt),id=randomToken();
     await tx.put('account',{salt,hash,id});
-    return {id};
+    return {id,hash};
    }
    if(!account||!equal(account.hash,await passwordHash(password,account.salt)))return {error:'invalid_login',status:401};
-   return {id:account.id};
+   return {id:account.id,hash:account.hash};
   });
   if(result.error)return reply({error:result.error},result.status);
   const key=await sha256(token);
   // A bounded number of short-lived sessions per identity.
-  const sessions=await storage.list({prefix:'session:'});
-  for(const [k,v] of sessions)if(v.expires<=now)await storage.delete(k);
-  const live=Array.from((await storage.list({prefix:'session:'})).entries()).sort((a,b)=>a[1].expires-b[1].expires);
-  while(live.length>=5)await storage.delete(live.shift()[0]);
-  await storage.put('session:'+key,{id:result.id,expires:now+HOURS});
-  return reply({ok:true});
+  const issued=await storage.transaction(async tx=>{
+   const current=await tx.get('account');if(!current||current.id!==result.id||!equal(current.hash,result.hash))return false;
+   const sessions=await tx.list({prefix:'session:'});
+   for(const [k,v] of sessions)if(v.expires<=now)await tx.delete(k);
+   const live=Array.from(sessions.entries()).filter(([,v])=>v.expires>now).sort((a,b)=>a[1].expires-b[1].expires);
+   while(live.length>=5)await tx.delete(live.shift()[0]);
+   await tx.put('session:'+key,{id:result.id,expires:now+HOURS});return true;
+  });return issued?reply({ok:true}):reply({error:'invalid_login'},401);
  }
  async alarm(){await this.ctx.storage.deleteAll()}
 }
@@ -104,7 +106,7 @@ export async function accountRoute(request,env){
   if(!(await claim.json()).send)return reply({ok:true},202);
   const url=new URL('https://wamdah.ca/meet/account');url.hash='email-'+token;
   const subject=purpose==='register'?'تأكيد حساب Wamdah Meet':'استعادة كلمة مرور Wamdah Meet';
-  try{const sent=await (env.WAMDAH_EMAIL_FETCH||fetch)('https://api.resend.com/emails',{method:'POST',headers:{authorization:'Bearer '+env.WAMDAH_RESEND_KEY,'content-type':'application/json'},body:JSON.stringify({from:env.WAMDAH_EMAIL_FROM,to:[email],subject,text:subject+'\\n'+url.href+'\\nالرابط صالح لمدة 30 دقيقة.'}),signal:AbortSignal.timeout(7000)});if(sent.ok)return reply({ok:true},202)}catch{}
+  try{const sent=await (env.WAMDAH_EMAIL_FETCH||fetch)('https://api.resend.com/emails',{method:'POST',headers:{authorization:'Bearer '+env.WAMDAH_RESEND_KEY,'content-type':'application/json'},body:JSON.stringify({from:env.WAMDAH_EMAIL_FROM,to:[email],subject,text:[subject,url.href,'الرابط صالح لمدة 30 دقيقة.'].join(String.fromCharCode(10))}),signal:AbortSignal.timeout(7000)});if(sent.ok)return reply({ok:true},202)}catch{}
   await internal(stub,{action:'email-release',token:hash});return reply({error:'email_unavailable'},503);
  }
  if(action==='register'&&(typeof env.WAMDAH_PILOT_INVITE!=='string'||env.WAMDAH_PILOT_INVITE.length<24||typeof data.invite!=='string'||!equal(await sha256(data.invite),await sha256(env.WAMDAH_PILOT_INVITE))))return reply({error:'registration_invite_required'},403);
