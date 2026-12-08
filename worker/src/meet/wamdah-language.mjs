@@ -1,5 +1,7 @@
 // Translates only authored UI source, never meeting titles, files, names, chat or board data.
 const rows=`
+الجهاز المختار غير متاح. افتح اختبار الأجهزة واختر جهازًا آخر أو الجهاز الافتراضي.|The selected device is unavailable. Open the device test and select another or the default device.|L’appareil sélectionné est indisponible. Ouvrez le test des appareils et choisissez un autre appareil ou celui par défaut.
+
 كاميرا النظام الافتراضية|Default system camera|Caméra système par défaut
 ميكروفون النظام الافتراضي|Default system microphone|Microphone système par défaut
 مخرج الصوت|Audio output|Sortie audio
