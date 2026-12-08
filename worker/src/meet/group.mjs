@@ -1,3 +1,4 @@
+import {recordingView,recordingAction} from './recording-state.mjs';
 import {roomFiles} from './files.mjs';
 // Small mesh meetings: at most four participants, including the host. No SFU.
 const MAX=4;
@@ -27,7 +28,7 @@ export function applyGroup(previous,actor,action,data,now,legacy){
   const revision=Number.isSafeInteger(data.revision)?data.revision:-1,cursor=Number.isSafeInteger(data.cursor)?data.cursor:0;
   const before=s.signals.length;
   if(member.client===data.client)s.signals=s.signals.filter(x=>now-x.at<120000&&!(x.to===actor.id&&x.seq<=cursor));
-  return result({status:'admitted',mode:'group',host,self:actor.id,peer:s.members.length>1,write:host||member.write,locked:s.locked,activeClient:member.client===data.client,waiting:host&&s.queue.length>0,waitingList:host?s.queue:[],members:s.members.map(({id,number,client,write})=>({id,number,client,write,host:id===s.host})),page:s.page,pageCount:s.pages.length+1,revision:s.revision,board:revision===s.revision?undefined:s.board,background:revision===s.revision?undefined:s.background,chat:s.chat.filter(x=>x.seq>(data.chatCursor||0)),signals:s.signals.filter(x=>x.to===actor.id&&x.seq>cursor&&now-x.at<120000).map(({seq,kind,payload,from,pair})=>({seq,kind,payload,from,pair}))},s.signals.length!==before);
+  return result({status:'admitted',recording:recordingView(s,actor),mode:'group',host,self:actor.id,peer:s.members.length>1,write:host||member.write,locked:s.locked,activeClient:member.client===data.client,waiting:host&&s.queue.length>0,waitingList:host?s.queue:[],members:s.members.map(({id,number,client,write})=>({id,number,client,write,host:id===s.host})),page:s.page,pageCount:s.pages.length+1,revision:s.revision,board:revision===s.revision?undefined:s.board,background:revision===s.revision?undefined:s.background,chat:s.chat.filter(x=>x.seq>(data.chatCursor||0)),signals:s.signals.filter(x=>x.to===actor.id&&x.seq>cursor&&now-x.at<120000).map(({seq,kind,payload,from,pair})=>({seq,kind,payload,from,pair}))},s.signals.length!==before);
  }
  if(!member)return fail(403,'not_admitted');
  if(['admit','reject','permission','kick','lock','end','page','archive'].includes(action)&&!host)return fail(403,'host_required');
@@ -67,6 +68,7 @@ export function applyGroup(previous,actor,action,data,now,legacy){
   if(s.signals.length>=384||JSON.stringify(s.signals).length+JSON.stringify(p).length>500000)return fail(429,'signal_limit');
   s.signals.push({seq:++s.seq,from:actor.id,to:target.id,pair,kind:data.kind,payload:p,at:now});return result();
  }
+ if(action==='recording')return recordingAction(s,actor,data,now);
  if(action==='file')return roomFiles(s,actor,data,now);
  if(action==='chat'){
   const message=typeof data.text==='string'?data.text.trim():'';if(!message||message.length>1000||!validId(data.id))return fail(400,'invalid_message');
