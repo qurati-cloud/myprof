@@ -31,6 +31,18 @@ export class WamdahIdentity{
    if(disabled!==undefined&&typeof disabled!=='boolean'||role!==undefined&&!['host','participant'].includes(role)||disabled===undefined&&role===undefined)return reply({error:'invalid_request'},400);
    return storage.transaction(async tx=>{const a=await tx.get('account');if(!a)return reply({error:'not_found'},404);if(disabled!==undefined)a.disabled=disabled;if(role!==undefined)a.role=role;await tx.put('account',a);if(disabled===true)for(const [k] of await tx.list({prefix:'session:'}))await tx.delete(k);return reply({ok:true})});
   }
+  if(action==='owner-bootstrap'){
+   if(typeof password!=='string'||password.length<12||password.length>256)return reply({error:'invalid_password'},400);
+   const salt=randomToken(),hash=await passwordHash(password,salt);
+   return storage.transaction(async tx=>{
+    const a=await tx.get('account');
+    // The bootstrap can never reset an already provisioned or email-verified owner.
+    if(a?.ownerProvisioned||a?.verified)return reply({error:'owner_already_configured'},409);
+    if(a)return reply({error:'owner_existing_account'},409);
+    await tx.put('account',{id:randomToken(),salt,hash,createdAt:now,role:'host',ownerProvisioned:true,verified:false});
+    return reply({ok:true});
+   });
+  }
   if(action==='password-change'){
    if(typeof password!=='string'||password.length<12||password.length>256||typeof newPassword!=='string'||newPassword.length<12||newPassword.length>256||password===newPassword)return reply({error:'invalid_password'},400);
    return storage.transaction(async tx=>{const session=await tx.get('session:'+token),a=await tx.get('account');if(!session||session.expires<=now||!a||a.disabled||a.id!==session.id)return reply({error:'unauthenticated'},401);
@@ -70,8 +82,8 @@ export class WamdahIdentity{
     const link=await tx.get('email-link'),account=await tx.get('account');
     if(!link||link.expires<=now||!equal(link.hash,token)||account?.disabled)return false;
     if(link.purpose==='register'&&account?.verified===true||link.purpose==='reset'&&account?.verified!==true)return false;
-    const id=link.purpose==='reset'?account.id:randomToken();
-    await tx.put('account',{salt,hash,id,verified:true,createdAt:account?.createdAt||now,role:account?.role||'host',name:account?.name||''});await tx.delete('email-link');for(const [key] of await tx.list({prefix:'session:'}))await tx.delete(key);return true;
+    const id=link.purpose==='reset'||account?.ownerProvisioned?account.id:randomToken();
+    await tx.put('account',{salt,hash,id,verified:true,ownerProvisioned:account?.ownerProvisioned===true,createdAt:account?.createdAt||now,role:account?.role||'host',name:account?.name||''});await tx.delete('email-link');for(const [key] of await tx.list({prefix:'session:'}))await tx.delete(key);return true;
    });return success?reply({ok:true}):reply({error:'invalid_activation'},400);
   }
   // Separate owner-index objects; only the authenticated Meet router can call these.
@@ -87,7 +99,7 @@ export class WamdahIdentity{
     await tx.put('meeting-index',list);return reply({ok:true});
    });
   }
-  if(action==='session'){const session=await storage.get('session:'+token),a=await storage.get('account');return session&&session.expires>now&&a&&!a.disabled&&a.id===session.id?reply({id:session.id,canHost:(a.role||'host')==='host',name:a.name||'',verified:a.verified===true}):reply({error:'unauthenticated'},401)}
+  if(action==='session'){const session=await storage.get('session:'+token),a=await storage.get('account');return session&&session.expires>now&&a&&!a.disabled&&a.id===session.id?reply({id:session.id,canHost:(a.role||'host')==='host',name:a.name||'',verified:a.verified===true,ownerProvisioned:a.ownerProvisioned===true}):reply({error:'unauthenticated'},401)}
   if(action==='logout'){await storage.delete('session:'+token);return reply({ok:true})}
   if(!['register','login'].includes(action))return reply({error:'not_found'},404);
   if(typeof password!=='string'||password.length<12||password.length>256)return reply({error:'invalid_password'},400);
@@ -127,7 +139,7 @@ export const internal=(stub,data)=>stub.fetch('https://identity.internal/',{meth
 export const firstParty=request=>request.headers.get('origin')===new URL(request.url).origin;
 // Owner identity fingerprint, not a credential. Administrative access still requires verified email.
 export async function ownerKey(env){const email=String(env.WAMDAH_ADMIN_EMAIL||'').trim().toLowerCase();return validEmail(email)?sha256('wamdah-account:'+email):'932b77fe384141bcd0c8b657f2845068ac5f5a73ea2efccc7c46bfc81dd9bbfd'}
-export async function authenticateWamdah(request,env){const cookie=sessionCookie(request);if(!cookie||!env.WAMDAH_IDENTITIES)return null;const [key,token]=cookie.split('.');const result=await internal(identityStub(env,key),{action:'session',token:await sha256(token)});if(!result.ok)return null;const user=await result.json(),owner=await ownerKey(env);return {...user,isAdmin:!!(user.verified&&equal(key,owner))} }
+export async function authenticateWamdah(request,env){const cookie=sessionCookie(request);if(!cookie||!env.WAMDAH_IDENTITIES)return null;const [key,token]=cookie.split('.');const result=await internal(identityStub(env,key),{action:'session',token:await sha256(token)});if(!result.ok)return null;const user=await result.json(),owner=await ownerKey(env);return {...user,isAdmin:!!((user.verified||user.ownerProvisioned)&&equal(key,owner))} }
 const setCookie=(value,age)=>cookieName+'='+value+'; Path=/meet; Secure; HttpOnly; SameSite=Strict; Max-Age='+age;
 export async function accountRoute(request,env){
  if(request.method!=='POST'||!firstParty(request))return reply({error:'forbidden'},403);
@@ -137,11 +149,21 @@ export async function accountRoute(request,env){
  if(action==='logout'){const value=sessionCookie(request);if(value){const [key,token]=value.split('.');await internal(identityStub(env,key),{action:'logout',token:await sha256(token)})}return reply({ok:true},200,{'set-cookie':setCookie('',0)})}
  if(action==='password-change'){const value=sessionCookie(request);if(!value)return reply({error:'unauthenticated'},401);const [key,token]=value.split('.');let data;try{const raw=await request.text();if(raw.length>2048)return reply({error:'too_large'},413);data=JSON.parse(raw)}catch{return reply({error:'invalid_request'},400)}const result=await internal(identityStub(env,key),{action:'password-change',token:await sha256(token),password:data?.password,newPassword:data?.newPassword});return result.ok?reply({ok:true},200,{'set-cookie':setCookie('',0)}):result}
  if(action==='profile'){const value=sessionCookie(request);if(!value)return reply({error:'unauthenticated'},401);const [key,token]=value.split('.');let data;try{const raw=await request.text();if(raw.length>1024)return reply({error:'too_large'},413);data=JSON.parse(raw)}catch{return reply({error:'invalid_request'},400)}return internal(identityStub(env,key),{action:'profile',token:await sha256(token),profileName:data?.name})}
- if(!['register','login','request-register','request-reset','complete-email'].includes(action))return reply({error:'not_found'},404);
+ if(!['register','login','request-register','request-reset','complete-email','owner-bootstrap'].includes(action))return reply({error:'not_found'},404);
  const raw=await request.text();if(raw.length>4096)return reply({error:'too_large'},413);
  let data;try{data=JSON.parse(raw)}catch{return reply({error:'invalid_request'},400)}
  const email=typeof data?.email==='string'?data.email.trim().toLowerCase():'';
  if(!validEmail(email))return reply({error:'invalid_email'},400);
+ if(action==='owner-bootstrap'){
+  const key=await sha256('wamdah-account:'+email);
+  if(!equal(key,await ownerKey(env))||typeof env.WAMDAH_OWNER_SETUP!=='string'||env.WAMDAH_OWNER_SETUP.length<32)return reply({error:'owner_setup_unavailable'},403);
+  const limit=identityStub(env,await sha256('wamdah-owner-setup-rate:'+(request.headers.get('CF-Connecting-IP')||'unknown')));
+  if(!(await internal(limit,{action:'email-rate'})).ok)return reply({error:'try_later'},429);
+  if(typeof data.setup!=='string'||data.setup.length>512||!equal(await sha256(data.setup),await sha256(env.WAMDAH_OWNER_SETUP)))return reply({error:'forbidden'},403);
+  const result=await internal(identityStub(env,key),{action:'owner-bootstrap',password:data.password});
+  if(result.ok)await indexIdentity(env,email,key);
+  return result;
+ }
  if(['request-register','request-reset','complete-email'].includes(action)){
   if(!env.WAMDAH_RESEND_KEY||!env.WAMDAH_EMAIL_FROM)return reply({error:'email_unavailable'},503);
   const stub=identityStub(env,await sha256('wamdah-account:'+email));
