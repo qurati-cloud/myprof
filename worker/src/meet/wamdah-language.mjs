@@ -1,5 +1,17 @@
 // Translates only authored UI source, never meeting titles, files, names, chat or board data.
 const rows=`
+كتم الجميع|Mute everyone|Couper tous les micros
+السماح للجميع بالميكروفون|Allow all microphones|Autoriser tous les micros
+إيقاف فيديو الجميع|Stop all video|Couper toutes les vidéos
+السماح للجميع بالفيديو|Allow all video|Autoriser toutes les vidéos
+السماح بالميكروفون|Allow microphone|Autoriser le micro
+كتم الميكروفون|Mute microphone|Couper le micro
+السماح بالفيديو|Allow video|Autoriser la vidéo
+إيقاف الفيديو|Stop video|Couper la vidéo
+الميكروفون ممنوع|Microphone blocked|Micro bloqué
+الفيديو ممنوع|Video blocked|Vidéo bloquée
+المضيف لم يسمح بتشغيل هذا الجهاز|The host has blocked this device|L’hôte a bloqué cet appareil
+
 وضع الصوت|Audio mode|Mode audio
 تلاوة وقراءة|Recitation and reading|Récitation et lecture
 محادثة|Conversation|Conversation
