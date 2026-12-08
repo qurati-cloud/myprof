@@ -168,7 +168,7 @@ await h.goto(base+entry);let invite;if(wamdah){assert.equal(await h.locator('#cr
   await g.goto(base+entry);await g.waitForFunction(()=>document.querySelector('#status').textContent.includes('افتح رابط'));assert.equal(await g.locator('#create').isVisible(),false);
   admin.once('dialog',d=>d.accept());await admin.locator('#toggle').click();await admin.waitForFunction(()=>document.querySelector('#accountInfo').textContent.includes('معلّق'));await g.reload();await g.waitForFunction(()=>document.querySelector('#status').textContent.includes('سجّل الدخول'));
   console.log('Admin dashboard, profile update, role restriction and revoked user session verified.');
-  const en=await contexts[0].newPage();await en.goto(base+'/meet');await en.locator('[data-meet-lang=en]').click();await en.waitForFunction(()=>document.documentElement.lang==='en'&&document.querySelector('#create').textContent.includes('New meeting'));
+  const en=await contexts[0].newPage();await en.goto(base+'/meet');await en.locator('[data-meet-lang=en]').click();await en.waitForFunction(()=>document.documentElement.lang==='en'&&document.querySelector('#create').textContent.includes('Start meeting'));
   await en.locator('#create').click();await en.locator('#link').waitFor();const translatedInvite=await en.locator('#link').inputValue();
   const fr=extra[1];await fr.goto(base+'/meet');await fr.locator('[data-meet-lang=fr]').click();await fr.waitForFunction(()=>document.documentElement.lang==='fr');
   await fr.goto(translatedInvite);await fr.locator('#join').click();await fr.waitForFunction(()=>document.querySelector('#status').textContent.includes('salle d’attente'));
