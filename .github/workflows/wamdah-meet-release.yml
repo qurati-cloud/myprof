@@ -17,6 +17,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Prepare self-hosted PDF renderer
+        run: |
+          npm install --prefix /tmp/wamdah-pdf --ignore-scripts --omit=optional --no-audit --no-fund pdfjs-dist@5.4.624
+          node scripts/build-meet-pdf.mjs /tmp/wamdah-pdf/node_modules/pdfjs-dist
       - run: node --test worker/src/meet/*.test.mjs
       - name: Validate branded UI and browser script syntax
         run: |
@@ -24,10 +28,18 @@ jobs:
           import assert from 'node:assert/strict';import vm from 'node:vm';import worker from './worker/src/wamdah-meet.mjs';
           const response=await worker.fetch(new Request('https://wamdah.ca/meet'),{});
           assert.equal(response.status,200);assert.ok((await response.text()).includes('اجتمع، تواصل، وتعاون.'));
-          const js=await worker.fetch(new Request('https://wamdah.ca/meet/app.js?v=3'),{});assert.equal(js.status,200);new vm.Script(await js.text());
+          const js=await worker.fetch(new Request('https://wamdah.ca/meet/app.js?v=5'),{});assert.equal(js.status,200);new vm.Script(await js.text());
           const a=await worker.fetch(new Request('https://wamdah.ca/meet/account.js'),{});new vm.Script(await a.text());
           const account=await worker.fetch(new Request('https://wamdah.ca/meet/account'),{});assert.match(await account.text(),/إرسال رسائل تأكيد البريد غير مفعّل/);
           NODE
+      - name: Test meetings, PDF rendering and export in two isolated browser contexts
+        timeout-minutes: 6
+        env:
+          MEET_PRODUCT: wamdah
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.56.1
+          npx playwright install --with-deps chromium
+          node worker/src/meet/browser-smoke.mjs
       - name: Verify public route before release
         run: |
           node --input-type=module - <<'NODE'
@@ -51,13 +63,16 @@ jobs:
           async function ready(path,check){for(let i=0;i<8;i++){try{const r=await fetch(base+path,{headers:{'cache-control':'no-cache'},signal:AbortSignal.timeout(10000)});if(r.ok&&await check(r))return true;}catch{}if(i<7)await new Promise(r=>setTimeout(r,4000));}throw Error('Version not active: '+path);}
           for(let i=0;i<8;i++){const r=await fetch(base+'/meet',{headers:{'cache-control':'no-cache'}});if(r.ok&&(await r.text()).includes('/meet/manifest.webmanifest')){ok=true;break}if(i<7)await new Promise(r=>setTimeout(r,5000))}
           assert.ok(ok,'New UI not active on canonical route');
-          const js=await fetch(base+'/meet/app.js?v=3');assert.equal(js.status,200);assert.match(await js.text(),/getTransceivers/);
+          const js=await fetch(base+'/meet/app.js?v=5');assert.equal(js.status,200);assert.match(await js.text(),/getTransceivers/);
           await ready('/meet/account',async r=>(await r.text()).includes('نسيت كلمة المرور'));
           await ready('/meet/manifest.webmanifest',async r=>(await r.json()).start_url==='/meet');
           const icon=await fetch(base+'/meet/icon-192.png');assert.equal(icon.status,200);assert.equal(icon.headers.get('content-type'),'image/png');
           const sw=await fetch(base+'/meet/sw.js');assert.equal(sw.status,200);assert.equal(sw.headers.get('service-worker-allowed'),'/meet');
-          const text=await fetch(base+'/meet/app.js?v=3');assert.match(await text.text(),/boardText/);
+          await ready('/meet/app.js?v=5',async r=>{const t=await r.text();return t.includes('makeBoardPDF')&&t.includes('chatCursor')});
+          await ready('/meet/pdf.mjs',async r=>(r.headers.get('content-type')||'').includes('javascript'));
+          await ready('/meet/pdf.worker.mjs',async r=>(r.headers.get('content-type')||'').includes('javascript'));
+          await ready('/meet/pdf-LICENSE.txt',async r=>(await r.text()).includes('Apache License'));
           const denied=await fetch(base+'/meet/api/rooms/create',{method:'POST',headers:{origin:base,'content-type':'application/json'},body:'{}'});assert.equal(denied.status,401);
           const root=await fetch(base+'/');assert.equal(root.status,200);assert.ok(!(await root.text()).includes('اجتمع، تواصل، وتعاون.'));
-          console.log('Wamdah v4: PWA assets, shared text, email account UI and root route verified.');
+          console.log('Wamdah v5: PDF assets, board export, chat, account, PWA and root route verified.');
           NODE
