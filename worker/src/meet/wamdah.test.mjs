@@ -88,3 +88,21 @@ test('signed-in password change requires old password, preserves profile and rev
  const login=await post('/meet/api/account/login',{email,password:next});assert.equal(login.status,200);const newer=login.headers.get('set-cookie').split(';')[0];
  assert.equal((await (await post('/meet/api/account/profile',{},newer)).json()).name,'اسم تجريبي');
 });
+
+test('one-time owner setup works without email transport and cannot replace an owner account',async()=>{
+ const email='bootstrap-owner@example.test',password='owner-bootstrap-password-123',setup='test-setup-code-'.repeat(4);
+ env.WAMDAH_ADMIN_EMAIL=email;env.WAMDAH_OWNER_SETUP=setup;
+ try{
+ const endpoint='/meet/api/account/owner-bootstrap';
+ assert.equal((await post(endpoint,{email:'outsider@example.test',password,setup})).status,403);
+ assert.equal((await post(endpoint,{email,password,setup:'wrong'})).status,403);
+ assert.equal((await post(endpoint,{email,password,setup})).status,200);
+ assert.equal((await post(endpoint,{email,password:'new-password-12345',setup})).status,409);
+ const login=await post('/meet/api/account/login',{email,password});assert.equal(login.status,200);const cookie=login.headers.get('set-cookie').split(';')[0];
+ const me=await (await post('/meet/api/account/me',{},cookie)).json();assert.equal(me.isAdmin,true);assert.equal(me.verified,false);
+ assert.equal((await post('/meet/api/admin/list',{},cookie)).status,200);
+ delete env.WAMDAH_OWNER_SETUP;
+ assert.equal((await post('/meet/api/admin/list',{},cookie)).status,200);
+ assert.equal((await post(endpoint,{email,password,setup})).status,403);
+ }finally{delete env.WAMDAH_ADMIN_EMAIL;delete env.WAMDAH_OWNER_SETUP}
+});
