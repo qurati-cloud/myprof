@@ -24,7 +24,7 @@ jobs:
           import assert from 'node:assert/strict';import vm from 'node:vm';import worker from './worker/src/wamdah-meet.mjs';
           const response=await worker.fetch(new Request('https://wamdah.ca/meet'),{});
           assert.equal(response.status,200);assert.ok((await response.text()).includes('اجتمع، تواصل، وتعاون.'));
-          const js=await worker.fetch(new Request('https://wamdah.ca/meet/app.js?v=2'),{});assert.equal(js.status,200);new vm.Script(await js.text());
+          const js=await worker.fetch(new Request('https://wamdah.ca/meet/app.js?v=3'),{});assert.equal(js.status,200);new vm.Script(await js.text());
           const a=await worker.fetch(new Request('https://wamdah.ca/meet/account.js'),{});new vm.Script(await a.text());
           NODE
       - name: Verify public route before release
@@ -47,10 +47,14 @@ jobs:
         run: |
           node --input-type=module - <<'NODE'
           import assert from 'node:assert/strict';const base='https://wamdah.ca';let ok=false;
-          for(let i=0;i<8;i++){const r=await fetch(base+'/meet',{headers:{'cache-control':'no-cache'}});if(r.ok&&(await r.text()).includes('اجتمع، تواصل، وتعاون.')){ok=true;break}if(i<7)await new Promise(r=>setTimeout(r,5000))}
+          for(let i=0;i<8;i++){const r=await fetch(base+'/meet',{headers:{'cache-control':'no-cache'}});if(r.ok&&(await r.text()).includes('/meet/manifest.webmanifest')){ok=true;break}if(i<7)await new Promise(r=>setTimeout(r,5000))}
           assert.ok(ok,'New UI not active on canonical route');
-          const js=await fetch(base+'/meet/app.js?v=2');assert.equal(js.status,200);assert.match(await js.text(),/getTransceivers/);
+          const js=await fetch(base+'/meet/app.js?v=3');assert.equal(js.status,200);assert.match(await js.text(),/getTransceivers/);
           const account=await fetch(base+'/meet/account');assert.equal(account.status,200);
+          const manifest=await fetch(base+'/meet/manifest.webmanifest');assert.equal(manifest.status,200);assert.equal((await manifest.json()).start_url,'/meet');
+          const icon=await fetch(base+'/meet/icon-192.png');assert.equal(icon.status,200);assert.equal(icon.headers.get('content-type'),'image/png');
+          const sw=await fetch(base+'/meet/sw.js');assert.equal(sw.status,200);assert.equal(sw.headers.get('service-worker-allowed'),'/meet');
+          const text=await fetch(base+'/meet/app.js?v=3');assert.match(await text.text(),/boardText/);
           const denied=await fetch(base+'/meet/api/rooms/create',{method:'POST',headers:{origin:base,'content-type':'application/json'},body:'{}'});assert.equal(denied.status,401);
           const root=await fetch(base+'/');assert.equal(root.status,200);assert.ok(!(await root.text()).includes('اجتمع، تواصل، وتعاون.'));
           console.log('New Wamdah welcome, account, code and root route verified.');
