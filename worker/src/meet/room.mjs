@@ -5,6 +5,7 @@ export const PRODUCTS=['myprof','wamdah'];
 export function roomKey(product,room){if(!PRODUCTS.includes(product)||!/^[a-zA-Z0-9_-]{43}$/.test(room))throw Error('invalid_room');return product+':'+room}
 function fail(status,error){return {status,body:{error}}}
 function ok(body={},changed=false){return {status:200,body,changed}}
+function textValid(s){return s&&s.type==='text'&&typeof s.id==='string'&&/^[A-Za-z0-9_-]{1,64}$/.test(s.id)&&typeof s.text==='string'&&s.text.trim().length>0&&s.text.length<=1000&&['rtl','ltr'].includes(s.direction)&&Number.isFinite(s.size)&&s.size>=14&&s.size<=100&&Number.isFinite(s.x)&&s.x>=0&&s.x<=1200&&Number.isFinite(s.y)&&s.y>=0&&s.y<=640&&/^#[0-9a-f]{6}$/i.test(s.color)}
 function strokeValid(s){return s&&typeof s.id==='string'&&/^[a-zA-Z0-9_-]{1,64}$/.test(s.id)&&/^#[0-9a-f]{6}$/i.test(s.color)&&Number.isFinite(s.width)&&s.width>=1&&s.width<=30&&Array.isArray(s.points)&&s.points.length>=1&&s.points.length<=MAX_POINTS&&s.points.every(p=>Array.isArray(p)&&p.length===2&&p.every((n,i)=>Number.isFinite(n)&&n>=0&&n<=(i?640:1200)))}
 export function applyRoom(previous,actor,action,data={},now=Date.now()){
  if(!actor||typeof actor.id!=='string'||!PRODUCTS.includes(actor.product))return fail(401,'unauthenticated');
@@ -88,10 +89,10 @@ export function applyRoom(previous,actor,action,data={},now=Date.now()){
     if(image!==null&&(typeof image!=='string'||image.length>24000||!image.startsWith('data:image/jpeg;base64,/9j/')||!(/^[A-Za-z0-9+/]+={0,2}$/).test(image.slice(23))))return fail(400,'invalid_image');
     s.background=image;
    }else if(data.op==='add'){
-    if(!strokeValid(data.stroke))return fail(400,'invalid_stroke');
+    if(!strokeValid(data.stroke)&&!textValid(data.stroke))return fail(400,'invalid_stroke');
     if(s.board.some(x=>x.id===data.stroke.id))return result({revision:s.revision},false);
-    if(s.board.length+s.pages.reduce((n,p)=>n+p.board.length,0)>=MAX_STROKES||[s.board,...s.pages.map(p=>p.board)].flat().reduce((n,x)=>n+x.points.length,0)+data.stroke.points.length>MAX_TOTAL_POINTS)return fail(409,'board_full');
-    s.board.push({...data.stroke,owner:actor.id});
+    if(s.board.length+s.pages.reduce((n,p)=>n+p.board.length,0)>=MAX_STROKES||[s.board,...s.pages.map(p=>p.board)].flat().reduce((n,x)=>n+(x.points?.length||0),0)+ (data.stroke.points?.length||0)>MAX_TOTAL_POINTS)return fail(409,'board_full');
+    const a=data.stroke;s.board.push(a.type==='text'?{type:'text',id:a.id,text:a.text,direction:a.direction,size:a.size,x:a.x,y:a.y,color:a.color,owner:actor.id}:{id:a.id,color:a.color,width:a.width,points:a.points.map(p=>p.map(Math.round)),owner:actor.id});
    }else if(data.op==='undo'){
     const index=s.board.findLastIndex(x=>host||x.owner===actor.id);
     if(index<0)return result({revision:s.revision},false);s.board.splice(index,1);
