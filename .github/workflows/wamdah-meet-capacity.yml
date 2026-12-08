@@ -25,7 +25,7 @@ jobs:
       - run: |
           npm install --no-save --ignore-scripts playwright@1.56.1
           npx playwright install --with-deps chromium
-      - name: Eight browser contexts, media paths, recovery and classroom regression
+      - name: Eight simulated clients with isolated signup rate limits, media paths and classroom regression
         env:
           MEET_PRODUCT: wamdah
           MEET_GROUP_SIZE: '8'
