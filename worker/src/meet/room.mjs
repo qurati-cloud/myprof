@@ -12,7 +12,7 @@ export function applyRoom(previous,actor,action,data={},now=Date.now()){
  if(action==='create'){
   if(previous)return fail(409,'room_exists');
   if(!actor.canHost)return fail(403,'host_required');
-  const state={product:actor.product,host:actor.id,created:now,expires:now+DAY,ended:false,locked:false,guest:null,waiting:null,denied:[],write:false,board:[],revision:0,seq:0,signals:[]};
+  const state={product:actor.product,host:actor.id,created:now,expires:now+DAY,ended:false,locked:false,guest:null,waiting:null,denied:[],write:false,board:[],revision:0,seq:0,generation:0,hostClient:null,guestClient:null,signals:[]};
   return {...ok({created:true},true),state};
  }
  if(!previous||previous.product!==actor.product||previous.expires<=now)return fail(404,'room_unavailable');
@@ -29,19 +29,26 @@ export function applyRoom(previous,actor,action,data={},now=Date.now()){
   if(!host&&!guest){if(s.waiting===actor.id)return result({status:'waiting'},false);return fail(403,'not_admitted')}
   const cursor=Number.isSafeInteger(data.cursor)&&data.cursor>=0?data.cursor:0;
   const revision=Number.isSafeInteger(data.revision)?data.revision:-1;
-  return result({status:'admitted',host,peer:host?Boolean(s.guest):true,waiting:host&&Boolean(s.waiting),write:host||s.write,guestWrite:host?s.write:undefined,locked:s.locked,revision:s.revision,board:revision===s.revision?undefined:s.board,signals:s.signals.filter(x=>x.to===actor.id&&x.seq>cursor).map(({seq,kind,payload})=>({seq,kind,payload}))},false);
+  return result({status:'admitted',host,peer:host?Boolean(s.guest):true,waiting:host&&Boolean(s.waiting),write:host||s.write,guestWrite:host?s.write:undefined,locked:s.locked,generation:s.generation,connectedClients:!!s.hostClient&&!!s.guestClient,revision:s.revision,board:revision===s.revision?undefined:s.board,signals:s.signals.filter(x=>x.to===actor.id&&x.seq>cursor&&now-x.at<120000).map(({seq,kind,payload})=>({seq,kind,payload}))},false);
  }
  if(!host&&!guest)return fail(403,'not_admitted');
  if(['admit','reject','permission','lock','end','reset'].includes(action)&&!host)return fail(403,'host_required');
  switch(action){
+  case 'connect':{
+   if(typeof data.client!=='string'||!/^[a-zA-Z0-9_-]{16,64}$/.test(data.client))return fail(400,'invalid_client');
+   const slot=host?'hostClient':'guestClient';
+   if(s[slot]===data.client)return result({generation:s.generation},false);
+   s[slot]=data.client;s.generation++;s.signals=[];return result({generation:s.generation});
+  }
   case 'admit': if(!s.waiting||s.guest)return fail(409,'no_waiting');s.guest=s.waiting;s.waiting=null;s.write=false;return result();
   case 'reject': if(!s.waiting)return fail(409,'no_waiting');if(s.denied.length>=32)return fail(409,'limit');s.denied.push(s.waiting);s.waiting=null;return result();
   case 'permission': if(typeof data.enabled!=='boolean')return fail(400,'invalid_request');s.write=data.enabled;return result();
   case 'lock': if(typeof data.enabled!=='boolean')return fail(400,'invalid_request');s.locked=data.enabled;return result();
   case 'end':s.ended=true;s.waiting=null;s.signals=[];return result({status:'ended'});
-  case 'reset':s.signals=[];return result();
+  case 'reset':s.signals=[];s.generation++;return result({generation:s.generation});
   case 'signal': {
-   const to=host?s.guest:s.host;if(!to)return fail(409,'no_peer');
+   const to=host?s.guest:s.host;if(!to||!s.hostClient||!s.guestClient)return fail(409,'no_peer');
+   if(data.generation!==s.generation||data.client!==(host?s.hostClient:s.guestClient))return fail(409,'stale_connection');
    if(!['offer','answer','ice','restart'].includes(data.kind)||!data.payload||typeof data.payload!=='object')return fail(400,'invalid_signal');
    const p=data.payload;
    if(data.kind==='offer'||data.kind==='answer'){if(p.type!==data.kind||typeof p.sdp!=='string'||p.sdp.length>20000)return fail(400,'invalid_signal')}
