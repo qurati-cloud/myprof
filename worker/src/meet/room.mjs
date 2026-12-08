@@ -12,7 +12,7 @@ export function applyRoom(previous,actor,action,data={},now=Date.now()){
  if(action==='create'){
   if(previous)return fail(409,'room_exists');
   if(!actor.canHost)return fail(403,'host_required');
-  const state={product:actor.product,host:actor.id,created:now,expires:now+DAY,ended:false,locked:false,guest:null,waiting:null,denied:[],write:false,board:[],revision:0,seq:0,generation:0,hostClient:null,guestClient:null,lastRestart:0,signals:[]};
+  const state={product:actor.product,host:actor.id,created:now,expires:now+DAY,ended:false,locked:false,guest:null,waiting:null,denied:[],write:false,board:[],background:null,revision:0,seq:0,generation:0,hostClient:null,guestClient:null,lastRestart:0,signals:[]};
   return {...ok({created:true},true),state};
  }
  if(!previous||previous.product!==actor.product||previous.expires<=now)return fail(404,'room_unavailable');
@@ -29,7 +29,7 @@ export function applyRoom(previous,actor,action,data={},now=Date.now()){
   if(!host&&!guest){if(s.waiting===actor.id)return result({status:'waiting'},false);return fail(403,'not_admitted')}
   const cursor=Number.isSafeInteger(data.cursor)&&data.cursor>=0?data.cursor:0;
   const revision=Number.isSafeInteger(data.revision)?data.revision:-1;
-  return result({status:'admitted',host,peer:host?Boolean(s.guest):true,waiting:host&&Boolean(s.waiting),write:host||s.write,guestWrite:host?s.write:undefined,locked:s.locked,generation:s.generation,connectedClients:!!s.hostClient&&!!s.guestClient,activeClient:(host?s.hostClient:s.guestClient)===data.client,revision:s.revision,board:revision===s.revision?undefined:s.board,signals:s.signals.filter(x=>x.to===actor.id&&x.seq>cursor&&now-x.at<120000).map(({seq,kind,payload})=>({seq,kind,payload}))},false);
+  return result({status:'admitted',host,peer:host?Boolean(s.guest):true,waiting:host&&Boolean(s.waiting),write:host||s.write,guestWrite:host?s.write:undefined,locked:s.locked,generation:s.generation,connectedClients:!!s.hostClient&&!!s.guestClient,activeClient:(host?s.hostClient:s.guestClient)===data.client,revision:s.revision,board:revision===s.revision?undefined:s.board,background:revision===s.revision?undefined:(s.background||null),signals:s.signals.filter(x=>x.to===actor.id&&x.seq>cursor&&now-x.at<120000).map(({seq,kind,payload})=>({seq,kind,payload}))},false);
  }
  if(!host&&!guest)return fail(403,'not_admitted');
  if(['admit','reject','permission','lock','end','reset'].includes(action)&&!host)return fail(403,'host_required');
@@ -66,7 +66,12 @@ export function applyRoom(previous,actor,action,data={},now=Date.now()){
   }
   case 'board':{
    if(!host&&!s.write)return fail(403,'read_only');
-   if(data.op==='add'){
+   if(data.op==='background'){
+    if(!host)return fail(403,'host_required');
+    const image=data.image;
+    if(image!==null&&(typeof image!=='string'||image.length>24000||!/^data:image\\/jpeg;base64,\\/9j\\/[A-Za-z0-9+/]+={0,2}$/.test(image)))return fail(400,'invalid_image');
+    s.background=image;
+   }else if(data.op==='add'){
     if(!strokeValid(data.stroke))return fail(400,'invalid_stroke');
     if(s.board.some(x=>x.id===data.stroke.id))return result({revision:s.revision},false);
     if(s.board.length>=MAX_STROKES||s.board.reduce((n,x)=>n+x.points.length,0)+data.stroke.points.length>MAX_TOTAL_POINTS)return fail(409,'board_full');
