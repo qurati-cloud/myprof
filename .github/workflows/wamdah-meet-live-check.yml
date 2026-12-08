@@ -39,3 +39,17 @@ jobs:
             try{const r=await fetch(url,{signal:AbortSignal.timeout(10000)});const text=await r.text();console.log(url,r.status,r.url,'Wamdah Meet:',text.includes('Wamdah Meet'));}catch(e){console.log(url,e.message)}
           }
           NODE
+      - name: Verify manually connected canonical routes
+        run: |
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          const base='https://wamdah.ca';
+          const page=await fetch(base+'/meet',{headers:{'cache-control':'no-cache'}});
+          assert.equal(page.status,200);
+          const html=await page.text();assert.ok(html.includes('Wamdah Meet')&&html.includes('/meet/app.js'));
+          const js=await fetch(base+'/meet/app.js');assert.equal(js.status,200);assert.match(js.headers.get('content-type'),/javascript/);
+          const account=await fetch(base+'/meet/account');assert.equal(account.status,200);assert.match(await account.text(),/Wamdah Meet/);
+          const denied=await fetch(base+'/meet/api/rooms/create',{method:'POST',headers:{origin:base,'content-type':'application/json'},body:'{}'});assert.equal(denied.status,401);
+          const studio=await fetch(base+'/');assert.equal(studio.status,200);assert.ok(!(await studio.text()).includes('/meet/app.js'));
+          console.log('Canonical page, JS, account and authorization verified; studio root unchanged.');
+          NODE
