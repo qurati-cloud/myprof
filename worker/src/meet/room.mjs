@@ -19,7 +19,7 @@ export function applyRoom(previous,actor,action,data={},now=Date.now()){
   if(previous)return fail(409,'room_exists');
   if(!actor.canHost)return fail(403,'host_required');
   const startAt=data.startAt??now;if(!Number.isSafeInteger(startAt)||startAt<now-60000||startAt>now+30*DAY)return fail(400,'invalid_schedule');
-  const state={startAt,product:actor.product,host:actor.id,hostName:actor.name||'',created:now,expires:Math.max(now,startAt)+DAY,ended:false,locked:false,guest:null,waiting:null,denied:[],write:false,board:[],background:null,page:0,pages:[],revision:0,seq:0,generation:0,hostClient:null,guestClient:null,lastRestart:0,signals:[],chat:[],chatSeq:0};
+  const state={startAt,product:actor.product,host:actor.id,hostName:actor.name||'',created:now,expires:Math.max(now,startAt)+DAY,ended:false,locked:false,guest:null,waiting:null,denied:[],write:false,board:[],background:null,boardVisible:false,page:0,pages:[],revision:0,seq:0,generation:0,hostClient:null,guestClient:null,lastRestart:0,signals:[],chat:[],chatSeq:0};
   return {...ok({created:true},true),state};
  }
  if(!previous||previous.product!==actor.product||previous.expires<=now)return fail(404,'room_unavailable');
@@ -38,7 +38,7 @@ export function applyRoom(previous,actor,action,data={},now=Date.now()){
   if(!host&&!guest){if(s.waiting===actor.id)return result({status:'waiting'},false);return fail(403,'not_admitted')}
   const cursor=Number.isSafeInteger(data.cursor)&&data.cursor>=0?data.cursor:0;
   const revision=Number.isSafeInteger(data.revision)?data.revision:-1;
-  return result({status:'admitted',recording:recordingView(s,actor,now),host,peerName:host?(s.guestName||''):(s.hostName||''),waitingName:host?(s.waitingName||''):undefined,peer:host?Boolean(s.guest):true,waiting:host&&Boolean(s.waiting),write:host||s.write,guestWrite:host?s.write:undefined,locked:s.locked,generation:s.generation,connectedClients:!!s.hostClient&&!!s.guestClient,activeClient:(host?s.hostClient:s.guestClient)===data.client,page:s.page,pageCount:s.pages.length+1,revision:s.revision,board:revision===s.revision?undefined:s.board,background:revision===s.revision?undefined:(s.background||null),chat:s.chat.filter(x=>x.seq>(Number.isSafeInteger(data.chatCursor)?data.chatCursor:0)),signals:s.signals.filter(x=>x.to===actor.id&&x.seq>cursor&&now-x.at<120000).map(({seq,kind,payload})=>({seq,kind,payload}))},false);
+  return result({status:'admitted',recording:recordingView(s,actor,now),host,peerName:host?(s.guestName||''):(s.hostName||''),waitingName:host?(s.waitingName||''):undefined,peer:host?Boolean(s.guest):true,waiting:host&&Boolean(s.waiting),write:host||s.write,guestWrite:host?s.write:undefined,locked:s.locked,generation:s.generation,connectedClients:!!s.hostClient&&!!s.guestClient,activeClient:(host?s.hostClient:s.guestClient)===data.client,boardVisible:s.boardVisible===true,page:s.page,pageCount:s.pages.length+1,revision:s.revision,board:revision===s.revision?undefined:s.board,background:revision===s.revision?undefined:(s.background||null),chat:s.chat.filter(x=>x.seq>(Number.isSafeInteger(data.chatCursor)?data.chatCursor:0)),signals:s.signals.filter(x=>x.to===actor.id&&x.seq>cursor&&now-x.at<120000).map(({seq,kind,payload})=>({seq,kind,payload}))},false);
  }
  if(!host&&!guest)return fail(403,'not_admitted');
  if(['admit','reject','permission','lock','end','reset','page','archive'].includes(action)&&!host)return fail(403,'host_required');
@@ -99,6 +99,7 @@ export function applyRoom(previous,actor,action,data={},now=Date.now()){
   }
   case 'board':{
    if(!host&&!s.write)return fail(403,'read_only');
+   if(data.op==='visibility'){if(!host)return fail(403,'host_required');if(typeof data.visible!=='boolean')return fail(400,'invalid_request');if(s.boardVisible===data.visible)return result({boardVisible:data.visible},false);s.boardVisible=data.visible;return result({boardVisible:data.visible})}
    if((data.page??0)!==s.page)return fail(409,'stale_page');
    if(data.op==='background'){
     if(!host)return fail(403,'host_required');
@@ -110,6 +111,14 @@ export function applyRoom(previous,actor,action,data={},now=Date.now()){
     if(s.board.some(x=>x.id===data.stroke.id))return result({revision:s.revision},false);
     if(s.board.length+s.pages.reduce((n,p)=>n+p.board.length,0)>=MAX_STROKES||[s.board,...s.pages.map(p=>p.board)].flat().reduce((n,x)=>n+(x.points?.length||0),0)+ (data.stroke.points?.length||0)>MAX_TOTAL_POINTS)return fail(409,'board_full');
     const a=data.stroke;s.board.push(a.type==='text'?{type:'text',id:a.id,text:a.text,direction:a.direction,size:a.size,x:a.x,y:a.y,color:a.color,owner:actor.id}:{id:a.id,color:a.color,width:a.width,points:a.points.map(p=>p.map(Math.round)),owner:actor.id});
+   }else if(data.op==='move'){
+    if(typeof data.id!=='string'||!Number.isInteger(data.dx)||!Number.isInteger(data.dy)||Math.abs(data.dx)>1200||Math.abs(data.dy)>640)return fail(400,'invalid_move');
+    const item=s.board.find(x=>x.id===data.id);if(!item)return fail(404,'invalid_stroke');
+    if(!host&&item.owner!==actor.id)return fail(403,'read_only');
+    if(data.dx===0&&data.dy===0)return result({revision:s.revision},false);
+    const shifted=item.type==='text'?{...item,x:item.x+data.dx,y:item.y+data.dy}:{...item,points:item.points.map(([x,y])=>[x+data.dx,y+data.dy])};
+    if(item.type==='text'?!textValid(shifted):!strokeValid(shifted))return fail(400,'invalid_move');
+    s.board[s.board.indexOf(item)]=shifted;
    }else if(data.op==='undo'){
     const index=s.board.findLastIndex(x=>host||x.owner===actor.id);
     if(index<0)return result({revision:s.revision},false);s.board.splice(index,1);
