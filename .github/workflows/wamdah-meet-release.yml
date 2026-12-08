@@ -28,7 +28,7 @@ jobs:
           import assert from 'node:assert/strict';import vm from 'node:vm';import worker from './worker/src/wamdah-meet.mjs';
           const response=await worker.fetch(new Request('https://wamdah.ca/meet'),{});
           assert.equal(response.status,200);assert.ok((await response.text()).includes('اجتمع، تواصل، وتعاون.'));
-          const js=await worker.fetch(new Request('https://wamdah.ca/meet/app.js?v=12'),{});assert.equal(js.status,200);new vm.Script(await js.text());
+          const js=await worker.fetch(new Request('https://wamdah.ca/meet/client-v13.js'),{});assert.equal(js.status,200);new vm.Script(await js.text());
           const a=await worker.fetch(new Request('https://wamdah.ca/meet/account.js'),{});new vm.Script(await a.text());
           const account=await worker.fetch(new Request('https://wamdah.ca/meet/account'),{});assert.match(await account.text(),/إرسال رسائل تأكيد البريد غير مفعّل/);
           NODE
@@ -63,15 +63,15 @@ jobs:
           node --input-type=module - <<'NODE'
           import assert from 'node:assert/strict';const base='https://wamdah.ca';let ok=false;
           async function ready(path,check){for(let i=0;i<8;i++){try{const r=await fetch(base+path,{headers:{'cache-control':'no-cache'},signal:AbortSignal.timeout(10000)});if(r.ok&&await check(r))return true;}catch{}if(i<7)await new Promise(r=>setTimeout(r,4000));}throw Error('Version not active: '+path);}
-          for(let i=0;i<8;i++){const r=await fetch(base+'/meet',{headers:{'cache-control':'no-cache'}});if(r.ok&&(await r.text()).includes('/meet/manifest.webmanifest')){ok=true;break}if(i<7)await new Promise(r=>setTimeout(r,5000))}
+          for(let i=0;i<8;i++){const r=await fetch(base+'/meet',{headers:{'cache-control':'no-cache'}});if(r.ok&&(await r.text()).includes('/meet/client-v13.js')){ok=true;break}if(i<7)await new Promise(r=>setTimeout(r,5000))}
           assert.ok(ok,'New UI not active on canonical route');
-          const js=await fetch(base+'/meet/app.js?v=12');assert.equal(js.status,200);assert.match(await js.text(),/getTransceivers/);
+          const js=await fetch(base+'/meet/client-v13.js');assert.equal(js.status,200);assert.match(await js.text(),/getTransceivers/);
           await ready('/meet/account',async r=>(await r.text()).includes('نسيت كلمة المرور'));
           await ready('/meet/manifest.webmanifest',async r=>(await r.json()).start_url==='/meet');
           await ready('/meet/install.js',async r=>{const t=await r.text();return t.includes('b.dataset.device=os')&&t.includes('beforeinstallprompt')&&t.includes('appinstalled')});
           const icon=await fetch(base+'/meet/icon-192.png');assert.equal(icon.status,200);assert.equal(icon.headers.get('content-type'),'image/png');
           const sw=await fetch(base+'/meet/sw.js');assert.equal(sw.status,200);assert.equal(sw.headers.get('service-worker-allowed'),'/meet');
-          await ready('/meet/app.js?v=12',async r=>{const t=await r.text();return t.includes('makeBoardPDF')&&t.includes('chatCursor')&&t.includes('createGroupMedia')&&t.includes('scheduleForm')&&t.includes('schedule-series')&&t.includes('downloadShared')&&t.includes('localMeetingRecorder')&&t.includes('groupPreview')&&t.includes('peerSummary')&&t.includes('boardFocus')});
+          await ready('/meet/client-v13.js',async r=>{const t=await r.text();return t.includes('makeBoardPDF')&&t.includes('chatCursor')&&t.includes('createGroupMedia')&&t.includes('scheduleForm')&&t.includes('schedule-series')&&t.includes('downloadShared')&&t.includes('localMeetingRecorder')&&t.includes('groupPreview')&&t.includes('peerSummary')&&t.includes('boardFocus')});
           await ready('/meet/pdf.mjs',async r=>(r.headers.get('content-type')||'').includes('javascript'));
           await ready('/meet/pdf.worker.mjs',async r=>(r.headers.get('content-type')||'').includes('javascript'));
           await ready('/meet/pdf-LICENSE.txt',async r=>(await r.text()).includes('Apache License'));
@@ -87,5 +87,21 @@ jobs:
           const adminDenied=await fetch(base+'/meet/api/admin/list',{method:'POST',headers:{origin:base,'content-type':'application/json'},body:'{}'});assert.equal(adminDenied.status,403);
           const denied=await fetch(base+'/meet/api/rooms/create',{method:'POST',headers:{origin:base,'content-type':'application/json'},body:'{}'});assert.equal(denied.status,401);
           const root=await fetch(base+'/');assert.equal(root.status,200);assert.ok(!(await root.text()).includes('اجتمع، تواصل، وتعاون.'));
-          console.log('Wamdah v12: ordinary signup, owner setup, mobile UI and existing features verified.');
+          console.log('Wamdah v13: signed-in home, fresh client asset and existing features verified.');
+          NODE
+      - name: Verify deployed client initializes in real browser
+        run: |
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          import {chromium} from 'playwright';
+          const browser=await chromium.launch();
+          try {
+            const page=await browser.newPage();const errors=[];
+            page.on('pageerror',e=>errors.push(e.message));
+            await page.goto('https://wamdah.ca/meet',{waitUntil:'domcontentloaded'});
+            await page.waitForFunction(()=>document.querySelector('#status')?.textContent.includes('ثم اضغط تحقق'),{},{timeout:20000});
+            assert.equal(errors.length,0,errors.join('; '));
+            assert.equal(await page.locator('#create').isVisible(),false);
+            console.log('Canonical deployed browser script executed; anonymous home correctly gated.');
+          } finally {await browser.close()}
           NODE
