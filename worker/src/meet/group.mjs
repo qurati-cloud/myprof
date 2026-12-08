@@ -1,3 +1,4 @@
+import {roomFiles} from './files.mjs';
 // Small mesh meetings: at most four participants, including the host. No SFU.
 const MAX=4;
 const fail=(status,error)=>({status,body:{error}});
@@ -66,6 +67,7 @@ export function applyGroup(previous,actor,action,data,now,legacy){
   if(s.signals.length>=384||JSON.stringify(s.signals).length+JSON.stringify(p).length>500000)return fail(429,'signal_limit');
   s.signals.push({seq:++s.seq,from:actor.id,to:target.id,pair,kind:data.kind,payload:p,at:now});return result();
  }
+ if(action==='file')return roomFiles(s,actor,data,now);
  if(action==='chat'){
   const message=typeof data.text==='string'?data.text.trim():'';if(!message||message.length>1000||!validId(data.id))return fail(400,'invalid_message');
   if(s.chat.some(x=>x.id===data.id&&x.sender===actor.id))return result({},false);
