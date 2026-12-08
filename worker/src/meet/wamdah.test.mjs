@@ -71,3 +71,15 @@ test('owner administration is secret-protected, directory private, profile name 
  assert.equal((await admin('update',{email,role:'admin'},key)).status,400);
  }finally{delete env.WAMDAH_ADMIN_KEY}
 });
+
+test('signed-in password change requires old password, preserves profile and revokes sessions',async()=>{
+ const email='change-password@example.test',password='old-password-12345',next='new-password-12345';
+ const reg=await post('/meet/api/account/register',{email,password,invite:env.WAMDAH_PILOT_INVITE});assert.equal(reg.status,200);const cookie=reg.headers.get('set-cookie').split(';')[0];
+ assert.equal((await post('/meet/api/account/profile',{name:'اسم تجريبي'},cookie)).status,200);
+ assert.equal((await post('/meet/api/account/password-change',{password:'wrong-password-12345',newPassword:next},cookie)).status,401);
+ assert.equal((await post('/meet/api/account/password-change',{password,newPassword:next},cookie)).status,200);
+ assert.equal((await post('/meet/api/rooms/me',{},cookie)).status,401);
+ assert.equal((await post('/meet/api/account/login',{email,password})).status,401);
+ const login=await post('/meet/api/account/login',{email,password:next});assert.equal(login.status,200);const newer=login.headers.get('set-cookie').split(';')[0];
+ assert.equal((await (await post('/meet/api/account/profile',{},newer)).json()).name,'اسم تجريبي');
+});
