@@ -57,5 +57,5 @@ jobs:
           const text=await fetch(base+'/meet/app.js?v=3');assert.match(await text.text(),/boardText/);
           const denied=await fetch(base+'/meet/api/rooms/create',{method:'POST',headers:{origin:base,'content-type':'application/json'},body:'{}'});assert.equal(denied.status,401);
           const root=await fetch(base+'/');assert.equal(root.status,200);assert.ok(!(await root.text()).includes('اجتمع، تواصل، وتعاون.'));
-          console.log('New Wamdah welcome, account, code and root route verified.');
+          console.log('Wamdah v3: PWA assets, shared text, account and root route verified.');
           NODE
