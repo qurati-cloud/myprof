@@ -32,6 +32,11 @@ export async function meetRoute(request,env,{getCookie,sha256,randomToken,isFirs
  }catch{return reply({error:'invalid_request'},400)}
  if(!data||typeof data!=='object'||Array.isArray(data))return reply({error:'invalid_request'},400);
  let action=path.slice(apiRoot.length+1),room=data.room;
+ const index=product==='wamdah'&&env.WAMDAH_IDENTITIES?env.WAMDAH_IDENTITIES.get(env.WAMDAH_IDENTITIES.idFromName('meet-index:'+actor.id)):null;
+ const indexCall=(operation,extra={})=>index.fetch('https://identity.internal/',{method:'POST',body:JSON.stringify({action:operation,...extra})});
+ if(action==='meeting-list')return index?indexCall('meeting-list'):reply({error:'not_found'},404);
+ if(action==='create'&&product==='wamdah'){const title=typeof data.title==='string'?data.title.trim():'';if(title.length>100)return reply({error:'invalid_schedule'},400);if(data.startAt!==undefined&&(!Number.isSafeInteger(data.startAt)||data.startAt<Date.now()-60000||data.startAt>Date.now()+30*86400000))return reply({error:'invalid_schedule'},400);data.title=title||'اجتماع دون عنوان';}
+
  if(action==='create'){if(!actor.canHost)return reply({error:'host_required'},403);room=randomToken()}
  else if(!actions.has(action))return reply({error:'not_found'},404);
  let key;try{key=roomKey(actor.product,room)}catch{return reply({error:'invalid_room'},400)}
@@ -44,6 +49,7 @@ export async function meetRoute(request,env,{getCookie,sha256,randomToken,isFirs
   return reply(await iceConfiguration(env,actor));
  }
  const result=await stub.fetch('https://room.internal/action',{method:'POST',body:JSON.stringify({actor,action,data})});
- if(action==='create'&&result.ok)return reply({room},201);
+ if(action==='create'&&result.ok){let saved=false;if(index)try{saved=(await indexCall('meeting-add',{entry:{room,title:data.title,startAt:data.startAt??Date.now(),mode:data.mode==='group'?'group':'individual',createdAt:Date.now()}})).ok}catch{}return reply({room,saved},201);}
+ if(action==='end'&&result.ok&&index)try{await indexCall('meeting-end',{room})}catch{}
  return result;
 }
