@@ -102,7 +102,8 @@ function client(){
  $('check').onclick=safe(async()=>{const b=await api('me');$('create').hidden=!b.canHost;$('createGroup').hidden=!b.canHost||!location.pathname.startsWith('/meet');$('join').hidden=!room;status(room?'اضغط دخول الحصة.':b.canHost?'يمكنك إنشاء حصة.':'افتح رابط الحصة الذي أرسله المدرس.')});
  async function createMeeting(mode){if(running)throw Error('أنهِ الحصة الحالية أولًا');const b=await api('create',{mode});room=b.room;location.hash=room;$('link').value=location.href;$('invite').hidden=false;start()}
  $('create').onclick=safe(()=>createMeeting('individual'));$('createGroup').onclick=safe(()=>createMeeting('group'));
- $('join').onclick=safe(async()=>{if(running)return;await api('join');start()});
+ $('join').onclick=safe(async()=>{if(running)return;const next=location.hash.slice(1);if(!/^[A-Za-z0-9_-]{43}$/.test(next))throw Error('رابط الاجتماع غير صالح');room=next;await api('join');start()});
+ window.addEventListener('hashchange',()=>{const next=location.hash.slice(1);if(next===room)return;if(running){stop();status('تغير رابط الاجتماع. اضغط دخول الاجتماع للمتابعة.')}room=/^[A-Za-z0-9_-]{43}$/.test(next)?next:'';$('check').click()});
  $('copy').onclick=safe(async()=>{await navigator.clipboard.writeText($('link').value);status('نُسخ رابط الحصة')});
  $('admit').onclick=safe(()=>api('admit'));$('reject').onclick=safe(()=>api('reject'));$('permit').onclick=safe(()=>api('permission',{enabled:!guestWrite}));$('lock').onclick=safe(()=>api('lock',{enabled:!locked}));$('end').onclick=safe(async()=>{if(confirm('إنهاء الحصة؟ احفظ السبورة أولًا.')){await api('end');stop();status('انتهت الحصة')}});$('leave').onclick=safe(async()=>{if(groupMode&&!host)await api('leave',{client:clientId});stop();status('غادرت الحصة')});window.addEventListener('pagehide',stop);render();mediaLabels();$('check').click();
 }
