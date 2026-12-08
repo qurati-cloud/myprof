@@ -1,3 +1,4 @@
+import {appearanceStorage} from './wamdah-appearance.mjs';
 import {firebaseReady,firebaseAuth,firebaseSignup,firebaseLogin} from './firebase-auth.mjs';
 // Independent Wamdah accounts, with ordinary registration and optional email verification. No Academy data or bindings.
 const HOURS=8*3600000,REMEMBER=30*86400000,EMAIL_LIFETIME=30*60*1000;
@@ -13,8 +14,10 @@ async function passwordHash(password,salt){const key=await crypto.subtle.importK
 export class WamdahIdentity{
  constructor(ctx){this.ctx=ctx}
  async fetch(request){
-  const {action,password,token,purpose,entry,room,email,profileName,disabled,role,cursor,newPassword,firstName,lastName,remember,proof,uid,now=Date.now()}=await request.json();
+  const payload=await request.json();
+  const {action,password,token,purpose,entry,room,email,profileName,disabled,role,cursor,newPassword,firstName,lastName,remember,proof,uid,now=Date.now()}=payload;
   const storage=this.ctx.storage;
+  if(action==='appearance-read'||action==='appearance-write')return appearanceStorage(storage,payload);
   // Admin directory is a separate object, populated on registration and successful login.
   if(action==='directory-upsert'){
    if(!entry||!validEmail(entry.email)||! /^[a-f0-9]{64}$/.test(entry.key))return reply({error:'invalid_request'},400);
