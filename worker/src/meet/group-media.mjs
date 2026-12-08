@@ -1,9 +1,11 @@
 // Browser mesh transport. One peer connection per remote participant.
 export function createGroupMedia({api,client,media,conn,container,onPreview,onRemove,quality=()=> 'auto'}){
- const peers=new Map();let self=null,closed=false,lastAdapt=0,adapting=false,roomSize=1,pinnedId=null;
+ const peers=new Map();let self=null,closed=false,lastAdapt=0,adapting=false,roomSize=1,pinnedId=null,speakerId=null,lastSpeakerAt=0,speakerBusy=false;
  const pairKey=(a,b)=>[a,b].sort((x,y)=>x.number-y.number).map(m=>m.client).join('.');
- function remove(id){const p=peers.get(id);if(!p)return;peers.delete(id);p.pc.onicecandidate=null;p.pc.close();p.tile.remove();onRemove?.(id)}
+ function remove(id){const p=peers.get(id);if(!p)return;peers.delete(id);p.pc.onicecandidate=null;p.pc.close();p.tile.remove();if(speakerId===id)speakerId=null;paintFocus();onRemove?.(id)}
  function status(){const all=[...peers.values()];conn(all.length?'متصل '+all.filter(p=>p.pc.connectionState==='connected').length+' / '+all.length+' — اتصالات المشاركين':'بانتظار المشاركين')}
+ function paintFocus(){const focused=pinnedId||speakerId;for(const p of peers.values()){p.tile.dataset.pinned=String(p.id===pinnedId);p.tile.dataset.speaking=String(p.id===speakerId);p.tile.dataset.focused=String(p.id===focused)}}
+ async function detectSpeaker(){if(closed||speakerBusy)return;speakerBusy=true;try{const levels=await Promise.all([...peers.values()].map(async p=>{if(!p.micAllowed||p.pc.connectionState!=='connected')return [p.id,0];try{let level=0;const stats=await p.pc.getStats();stats.forEach(x=>{if(x.type==='inbound-rtp'&&(x.kind||x.mediaType)==='audio'){if(Number.isFinite(x.audioLevel))level=Math.max(level,x.audioLevel);else if(Number.isFinite(x.totalAudioEnergy)&&Number.isFinite(x.totalSamplesDuration)){const old=p.energySample;p.energySample=[x.totalAudioEnergy,x.totalSamplesDuration];if(old&&x.totalSamplesDuration>old[1])level=Math.max(level,Math.sqrt(Math.max(0,x.totalAudioEnergy-old[0])/(x.totalSamplesDuration-old[1])))}}});return [p.id,level]}catch{return [p.id,0]}}));if(closed)return;const best=levels.sort((a,b)=>b[1]-a[1])[0];if(best?.[1]>.025){if(best[0]===speakerId)lastSpeakerAt=Date.now();else if(!speakerId||Date.now()-lastSpeakerAt>2500){speakerId=best[0];lastSpeakerAt=Date.now()}}else if(Date.now()-lastSpeakerAt>3500)speakerId=null;paintFocus()}finally{speakerBusy=false}}
  // Bound aggregate upload; reduce video before audio. Browser congestion control still applies.
  async function tune(p,measure=false){
   const sender=p.senders.video,m=media(),track=sender?.track;if(!track||!sender.getParameters||!sender.setParameters)return;
@@ -41,10 +43,11 @@ export function createGroupMedia({api,client,media,conn,container,onPreview,onRe
    for(const [id,p] of peers){const m=others.find(x=>x.id===id);if(!m||p.pair!==pairKey(self,m))remove(id)}
    for(const m of others){const p=peers.get(m.id)||make(m,iceServers);p.write=m.write||m.host;p.micAllowed=m.micAllowed!==false;p.videoAllowed=m.videoAllowed!==false;p.screenAllowed=m.screenAllowed!==false;p.videoSource=m.videoSource;applyRemotePermission(p);if(!p.write)onRemove?.(m.id);if(p.offerer&&!p.offered){p.offered=true;try{await syncOne(p);await p.pc.setLocalDescription(await p.pc.createOffer());await send(p,'offer',p.pc.localDescription.toJSON())}catch(e){p.offered=false;throw e}}}
    for(const s of state.signals||[])try{await receive(s)}catch(e){conn('تعذر معالجة الاتصال: '+e.message)}
-   status();adapt().catch(()=>{});
+   status();adapt().catch(()=>{});detectSpeaker().catch(()=>{});
   },
   preview(message){for(const p of peers.values())if(p.channel?.readyState==='open'&&p.channel.bufferedAmount<64000)try{p.channel.send(message)}catch{}},
-  pin(id){pinnedId=id||null;for(const p of peers.values())p.tile.dataset.pinned=String(p.id===pinnedId)},
+  pin(id){pinnedId=id||null;paintFocus()},
+  health(now=Date.now()){let bad=false,all=true;for(const p of peers.values()){const state=p.pc.connectionState;if(state==='connected'){p.unhealthySince=null;continue}all=false;if(!p.offerer)continue;if(p.unhealthySince==null)p.unhealthySince=now;const limit=state==='failed'||state==='closed'?3500:state==='disconnected'?12000:30000;if(now-p.unhealthySince>=limit)bad=true}return {bad,all:all&&peers.size>0}},
   async summaries(){return Promise.all([...peers.values()].map(p=>peerSummary(p.pc)))},
   async sync(){await Promise.all([...peers.values()].map(syncOne))},
   async retune(){await Promise.allSettled([...peers.values()].map(p=>tune(p)))},
