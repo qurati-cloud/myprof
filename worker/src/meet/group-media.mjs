@@ -1,10 +1,23 @@
 // Browser mesh transport. One peer connection per remote participant.
-export function createGroupMedia({api,client,media,conn,container,onPreview,onRemove}){
- const peers=new Map();let self=null,closed=false;
+export function createGroupMedia({api,client,media,conn,container,onPreview,onRemove,quality=()=> 'auto'}){
+ const peers=new Map();let self=null,closed=false,lastAdapt=0,adapting=false,roomSize=1;
  const pairKey=(a,b)=>[a,b].sort((x,y)=>x.number-y.number).map(m=>m.client).join('.');
  function remove(id){const p=peers.get(id);if(!p)return;peers.delete(id);p.pc.onicecandidate=null;p.pc.close();p.tile.remove();onRemove?.(id)}
  function status(){const all=[...peers.values()];conn(all.length?'متصل '+all.filter(p=>p.pc.connectionState==='connected').length+' / '+all.length+' — اتصالات المشاركين':'بانتظار المشاركين')}
- async function syncOne(p){const m=media(),tracks={video:(m.screen||m.camera)?.getVideoTracks()[0]||null,audio:m.mic?.getAudioTracks()[0]||null};for(const kind of ['video','audio'])if(p.senders[kind])await p.senders[kind].replaceTrack(tracks[kind])}
+ // Bound aggregate upload; reduce video before audio. Browser congestion control still applies.
+ async function tune(p,measure=false){
+  const sender=p.senders.video,m=media(),track=sender?.track;if(!track||!sender.getParameters||!sender.setParameters)return;
+  const screen=!!m.screen,mode=quality(),count=Math.max(1,roomSize-1),budget=screen?3000000:self?.host?2200000:1500000;
+  const ceiling=mode==='low'?180000:mode==='high'?1500000:screen?1400000:900000;
+  const base=Math.max(80000,Math.min(ceiling,Math.floor(budget/count)));
+  if(measure&&p.pc.connectionState==='connected'){try{const stats=await p.pc.getStats();let available=null,rtt=null;stats.forEach(x=>{if(x.type==='candidate-pair'&&x.state==='succeeded'&&x.nominated){if(Number.isFinite(x.availableOutgoingBitrate))available=x.availableOutgoingBitrate;if(Number.isFinite(x.currentRoundTripTime))rtt=x.currentRoundTripTime}});if((available!==null&&available<base+64000)||(rtt!==null&&rtt>.65))p.factor=Math.max(.3,(p.factor||1)*.65);else p.factor=Math.min(1,(p.factor||1)+.15)}catch{}}
+  const cap=Math.round(base*(p.factor||1));const signature=cap+':'+screen;if(p.cap===signature&&p.tunedTrack===track)return;
+  try{const params=sender.getParameters();if(!params.encodings?.length)return;for(const e of params.encodings){e.maxBitrate=cap;e.maxFramerate=screen?8:mode==='low'?12:20;e.priority='low';e.networkPriority='low'}params.degradationPreference=screen?'maintain-resolution':'balanced';await sender.setParameters(params);p.cap=signature;p.tunedTrack=track}catch{
+   try{const params=sender.getParameters();if(!params.encodings?.length)return;for(const e of params.encodings)e.maxBitrate=cap;await sender.setParameters(params);p.cap=signature;p.tunedTrack=track}catch{}
+  }
+ }
+ async function adapt(){if(adapting||Date.now()-lastAdapt<4000||closed)return;adapting=true;lastAdapt=Date.now();try{await Promise.allSettled([...peers.values()].map(p=>tune(p,true)))}finally{adapting=false}}
+ async function syncOne(p){const m=media(),tracks={video:(m.screen||m.camera)?.getVideoTracks()[0]||null,audio:m.mic?.getAudioTracks()[0]||null};for(const kind of ['video','audio'])if(p.senders[kind])await p.senders[kind].replaceTrack(tracks[kind]);await tune(p)}
  async function send(p,kind,payload){if(closed||peers.get(p.id)!==p)return;await api('signal',{target:p.id,pair:p.pair,client:client(),kind,payload})}
  function make(m,iceServers){
   const pc=new RTCPeerConnection({iceServers}),tile=document.createElement('div'),v=document.createElement('video'),label=document.createElement('small');v.autoplay=true;v.playsInline=true;label.textContent=m.name||(m.host?'المضيف':'مشارك '+m.number);tile.append(v,label);container.append(tile);
@@ -22,16 +35,17 @@ export function createGroupMedia({api,client,media,conn,container,onPreview,onRe
   if(s.kind==='answer'&&p.offerer&&pc.signalingState==='have-local-offer'){await pc.setRemoteDescription(s.payload);for(const c of p.ice.splice(0))await pc.addIceCandidate(c)}
  }
  return {
-  async update(state,iceServers){if(closed)return;self=state.members.find(m=>m.id===state.self);if(!self?.client)return;
+  async update(state,iceServers){if(closed)return;self=state.members.find(m=>m.id===state.self);roomSize=state.members.length;if(!self?.client)return;
    const others=state.members.filter(m=>m.id!==self.id&&m.client);
    for(const [id,p] of peers){const m=others.find(x=>x.id===id);if(!m||p.pair!==pairKey(self,m))remove(id)}
    for(const m of others){const p=peers.get(m.id)||make(m,iceServers);p.write=m.write||m.host;if(!p.write)onRemove?.(m.id);if(p.offerer&&!p.offered){p.offered=true;try{await syncOne(p);await p.pc.setLocalDescription(await p.pc.createOffer());await send(p,'offer',p.pc.localDescription.toJSON())}catch(e){p.offered=false;throw e}}}
    for(const s of state.signals||[])try{await receive(s)}catch(e){conn('تعذر معالجة الاتصال: '+e.message)}
-   status();
+   status();adapt().catch(()=>{});
   },
   preview(message){for(const p of peers.values())if(p.channel?.readyState==='open'&&p.channel.bufferedAmount<64000)try{p.channel.send(message)}catch{}},
   async summaries(){return Promise.all([...peers.values()].map(p=>peerSummary(p.pc)))},
   async sync(){await Promise.all([...peers.values()].map(syncOne))},
+  async retune(){await Promise.allSettled([...peers.values()].map(p=>tune(p)))},
   async play(){await Promise.allSettled([...peers.values()].map(p=>p.video.play()))},
   close(){closed=true;for(const id of [...peers.keys()])remove(id)}
  }
