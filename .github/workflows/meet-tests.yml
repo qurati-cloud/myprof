@@ -1,0 +1,20 @@
+name: Shared Meet tests
+on:
+  push:
+    paths:
+      - 'worker/src/meet/**'
+      - '.github/workflows/meet-tests.yml'
+  pull_request:
+    paths:
+      - 'worker/src/meet/**'
+      - '.github/workflows/meet-tests.yml'
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test worker/src/meet/*.test.mjs
+      - run: for f in worker/src/meet/*.mjs; do node --check "$f"; done
