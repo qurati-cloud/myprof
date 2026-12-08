@@ -9,7 +9,7 @@ export function applyGroup(previous,actor,action,data,now,legacy){
  if(action==='create'){
   if(previous)return fail(409,'room_exists');
   const created=legacy(null,actor,'create',{startAt:data.startAt},now);if(created.status!==200)return created;
-  return {...created,state:{...created.state,mode:'group',members:[{id:actor.id,number:1,client:null,write:true,joined:now}],queue:[],nextNumber:2,chat:[],chatSeq:0}};
+  return {...created,state:{...created.state,mode:'group',members:[{id:actor.id,name:actor.name||'',number:1,client:null,write:true,joined:now}],queue:[],nextNumber:2,chat:[],chatSeq:0}};
  }
  if(!previous||previous.product!==actor.product||previous.expires<=now)return fail(404,'room_unavailable');
  const s=structuredClone(previous),host=s.host===actor.id,member=s.members.find(m=>m.id===actor.id),waiting=s.queue.find(m=>m.id===actor.id);
@@ -21,14 +21,14 @@ export function applyGroup(previous,actor,action,data,now,legacy){
   if(s.locked||s.denied.includes(actor.id)||s.members.length>=MAX)return fail(403,'room_unavailable');
   if(waiting)return result({status:'waiting'},false);
   if(s.queue.length>=8)return fail(429,'waiting_limit');
-  s.queue.push({id:actor.id,number:s.nextNumber++});return result({status:'waiting'});
+  s.queue.push({id:actor.id,name:actor.name||'',number:s.nextNumber++});return result({status:'waiting'});
  }
  if(action==='poll'){
   if(!member)return waiting?result({status:'waiting'},false):fail(403,'not_admitted');
   const revision=Number.isSafeInteger(data.revision)?data.revision:-1,cursor=Number.isSafeInteger(data.cursor)?data.cursor:0;
   const before=s.signals.length;
   if(member.client===data.client)s.signals=s.signals.filter(x=>now-x.at<120000&&!(x.to===actor.id&&x.seq<=cursor));
-  return result({status:'admitted',recording:recordingView(s,actor,now),mode:'group',host,self:actor.id,peer:s.members.length>1,write:host||member.write,locked:s.locked,activeClient:member.client===data.client,waiting:host&&s.queue.length>0,waitingList:host?s.queue:[],members:s.members.map(({id,number,client,write})=>({id,number,client,write,host:id===s.host})),page:s.page,pageCount:s.pages.length+1,revision:s.revision,board:revision===s.revision?undefined:s.board,background:revision===s.revision?undefined:s.background,chat:s.chat.filter(x=>x.seq>(data.chatCursor||0)),signals:s.signals.filter(x=>x.to===actor.id&&x.seq>cursor&&now-x.at<120000).map(({seq,kind,payload,from,pair})=>({seq,kind,payload,from,pair}))},s.signals.length!==before);
+  return result({status:'admitted',recording:recordingView(s,actor,now),mode:'group',host,self:actor.id,peer:s.members.length>1,write:host||member.write,locked:s.locked,activeClient:member.client===data.client,waiting:host&&s.queue.length>0,waitingList:host?s.queue:[],members:s.members.map(({id,name,number,client,write})=>({id,name,number,client,write,host:id===s.host})),page:s.page,pageCount:s.pages.length+1,revision:s.revision,board:revision===s.revision?undefined:s.board,background:revision===s.revision?undefined:s.background,chat:s.chat.filter(x=>x.seq>(data.chatCursor||0)),signals:s.signals.filter(x=>x.to===actor.id&&x.seq>cursor&&now-x.at<120000).map(({seq,kind,payload,from,pair})=>({seq,kind,payload,from,pair}))},s.signals.length!==before);
  }
  if(!member)return fail(403,'not_admitted');
  if(['admit','reject','permission','kick','lock','end','page','archive'].includes(action)&&!host)return fail(403,'host_required');
