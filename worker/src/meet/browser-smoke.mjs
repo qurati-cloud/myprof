@@ -19,16 +19,17 @@ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 const base='http://127.0.0.1:'+server.address().port;
 let browser;
 try{
- browser=await chromium.launch({headless:true,args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream','--autoplay-policy=no-user-gesture-required']});
+ browser=await chromium.launch({headless:true,args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream','--autoplay-policy=no-user-gesture-required','--disable-features=WebRtcHideLocalIpsWithMdns']});
  const contexts=await Promise.all([browser.newContext({permissions:['camera','microphone']}),browser.newContext({permissions:['camera','microphone']})]);
  for(let i=0;i<2;i++)await contexts[i].addCookies([{name:'mp_academy',value:i?student:teacher,url:base}]);
+ for(const context of contexts)await context.addInitScript(()=>{const Native=window.RTCPeerConnection;window.__testPeers=[];window.RTCPeerConnection=class extends Native{constructor(...args){super(...args);window.__testPeers.push(this)}}});
  const [h,g]=await Promise.all(contexts.map(c=>c.newPage()));
  for(const p of [h,g])p.on('pageerror',e=>console.error('browser page error',e.message));
  await h.goto(base+'/academy/meet');await h.locator('#create').click();await h.locator('#link').waitFor();const invite=await h.locator('#link').inputValue();assert.ok(invite.includes('#'));
  await g.goto(invite);await g.locator('#join').click();await g.waitForFunction(()=>document.querySelector('#status').textContent.includes('غرفة الانتظار'));
  await h.locator('#admit').click();await g.locator('#room').waitFor();
  for(const p of [h,g]){await p.locator('#camera').click();await p.locator('#mic').click()}
- for(const p of [h,g])await p.waitForFunction(()=>{const v=document.querySelector('#remote');return v.srcObject?.getTracks().length===2&&v.videoWidth>0},{},{timeout:45000});
+ try{for(const p of [h,g])await p.waitForFunction(()=>{const v=document.querySelector('#remote');return v.srcObject?.getTracks().length===2&&v.videoWidth>0},{},{timeout:45000})}catch(e){for(const p of [h,g])console.log('media diagnostics',await p.evaluate(async()=>({status:document.querySelector('#status').textContent,connection:document.querySelector('#connection').textContent,local:document.querySelector('#local').srcObject?.getTracks().map(t=>({kind:t.kind,ready:t.readyState})),remote:document.querySelector('#remote').srcObject?.getTracks().map(t=>({kind:t.kind,muted:t.muted,ready:t.readyState})),videoWidth:document.querySelector('#remote').videoWidth,peers:await Promise.all(window.__testPeers.map(async pc=>({connection:pc.connectionState,ice:pc.iceConnectionState,signaling:pc.signalingState,local:pc.localDescription?.type,remote:pc.remoteDescription?.type,senders:pc.getSenders().map(s=>s.track?.kind)})))})));throw e}
  const box=await h.locator('#board').boundingBox();await h.mouse.move(box.x+30,box.y+30);await h.mouse.down();await h.mouse.move(box.x+130,box.y+100,{steps:12});
  const hasInk=()=>{const c=document.querySelector('#board'),a=c.getContext('2d').getImageData(0,0,c.width,c.height).data;return a.some((n,i)=>i%4!==3&&n<230)};
  await g.waitForFunction(hasInk);assert.equal([...states.values()][0].board.length,0,'remote sees ink before server commit');await h.mouse.up();await h.waitForFunction(()=>document.querySelector('#room').hidden===false);await g.waitForFunction(hasInk);await g.waitForFunction(()=>document.querySelector('#undo').disabled);
