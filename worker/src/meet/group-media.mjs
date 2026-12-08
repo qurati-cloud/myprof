@@ -19,8 +19,10 @@ export function createGroupMedia({api,client,media,conn,container,onPreview,onRe
    try{const params=sender.getParameters();if(!params.encodings?.length)return;for(const e of params.encodings)e.maxBitrate=cap;await sender.setParameters(params);p.cap=signature;p.tunedTrack=track}catch{}
   }
  }
- async function adapt(){if(adapting||Date.now()-lastAdapt<4000||closed)return;adapting=true;lastAdapt=Date.now();try{await Promise.allSettled([...peers.values()].map(p=>tune(p,true)))}finally{adapting=false}}
- async function syncOne(p){const m=media(),tracks={video:(m.screen||m.camera)?.getVideoTracks()[0]||null,audio:m.mic?.getAudioTracks()[0]||null};for(const kind of ['video','audio'])if(p.senders[kind])await p.senders[kind].replaceTrack(tracks[kind]);await tune(p)}
+ async function adapt(){if(adapting||Date.now()-lastAdapt<4000||closed)return;adapting=true;lastAdapt=Date.now();try{await Promise.allSettled([...peers.values()].map(p=>queuePeer(p,()=>tune(p,true))))}finally{adapting=false}}
+ // Serialize changes to each sender: a slow quality update must not race a mute or track replacement.
+ function queuePeer(p,work){const job=(p.work||Promise.resolve()).catch(()=>{}).then(()=>{if(!closed&&peers.get(p.id)===p)return work()});p.work=job.catch(()=>{});return job}
+ function syncOne(p){return queuePeer(p,async()=>{const m=media(),tracks={video:(m.screen||m.camera)?.getVideoTracks()[0]||null,audio:m.mic?.getAudioTracks()[0]||null};for(const kind of ['video','audio'])if(p.senders[kind]&&p.senders[kind].track!==tracks[kind])await p.senders[kind].replaceTrack(tracks[kind]);await tune(p)})}
  async function send(p,kind,payload){if(closed||peers.get(p.id)!==p)return;await api('signal',{target:p.id,pair:p.pair,client:client(),kind,payload})}
  function applyRemotePermission(p){for(const track of p.remote?.getTracks()||[])track.enabled=track.kind==='audio'?p.micAllowed:(p.videoSource==='screen'?p.screenAllowed:p.videoAllowed);p.video.muted=!p.micAllowed;p.tile.dataset.micAllowed=String(p.micAllowed);p.tile.dataset.videoAllowed=String(p.videoSource==='screen'?p.screenAllowed:p.videoAllowed);p.tile.dataset.screenAllowed=String(p.screenAllowed)}
  function make(m,iceServers){
@@ -51,7 +53,7 @@ export function createGroupMedia({api,client,media,conn,container,onPreview,onRe
   health(now=Date.now()){let bad=false,all=true;for(const p of peers.values()){const state=p.pc.connectionState;if(state==='connected'){p.unhealthySince=null;continue}all=false;if(!p.offerer)continue;if(p.unhealthySince==null)p.unhealthySince=now;const limit=state==='failed'||state==='closed'?3500:state==='disconnected'?12000:30000;if(now-p.unhealthySince>=limit)bad=true}return {bad,all:all&&peers.size>0}},
   async summaries(){return Promise.all([...peers.values()].map(async p=>({...await peerSummary(p.pc),name:p.name||'',number:p.number||null})))},
   async sync(){await Promise.all([...peers.values()].map(syncOne))},
-  async retune(){await Promise.allSettled([...peers.values()].map(p=>tune(p)))},
+  async retune(){await Promise.allSettled([...peers.values()].map(p=>queuePeer(p,()=>tune(p))))},
   async play(){await Promise.allSettled([...peers.values()].map(p=>p.video.play()))},
   close(){closed=true;for(const id of [...peers.keys()])remove(id)}
  }
