@@ -22,3 +22,31 @@ test('Arabic text annotations preserve direction and obey board permissions',()=
 
 test('chat is limited to admitted members, survives polling, is idempotent and bounded',()=>{let s=create();s=run(s,student,'join').state;assert.equal(run(s,student,'chat',{id:'m',text:'hello'}).status,403);s=run(s,host,'admit').state;s=run(s,student,'chat',{id:'m',text:' مرحبًا '}).state;assert.equal(run(s,host,'poll').body.chat[0].text,'مرحبًا');assert.equal(run(s,host,'poll',{chatCursor:1}).body.chat.length,0);assert.equal(run(s,student,'chat',{id:'m',text:'duplicate'}).changed,false);assert.equal(run(s,other,'poll').status,403);for(let i=0;i<4;i++)s=run(s,student,'chat',{id:'m'+i,text:'x'}).state;assert.equal(run(s,student,'chat',{id:'sixth',text:'x'}).status,429);assert.equal(run(s,host,'chat',{id:'long',text:'x'.repeat(1001)}).status,400)});
 test('PDF import adds a new shared page without erasing existing board',()=>{let s=admitted(),image='data:image/jpeg;base64,/9j/AAAA';s=run(s,host,'board',{op:'add',stroke}).state;assert.equal(run(s,student,'page',{op:'import',image}).status,403);assert.equal(run(s,host,'page',{op:'import',image:'data:text/html;base64,AAAA'}).status,400);s=run(s,host,'page',{op:'import',image}).state;assert.equal(s.page,1);assert.equal(s.background,image);assert.equal(s.board.length,0);assert.equal(run(s,student,'poll').body.background,image);s=run(s,host,'page',{op:'select',page:0}).state;assert.equal(s.board[0].id,stroke.id)});
+
+test('shared board starts closed; only host can present or close; group participants follow',()=>{
+ for(const mode of ['individual','group']){
+  const h={id:'h',product:'wamdah',canHost:true},g={id:'s',product:'wamdah',canHost:true};let s=run(null,h,'create',{mode}).state;
+  s=run(s,g,'join').state;s=run(s,h,'admit',mode==='group'?{target:g.id}:{}).state;
+  assert.equal(run(s,h,'poll').body.boardVisible,false);
+  assert.equal(run(s,g,'board',{op:'visibility',visible:true}).status,403);
+  s=run(s,h,'board',{op:'visibility',visible:true}).state;
+  assert.equal(run(s,g,'poll').body.boardVisible,true);
+  s=run(s,h,'board',{op:'add',stroke}).state;
+  s=run(s,h,'board',{op:'visibility',visible:false}).state;
+  assert.equal(run(s,g,'poll').body.boardVisible,false);assert.equal(s.board.length,1);
+ }
+});
+test('move preserves the existing element, rejects unauthorized or out of bounds changes',()=>{
+ let s=admitted();const t={type:'text',id:'t',text:'أحكام النون',direction:'rtl',size:32,x:500,y:100,color:'#123456'};
+ s=run(s,host,'board',{op:'add',stroke}).state;s=run(s,host,'board',{op:'add',stroke:t}).state;
+ assert.equal(run(s,student,'board',{op:'move',id:'t',dx:10,dy:10}).status,403);
+ s=run(s,host,'permission',{enabled:true}).state;
+ assert.equal(run(s,student,'board',{op:'move',id:'t',dx:10,dy:10}).status,403);
+ assert.equal(run(s,host,'board',{op:'move',id:'t',dx:1200,dy:0}).status,400);
+ assert.equal(run(s,host,'board',{op:'move',id:'t',dx:1.5,dy:0}).status,400);
+ s=run(s,host,'board',{op:'move',id:'t',dx:40,dy:30}).state;
+ assert.equal(s.board[1].x,540);assert.equal(s.board[1].y,130);assert.equal(s.board[1].text,t.text);
+ s=run(s,host,'board',{op:'move',id:stroke.id,dx:20,dy:10}).state;
+ assert.deepEqual(s.board[0].points,[[21,12],[23,14]]);assert.equal(s.board.length,2);
+ assert.deepEqual(run(s,student,'poll').body.board[0].points,[[21,12],[23,14]]);
+});
