@@ -1,3 +1,4 @@
+import {appearanceRoute,appearanceJs,appearanceScript} from './meet/wamdah-appearance.mjs';
 import {setupHtml,setupJs} from './meet/owner-setup.mjs';
 import {deviceHtml,deviceJs} from './meet/wamdah-devices.mjs';
 import {languageFor,translate,localizedHtml,languageJs} from './meet/wamdah-language.mjs';
@@ -6,7 +7,7 @@ import {pdfAssets} from './meet/pdf-assets.mjs';
 import {manifest,icon,sw,installJs,pngIcon} from './meet/wamdah-pwa.mjs';
 import {meetRoute} from './meet/route.mjs';
 import {MEET_HTML,MEET_JS} from './meet/page.mjs';
-import {accountRoute,authenticateWamdah,firstParty,sha256,randomToken} from './meet/wamdah-identity.mjs';
+import {accountRoute,authenticateWamdah,firstParty,sha256,randomToken,identityStub,internal} from './meet/wamdah-identity.mjs';
 export {MeetRoom} from './meet/object.mjs';
 export {WamdahIdentity} from './meet/wamdah-identity.mjs';
 const baseHtml=MEET_HTML.replaceAll('MyProf Meet','Wamdah Meet').replaceAll('https://myprof.ca/academy/preview.html','https://wamdah.ca/').replace('← الأكاديمية','← ومضة').replaceAll('/academy/account','/meet/account').replaceAll('/academy/meet.js','/meet/app.js').replace(/<p><a href="https:\/\/myprof.ca\/academy\/meet.html">.*?<\/a><\/p>/,'').replaceAll('إنشاء حصة','إنشاء اجتماع').replaceAll('دخول الحصة','دخول الاجتماع').replaceAll('قبول الطالب','قبول المشارك').replaceAll('#205640','#6942a5');
@@ -30,7 +31,7 @@ export default{async fetch(request,env){
   if(path==='/meet'&&request.method==='GET'&&new URL(request.url).searchParams.has('utm_source'))return Response.redirect(new URL('/meet',request.url),302);
   if(request.method==='GET'){
    const pdfKey=path.slice('/meet/'.length);if(path.startsWith('/meet/')&&Object.hasOwn(pdfAssets,pdfKey))return new Response(pdfAssets[pdfKey],{headers:{...headers,'content-type':pdfKey.endsWith('.txt')?'text/plain;charset=utf-8':'application/javascript;charset=utf-8','cache-control':'public,max-age=86400'}});
-   const assets={'/meet/devices.js':[translate(deviceJs,lang),'application/javascript;charset=utf-8'],'/meet/manifest.webmanifest':[JSON.stringify(manifest),'application/manifest+json'],'/meet/icon.svg':[icon,'image/svg+xml'],'/meet/sw.js':[sw,'application/javascript;charset=utf-8'],'/meet/install.js':[installJs,'application/javascript;charset=utf-8'],'/meet/language.js':[languageJs,'application/javascript;charset=utf-8']};
+   const assets={'/meet/appearance.js':[appearanceJs,'application/javascript;charset=utf-8'],'/meet/devices.js':[translate(deviceJs,lang),'application/javascript;charset=utf-8'],'/meet/manifest.webmanifest':[JSON.stringify(manifest),'application/manifest+json'],'/meet/icon.svg':[icon,'image/svg+xml'],'/meet/sw.js':[sw,'application/javascript;charset=utf-8'],'/meet/install.js':[installJs,'application/javascript;charset=utf-8'],'/meet/language.js':[languageJs,'application/javascript;charset=utf-8']};
    if(path==='/meet/icon-192.png'||path==='/meet/icon-512.png')return new Response(pngIcon(path.includes('192')?192:512),{headers:{...headers,'content-type':'image/png','cache-control':'public,max-age=86400'}});
    if(assets[path])return new Response(assets[path][0],{headers:{...headers,'content-type':assets[path][1],...(path==='/meet/sw.js'?{'service-worker-allowed':'/meet'}:{})}});
   }
@@ -38,13 +39,14 @@ export default{async fetch(request,env){
   if(path==='/meet/owner-setup.js'&&request.method==='GET')return new Response(setupJs,{headers:{...headers,'content-type':'application/javascript;charset=utf-8'}});
   if(path==='/meet/health'&&request.method==='GET')return Response.json({ok:true,relayConfigured:env.MEET_TURN_ENABLED==='true'&&!!env.MEET_TURN_URLS&&typeof env.MEET_TURN_SECRET==='string'&&env.MEET_TURN_SECRET.length>=32},{headers});
   if(path==='/meet/devices'&&request.method==='GET')return new Response(localizedHtml(deviceHtml,lang),{headers:{...headers,'content-type':'text/html;charset=utf-8','permissions-policy':'camera=(self), microphone=(self)','content-security-policy':"default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; media-src 'self' blob:; connect-src 'self'; frame-ancestors 'none'"}});
-  if(path==='/meet/account'&&request.method==='GET')return new Response(localizedHtml(accountHtml.replace('EMAIL_STATUS_PLACEHOLDER',(env.WAMDAH_FIREBASE_API_KEY||env.WAMDAH_RESEND_KEY&&env.WAMDAH_EMAIL_FROM)?'':'إرسال البريد غير متاح حاليًا.'),lang),{headers:{...headers,'content-type':'text/html;charset=utf-8','content-security-policy':"default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'"}});
+  if(path==='/meet/account'&&request.method==='GET')return new Response(localizedHtml(accountHtml.replace('EMAIL_STATUS_PLACEHOLDER',(env.WAMDAH_FIREBASE_API_KEY||env.WAMDAH_RESEND_KEY&&env.WAMDAH_EMAIL_FROM)?'':'إرسال البريد غير متاح حاليًا.'),lang).replace('</body>',appearanceScript+'</body>'),{headers:{...headers,'content-type':'text/html;charset=utf-8','content-security-policy':"default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'"}});
   if(path==='/meet/account.js'&&request.method==='GET')return new Response(translate(accountJs,lang),{headers:{...headers,'content-type':'application/javascript;charset=utf-8'}});
   if(path==='/meet/admin'&&request.method==='GET'){const user=await authenticateWamdah(request,env);if(!user?.isAdmin)return new Response('Forbidden',{status:403,headers});return new Response(localizedHtml(adminHtml,lang),{headers:{...headers,'content-type':'text/html;charset=utf-8','content-security-policy':"default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'"}});}
   if(path==='/meet/admin.js'&&request.method==='GET')return new Response(translate(adminJs,lang),{headers:{...headers,'content-type':'application/javascript;charset=utf-8'}});
+  if(path==='/meet/api/appearance')return appearanceRoute(request,env,{authenticateWamdah,firstParty,identityStub,internal,languageFor});
   if(path.startsWith('/meet/api/admin/'))return adminRoute(request,env);
   if(path.startsWith('/meet/api/account/'))return accountRoute(request,env);
-  if(path==='/meet'||path==='/meet/app.js'||path==='/meet/client-v13.js'||path.startsWith('/meet/api/rooms/'))return meetRoute(request,env,{sha256,randomToken,isFirstParty:firstParty,authenticate:authenticateWamdah,product:'wamdah',pagePath:'/meet',jsPath:path==='/meet/client-v13.js'?path:'/meet/app.js',apiRoot:'/meet/api/rooms',html:path==='/meet'?localizedHtml(homeFor(await authenticateWamdah(request,env)),lang):html,script:(path==='/meet/app.js'||path==='/meet/client-v13.js')?translate(script,lang):script});
+  if(path==='/meet'||path==='/meet/app.js'||path==='/meet/client-v13.js'||path.startsWith('/meet/api/rooms/'))return meetRoute(request,env,{sha256,randomToken,isFirstParty:firstParty,authenticate:authenticateWamdah,product:'wamdah',pagePath:'/meet',jsPath:path==='/meet/client-v13.js'?path:'/meet/app.js',apiRoot:'/meet/api/rooms',html:path==='/meet'?localizedHtml(homeFor(await authenticateWamdah(request,env)),lang).replace('</body>',appearanceScript+'</body>'):html,script:(path==='/meet/app.js'||path==='/meet/client-v13.js')?translate(script,lang):script});
   return new Response('Not found',{status:404,headers});
  }catch{return Response.json({error:'meet_unavailable'},{status:503,headers})}
 }};
