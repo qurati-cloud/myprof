@@ -116,6 +116,15 @@ try{
   await g.goto(base+entry);await g.waitForFunction(()=>document.querySelector('#status').textContent.includes('افتح رابط'));assert.equal(await g.locator('#create').isVisible(),false);
   admin.once('dialog',d=>d.accept());await admin.locator('#toggle').click();await admin.waitForFunction(()=>document.querySelector('#accountInfo').textContent.includes('معلّق'));await g.reload();await g.waitForFunction(()=>document.querySelector('#status').textContent.includes('سجّل الدخول'));
   console.log('Admin dashboard, profile update, role restriction and revoked user session verified.');
+  const en=await contexts[0].newPage();await en.goto(base+'/meet');await en.locator('[data-meet-lang=en]').click();await en.waitForFunction(()=>document.documentElement.lang==='en'&&document.querySelector('#create').textContent.includes('New meeting'));
+  await en.locator('#create').click();await en.locator('#link').waitFor();const translatedInvite=await en.locator('#link').inputValue();
+  const fr=extra[1];await fr.goto(base+'/meet');await fr.locator('[data-meet-lang=fr]').click();await fr.waitForFunction(()=>document.documentElement.lang==='fr');
+  await fr.goto(translatedInvite);await fr.locator('#join').click();await fr.waitForFunction(()=>document.querySelector('#status').textContent.includes('salle d’attente'));
+  await en.locator('#admit').click();await fr.locator('#room').waitFor();await fr.locator('#chatInput').fill('السلام عليكم');await fr.locator('#chatSend').click();await en.waitForFunction(()=>document.querySelector('#chatLog').textContent.includes('السلام عليكم'));
+  en.once('dialog',d=>d.accept());await en.locator('#end').click();await fr.waitForFunction(()=>document.querySelector('#room').hidden);
+  await fr.goto(base+'/meet/account');assert.equal(await fr.locator('html').getAttribute('lang'),'fr');assert.ok((await fr.locator('body').textContent()).includes('Mon profil'));
+  console.log('English host and French participant use the same room; Arabic chat remains intact and language persists.');
+
   console.log('Scheduled meeting link, owner history, early-entry gate, three weekly occurrences and retry idempotence verified.');
   console.log('Four independent browser contexts: all twelve incoming media paths, admission, distinct write permission, group chat, removal and leave verified on one network.');
  }
