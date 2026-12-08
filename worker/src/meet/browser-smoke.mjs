@@ -45,7 +45,7 @@ try{
   await p.locator('[name=email]').fill(email);await p.locator('[name=password]').fill(password);await p.locator('[value=login]').click();await p.waitForURL(url=>url.pathname==='/meet');
  }
  if(wamdah){await signIn(h,'browser-0@example.test',true);await signIn(g,'browser-1@example.test');}
-await h.goto(base+entry);await h.locator('#create').click();await h.locator('#link').waitFor();const invite=await h.locator('#link').inputValue();assert.ok(invite.includes('#'));
+await h.goto(base+entry);let invite;if(wamdah){assert.equal(await h.locator('#createGroup').isVisible(),false);const legacy=await h.evaluate(async()=>{const r=await fetch('/meet/api/rooms/create',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({mode:'individual'})});return r.json()});invite=base+entry+'#'+legacy.room;await h.goto(invite);await h.locator('#join').click()}else{await h.locator('#create').click();await h.locator('#link').waitFor();invite=await h.locator('#link').inputValue()}assert.ok(invite.includes('#'));
  await g.goto(invite);await g.locator('#join').click();await g.waitForFunction(()=>document.querySelector('#status').textContent.includes('غرفة الانتظار'));
  await h.locator('#admit').click();await g.locator('#room').waitFor();
  for(const p of [h,g]){await p.locator('#camera').click();await p.locator('#mic').click()}
@@ -97,22 +97,22 @@ await h.goto(base+entry);await h.locator('#create').click();await h.locator('#li
  await g.reload();await g.locator('#join').click();await g.locator('#room').waitFor();await g.waitForFunction(()=>document.querySelector('#chatLog').textContent.includes('مرحبًا'));await g.waitForFunction(hasInk);await g.waitForFunction(()=>{const p=document.querySelector('#board').getContext('2d').getImageData(600,320,1,1).data;return p[0]>200&&p[1]<60&&p[2]<60});
  await h.locator('#end').click({trial:true});h.once('dialog',d=>d.accept());await h.locator('#end').click();await g.waitForFunction(()=>document.querySelector('#room').hidden);
  if(wamdah){
-  const more=await Promise.all([browser.newContext({permissions:['camera','microphone']}),browser.newContext({permissions:['camera','microphone']})]);
+  const more=await Promise.all(Array.from({length:4},()=>browser.newContext({permissions:['camera','microphone']})));
   const extra=await Promise.all(more.map(c=>c.newPage()));
   for(let i=0;i<extra.length;i++)await signIn(extra[i],'group-'+i+'@example.test');
   const pages=[h,g,...extra];
-  await h.locator('#createGroup').click();await h.locator('#link').waitFor();const groupLink=await h.locator('#link').inputValue();
+  await h.locator('#create').click();await h.locator('#link').waitFor();const groupLink=await h.locator('#link').inputValue();
   for(const p of pages.slice(1)){await p.goto(groupLink);await p.locator('#join').click();await p.waitForFunction(()=>document.querySelector('#status').textContent.includes('غرفة الانتظار'))}
-  for(let i=0;i<3;i++){await h.locator('#groupWaiting button').filter({hasText:'قبول'}).first().click();await h.waitForFunction(n=>document.querySelector('#groupMembers').children.length===n,i+2)}
+  for(let i=0;i<5;i++){await h.locator('#groupWaiting button').filter({hasText:'قبول'}).first().click();await h.waitForFunction(n=>document.querySelector('#groupMembers').children.length===n,i+2)}
   for(const p of pages){await p.locator('#groupPanel').waitFor();await p.locator('#camera').click();await p.locator('#mic').click()}
-  for(const p of pages)await p.waitForFunction(()=>{const videos=[...document.querySelectorAll('#groupVideos video')];return videos.length===3&&videos.every(v=>v.srcObject?.getTracks().length===2&&v.videoWidth>0)},{},{timeout:60000});
+  for(const p of pages)await p.waitForFunction(()=>{const videos=[...document.querySelectorAll('#groupVideos video')];return videos.length===5&&videos.every(v=>v.srcObject?.getTracks().length===2&&v.videoWidth>0)},{},{timeout:60000});
   await h.locator('#groupMembers > div').filter({hasText:'مشارك 2'}).getByRole('button',{name:'السماح بالكتابة'}).click();
   await g.waitForFunction(()=>!document.querySelector('#undo').disabled);await extra[0].waitForFunction(()=>document.querySelector('#undo').disabled);
   assert.equal(await h.locator('#boardArea').isVisible(),false);await h.locator('#boardToggle').click();await extra[0].locator('#boardArea').waitFor();await h.locator('#board').scrollIntoViewIfNeeded();const groupBox=await h.locator('#board').boundingBox();const gx=groupBox.x+groupBox.width*.2,gy=groupBox.y+Math.min(groupBox.height*.25,80);assert.equal(await h.evaluate(([x,y])=>document.elementFromPoint(x,y)?.id,[gx,gy]),'board','board pointer must be visible');await h.mouse.move(gx,gy);await h.mouse.down();await h.mouse.move(gx+Math.min(100,groupBox.width*.2),gy+35,{steps:12});await extra[0].waitForFunction(hasInk);const groupState=[...states.values()].find(s=>s.mode==='group'&&!s.ended);assert.equal(groupState.board.length,0,'group preview is visible before server commit');await h.mouse.up();await extra[0].waitForFunction(hasInk);
   await g.locator('#chatInput').fill('رسالة جماعية');await g.locator('#chatSend').click();for(const p of pages)await p.waitForFunction(()=>document.querySelector('#chatLog').textContent.includes('رسالة جماعية'));
   h.once('dialog',d=>d.accept());await h.locator('#groupMembers > div').filter({hasText:'مشارك 3'}).getByRole('button',{name:'إزالة'}).click();
-  await extra[0].waitForFunction(()=>document.querySelector('#room').hidden);await h.waitForFunction(()=>document.querySelectorAll('#groupVideos video').length===2);
-  await extra[1].locator('#leave').click();await h.waitForFunction(()=>document.querySelectorAll('#groupVideos video').length===1);
+  await extra[0].waitForFunction(()=>document.querySelector('#room').hidden);await h.waitForFunction(()=>document.querySelectorAll('#groupVideos video').length===4);
+  await extra[1].locator('#leave').click();await h.waitForFunction(()=>document.querySelectorAll('#groupVideos video').length===3);
   h.once('dialog',d=>d.accept());await h.locator('#end').click();await g.waitForFunction(()=>document.querySelector('#room').hidden);
   await h.locator('#scheduleToggle').click();await h.locator('#scheduleTitle').fill('موعد اختبار');
   const future=await h.evaluate(()=>{const d=new Date(Date.now()+3600000);const pad=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes())});
@@ -133,11 +133,11 @@ await h.goto(base+entry);await h.locator('#create').click();await h.locator('#li
   await g.goto(base+entry);await g.waitForFunction(()=>document.querySelector('#status').textContent.includes('افتح رابط'));assert.equal(await g.locator('#create').isVisible(),false);
   admin.once('dialog',d=>d.accept());await admin.locator('#toggle').click();await admin.waitForFunction(()=>document.querySelector('#accountInfo').textContent.includes('معلّق'));await g.reload();await g.waitForFunction(()=>document.querySelector('#status').textContent.includes('سجّل الدخول'));
   console.log('Admin dashboard, profile update, role restriction and revoked user session verified.');
-  const en=await contexts[0].newPage();await en.goto(base+'/meet');await en.locator('[data-meet-lang=en]').click();await en.waitForFunction(()=>document.documentElement.lang==='en'&&document.querySelector('#create').textContent.includes('Individual meeting'));
+  const en=await contexts[0].newPage();await en.goto(base+'/meet');await en.locator('[data-meet-lang=en]').click();await en.waitForFunction(()=>document.documentElement.lang==='en'&&document.querySelector('#create').textContent.includes('New meeting'));
   await en.locator('#create').click();await en.locator('#link').waitFor();const translatedInvite=await en.locator('#link').inputValue();
   const fr=extra[1];await fr.goto(base+'/meet');await fr.locator('[data-meet-lang=fr]').click();await fr.waitForFunction(()=>document.documentElement.lang==='fr');
   await fr.goto(translatedInvite);await fr.locator('#join').click();await fr.waitForFunction(()=>document.querySelector('#status').textContent.includes('salle d’attente'));
-  await en.locator('#admit').click();await fr.locator('#room').waitFor();await fr.locator('#chatInput').fill('السلام عليكم');await fr.locator('#chatSend').click();await en.waitForFunction(()=>document.querySelector('#chatLog').textContent.includes('السلام عليكم'));
+  await en.locator('#groupWaiting button').first().click();await fr.locator('#room').waitFor();await fr.locator('#chatInput').fill('السلام عليكم');await fr.locator('#chatSend').click();await en.waitForFunction(()=>document.querySelector('#chatLog').textContent.includes('السلام عليكم'));
   en.once('dialog',d=>d.accept());await en.locator('#end').click();await fr.waitForFunction(()=>document.querySelector('#room').hidden);
   await fr.goto(base+'/meet/account');assert.equal(await fr.locator('html').getAttribute('lang'),'fr');assert.ok((await fr.locator('body').textContent()).includes('Mon profil'));
   console.log('English host and French participant use the same room; Arabic chat remains intact and language persists.');
@@ -146,7 +146,7 @@ await h.goto(base+entry);await h.locator('#create').click();await h.locator('#li
 
 
   console.log('Scheduled meeting link, owner history, early-entry gate, three weekly occurrences and retry idempotence verified.');
-  console.log('Four independent browser contexts: all twelve incoming media paths, admission, distinct write permission, group chat, removal and leave verified on one network.');
+  console.log('Six independent browser contexts: all thirty incoming media paths, admission, distinct write permission, group chat, removal and leave verified on one network.');
  }
  console.log('Two independent browser contexts: invitation, waiting, approval, synthetic audio/video, board persistence, PDF page rendering and export, chat, permissions and end verified. Same CI network; no WAN/TURN verification.');
 }finally{await browser?.close();await new Promise(resolve=>server.close(resolve))}
