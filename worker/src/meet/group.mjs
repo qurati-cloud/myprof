@@ -1,0 +1,79 @@
+// Small mesh meetings: at most four participants, including the host. No SFU.
+const MAX=4,DAY=86400000;
+const fail=(status,error)=>({status,body:{error}});
+const validClient=c=>typeof c==='string'&&/^[A-Za-z0-9_-]{16,64}$/.test(c);
+const validId=c=>typeof c==='string'&&/^[A-Za-z0-9_-]{1,64}$/.test(c);
+export function applyGroup(previous,actor,action,data,now,legacy){
+ if(action==='create'){
+  const created=legacy(null,actor,'create',{},now);if(created.status!==200)return created;
+  return {...created,state:{...created.state,mode:'group',members:[{id:actor.id,number:1,client:null,write:true,joined:now}],queue:[],nextNumber:2,chat:[],chatSeq:0}};
+ }
+ if(!previous||previous.product!==actor.product||previous.expires<=now)return fail(404,'room_unavailable');
+ const s=structuredClone(previous),host=s.host===actor.id,member=s.members.find(m=>m.id===actor.id),waiting=s.queue.find(m=>m.id===actor.id);
+ const result=(body={},changed=true)=>({status:200,body,changed,state:s});
+ if(s.ended)return member?result({status:'ended'},false):fail(404,'room_unavailable');
+ if(action==='join'){
+  if(member)return result({status:'admitted'},false);
+  if(s.locked||s.denied.includes(actor.id)||s.members.length>=MAX)return fail(403,'room_unavailable');
+  if(waiting)return result({status:'waiting'},false);
+  if(s.queue.length>=8)return fail(429,'waiting_limit');
+  s.queue.push({id:actor.id,number:s.nextNumber++});return result({status:'waiting'});
+ }
+ if(action==='poll'){
+  if(!member)return waiting?result({status:'waiting'},false):fail(403,'not_admitted');
+  const revision=Number.isSafeInteger(data.revision)?data.revision:-1,cursor=Number.isSafeInteger(data.cursor)?data.cursor:0;
+  return result({status:'admitted',mode:'group',host,self:actor.id,peer:s.members.length>1,write:host||member.write,locked:s.locked,activeClient:member.client===data.client,waiting:host&&s.queue.length>0,waitingList:host?s.queue:[],members:s.members.map(({id,number,client,write})=>({id,number,client,write,host:id===s.host})),page:s.page,pageCount:s.pages.length+1,revision:s.revision,board:revision===s.revision?undefined:s.board,background:revision===s.revision?undefined:s.background,chat:s.chat.filter(x=>x.seq>(data.chatCursor||0)),signals:s.signals.filter(x=>x.to===actor.id&&x.seq>cursor&&now-x.at<120000).map(({seq,kind,payload,from,pair})=>({seq,kind,payload,from,pair}))},false);
+ }
+ if(!member)return fail(403,'not_admitted');
+ if(['admit','reject','permission','kick','lock','end','page','archive'].includes(action)&&!host)return fail(403,'host_required');
+ if(action==='connect'){
+  if(!validClient(data.client))return fail(400,'invalid_client');
+  if(member.client===data.client)return result({},false);
+  member.client=data.client;s.signals=s.signals.filter(x=>x.from!==actor.id&&x.to!==actor.id);return result();
+ }
+ if(action==='admit'||action==='reject'){
+  const index=s.queue.findIndex(x=>x.id===data.target);if(index<0)return fail(409,'no_waiting');
+  if(action==='admit'&&s.members.length>=MAX)return fail(409,'room_full');
+  if(action==='reject'&&s.denied.length>=32)return fail(409,'limit');
+  const [m]=s.queue.splice(index,1);if(action==='admit')s.members.push({...m,client:null,write:false,joined:now});else s.denied.push(m.id);return result();
+ }
+ if(action==='permission'||action==='kick'){
+  const target=s.members.find(m=>m.id===data.target&&m.id!==s.host);if(!target)return fail(404,'participant_unavailable');
+  if(action==='permission'){if(typeof data.enabled!=='boolean')return fail(400,'invalid_request');target.write=data.enabled;return result()}
+  if(s.denied.length>=32)return fail(409,'limit');s.denied.push(target.id);s.members=s.members.filter(m=>m.id!==target.id);s.signals=s.signals.filter(x=>x.from!==target.id&&x.to!==target.id);return result();
+ }
+ if(action==='leave'){
+  if(host)return fail(403,'host_required');
+  if(member.client!==data.client)return fail(409,'stale_connection');
+  s.members=s.members.filter(m=>m.id!==actor.id);s.signals=s.signals.filter(x=>x.from!==actor.id&&x.to!==actor.id);return result();
+ }
+ if(action==='lock'){if(typeof data.enabled!=='boolean')return fail(400,'invalid_request');s.locked=data.enabled;return result()}
+ if(action==='end'){s.ended=true;s.queue=[];s.signals=[];return result({status:'ended'})}
+ if(action==='signal'){
+  const target=s.members.find(m=>m.id===data.target&&m.id!==actor.id);
+  if(!target?.client||!member.client)return fail(409,'no_peer');
+  const pair=[member,target].sort((a,b)=>a.number-b.number).map(m=>m.client).join('.');
+  if(data.client!==member.client||data.pair!==pair)return fail(409,'stale_connection');
+  const offerer=member.number<target.number,p=data.payload;
+  if(!['offer','answer','ice'].includes(data.kind)||!p||typeof p!=='object'||JSON.stringify(p).length>24000)return fail(400,'invalid_signal');
+  if(data.kind==='offer'&&!offerer||data.kind==='answer'&&offerer)return fail(403,'invalid_signal_role');
+  if(data.kind==='ice'?(typeof p.candidate!=='string'||p.candidate.length>2048):(p.type!==data.kind||typeof p.sdp!=='string'||p.sdp.length>20000))return fail(400,'invalid_signal');
+  s.signals=s.signals.filter(x=>now-x.at<120000);
+  if(s.signals.length>=384)return fail(429,'signal_limit');
+  s.signals.push({seq:++s.seq,from:actor.id,to:target.id,pair,kind:data.kind,payload:p,at:now});return result();
+ }
+ if(action==='chat'){
+  const message=typeof data.text==='string'?data.text.trim():'';if(!message||message.length>1000||!validId(data.id))return fail(400,'invalid_message');
+  if(s.chat.some(x=>x.id===data.id&&x.sender===actor.id))return result({},false);
+  if(s.chat.filter(x=>x.sender===actor.id&&now-x.at<10000).length>=5)return fail(429,'chat_rate');
+  s.chat.push({seq:++s.chatSeq,id:data.id,sender:actor.id,from:host?'host':'guest',number:member.number,text:message,at:now});if(s.chat.length>80)s.chat.shift();return result();
+ }
+ // Use the existing authoritative drawing and export engine, with per-member permissions.
+ if(['board','page','archive'].includes(action)){
+  const view={...s,mode:'individual',guest:host?null:actor.id,write:member.write};
+  const out=legacy(view,actor,action,data,now);
+  if(out.changed){for(const k of ['board','background','page','pages','revision'])s[k]=out.state[k];return {...out,state:s}}
+  return out;
+ }
+ return fail(404,'not_found');
+}
