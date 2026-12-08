@@ -16,7 +16,7 @@ const teacher='t'.repeat(43),student='s'.repeat(43),states=new Map();
 const hash=async s=>createHash('sha256').update(s).digest('hex');
 const roles=new Map([[await hash(teacher),{id:'teacher',role:'teacher'}],[await hash(student),{id:'student',role:'student'}]]);
 const env={DB:{prepare(){return {bind(token){return {first:async()=>roles.get(token)||null}}}}},MEET_ROOMS:{idFromName:key=>key,get:key=>({fetch:async(url,req)=>{const x=JSON.parse(req.body);const result=applyRoom(states.get(key),x.actor,x.action,x.data);if(result.changed)states.set(key,result.state);return Response.json(result.body,{status:result.status})}})}};
-env.WAMDAH_PILOT_INVITE=pilotInvite;env.WAMDAH_IDENTITIES={idFromName:k=>k,get(k){if(!identities.has(k))identities.set(k,new WamdahIdentity({storage:mockStorage()}));return {fetch:(url,opts)=>identities.get(k).fetch(new Request(url,opts))}}};
+env.WAMDAH_PILOT_INVITE=pilotInvite;env.WAMDAH_ADMIN_KEY='test-only-admin-key-12345678901234567890';env.WAMDAH_IDENTITIES={idFromName:k=>k,get(k){if(!identities.has(k))identities.set(k,new WamdahIdentity({storage:mockStorage()}));return {fetch:(url,opts)=>identities.get(k).fetch(new Request(url,opts))}}};
 const server=createServer(async(req,res)=>{try{const chunks=[];for await(const c of req)chunks.push(c);const origin='http://'+req.headers.host;
  const request=new Request(origin+req.url,{method:req.method,headers:req.headers,...(req.method==='POST'?{body:Buffer.concat(chunks)}:{})});
  const result=wamdah?await wamdahWorker.fetch(request,env):await meetRoute(request,env,{getCookie:r=>r.headers.get('cookie')?.split(';').find(s=>s.trim().startsWith('mp_academy='))?.trim().slice(11),sha256:hash,randomToken:()=>randomBytes(32).toString('base64url'),isFirstParty:r=>r.headers.get('origin')===origin});
@@ -91,6 +91,7 @@ try{
   for(const p of pages)await p.waitForFunction(()=>{const videos=[...document.querySelectorAll('#groupVideos video')];return videos.length===3&&videos.every(v=>v.srcObject?.getTracks().length===2&&v.videoWidth>0)},{},{timeout:60000});
   await h.locator('#groupMembers > div').filter({hasText:'مشارك 2'}).getByRole('button',{name:'السماح بالكتابة'}).click();
   await g.waitForFunction(()=>!document.querySelector('#undo').disabled);await extra[0].waitForFunction(()=>document.querySelector('#undo').disabled);
+  const groupBox=await h.locator('#board').boundingBox();await h.mouse.move(groupBox.x+20,groupBox.y+20);await h.mouse.down();await h.mouse.move(groupBox.x+130,groupBox.y+80,{steps:12});await extra[0].waitForFunction(hasInk);const groupState=[...states.values()].find(s=>s.mode==='group'&&!s.ended);assert.equal(groupState.board.length,0,'group preview is visible before server commit');await h.mouse.up();await extra[0].waitForFunction(hasInk);
   await g.locator('#chatInput').fill('رسالة جماعية');await g.locator('#chatSend').click();for(const p of pages)await p.waitForFunction(()=>document.querySelector('#chatLog').textContent.includes('رسالة جماعية'));
   h.once('dialog',d=>d.accept());await h.locator('#groupMembers > div').filter({hasText:'مشارك 3'}).getByRole('button',{name:'إزالة'}).click();
   await extra[0].waitForFunction(()=>document.querySelector('#room').hidden);await h.waitForFunction(()=>document.querySelectorAll('#groupVideos video').length===2);
@@ -108,6 +109,13 @@ try{
   await h.waitForFunction(()=>[...document.querySelector('#meetingHistory').children].filter(n=>n.textContent.includes('سلسلة أسبوعية')).length===3);
   await h.locator('#scheduleSubmit').click();await h.waitForFunction(()=>!document.querySelector('#scheduleSubmit').disabled);
   assert.deepEqual(await h.locator('#seriesResults a').evaluateAll(nodes=>nodes.map(a=>a.href)),seriesLinks);
+  const admin=await contexts[0].newPage();await admin.goto(base+'/meet/admin');await admin.locator('#key').fill(env.WAMDAH_ADMIN_KEY);await admin.locator('#unlock button').click();await admin.locator('#dashboard').waitFor();await admin.locator('#users tr').first().waitFor();
+  await g.goto(base+'/meet/account');await g.locator('#profile').waitFor();await g.locator('#profileName').fill('طالب العربية');await g.locator('#profileForm button').click();await g.waitForFunction(()=>document.querySelector('#profileStatus').textContent.includes('تم حفظ الاسم'));
+  await admin.locator('#email').fill('browser-1@example.test');await admin.locator('#lookup').click();await admin.waitForFunction(()=>document.querySelector('#accountInfo').textContent.includes('طالب العربية'));
+  await admin.locator('#role').selectOption('participant');await admin.locator('#saveRole').click();await admin.waitForFunction(()=>document.querySelector('#status').textContent.includes('تم حفظ الصلاحية'));
+  await g.goto(base+entry);await g.waitForFunction(()=>document.querySelector('#status').textContent.includes('افتح رابط'));assert.equal(await g.locator('#create').isVisible(),false);
+  admin.once('dialog',d=>d.accept());await admin.locator('#toggle').click();await admin.waitForFunction(()=>document.querySelector('#accountInfo').textContent.includes('معلّق'));await g.reload();await g.waitForFunction(()=>document.querySelector('#status').textContent.includes('سجّل الدخول'));
+  console.log('Admin dashboard, profile update, role restriction and revoked user session verified.');
   console.log('Scheduled meeting link, owner history, early-entry gate, three weekly occurrences and retry idempotence verified.');
   console.log('Four independent browser contexts: all twelve incoming media paths, admission, distinct write permission, group chat, removal and leave verified on one network.');
  }
