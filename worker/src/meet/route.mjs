@@ -3,7 +3,7 @@ import {MEET_HTML,MEET_JS} from './page.mjs';
 const root='/api/academy/meet';
 const headers={'cache-control':'no-store','referrer-policy':'no-referrer','x-content-type-options':'nosniff'};
 const reply=(body,status=200)=>Response.json(body,{status,headers});
-const actions=new Set(['join','poll','admit','reject','permission','lock','end','signal','board','reset','connect']);
+const actions=new Set(['join','poll','admit','reject','permission','lock','end','signal','board','reset','connect','restart']);
 export async function meetRoute(request,env,{getCookie,sha256,randomToken,isFirstParty}){
  const path=new URL(request.url).pathname;
  if(request.method==='GET'&&path==='/academy/meet'){
