@@ -18,6 +18,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Prepare self-hosted PDF renderer
+        run: |
+          npm install --prefix /tmp/wamdah-pdf --ignore-scripts --omit=optional --no-audit --no-fund pdfjs-dist@5.4.624
+          node scripts/build-meet-pdf.mjs /tmp/wamdah-pdf/node_modules/pdfjs-dist
       - run: node --test worker/src/meet/*.test.mjs
       - run: node --check worker/src/wamdah-meet.mjs
       - name: Bundle standalone Worker (no deployment)
