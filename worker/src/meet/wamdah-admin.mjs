@@ -1,11 +1,11 @@
-import {firstParty,sha256,identityStub,internal,authenticateWamdah} from './wamdah-identity.mjs';
+import {firstParty,sha256,identityStub,internal,authenticateWamdah,ownerKey} from './wamdah-identity.mjs';
 const headers={'cache-control':'no-store','referrer-policy':'no-referrer','x-content-type-options':'nosniff'};
 const reply=(body,status=200)=>Response.json(body,{status,headers});
 const enabled=env=>emailOK(String(env.WAMDAH_ADMIN_EMAIL||'').trim().toLowerCase());
 const emailOK=v=>typeof v==='string'&&v.length<=254&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 export async function adminRoute(request,env){
  if(request.method!=='POST'||!firstParty(request))return reply({error:'forbidden'},403);
- if(!enabled(env)||!env.WAMDAH_IDENTITIES)return reply({error:'admin_not_configured'},503);
+ if(!env.WAMDAH_IDENTITIES)return reply({error:'admin_not_configured'},503);
  const user=await authenticateWamdah(request,env);if(!user?.isAdmin)return reply({error:'forbidden'},403);
  const raw=await request.text();if(raw.length>2048)return reply({error:'too_large'},413);let data;try{data=JSON.parse(raw)}catch{return reply({error:'invalid_request'},400)}
  if(!data||typeof data!=='object'||Array.isArray(data))return reply({error:'invalid_request'},400);
@@ -17,7 +17,7 @@ export async function adminRoute(request,env){
  }
  if(!['lookup','update'].includes(action))return reply({error:'not_found'},404);
  const email=typeof data.email==='string'?data.email.trim().toLowerCase():'';if(!emailOK(email))return reply({error:'invalid_email'},400);
- if(action==='update'&&email===String(env.WAMDAH_ADMIN_EMAIL).trim().toLowerCase())return reply({error:'owner_protected'},403);
+ if(action==='update'&&await sha256('wamdah-account:'+email)===await ownerKey(env))return reply({error:'owner_protected'},403);
  const stub=identityStub(env,await sha256('wamdah-account:'+email));
  if(action==='lookup')return internal(stub,{action:'admin-info'});
  return internal(stub,{action:'admin-update',disabled:data.disabled,role:data.role});
