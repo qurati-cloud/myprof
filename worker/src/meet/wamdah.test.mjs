@@ -37,3 +37,14 @@ test('scheduled meetings are owner-only in history, retain invite, and cannot be
  assert.ok((await (await post('/meet/api/rooms/meeting-list',{},owner)).json()).meetings[0].endedAt);
  assert.equal((await post('/meet/api/rooms/create',{startAt:Date.now()+31*86400000},owner)).status,400);
 });
+
+test('recurring series creates independent rooms, retries without data loss and stays private',async()=>{
+ const reg=await post('/meet/api/account/register',{email:'series@example.test',password:'series-password-123',invite:env.WAMDAH_PILOT_INVITE});assert.equal(reg.status,200);const cookie=reg.headers.get('set-cookie').split(';')[0];
+ const t=Date.now()+3600000,params={title:'درس أسبوعي',mode:'group',times:[t,t+7*86400000,t+14*86400000],requestId:'series-test-12345678'};
+ const request=()=>post('/meet/api/rooms/schedule-series',params,cookie);
+ const res=await request();assert.equal(res.status,201);const data=await res.json();assert.equal(data.meetings.length,3);assert.ok(data.meetings.every(m=>m.saved&&m.room));assert.equal(new Set(data.meetings.map(m=>m.room)).size,3);
+ const room=data.meetings[0].room;const state=rooms.get('wamdah:'+room);state.board.push({id:'existing-note'});const repeated=await (await request()).json();assert.deepEqual(repeated.meetings.map(m=>m.room),data.meetings.map(m=>m.room));assert.equal(rooms.get('wamdah:'+room).board[0].id,'existing-note');
+ const history=await (await post('/meet/api/rooms/meeting-list',{},cookie)).json();assert.equal(history.meetings.length,3);assert.equal(history.meetings[0].seriesId,data.seriesId);
+ assert.equal((await post('/meet/api/rooms/schedule-series',{...params,times:[t,t]},cookie)).status,400);
+ assert.equal((await post('/meet/api/rooms/schedule-series',params)).status,401);
+});
