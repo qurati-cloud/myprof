@@ -503,3 +503,5 @@ Implementation, tests, security checks, deployment verification, human approval 
 
 ### Raw recitation requested for precise correction of Quran reading
 - Recitation mode now requests echoCancellation=false, noiseSuppression=false, autoGainControl=false, both at capture and live switching; speech mode retains all three. Added visible microphone settings confirmation or warning, headphones advice and removed application-imposed recitation audio bitrate cap while preserving transport priority. Browser/OS/hardware can still process audio; WebRTC codec/compression and network losses remain, not lossless raw PCM. Browser test checks all three requested constraints and visible status. Release cc2eb3d9456a55a3bf7a2314ebcdae8110f0ed54 pending; actual recitation audio requires physical listening verification. No paid service.
+
+- Renamed Wamdah primary meeting button to بدء اجتماع / Start meeting / Démarrer une réunion at owner's request; updated translation and browser assertions. Release ffb099c4d9279bba550dec84f9da8bfa1c16866c pending verification.
