@@ -5,11 +5,11 @@ const root='/api/academy/meet';
 const headers={'cache-control':'no-store','referrer-policy':'no-referrer','x-content-type-options':'nosniff'};
 const reply=(body,status=200)=>Response.json(body,{status,headers});
 const actions=new Set(['join','poll','admit','reject','permission','lock','end','signal','board','reset','connect','restart','ice-config','page','archive','chat']);
-export async function meetRoute(request,env,{getCookie,sha256,randomToken,isFirstParty,authenticate,product='myprof',pagePath='/academy/meet',jsPath='/academy/meet.js',apiRoot=root,html=MEET_HTML,script=MEET_JS}){
+export async function meetRoute(request,env,{getCookie,sha256,randomToken,isFirstParty,authenticate,product='myprof',pagePath='/academy/meet',jsPath='/academy/meet.js',apiRoot=root,html=MEET_HTML,script=MEET_JS,pdfEnabled=false}){
  if(!['myprof','wamdah'].includes(product))return reply({error:'invalid_product'},400);
  const path=new URL(request.url).pathname;
  if(request.method==='GET'&&path===pagePath){
-  return new Response(html,{headers:{...headers,'content-type':'text/html; charset=utf-8','content-security-policy':"default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",'permissions-policy':'camera=(self), microphone=(self), display-capture=(self)'}});
+  return new Response(html,{headers:{...headers,'content-type':'text/html; charset=utf-8','content-security-policy':"default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; worker-src 'self'; font-src 'self' blob: data:; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",'permissions-policy':'camera=(self), microphone=(self), display-capture=(self)'}});
  }
  if(request.method==='GET'&&path===jsPath)return new Response(script,{headers:{...headers,'content-type':'application/javascript; charset=utf-8'}});
  if(!env.MEET_ROOMS||(!authenticate&&!env.DB))return reply({error:'meet_unavailable'},503);
@@ -23,7 +23,7 @@ export async function meetRoute(request,env,{getCookie,sha256,randomToken,isFirs
  if(!user)return reply({error:'unauthenticated'},401);
  const actor={product,id:await sha256(product+':meet:'+user.id),canHost:product==='wamdah'?user.canHost===true:['owner','admin','teacher'].includes(user.role)};
  if(path===apiRoot+'/me')return reply({canHost:actor.canHost});
- let data;try{const raw=await request.text();if(raw.length>32000)return reply({error:'too_large'},413);data=JSON.parse(raw)}catch{return reply({error:'invalid_request'},400)}
+ let data;try{const raw=await request.text();if(raw.length>100000)return reply({error:'too_large'},413);data=JSON.parse(raw)}catch{return reply({error:'invalid_request'},400)}
  if(!data||typeof data!=='object'||Array.isArray(data))return reply({error:'invalid_request'},400);
  let action=path.slice(apiRoot.length+1),room=data.room;
  if(action==='create'){if(!actor.canHost)return reply({error:'host_required'},403);room=randomToken()}
