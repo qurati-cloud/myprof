@@ -92,7 +92,7 @@ export class WamdahIdentity{
   if(action==='profile'){
    return storage.transaction(async tx=>{const session=await tx.get('session:'+token),a=await tx.get('account');if(!session||session.expires<=now||!a||a.disabled||a.id!==session.id)return reply({error:'unauthenticated'},401);
     if(profileName!==undefined){if(typeof profileName!=='string'||profileName.trim().length<1||profileName.trim().length>60||/[\x00-\x1f\x7f]/.test(profileName))return reply({error:'invalid_request'},400);a.name=profileName.trim();await tx.put('account',a)}
-    return reply({name:a.name||'',firstName:a.firstName||'',lastName:a.lastName||'',verified:a.verified===true,role:a.role||'host'});
+    return reply({name:a.name||'',firstName:a.firstName||'',lastName:a.lastName||'',verified:a.verified===true,firebase:!!a.firebaseUid,role:a.role||'host'});
    });
   }
   if(action==='email-rate'){
@@ -216,7 +216,7 @@ export async function accountRoute(request,env){
   // Legacy accounts (including owner) never auto-link based on email.
   if(!isOwner&&(!state.exists||state.firebase)){
    if(state.disabled)return reply({error:'invalid_login'},401);
-   const limit=identityStub(env,await sha256('wamdah-firebase-rate:'+action+':'+(request.headers.get('CF-Connecting-IP')||'unknown')));
+   const limit=identityStub(env,await sha256('wamdah-firebase-rate:'+action+':'+(request.headers.get('CF-Connecting-IP')||'unknown')+(action==='login'?':'+key:'')));
    if(!(await internal(limit,{action:'email-rate'})).ok)return reply({error:'try_later'},429);
    if(action==='request-reset'){
     const result=await firebaseAuth(env,'sendOobCode',{requestType:'PASSWORD_RESET',email,continueUrl:'https://wamdah.ca/meet/account'});
