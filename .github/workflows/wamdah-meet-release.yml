@@ -30,7 +30,7 @@ jobs:
           assert.equal(response.status,200);assert.ok((await response.text()).includes('اجتمع، تواصل، وتعاون.'));
           const js=await worker.fetch(new Request('https://wamdah.ca/meet/client-v13.js'),{});assert.equal(js.status,200);new vm.Script(await js.text());
           const a=await worker.fetch(new Request('https://wamdah.ca/meet/account.js'),{});new vm.Script(await a.text());
-          const account=await worker.fetch(new Request('https://wamdah.ca/meet/account'),{});assert.match(await account.text(),/إرسال رسائل تأكيد البريد غير مفعّل/);
+          const account=await worker.fetch(new Request('https://wamdah.ca/meet/account'),{});assert.match(await account.text(),/إرسال البريد غير متاح حاليًا/);
           NODE
       - name: Install browser dependencies
         timeout-minutes: 20
