@@ -16,13 +16,15 @@ export function applyRoom(previous,actor,action,data={},now=Date.now()){
  if(action==='create'){
   if(previous)return fail(409,'room_exists');
   if(!actor.canHost)return fail(403,'host_required');
-  const state={product:actor.product,host:actor.id,created:now,expires:now+DAY,ended:false,locked:false,guest:null,waiting:null,denied:[],write:false,board:[],background:null,page:0,pages:[],revision:0,seq:0,generation:0,hostClient:null,guestClient:null,lastRestart:0,signals:[],chat:[],chatSeq:0};
+  const startAt=data.startAt??now;if(!Number.isSafeInteger(startAt)||startAt<now-60000||startAt>now+30*DAY)return fail(400,'invalid_schedule');
+  const state={startAt,product:actor.product,host:actor.id,created:now,expires:Math.max(now,startAt)+DAY,ended:false,locked:false,guest:null,waiting:null,denied:[],write:false,board:[],background:null,page:0,pages:[],revision:0,seq:0,generation:0,hostClient:null,guestClient:null,lastRestart:0,signals:[],chat:[],chatSeq:0};
   return {...ok({created:true},true),state};
  }
  if(!previous||previous.product!==actor.product||previous.expires<=now)return fail(404,'room_unavailable');
  const s=structuredClone(previous),host=s.host===actor.id,guest=s.guest===actor.id;
  s.page??=0;s.pages??=[];s.chat??=[];s.chatSeq??=0;
  const result=(body={},changed=true)=>({...ok(body,changed),state:s});
+ if(!s.ended&&s.startAt>now+900000&&!(host&&action==='end'))return fail(425,'meeting_not_open');
  if(s.ended)return (host||guest)?result({status:'ended'},false):fail(404,'room_unavailable');
  if(action==='join'){
   if(host||guest)return result({status:'admitted'},false);
