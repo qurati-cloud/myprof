@@ -10,7 +10,7 @@ export async function adminRoute(request,env){
  const raw=await request.text();if(raw.length>2048)return reply({error:'too_large'},413);let data;try{data=JSON.parse(raw)}catch{return reply({error:'invalid_request'},400)}
  if(!data||typeof data!=='object'||Array.isArray(data))return reply({error:'invalid_request'},400);
  const action=new URL(request.url).pathname.split('/').at(-1);
- if(action==='status')return reply({configured:true,emailConfigured:!!(env.WAMDAH_RESEND_KEY&&env.WAMDAH_EMAIL_FROM),registrationOpen:true,turnConfigured:!!(env.MEET_TURN_SECRET),directory:'registration_and_login'});
+ if(action==='status')return reply({configured:true,emailConfigured:!!(env.WAMDAH_FIREBASE_API_KEY||env.WAMDAH_RESEND_KEY&&env.WAMDAH_EMAIL_FROM),registrationOpen:!!(env.WAMDAH_FIREBASE_API_KEY||env.WAMDAH_RESEND_KEY&&env.WAMDAH_EMAIL_FROM),turnConfigured:!!(env.MEET_TURN_SECRET),directory:'registration_and_login'});
  if(action==='list'){
   if(data.cursor!==undefined&&data.cursor!==null&&!/^[a-f0-9]{64}$/.test(data.cursor))return reply({error:'invalid_request'},400);
   return internal(identityStub(env,'meet-admin-directory'),{action:'directory-list',cursor:data.cursor});
@@ -28,7 +28,7 @@ export const adminJs=`(()=>{const $=id=>document.getElementById(id);let cursor=n
  const safe=fn=>async e=>{e?.preventDefault();try{await fn()}catch(err){$('status').textContent=err.message}};
  async function list(reset){if(reset){cursor=null;$('users').replaceChildren()}const b=await call('list',{cursor});for(const u of b.entries){const tr=document.createElement('tr');for(const t of [u.email,new Date(u.lastSeen).toLocaleString('ar')]){const td=document.createElement('td');td.textContent=t;tr.append(td)}const td=document.createElement('td'),btn=document.createElement('button');btn.textContent='إدارة';btn.onclick=safe(()=>lookup(u.email));td.append(btn);tr.append(td);$('users').append(tr)}cursor=b.next;$('more').hidden=!cursor}
  async function lookup(email){const b=await call('lookup',{email});selected=email;info=b;$('detail').hidden=false;$('selected').textContent=email;$('accountInfo').textContent=(b.verified?'البريد مؤكد':'البريد غير مؤكد')+' — '+(b.disabled?'معلّق':'نشط')+(b.name?' — '+b.name:'');$('role').value=b.role;$('toggle').textContent=b.disabled?'إعادة تفعيل الحساب':'تعليق الحساب'}
- const load=safe(async()=>{const b=await call('status');$('dashboard').hidden=false;$('services').textContent='البريد: '+(b.emailConfigured?'مهيأ':'غير مهيأ')+' | التسجيل العادي: متاح';$('status').textContent='تم الدخول إلى الإدارة';await list(true)});load();
+ const load=safe(async()=>{const b=await call('status');$('dashboard').hidden=false;$('services').textContent='البريد: '+(b.emailConfigured?'مهيأ':'غير مهيأ')+' | التسجيل العادي: '+(b.registrationOpen?'متاح':'غير مهيأ');$('status').textContent='تم الدخول إلى الإدارة';await list(true)});load();
  $('lock').onclick=()=>{selected='';info=null;cursor=null;$('dashboard').hidden=true;$('detail').hidden=true;$('users').replaceChildren();location.assign('/meet')};
  $('lookup').onclick=safe(()=>lookup($('email').value.trim().toLowerCase()));$('refresh').onclick=safe(()=>list(true));$('more').onclick=safe(()=>list(false));
  $('saveRole').onclick=safe(async()=>{if(!selected)return;await call('update',{email:selected,role:$('role').value});await lookup(selected);$('status').textContent='تم حفظ الصلاحية'});
