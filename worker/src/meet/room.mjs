@@ -1,0 +1,70 @@
+// Product-independent, server-authoritative two-person room state.
+const DAY=86400000;
+const MAX_POINTS=256, MAX_STROKES=800, MAX_TOTAL_POINTS=24000;
+export const PRODUCTS=['myprof','wamdah'];
+export function roomKey(product,room){if(!PRODUCTS.includes(product)||!/^[a-zA-Z0-9_-]{43}$/.test(room))throw Error('invalid_room');return product+':'+room}
+function fail(status,error){return {status,body:{error}}}
+function ok(body={},changed=false){return {status:200,body,changed}}
+function strokeValid(s){return s&&typeof s.id==='string'&&/^[a-zA-Z0-9_-]{1,64}$/.test(s.id)&&/^#[0-9a-f]{6}$/i.test(s.color)&&Number.isFinite(s.width)&&s.width>=1&&s.width<=30&&Array.isArray(s.points)&&s.points.length>=1&&s.points.length<=MAX_POINTS&&s.points.every(p=>Array.isArray(p)&&p.length===2&&p.every((n,i)=>Number.isFinite(n)&&n>=0&&n<=(i?640:1200)))}
+export function applyRoom(previous,actor,action,data={},now=Date.now()){
+ if(!actor||typeof actor.id!=='string'||!PRODUCTS.includes(actor.product))return fail(401,'unauthenticated');
+ if(!data||typeof data!=='object'||Array.isArray(data))return fail(400,'invalid_request');
+ if(action==='create'){
+  if(previous)return fail(409,'room_exists');
+  if(!actor.canHost)return fail(403,'host_required');
+  const state={product:actor.product,host:actor.id,created:now,expires:now+DAY,ended:false,locked:false,guest:null,waiting:null,denied:[],write:false,board:[],revision:0,seq:0,signals:[]};
+  return {...ok({created:true},true),state};
+ }
+ if(!previous||previous.product!==actor.product||previous.expires<=now)return fail(404,'room_unavailable');
+ const s=structuredClone(previous),host=s.host===actor.id,guest=s.guest===actor.id;
+ const result=(body={},changed=true)=>({...ok(body,changed),state:s});
+ if(s.ended)return (host||guest)?result({status:'ended'},false):fail(404,'room_unavailable');
+ if(action==='join'){
+  if(host||guest)return result({status:'admitted'},false);
+  if(s.locked||s.guest||s.denied.includes(actor.id)||(s.waiting&&s.waiting!==actor.id))return fail(403,'room_unavailable');
+  if(s.waiting===actor.id)return result({status:'waiting'},false);
+  s.waiting=actor.id;return result({status:'waiting'});
+ }
+ if(action==='poll'){
+  if(!host&&!guest){if(s.waiting===actor.id)return result({status:'waiting'},false);return fail(403,'not_admitted')}
+  const cursor=Number.isSafeInteger(data.cursor)&&data.cursor>=0?data.cursor:0;
+  const revision=Number.isSafeInteger(data.revision)?data.revision:-1;
+  return result({status:'admitted',host,peer:host?Boolean(s.guest):true,waiting:host&&Boolean(s.waiting),write:host||s.write,guestWrite:host?s.write:undefined,locked:s.locked,revision:s.revision,board:revision===s.revision?undefined:s.board,signals:s.signals.filter(x=>x.to===actor.id&&x.seq>cursor).map(({seq,kind,payload})=>({seq,kind,payload}))},false);
+ }
+ if(!host&&!guest)return fail(403,'not_admitted');
+ if(['admit','reject','permission','lock','end','reset'].includes(action)&&!host)return fail(403,'host_required');
+ switch(action){
+  case 'admit': if(!s.waiting||s.guest)return fail(409,'no_waiting');s.guest=s.waiting;s.waiting=null;s.write=false;return result();
+  case 'reject': if(!s.waiting)return fail(409,'no_waiting');if(s.denied.length>=32)return fail(409,'limit');s.denied.push(s.waiting);s.waiting=null;return result();
+  case 'permission': if(typeof data.enabled!=='boolean')return fail(400,'invalid_request');s.write=data.enabled;return result();
+  case 'lock': if(typeof data.enabled!=='boolean')return fail(400,'invalid_request');s.locked=data.enabled;return result();
+  case 'end':s.ended=true;s.waiting=null;s.signals=[];return result({status:'ended'});
+  case 'reset':s.signals=[];return result();
+  case 'signal': {
+   const to=host?s.guest:s.host;if(!to)return fail(409,'no_peer');
+   if(!['offer','answer','ice','restart'].includes(data.kind)||!data.payload||typeof data.payload!=='object')return fail(400,'invalid_signal');
+   const p=data.payload;
+   if(data.kind==='offer'||data.kind==='answer'){if(p.type!==data.kind||typeof p.sdp!=='string'||p.sdp.length>20000)return fail(400,'invalid_signal')}
+   if(data.kind==='ice'&&(typeof p.candidate!=='string'||p.candidate.length>2048))return fail(400,'invalid_signal');
+   if(JSON.stringify(p).length>24000)return fail(400,'invalid_signal');
+   s.signals=s.signals.filter(x=>now-x.at<120000);
+   if(s.signals.length>=128)return fail(429,'signal_limit');
+   s.signals.push({seq:++s.seq,to,kind:data.kind,payload:p,at:now});return result({seq:s.seq});
+  }
+  case 'board':{
+   if(!host&&!s.write)return fail(403,'read_only');
+   if(data.op==='add'){
+    if(!strokeValid(data.stroke))return fail(400,'invalid_stroke');
+    if(s.board.some(x=>x.id===data.stroke.id))return result({revision:s.revision},false);
+    if(s.board.length>=MAX_STROKES||s.board.reduce((n,x)=>n+x.points.length,0)+data.stroke.points.length>MAX_TOTAL_POINTS)return fail(409,'board_full');
+    s.board.push({...data.stroke,owner:actor.id});
+   }else if(data.op==='undo'){
+    const index=s.board.findLastIndex(x=>host||x.owner===actor.id);
+    if(index<0)return result({revision:s.revision},false);s.board.splice(index,1);
+   }else if(data.op==='clear'){if(!host)return fail(403,'host_required');s.board=[]}
+   else return fail(400,'invalid_operation');
+   return result({revision:++s.revision});
+  }
+  default:return fail(404,'not_found');
+ }
+}
