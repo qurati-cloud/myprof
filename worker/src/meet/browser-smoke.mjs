@@ -61,10 +61,12 @@ try{
   await h.locator('#pdfOptions').waitFor({timeout:30000});await h.locator('#pdfImport').click();
   await g.waitForFunction(()=>document.querySelector('#pageLabel').textContent.includes('3 / 3'));
   await g.waitForFunction(()=>{const p=document.querySelector('#board').getContext('2d').getImageData(600,320,1,1).data;return p[0]>200&&p[1]<60&&p[2]<60});
+  const downloadPromise=h.waitForEvent('download');await h.locator('#exportPDF').click();const downloaded=await downloadPromise;const stream=await downloaded.createReadStream();const bytes=[];for await(const chunk of stream)bytes.push(chunk);const exported=Buffer.concat(bytes);assert.ok(exported.subarray(0,8).toString().startsWith('%PDF-1.4'));
+  const count=await h.evaluate(async data=>{const pdf=await import('/meet/pdf.mjs');pdf.GlobalWorkerOptions.workerSrc='/meet/pdf.worker.mjs';const task=pdf.getDocument({data:new Uint8Array(data),useWasm:false,isEvalSupported:false});const doc=await task.promise;const n=doc.numPages;await task.destroy();return n},Array.from(exported));assert.equal(count,3);
   await h.locator('#prevPage').click();await g.waitForFunction(()=>document.querySelector('#pageLabel').textContent.includes('2 / 3'));
   await h.locator('#prevPage').click();await g.waitForFunction(()=>document.querySelector('#pageLabel').textContent.includes('1 / 3'));
  }
  await g.reload();await g.locator('#join').click();await g.locator('#room').waitFor();await g.waitForFunction(()=>document.querySelector('#chatLog').textContent.includes('مرحبًا'));await g.waitForFunction(hasInk);await g.waitForFunction(()=>{const p=document.querySelector('#board').getContext('2d').getImageData(600,320,1,1).data;return p[0]>200&&p[1]<60&&p[2]<60});
  await h.locator('#end').click({trial:true});h.once('dialog',d=>d.accept());await h.locator('#end').click();await g.waitForFunction(()=>document.querySelector('#room').hidden);
- console.log('Two independent browser contexts: invitation, waiting, approval, synthetic audio/video, board persistence, PDF page rendering, chat, permissions and end verified. Same CI network; no WAN/TURN verification.');
+ console.log('Two independent browser contexts: invitation, waiting, approval, synthetic audio/video, board persistence, PDF page rendering and export, chat, permissions and end verified. Same CI network; no WAN/TURN verification.');
 }finally{await browser?.close();await new Promise(resolve=>server.close(resolve))}
