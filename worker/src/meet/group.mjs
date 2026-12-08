@@ -110,7 +110,7 @@ export function applyGroup(previous,actor,action,data,now,legacy){
  if(['board','page','archive'].includes(action)){
   const view={...s,mode:'individual',guest:host?null:actor.id,write:member.write};
   const out=legacy(view,actor,action,data,now);
-  if(out.changed){for(const k of ['board','background','page','pages','revision','boardVisible'])s[k]=out.state[k];return {...out,state:s}}
+  if(out.changed){for(const k of ['board','background','page','pages','revision','boardVisible','redo'])s[k]=out.state[k];return {...out,state:s}}
   return out;
  }
  return fail(404,'not_found');
