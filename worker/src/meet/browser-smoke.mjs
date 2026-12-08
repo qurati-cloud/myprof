@@ -85,6 +85,12 @@ try{
   await extra[0].waitForFunction(()=>document.querySelector('#room').hidden);await h.waitForFunction(()=>document.querySelectorAll('#groupVideos video').length===2);
   await extra[1].locator('#leave').click();await h.waitForFunction(()=>document.querySelectorAll('#groupVideos video').length===1);
   h.once('dialog',d=>d.accept());await h.locator('#end').click();await g.waitForFunction(()=>document.querySelector('#room').hidden);
+  await h.locator('#scheduleToggle').click();await h.locator('#scheduleTitle').fill('موعد اختبار');
+  const future=await h.evaluate(()=>{const d=new Date(Date.now()+3600000);const pad=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes())});
+  await h.locator('#scheduleTime').fill(future);await h.locator('#scheduleForm button').click();await h.waitForFunction(()=>document.querySelector('#meetingHistory').textContent.includes('موعد اختبار'));
+  const scheduled=await h.locator('#link').inputValue();await g.goto(scheduled);await g.locator('#join').click();await g.waitForFunction(()=>document.querySelector('#status').textContent.includes('لم يحن موعد الاجتماع'));
+  h.once('dialog',d=>d.accept());await h.locator('#meetingHistory > div').filter({hasText:'موعد اختبار'}).getByRole('button',{name:'إلغاء أو إنهاء'}).click();await h.waitForFunction(()=>[...document.querySelector('#meetingHistory').children].some(n=>n.textContent.includes('موعد اختبار')&&n.textContent.includes('منتهٍ')));
+  console.log('Scheduled meeting link, owner history and early-entry gate verified.');
   console.log('Four independent browser contexts: all twelve incoming media paths, admission, distinct write permission, group chat, removal and leave verified on one network.');
  }
  console.log('Two independent browser contexts: invitation, waiting, approval, synthetic audio/video, board persistence, PDF page rendering and export, chat, permissions and end verified. Same CI network; no WAN/TURN verification.');
