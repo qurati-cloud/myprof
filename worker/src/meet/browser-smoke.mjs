@@ -44,6 +44,11 @@ try{
  h.once('dialog',d=>d.accept());await h.locator('#imageFile').setInputFiles({name:'lesson.jpg',mimeType:'image/jpeg',buffer:Buffer.from(jpeg,'base64')});
  await g.waitForFunction(()=>{const p=document.querySelector('#board').getContext('2d').getImageData(600,320,1,1).data;return p[0]>200&&p[1]<60&&p[2]<60});
  await h.locator('#permit').click();await g.waitForFunction(()=>!document.querySelector('#undo').disabled);
+ await h.locator('#newPage').click();await g.waitForFunction(()=>document.querySelector('#pageLabel').textContent.includes('2 / 2'));
+ await h.locator('#textMode').click();await h.locator('#boardText').fill('بِسْمِ الله');await h.locator('#textSize').fill('40');
+ const textBox=await h.locator('#board').boundingBox();await h.mouse.click(textBox.x+textBox.width*.75,textBox.y+textBox.height*.2);
+ await g.waitForFunction(hasInk);assert.equal([...states.values()][0].board[0].text,'بِسْمِ الله');
+ await h.locator('#prevPage').click();await g.waitForFunction(()=>document.querySelector('#pageLabel').textContent.includes('1 / 2'));
  await g.reload();await g.locator('#join').click();await g.locator('#room').waitFor();await g.waitForFunction(hasInk);await g.waitForFunction(()=>{const p=document.querySelector('#board').getContext('2d').getImageData(600,320,1,1).data;return p[0]>200&&p[1]<60&&p[2]<60});
  await h.locator('#end').click({trial:true});h.once('dialog',d=>d.accept());await h.locator('#end').click();await g.waitForFunction(()=>document.querySelector('#room').hidden);
  console.log('Two independent browser contexts: invitation, waiting, approval, synthetic audio/video, board persistence, permissions and end verified. Same CI network; no WAN/TURN verification.');
