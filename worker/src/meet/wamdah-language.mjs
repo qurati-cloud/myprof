@@ -1,5 +1,16 @@
 // Translates only authored UI source, never meeting titles, files, names, chat or board data.
 const rows=`
+حساب جديد|New account|Nouveau compte
+إبقائي مسجّل الدخول|Keep me signed in|Rester connecté
+تم تأكيد بريدك الإلكتروني. يمكنك الآن تسجيل الدخول.|Your email is verified. You can now sign in.|Votre courriel est confirmé. Vous pouvez maintenant vous connecter.
+أرسلنا رابط تأكيد إلى بريدك. افتح الرسالة واضغط الرابط، ثم سجّل الدخول.|We sent a confirmation link. Open the email, select the link, then sign in.|Nous avons envoyé un lien de confirmation. Ouvrez le courriel, cliquez sur le lien, puis connectez-vous.
+أدخل كلمة المرور التي اخترتها عند التسجيل|Enter the password you chose when signing up|Saisissez le mot de passe choisi à l’inscription
+لتأكيد الحساب على جهاز آخر، أدخل كلمة المرور التي اخترتها.|To confirm on another device, enter the password you chose.|Pour confirmer sur un autre appareil, saisissez le mot de passe choisi.
+إرسال البريد غير متاح حاليًا. أعد المحاولة لاحقًا.|Email delivery is currently unavailable. Try again later.|L’envoi de courriels est indisponible. Réessayez plus tard.
+الحساب موجود أو غير متاح. سجّل الدخول أو استعد كلمة المرور.|Account already exists or is unavailable. Sign in or reset your password.|Le compte existe ou est indisponible. Connectez-vous ou réinitialisez le mot de passe.
+إذا كان البريد مؤهلًا، ستصلك رسالة لاستعادة كلمة المرور.|If eligible, you will receive a password reset email.|Si admissible, vous recevrez un courriel de réinitialisation.
+تعذر تأكيد البريد.|Could not verify email.|Impossible de confirmer le courriel.
+
 الاسم الأول|First name|Prénom
 اسم العائلة|Last name|Nom de famille
 إنشاء حساب جديد|Create a new account|Créer un nouveau compte
