@@ -19,10 +19,11 @@ export function createGroupMedia({api,client,media,conn,container,onPreview,onRe
  async function adapt(){if(adapting||Date.now()-lastAdapt<4000||closed)return;adapting=true;lastAdapt=Date.now();try{await Promise.allSettled([...peers.values()].map(p=>tune(p,true)))}finally{adapting=false}}
  async function syncOne(p){const m=media(),tracks={video:(m.screen||m.camera)?.getVideoTracks()[0]||null,audio:m.mic?.getAudioTracks()[0]||null};for(const kind of ['video','audio'])if(p.senders[kind])await p.senders[kind].replaceTrack(tracks[kind]);await tune(p)}
  async function send(p,kind,payload){if(closed||peers.get(p.id)!==p)return;await api('signal',{target:p.id,pair:p.pair,client:client(),kind,payload})}
+ function applyRemotePermission(p){for(const track of p.remote?.getTracks()||[])track.enabled=track.kind==='audio'?p.micAllowed:p.videoAllowed;p.video.muted=!p.micAllowed;p.tile.dataset.micAllowed=String(p.micAllowed);p.tile.dataset.videoAllowed=String(p.videoAllowed)}
  function make(m,iceServers){
   const pc=new RTCPeerConnection({iceServers}),tile=document.createElement('div'),v=document.createElement('video'),label=document.createElement('small');v.autoplay=true;v.playsInline=true;label.textContent=m.name||(m.host?'المضيف':'مشارك '+m.number);tile.append(v,label);container.append(tile);
-  const p={id:m.id,pair:pairKey(self,m),offerer:self.number<m.number,pc,tile,video:v,senders:{},ice:[],offered:false,channel:null,write:m.write||m.host};peers.set(m.id,p);
-  const remote=new MediaStream();v.srcObject=remote;pc.ontrack=e=>{if(!remote.getTracks().some(t=>t.id===e.track.id))remote.addTrack(e.track)};
+  const p={id:m.id,pair:pairKey(self,m),offerer:self.number<m.number,pc,tile,video:v,senders:{},ice:[],offered:false,channel:null,write:m.write||m.host,micAllowed:m.micAllowed!==false,videoAllowed:m.videoAllowed!==false};peers.set(m.id,p);
+  const remote=new MediaStream();p.remote=remote;v.srcObject=remote;pc.ontrack=e=>{if(!remote.getTracks().some(t=>t.id===e.track.id))remote.addTrack(e.track);applyRemotePermission(p)};
   pc.onicecandidate=e=>{if(e.candidate)send(p,'ice',e.candidate.toJSON()).catch(err=>conn(err.message))};pc.onconnectionstatechange=status;
   const attach=ch=>{p.channel=ch;ch.onmessage=e=>{if(peers.get(m.id)===p&&p.write&&typeof e.data==='string'&&e.data.length<=12000)onPreview?.(m.id,e.data)};ch.onclose=()=>onRemove?.(m.id)};
   if(p.offerer)attach(pc.createDataChannel('board-preview',{ordered:true}));else pc.ondatachannel=e=>{if(e.channel.label==='board-preview')attach(e.channel);else e.channel.close()};
@@ -38,7 +39,7 @@ export function createGroupMedia({api,client,media,conn,container,onPreview,onRe
   async update(state,iceServers){if(closed)return;self=state.members.find(m=>m.id===state.self);roomSize=state.members.length;if(!self?.client)return;
    const others=state.members.filter(m=>m.id!==self.id&&m.client);
    for(const [id,p] of peers){const m=others.find(x=>x.id===id);if(!m||p.pair!==pairKey(self,m))remove(id)}
-   for(const m of others){const p=peers.get(m.id)||make(m,iceServers);p.write=m.write||m.host;if(!p.write)onRemove?.(m.id);if(p.offerer&&!p.offered){p.offered=true;try{await syncOne(p);await p.pc.setLocalDescription(await p.pc.createOffer());await send(p,'offer',p.pc.localDescription.toJSON())}catch(e){p.offered=false;throw e}}}
+   for(const m of others){const p=peers.get(m.id)||make(m,iceServers);p.write=m.write||m.host;p.micAllowed=m.micAllowed!==false;p.videoAllowed=m.videoAllowed!==false;applyRemotePermission(p);if(!p.write)onRemove?.(m.id);if(p.offerer&&!p.offered){p.offered=true;try{await syncOne(p);await p.pc.setLocalDescription(await p.pc.createOffer());await send(p,'offer',p.pc.localDescription.toJSON())}catch(e){p.offered=false;throw e}}}
    for(const s of state.signals||[])try{await receive(s)}catch(e){conn('تعذر معالجة الاتصال: '+e.message)}
    status();adapt().catch(()=>{});
   },
