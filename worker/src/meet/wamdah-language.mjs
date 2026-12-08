@@ -1,5 +1,11 @@
 // Translates only authored UI source, never meeting titles, files, names, chat or board data.
 const rows=`
+تلاوة وقراءة (صوت خام)|Recitation and reading (raw audio)|Récitation et lecture (audio brut)
+استخدم سماعات الأذن. تُطلب إيقاف معالجة الميكروفون عند تشغيله.|Use headphones. Microphone processing will be requested off when it starts.|Utilisez un casque. La désactivation des traitements sera demandée à l’activation du micro.
+أوقف المتصفح معالجات الميكروفون الثلاث. استخدم سماعات الأذن.|The browser reports all three microphone processing options off. Use headphones.|Le navigateur indique que les trois traitements sont désactivés. Utilisez un casque.
+تنبيه: الجهاز أو المتصفح ما زال يطبق بعض معالجة الصوت. استخدم سماعات الأذن وافحص إعدادات الميكروفون.|Warning: some audio processing remains enabled. Use headphones and check microphone settings.|Attention : certains traitements restent actifs. Utilisez un casque et vérifiez le micro.
+طُلب إيقاف المعالجة؛ المتصفح لا يؤكد جميع الإعدادات. استخدم سماعات الأذن.|Processing was requested off; not all settings are confirmed by the browser. Use headphones.|Désactivation demandée ; certains réglages ne sont pas confirmés. Utilisez un casque.
+
 أولوية الصوت|Audio priority|Priorité audio
 فقد الصوت|Audio packet loss|Perte audio
 فقد الفيديو|Video packet loss|Perte vidéo
