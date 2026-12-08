@@ -1,0 +1,11 @@
+name = "wamdah-meet-pilot"
+main = "src/wamdah-meet.mjs"
+compatibility_date = "2026-11-23"
+keep_vars = true
+[[durable_objects.bindings]]
+name = "MEET_ROOMS"
+class_name = "MeetRoom"
+[[durable_objects.bindings]]
+name = "WAMDAH_IDENTITIES"
+class_name = "WamdahIdentity"
+# Existing Worker: update versions only. Never deploy triggers from this file.
