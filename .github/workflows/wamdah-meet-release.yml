@@ -80,10 +80,11 @@ jobs:
           const fr=await fetch(base+'/meet/account',{headers:{cookie:'wamdah_meet_lang=fr','cache-control':'no-cache'}});assert.equal(fr.status,200);assert.match(await fr.text(),/Mon profil/);
           await ready('/meet/devices',async r=>(await r.text()).includes('اختبار الأجهزة'));
           await ready('/meet/health',async r=>(await r.json()).ok===true);
+          await ready('/meet/owner-setup.js',async r=>(await r.text()).includes('owner-bootstrap'));
           await ready('/meet/account',async r=>{const h=await r.text();return h.includes('إنشاء حساب</button>')&&!h.includes('name="invite"')});
           await ready('/meet/language.js',async r=>(await r.text()).includes('wamdah_meet_lang'));
           const adminDenied=await fetch(base+'/meet/api/admin/list',{method:'POST',headers:{origin:base,'content-type':'application/json'},body:'{}'});assert.equal(adminDenied.status,403);
           const denied=await fetch(base+'/meet/api/rooms/create',{method:'POST',headers:{origin:base,'content-type':'application/json'},body:'{}'});assert.equal(denied.status,401);
           const root=await fetch(base+'/');assert.equal(root.status,200);assert.ok(!(await root.text()).includes('اجتمع، تواصل، وتعاون.'));
-          console.log('Wamdah v12: ordinary registration, owner-only admin, device preflight, mobile UI and existing features verified.');
+          console.log('Wamdah v12: ordinary signup, owner setup, mobile UI and existing features verified.');
           NODE
