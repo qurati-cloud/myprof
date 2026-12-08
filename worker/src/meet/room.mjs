@@ -69,7 +69,7 @@ export function applyRoom(previous,actor,action,data={},now=Date.now()){
    if(data.op==='background'){
     if(!host)return fail(403,'host_required');
     const image=data.image;
-    if(image!==null&&(typeof image!=='string'||image.length>24000||!/^data:image\\/jpeg;base64,\\/9j\\/[A-Za-z0-9+/]+={0,2}$/.test(image)))return fail(400,'invalid_image');
+    if(image!==null&&(typeof image!=='string'||image.length>24000||!image.startsWith('data:image/jpeg;base64,/9j/')||!(/^[A-Za-z0-9+/]+={0,2}$/).test(image.slice(23))))return fail(400,'invalid_image');
     s.background=image;
    }else if(data.op==='add'){
     if(!strokeValid(data.stroke))return fail(400,'invalid_stroke');
