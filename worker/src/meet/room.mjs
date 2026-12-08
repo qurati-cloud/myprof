@@ -10,7 +10,9 @@ function fail(status,error){return {status,body:{error}}}
 function ok(body={},changed=false){return {status:200,body,changed}}
 function imageValid(image){return typeof image==='string'&&image.length<=96000&&image.startsWith('data:image/jpeg;base64,/9j/')&&/^[A-Za-z0-9+/]+={0,2}$/.test(image.slice(23))}
 function validAlignments(s){return s.alignments===undefined||(Array.isArray(s.alignments)&&s.alignments.length===s.text.split(/\r?\n/).length&&s.alignments.every(a=>['left','center','right','justify','start'].includes(a)))}
-function textValid(s){return s&&s.type==='text'&&typeof s.id==='string'&&/^[A-Za-z0-9_-]{1,64}$/.test(s.id)&&typeof s.text==='string'&&s.text.trim().length>0&&s.text.length<=1000&&validAlignments(s)&&(s.boxWidth===undefined||(Number.isInteger(s.boxWidth)&&s.boxWidth>=1&&s.boxWidth<=1200))&&['rtl','ltr'].includes(s.direction)&&Number.isFinite(s.size)&&s.size>=14&&s.size<=100&&Number.isFinite(s.x)&&s.x>=0&&s.x<=1200&&Number.isFinite(s.y)&&s.y>=0&&s.y<=640&&/^#[0-9a-f]{6}$/i.test(s.color)}
+function validStyle(s){return (s.font===undefined||['arial','serif','traditional','tahoma','naskh'].includes(s.font))&&['bold','italic','underline'].every(k=>s[k]===undefined||typeof s[k]==='boolean')}
+function textValid(s){return s&&s.type==='text'&&typeof s.id==='string'&&/^[A-Za-z0-9_-]{1,64}$/.test(s.id)&&typeof s.text==='string'&&s.text.trim().length>0&&s.text.length<=1000&&validAlignments(s)&&validStyle(s)&&(s.boxWidth===undefined||(Number.isInteger(s.boxWidth)&&s.boxWidth>=1&&s.boxWidth<=1200))&&['rtl','ltr'].includes(s.direction)&&Number.isFinite(s.size)&&s.size>=14&&s.size<=100&&Number.isFinite(s.x)&&s.x>=0&&s.x<=1200&&Number.isFinite(s.y)&&s.y>=0&&s.y<=640&&/^#[0-9a-f]{6}$/i.test(s.color)}
+function textStyle(s){return Object.fromEntries(['font','bold','italic','underline'].filter(k=>s[k]!==undefined).map(k=>[k,s[k]]))}
 function strokeValid(s){return s&&typeof s.id==='string'&&/^[a-zA-Z0-9_-]{1,64}$/.test(s.id)&&/^#[0-9a-f]{6}$/i.test(s.color)&&Number.isFinite(s.width)&&s.width>=1&&s.width<=30&&Array.isArray(s.points)&&s.points.length>=1&&s.points.length<=MAX_POINTS&&s.points.every(p=>Array.isArray(p)&&p.length===2&&p.every((n,i)=>Number.isFinite(n)&&n>=0&&n<=(i?640:1200)))}
 export function applyRoom(previous,actor,action,data={},now=Date.now()){
  if(!actor||typeof actor.id!=='string'||!PRODUCTS.includes(actor.product))return fail(401,'unauthenticated');
@@ -25,7 +27,7 @@ export function applyRoom(previous,actor,action,data={},now=Date.now()){
  }
  if(!previous||previous.product!==actor.product||previous.expires<=now)return fail(404,'room_unavailable');
  const s=structuredClone(previous),host=s.host===actor.id,guest=s.guest===actor.id;
- s.page??=0;s.pages??=[];s.chat??=[];s.chatSeq??=0;
+ s.page??=0;s.pages??=[];s.redo??=[];s.chat??=[];s.chatSeq??=0;
  const result=(body={},changed=true)=>({...ok(body,changed),state:s});
  if(!s.ended&&s.startAt>now+900000&&!(host&&action==='end'))return fail(425,'meeting_not_open');
  if(s.ended)return (host||guest)?result({status:'ended'},false):fail(404,'room_unavailable');
@@ -91,7 +93,7 @@ export function applyRoom(previous,actor,action,data={},now=Date.now()){
    const next=data.op==='new'||data.op==='import'?all.length-1:data.page;
    if(!Number.isInteger(next)||next<0||next>=all.length)return fail(400,'invalid_page');
    if(next===s.page)return result({page:s.page,revision:s.revision},false);
-   const selected=all.splice(next,1)[0];s.page=next;s.pages=all;s.board=selected.board;s.background=selected.background;
+   const selected=all.splice(next,1)[0];s.page=next;s.pages=all;s.redo=[];s.board=selected.board;s.background=selected.background;
    return result({page:s.page,revision:++s.revision});
   }
   case 'archive':{
@@ -111,12 +113,12 @@ export function applyRoom(previous,actor,action,data={},now=Date.now()){
     if(data.stroke?.type==='text'?!textValid(data.stroke):!strokeValid(data.stroke))return fail(400,'invalid_stroke');
     if(s.board.some(x=>x.id===data.stroke.id))return result({revision:s.revision},false);
     if(s.board.length+s.pages.reduce((n,p)=>n+p.board.length,0)>=MAX_STROKES||[s.board,...s.pages.map(p=>p.board)].flat().reduce((n,x)=>n+(x.points?.length||0),0)+ (data.stroke.points?.length||0)>MAX_TOTAL_POINTS)return fail(409,'board_full');
-    const a=data.stroke;s.board.push(a.type==='text'?{type:'text',id:a.id,text:a.text,direction:a.direction,size:a.size,x:a.x,y:a.y,...(a.boxWidth!==undefined?{boxWidth:a.boxWidth}:{}),...(a.alignments!==undefined?{alignments:a.alignments}:{}),color:a.color,owner:actor.id}:{id:a.id,color:a.color,width:a.width,points:a.points.map(p=>p.map(Math.round)),owner:actor.id});
+    s.redo=s.redo.filter(x=>x.actor!==actor.id);const a=data.stroke;s.board.push(a.type==='text'?{type:'text',id:a.id,text:a.text,direction:a.direction,size:a.size,x:a.x,y:a.y,...(a.boxWidth!==undefined?{boxWidth:a.boxWidth}:{}),...(a.alignments!==undefined?{alignments:a.alignments}:{}),...textStyle(a),color:a.color,owner:actor.id}:{id:a.id,color:a.color,width:a.width,points:a.points.map(p=>p.map(Math.round)),owner:actor.id});
    }else if(data.op==='editText'){
     const a=data.stroke;if(!textValid(a))return fail(400,'invalid_stroke');
     const i=s.board.findIndex(x=>x.id===a.id&&x.type==='text');if(i<0)return fail(404,'invalid_stroke');
     const existing=s.board[i];if(!host&&existing.owner!==actor.id)return fail(403,'read_only');
-    s.board[i]={...existing,text:a.text,direction:a.direction,size:a.size,x:a.x,y:a.y,color:a.color,...(a.boxWidth!==undefined?{boxWidth:a.boxWidth}:{}),alignments:a.alignments};
+    s.redo=s.redo.filter(x=>x.actor!==actor.id);s.board[i]={...existing,text:a.text,direction:a.direction,size:a.size,x:a.x,y:a.y,color:a.color,...(a.boxWidth!==undefined?{boxWidth:a.boxWidth}:{}),alignments:a.alignments,...textStyle(a)};
    }else if(data.op==='move'){
     if(typeof data.id!=='string'||!Number.isInteger(data.dx)||!Number.isInteger(data.dy)||Math.abs(data.dx)>1200||Math.abs(data.dy)>640)return fail(400,'invalid_move');
     const item=s.board.find(x=>x.id===data.id);if(!item)return fail(404,'invalid_stroke');
@@ -124,11 +126,15 @@ export function applyRoom(previous,actor,action,data={},now=Date.now()){
     if(data.dx===0&&data.dy===0)return result({revision:s.revision},false);
     const shifted=item.type==='text'?{...item,x:item.x+data.dx,y:item.y+data.dy}:{...item,points:item.points.map(([x,y])=>[x+data.dx,y+data.dy])};
     if(item.type==='text'?!textValid(shifted):!strokeValid(shifted))return fail(400,'invalid_move');
-    s.board[s.board.indexOf(item)]=shifted;
+    s.redo=s.redo.filter(x=>x.actor!==actor.id);s.board[s.board.indexOf(item)]=shifted;
    }else if(data.op==='undo'){
     const index=s.board.findLastIndex(x=>host||x.owner===actor.id);
-    if(index<0)return result({revision:s.revision},false);s.board.splice(index,1);
-   }else if(data.op==='clear'){if(!host)return fail(403,'host_required');s.board=[]}
+    if(index<0)return result({revision:s.revision},false);const [item]=s.board.splice(index,1);s.redo.push({actor:actor.id,item,index});s.redo=s.redo.slice(-12);
+   }else if(data.op==='erase'){
+    const index=s.board.findIndex(x=>x.id===data.id);if(index<0)return result({revision:s.revision},false);if(!host&&s.board[index].owner!==actor.id)return fail(403,'read_only');const [item]=s.board.splice(index,1);s.redo.push({actor:actor.id,item,index});s.redo=s.redo.slice(-12);
+   }else if(data.op==='redo'){
+    const index=s.redo.findLastIndex(x=>x.actor===actor.id);if(index<0)return result({revision:s.revision},false);const entry=s.redo[index],item=entry.item;if(s.board.some(x=>x.id===item.id))return fail(409,'invalid_stroke');if(s.board.length+s.pages.reduce((n,p)=>n+p.board.length,0)>=MAX_STROKES||[s.board,...s.pages.map(p=>p.board)].flat().reduce((n,x)=>n+(x.points?.length||0),0)+(item.points?.length||0)>MAX_TOTAL_POINTS)return fail(409,'board_full');s.redo.splice(index,1);s.board.splice(Math.min(entry.index,s.board.length),0,item);
+   }else if(data.op==='clear'){if(!host)return fail(403,'host_required');s.board=[];s.redo=[]}
    else return fail(400,'invalid_operation');
    return result({revision:++s.revision});
   }
