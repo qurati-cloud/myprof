@@ -30,6 +30,7 @@ export function createGroupMedia({api,client,media,conn,container,onPreview,onRe
    status();
   },
   preview(message){for(const p of peers.values())if(p.channel?.readyState==='open'&&p.channel.bufferedAmount<64000)try{p.channel.send(message)}catch{}},
+  async summaries(){return Promise.all([...peers.values()].map(p=>peerSummary(p.pc)))},
   async sync(){await Promise.all([...peers.values()].map(syncOne))},
   async play(){await Promise.allSettled([...peers.values()].map(p=>p.video.play()))},
   close(){closed=true;for(const id of [...peers.keys()])remove(id)}
