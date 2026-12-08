@@ -53,6 +53,17 @@ try{
  await h.waitForFunction(()=>document.querySelector('#chatLog').textContent.includes('مرحبًا <b>نص عادي</b>'));
  assert.equal(await h.locator('#chatLog b').count(),0);
  if(wamdah){
+  const attachment=Buffer.from('ملف تجريبي للمشاركة\n'.repeat(4000));
+  h.once('dialog',d=>d.accept());await h.locator('#shareFile').setInputFiles({name:'lesson.txt',mimeType:'text/plain',buffer:attachment});
+  await g.waitForFunction(()=>document.querySelector('#fileList').textContent.includes('lesson.txt'));
+  const sharedPromise=g.waitForEvent('download');await g.locator('#fileList').getByRole('button',{name:'تنزيل'}).click();const shared=await sharedPromise,sharedBytes=[];for await(const chunk of await shared.createReadStream())sharedBytes.push(chunk);assert.deepEqual(Buffer.concat(sharedBytes),attachment);
+  h.once('dialog',d=>d.accept());await h.locator('#fileList').getByRole('button',{name:'حذف'}).click();await g.waitForFunction(()=>!document.querySelector('#fileList').textContent.includes('lesson.txt'));
+  h.once('dialog',d=>d.accept());await h.locator('#recordRequest').click();await g.locator('#recordConsent').waitFor();assert.equal(await h.locator('#recordStart').isVisible(),false);
+  g.once('dialog',d=>d.accept());await g.locator('#recordConsent').click();await h.locator('#recordStart').click();
+  await g.waitForFunction(()=>document.querySelector('#recordStatus').textContent.includes('التسجيل جارٍ'));await h.waitForTimeout(2200);
+  await g.locator('#recordStop').click();await h.locator('#recordDownload').waitFor({timeout:20000});
+  const recordPromise=h.waitForEvent('download');await h.locator('#recordLink').click();const record=await recordPromise,recordBytes=[];for await(const chunk of await record.createReadStream())recordBytes.push(chunk);assert.ok(Buffer.concat(recordBytes).length>1000,'nonempty local recording');
+  console.log('Attachment round trip, removal, unanimous recording consent, withdrawal and local download verified.');
   // Generate a one-page valid PDF with a red rectangle, no external fixtures.
   const content='1 0 0 rg 0 0 200 200 re f';
   const objects=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>','<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200 200] /Resources << >> /Contents 4 0 R >>','<< /Length '+content.length+' >>'+String.fromCharCode(10)+'stream'+String.fromCharCode(10)+content+String.fromCharCode(10)+'endstream'];
