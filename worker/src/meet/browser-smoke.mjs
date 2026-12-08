@@ -68,5 +68,24 @@ try{
  }
  await g.reload();await g.locator('#join').click();await g.locator('#room').waitFor();await g.waitForFunction(()=>document.querySelector('#chatLog').textContent.includes('مرحبًا'));await g.waitForFunction(hasInk);await g.waitForFunction(()=>{const p=document.querySelector('#board').getContext('2d').getImageData(600,320,1,1).data;return p[0]>200&&p[1]<60&&p[2]<60});
  await h.locator('#end').click({trial:true});h.once('dialog',d=>d.accept());await h.locator('#end').click();await g.waitForFunction(()=>document.querySelector('#room').hidden);
+ if(wamdah){
+  const more=await Promise.all([browser.newContext({permissions:['camera','microphone']}),browser.newContext({permissions:['camera','microphone']})]);
+  const extra=await Promise.all(more.map(c=>c.newPage()));
+  for(let i=0;i<extra.length;i++){const p=extra[i];await p.goto(base+'/meet/account');await p.locator('[name=email]').fill('group-'+i+'@example.test');await p.locator('[name=password]').fill('test-password-12345');await p.locator('[name=invite]').fill(pilotInvite);await p.locator('[value=register]').click();await p.waitForFunction(()=>document.querySelector('#status').textContent.includes('تم الدخول'))}
+  const pages=[h,g,...extra];
+  await h.locator('#createGroup').click();await h.locator('#link').waitFor();const groupLink=await h.locator('#link').inputValue();
+  for(const p of pages.slice(1)){await p.goto(groupLink);await p.locator('#join').click();await p.waitForFunction(()=>document.querySelector('#status').textContent.includes('غرفة الانتظار'))}
+  for(let i=0;i<3;i++){await h.locator('#groupWaiting button').filter({hasText:'قبول'}).first().click();await h.waitForFunction(n=>document.querySelector('#groupMembers').children.length===n,i+2)}
+  for(const p of pages){await p.locator('#groupPanel').waitFor();await p.locator('#camera').click();await p.locator('#mic').click()}
+  for(const p of pages)await p.waitForFunction(()=>{const videos=[...document.querySelectorAll('#groupVideos video')];return videos.length===3&&videos.every(v=>v.srcObject?.getTracks().length===2&&v.videoWidth>0)},{},{timeout:60000});
+  await h.locator('#groupMembers > div').filter({hasText:'مشارك 2'}).getByRole('button',{name:'السماح بالكتابة'}).click();
+  await g.waitForFunction(()=>!document.querySelector('#undo').disabled);await extra[0].waitForFunction(()=>document.querySelector('#undo').disabled);
+  await g.locator('#chatInput').fill('رسالة جماعية');await g.locator('#chatSend').click();for(const p of pages)await p.waitForFunction(()=>document.querySelector('#chatLog').textContent.includes('رسالة جماعية'));
+  h.once('dialog',d=>d.accept());await h.locator('#groupMembers > div').filter({hasText:'مشارك 3'}).getByRole('button',{name:'إزالة'}).click();
+  await extra[0].waitForFunction(()=>document.querySelector('#room').hidden);await h.waitForFunction(()=>document.querySelectorAll('#groupVideos video').length===2);
+  await extra[1].locator('#leave').click();await h.waitForFunction(()=>document.querySelectorAll('#groupVideos video').length===1);
+  h.once('dialog',d=>d.accept());await h.locator('#end').click();await g.waitForFunction(()=>document.querySelector('#room').hidden);
+  console.log('Four independent browser contexts: all twelve incoming media paths, admission, distinct write permission, group chat, removal and leave verified on one network.');
+ }
  console.log('Two independent browser contexts: invitation, waiting, approval, synthetic audio/video, board persistence, PDF page rendering and export, chat, permissions and end verified. Same CI network; no WAN/TURN verification.');
 }finally{await browser?.close();await new Promise(resolve=>server.close(resolve))}
