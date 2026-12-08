@@ -1,5 +1,5 @@
 // Small mesh meetings: at most four participants, including the host. No SFU.
-const MAX=4,DAY=86400000;
+const MAX=4;
 const fail=(status,error)=>({status,body:{error}});
 const validClient=c=>typeof c==='string'&&/^[A-Za-z0-9_-]{16,64}$/.test(c);
 const validId=c=>typeof c==='string'&&/^[A-Za-z0-9_-]{1,64}$/.test(c);
@@ -22,7 +22,9 @@ export function applyGroup(previous,actor,action,data,now,legacy){
  if(action==='poll'){
   if(!member)return waiting?result({status:'waiting'},false):fail(403,'not_admitted');
   const revision=Number.isSafeInteger(data.revision)?data.revision:-1,cursor=Number.isSafeInteger(data.cursor)?data.cursor:0;
-  return result({status:'admitted',mode:'group',host,self:actor.id,peer:s.members.length>1,write:host||member.write,locked:s.locked,activeClient:member.client===data.client,waiting:host&&s.queue.length>0,waitingList:host?s.queue:[],members:s.members.map(({id,number,client,write})=>({id,number,client,write,host:id===s.host})),page:s.page,pageCount:s.pages.length+1,revision:s.revision,board:revision===s.revision?undefined:s.board,background:revision===s.revision?undefined:s.background,chat:s.chat.filter(x=>x.seq>(data.chatCursor||0)),signals:s.signals.filter(x=>x.to===actor.id&&x.seq>cursor&&now-x.at<120000).map(({seq,kind,payload,from,pair})=>({seq,kind,payload,from,pair}))},false);
+  const before=s.signals.length;
+  if(member.client===data.client)s.signals=s.signals.filter(x=>now-x.at<120000&&!(x.to===actor.id&&x.seq<=cursor));
+  return result({status:'admitted',mode:'group',host,self:actor.id,peer:s.members.length>1,write:host||member.write,locked:s.locked,activeClient:member.client===data.client,waiting:host&&s.queue.length>0,waitingList:host?s.queue:[],members:s.members.map(({id,number,client,write})=>({id,number,client,write,host:id===s.host})),page:s.page,pageCount:s.pages.length+1,revision:s.revision,board:revision===s.revision?undefined:s.board,background:revision===s.revision?undefined:s.background,chat:s.chat.filter(x=>x.seq>(data.chatCursor||0)),signals:s.signals.filter(x=>x.to===actor.id&&x.seq>cursor&&now-x.at<120000).map(({seq,kind,payload,from,pair})=>({seq,kind,payload,from,pair}))},s.signals.length!==before);
  }
  if(!member)return fail(403,'not_admitted');
  if(['admit','reject','permission','kick','lock','end','page','archive'].includes(action)&&!host)return fail(403,'host_required');
@@ -59,7 +61,7 @@ export function applyGroup(previous,actor,action,data,now,legacy){
   if(data.kind==='offer'&&!offerer||data.kind==='answer'&&offerer)return fail(403,'invalid_signal_role');
   if(data.kind==='ice'?(typeof p.candidate!=='string'||p.candidate.length>2048):(p.type!==data.kind||typeof p.sdp!=='string'||p.sdp.length>20000))return fail(400,'invalid_signal');
   s.signals=s.signals.filter(x=>now-x.at<120000);
-  if(s.signals.length>=384)return fail(429,'signal_limit');
+  if(s.signals.length>=384||JSON.stringify(s.signals).length+JSON.stringify(p).length>500000)return fail(429,'signal_limit');
   s.signals.push({seq:++s.seq,from:actor.id,to:target.id,pair,kind:data.kind,payload:p,at:now});return result();
  }
  if(action==='chat'){
