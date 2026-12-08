@@ -12,7 +12,7 @@ export function applyRoom(previous,actor,action,data={},now=Date.now()){
  if(action==='create'){
   if(previous)return fail(409,'room_exists');
   if(!actor.canHost)return fail(403,'host_required');
-  const state={product:actor.product,host:actor.id,created:now,expires:now+DAY,ended:false,locked:false,guest:null,waiting:null,denied:[],write:false,board:[],revision:0,seq:0,generation:0,hostClient:null,guestClient:null,signals:[]};
+  const state={product:actor.product,host:actor.id,created:now,expires:now+DAY,ended:false,locked:false,guest:null,waiting:null,denied:[],write:false,board:[],revision:0,seq:0,generation:0,hostClient:null,guestClient:null,lastRestart:0,signals:[]};
   return {...ok({created:true},true),state};
  }
  if(!previous||previous.product!==actor.product||previous.expires<=now)return fail(404,'room_unavailable');
@@ -29,7 +29,7 @@ export function applyRoom(previous,actor,action,data={},now=Date.now()){
   if(!host&&!guest){if(s.waiting===actor.id)return result({status:'waiting'},false);return fail(403,'not_admitted')}
   const cursor=Number.isSafeInteger(data.cursor)&&data.cursor>=0?data.cursor:0;
   const revision=Number.isSafeInteger(data.revision)?data.revision:-1;
-  return result({status:'admitted',host,peer:host?Boolean(s.guest):true,waiting:host&&Boolean(s.waiting),write:host||s.write,guestWrite:host?s.write:undefined,locked:s.locked,generation:s.generation,connectedClients:!!s.hostClient&&!!s.guestClient,revision:s.revision,board:revision===s.revision?undefined:s.board,signals:s.signals.filter(x=>x.to===actor.id&&x.seq>cursor&&now-x.at<120000).map(({seq,kind,payload})=>({seq,kind,payload}))},false);
+  return result({status:'admitted',host,peer:host?Boolean(s.guest):true,waiting:host&&Boolean(s.waiting),write:host||s.write,guestWrite:host?s.write:undefined,locked:s.locked,generation:s.generation,connectedClients:!!s.hostClient&&!!s.guestClient,activeClient:(host?s.hostClient:s.guestClient)===data.client,revision:s.revision,board:revision===s.revision?undefined:s.board,signals:s.signals.filter(x=>x.to===actor.id&&x.seq>cursor&&now-x.at<120000).map(({seq,kind,payload})=>({seq,kind,payload}))},false);
  }
  if(!host&&!guest)return fail(403,'not_admitted');
  if(['admit','reject','permission','lock','end','reset'].includes(action)&&!host)return fail(403,'host_required');
@@ -46,10 +46,16 @@ export function applyRoom(previous,actor,action,data={},now=Date.now()){
   case 'lock': if(typeof data.enabled!=='boolean')return fail(400,'invalid_request');s.locked=data.enabled;return result();
   case 'end':s.ended=true;s.waiting=null;s.signals=[];return result({status:'ended'});
   case 'reset':s.signals=[];s.generation++;return result({generation:s.generation});
+  case 'restart':{
+   if(data.client!==(host?s.hostClient:s.guestClient)||data.generation!==s.generation)return fail(409,'stale_connection');
+   if(now-(s.lastRestart||s.created)<15000)return fail(429,'restart_limit');
+   s.lastRestart=now;s.signals=[];s.generation++;return result({generation:s.generation});
+  }
   case 'signal': {
    const to=host?s.guest:s.host;if(!to||!s.hostClient||!s.guestClient)return fail(409,'no_peer');
    if(data.generation!==s.generation||data.client!==(host?s.hostClient:s.guestClient))return fail(409,'stale_connection');
-   if(!['offer','answer','ice','restart'].includes(data.kind)||!data.payload||typeof data.payload!=='object')return fail(400,'invalid_signal');
+   if(!['offer','answer','ice'].includes(data.kind)||!data.payload||typeof data.payload!=='object')return fail(400,'invalid_signal');
+   if((data.kind==='offer'&&!host)||(data.kind==='answer'&&host))return fail(403,'invalid_signal_role');
    const p=data.payload;
    if(data.kind==='offer'||data.kind==='answer'){if(p.type!==data.kind||typeof p.sdp!=='string'||p.sdp.length>20000)return fail(400,'invalid_signal')}
    if(data.kind==='ice'&&(typeof p.candidate!=='string'||p.candidate.length>2048))return fail(400,'invalid_signal');
