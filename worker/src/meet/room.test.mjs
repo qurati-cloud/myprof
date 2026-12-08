@@ -50,3 +50,16 @@ test('move preserves the existing element, rejects unauthorized or out of bounds
  assert.deepEqual(s.board[0].points,[[21,12],[23,14]]);assert.equal(s.board.length,2);
  assert.deepEqual(run(s,student,'poll').body.board[0].points,[[21,12],[23,14]]);
 });
+
+test('multiline text boxes persist and can be edited by their owner or host',()=>{
+ let s=admitted();const item={type:'text',id:'multi',text:'First\nSecond',direction:'rtl',size:32,x:500,y:100,boxWidth:400,color:'#123456'};
+ s=run(s,host,'board',{op:'add',stroke:item}).state;
+ assert.equal(s.board[0].text,item.text);assert.equal(s.board[0].boxWidth,400);
+ assert.equal(run(s,student,'board',{op:'editText',stroke:{...item,text:'Other'}}).status,403);
+ s=run(s,host,'permission',{enabled:true}).state;
+ assert.equal(run(s,student,'board',{op:'editText',stroke:{...item,text:'Other'}}).status,403);
+ assert.equal(run(s,host,'board',{op:'editText',stroke:{...item,boxWidth:1201}}).status,400);
+ s=run(s,host,'board',{op:'editText',stroke:{...item,text:'New\nLine'}}).state;
+ assert.equal(s.board.length,1);assert.equal(run(s,student,'poll').body.board[0].text,'New\nLine');
+ assert.equal(run(s,host,'archive').body.pages[0].board[0].boxWidth,400);
+});
