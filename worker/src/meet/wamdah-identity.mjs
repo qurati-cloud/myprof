@@ -1,3 +1,4 @@
+import {firebaseReady,firebaseAuth,firebaseSignup,firebaseLogin} from './firebase-auth.mjs';
 // Independent Wamdah accounts, with ordinary registration and optional email verification. No Academy data or bindings.
 const HOURS=8*3600000,REMEMBER=30*86400000,EMAIL_LIFETIME=30*60*1000;
 const validEmail=email=>typeof email==='string'&&email.length<=254&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
@@ -12,7 +13,7 @@ async function passwordHash(password,salt){const key=await crypto.subtle.importK
 export class WamdahIdentity{
  constructor(ctx){this.ctx=ctx}
  async fetch(request){
-  const {action,password,token,purpose,entry,room,email,profileName,disabled,role,cursor,newPassword,firstName,lastName,remember,proof,now=Date.now()}=await request.json();
+  const {action,password,token,purpose,entry,room,email,profileName,disabled,role,cursor,newPassword,firstName,lastName,remember,proof,uid,now=Date.now()}=await request.json();
   const storage=this.ctx.storage;
   // Admin directory is a separate object, populated on registration and successful login.
   if(action==='directory-upsert'){
@@ -31,6 +32,21 @@ export class WamdahIdentity{
   if(action==='admin-update'){
    if(disabled!==undefined&&typeof disabled!=='boolean'||role!==undefined&&!['host','participant'].includes(role)||disabled===undefined&&role===undefined)return reply({error:'invalid_request'},400);
    return storage.transaction(async tx=>{const a=await tx.get('account');if(!a)return reply({error:'not_found'},404);if(disabled!==undefined)a.disabled=disabled;if(role!==undefined)a.role=role;await tx.put('account',a);if(disabled===true)for(const [k] of await tx.list({prefix:'session:'}))await tx.delete(k);return reply({ok:true})});
+  }
+  if(action==='firebase-status'){const a=await storage.get('account');return reply({exists:!!a,firebase:!!a?.firebaseUid,disabled:a?.disabled===true})}
+  if(action==='firebase-session'){
+   if(typeof uid!=='string'||!uid||uid.length>128||!tokenPattern.test(token))return reply({error:'invalid_login'},401);
+   return storage.transaction(async tx=>{
+    let a=await tx.get('account');
+    if(a&&(a.disabled||a.firebaseUid!==uid))return reply({error:'invalid_login'},401);
+    if(!a){a={id:randomToken(),firebaseUid:uid,verified:true,name:typeof profileName==='string'?profileName.slice(0,60):'',role:'host',createdAt:now};await tx.put('account',a)}
+    const sessions=await tx.list({prefix:'session:'});
+    for(const [k,v] of sessions)if(v.expires<=now)await tx.delete(k);
+    const live=[...sessions.entries()].filter(([,v])=>v.expires>now).sort((a,b)=>a[1].expires-b[1].expires);
+    while(live.length>=5)await tx.delete(live.shift()[0]);
+    await tx.put('session:'+await sha256(token),{id:a.id,expires:now+(remember===true?REMEMBER:HOURS)});
+    return reply({ok:true});
+   });
   }
   if(action==='signup-pending'){
    if(!validName(firstName)||!validName(lastName))return reply({error:'invalid_name'},400);
@@ -68,6 +84,7 @@ export class WamdahIdentity{
    if(typeof password!=='string'||password.length<12||password.length>256||typeof newPassword!=='string'||newPassword.length<12||newPassword.length>256||password===newPassword)return reply({error:'invalid_password'},400);
    return storage.transaction(async tx=>{const session=await tx.get('session:'+token),a=await tx.get('account');if(!session||session.expires<=now||!a||a.disabled||a.id!==session.id)return reply({error:'unauthenticated'},401);
     let rate=await tx.get('password-rate')||{start:now,count:0};if(now-rate.start>=900000)rate={start:now,count:0};if(rate.count>=5)return reply({error:'try_later'},429);rate.count++;await tx.put('password-rate',rate);
+    if(a.firebaseUid)return reply({error:'use_email_reset'},400);
     if(!equal(a.hash,await passwordHash(password,a.salt)))return reply({error:'invalid_login'},401);
     a.salt=randomToken();a.hash=await passwordHash(newPassword,a.salt);await tx.put('account',a);for(const [k] of await tx.list({prefix:'session:'}))await tx.delete(k);await tx.delete('email-link');await tx.delete('password-rate');return reply({ok:true});
    });
@@ -86,7 +103,7 @@ export class WamdahIdentity{
   if(action==='email-claim'){
    const result=await storage.transaction(async tx=>{
     const account=await tx.get('account');
-    if(account?.disabled)return false;
+    if(account?.disabled||account?.firebaseUid)return false;
     const eligible=purpose==='register'?(!!account&&account.verified!==true||!account&&proof==='owner'):purpose==='reset'&&account?.verified===true;
     if(!eligible)return false;
     const old=await tx.get('email-link');
@@ -101,7 +118,7 @@ export class WamdahIdentity{
    const salt=randomToken(),hash=await passwordHash(password,salt);
    const success=await storage.transaction(async tx=>{
     const link=await tx.get('email-link'),account=await tx.get('account');
-    if(!link||link.expires<=now||!equal(link.hash,token)||account?.disabled)return false;
+    if(!link||link.expires<=now||!equal(link.hash,token)||account?.disabled||account?.firebaseUid)return false;
     if(link.purpose==='register'&&account?.verified===true||link.purpose==='reset'&&account?.verified!==true)return false;
     const id=account?.id||randomToken();
     await tx.put('account',{salt,hash,id,verified:true,ownerProvisioned:account?.ownerProvisioned===true,createdAt:account?.createdAt||now,role:account?.role||'host',name:account?.name||'',firstName:account?.firstName||'',lastName:account?.lastName||''});await tx.delete('email-link');for(const [key] of await tx.list({prefix:'session:'}))await tx.delete(key);return true;
@@ -137,7 +154,7 @@ export class WamdahIdentity{
     await tx.put('account',{salt,hash,id,createdAt:now,role:'host',...(firstName&&lastName?{firstName:firstName.trim(),lastName:lastName.trim(),name:firstName.trim()+' '+lastName.trim()}:{})});
     return {id,hash};
    }
-   if(!account||account.disabled||!equal(account.hash,await passwordHash(password,account.salt)))return {error:'invalid_login',status:401};
+   if(!account||account.disabled||account.firebaseUid||!equal(account.hash,await passwordHash(password,account.salt)))return {error:'invalid_login',status:401};
    return {id:account.id,hash:account.hash};
   });
   if(result.error)return reply({error:result.error},result.status);
@@ -171,7 +188,7 @@ export async function accountRoute(request,env){
  if(action==='logout'){const value=sessionCookie(request);if(value){const [key,token]=value.split('.');await internal(identityStub(env,key),{action:'logout',token:await sha256(token)})}return reply({ok:true},200,{'set-cookie':setCookie('',0)})}
  if(action==='password-change'){const value=sessionCookie(request);if(!value)return reply({error:'unauthenticated'},401);const [key,token]=value.split('.');let data;try{const raw=await request.text();if(raw.length>2048)return reply({error:'too_large'},413);data=JSON.parse(raw)}catch{return reply({error:'invalid_request'},400)}const result=await internal(identityStub(env,key),{action:'password-change',token:await sha256(token),password:data?.password,newPassword:data?.newPassword});return result.ok?reply({ok:true},200,{'set-cookie':setCookie('',0)}):result}
  if(action==='profile'){const value=sessionCookie(request);if(!value)return reply({error:'unauthenticated'},401);const [key,token]=value.split('.');let data;try{const raw=await request.text();if(raw.length>1024)return reply({error:'too_large'},413);data=JSON.parse(raw)}catch{return reply({error:'invalid_request'},400)}return internal(identityStub(env,key),{action:'profile',token:await sha256(token),profileName:data?.name})}
- if(!['register','login','request-register','request-reset','complete-email','owner-bootstrap','verify-signup'].includes(action))return reply({error:'not_found'},404);
+ if(!['register','login','request-register','request-reset','complete-email','owner-bootstrap','verify-signup','resend-verification'].includes(action))return reply({error:'not_found'},404);
  const raw=await request.text();if(raw.length>4096)return reply({error:'too_large'},413);
  let data;try{data=JSON.parse(raw)}catch{return reply({error:'invalid_request'},400)}
  if(action==='verify-signup'){
@@ -191,6 +208,39 @@ export async function accountRoute(request,env){
   const result=await internal(identityStub(env,key),{action:'owner-bootstrap',password:data.password});
   if(result.ok)await indexIdentity(env,email,key);
   return result;
+ }
+ if(firebaseReady(env)&&['register','login','request-reset','resend-verification'].includes(action)){
+  const key=await sha256('wamdah-account:'+email),stub=identityStub(env,key),isOwner=equal(key,await ownerKey(env));
+  const stateResponse=await internal(stub,{action:'firebase-status'});if(!stateResponse.ok)return reply({error:'email_unavailable'},503);
+  const state=await stateResponse.json();
+  // Legacy accounts (including owner) never auto-link based on email.
+  if(!isOwner&&(!state.exists||state.firebase)){
+   if(state.disabled)return reply({error:'invalid_login'},401);
+   const limit=identityStub(env,await sha256('wamdah-firebase-rate:'+action+':'+(request.headers.get('CF-Connecting-IP')||'unknown')));
+   if(!(await internal(limit,{action:'email-rate'})).ok)return reply({error:'try_later'},429);
+   if(action==='request-reset'){
+    const result=await firebaseAuth(env,'sendOobCode',{requestType:'PASSWORD_RESET',email,continueUrl:'https://wamdah.ca/meet/account'});
+    return result.ok||result.error==='invalid_login'?reply({ok:true},202):reply({error:result.error},result.status);
+   }
+   if(typeof data.password!=='string'||data.password.length<12||data.password.length>256)return reply({error:'invalid_password'},400);
+   if(action==='register'){
+    if(state.exists)return reply({error:'account_unavailable'},409);
+    if(!validName(data.firstName)||!validName(data.lastName))return reply({error:'invalid_name'},400);
+    const result=await firebaseSignup(env,{email,password:data.password,firstName:data.firstName.trim(),lastName:data.lastName.trim()});
+    return result.ok?reply({ok:true,pending:true},202):reply({error:result.error},result.status);
+   }
+   const login=await firebaseLogin(env,email,data.password);
+   if(action==='resend-verification'){
+    if(login.ok)return reply({ok:true},202);
+    if(login.error!=='email_not_verified')return reply({error:login.error},login.status);
+    const result=await firebaseAuth(env,'sendOobCode',{requestType:'VERIFY_EMAIL',idToken:login.idToken,continueUrl:'https://wamdah.ca/meet/account'});
+    return result.ok?reply({ok:true},202):reply({error:result.error},result.status);
+   }
+   if(!login.ok)return reply({error:login.error},login.status);
+   const token=randomToken(),issued=await internal(stub,{action:'firebase-session',uid:login.uid,profileName:login.name,token,remember:data.remember===true});
+   if(!issued.ok)return issued;await indexIdentity(env,email,key);
+   return reply({ok:true},200,{'set-cookie':setCookie(key+'.'+token,data.remember===true?2592000:28800)});
+  }
  }
  if(['request-register','request-reset','complete-email'].includes(action)){
   if(!env.WAMDAH_RESEND_KEY||!env.WAMDAH_EMAIL_FROM)return reply({error:'email_unavailable'},503);
