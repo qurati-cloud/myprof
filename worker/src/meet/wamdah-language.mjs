@@ -1,5 +1,12 @@
 // Translates only authored UI source, never meeting titles, files, names, chat or board data.
 const rows=`
+تحديد وتحريك|Select and move|Sélectionner et déplacer
+فتح السبورة|Open whiteboard|Ouvrir le tableau
+إخفاء السبورة|Hide whiteboard|Masquer le tableau
+خيارات المشاركة|Sharing options|Options de partage
+الشاشة أو نافذة برنامج أو علامة تبويب|Screen, application window or browser tab|Écran, fenêtre d’application ou onglet
+إيقاف مشاركة الشاشة|Stop screen sharing|Arrêter le partage d’écran
+المشاركة جارية|Sharing in progress|Partage en cours
 إعادة إرسال رابط التأكيد|Resend verification link|Renvoyer le lien de confirmation
 ينبغي تأكيد البريد أولًا. افتح رسالة التأكيد أو اطلب إرسالها مجددًا.|Verify your email first. Open the confirmation message or request another.|Confirmez votre courriel. Ouvrez le message ou demandez un nouveau lien.
 أُرسل رابط التأكيد. افتح بريدك.|Verification link sent. Open your email.|Lien de confirmation envoyé. Ouvrez votre courriel.
