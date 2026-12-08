@@ -383,3 +383,11 @@ Implementation, tests, security checks, deployment verification, human approval 
 
 - A five-language live pass found that short Arabic letter tokens were mistranslated by the stored automatic outputs (for example, بَ as “B is”). Learner pages now show only manual or curated translations; automatic outputs remain in the admin data but are withheld pending review. Added reviewed translations for the first adult lesson’s visual board and both letter-audio cues in all five support languages.
 - Regression tests now cover withheld automatic text and five-language letter-audio copy. The student cache key changed for this release. The new module loaded on the live learner page, and the reviewed title, lesson text, board prompt and audio cues rendered in all five support languages.
+
+
+## 2026-12-08 — Shared Meet pilot (development branch, NOT deployed)
+- Baseline main: 575bfa5167acc39f0e4c52bd6c453bd43a5e6bab; code backup: backup-2026-12-08-pre-meet.
+- Added product-neutral two-person room state, SQLite Durable Object adapter, authenticated MyProf routes, browser pilot, tests and CI. Wamdah is a separate namespace in the core only; no Wamdah authentication, deployment or account sharing enabled.
+- Host authorization uses existing verified Academy sessions and owner/admin/teacher roles. No existing D1 table or student data changed. Rooms expire after 24 hours; users must export the board before end. Board sync is polling at stroke completion, not continuous remote pointer animation. STUN only in pilot; TURN, remote-network testing, secure durable lesson archive, PDF annotation, reconnect and group media remain required before release.
+- The public local workspace remains unchanged in behavior. Pilot uses the Worker origin for strict first-party session cookies. Self-registration depends on existing email configuration, which was not verified live.
+- Release gate: CI green, isolated Worker deployment, free-plan check and two authenticated accounts on different networks; verify media, permissions, reload, board export and account email flow. Do not claim production readiness until verified.
