@@ -61,9 +61,10 @@ await h.goto(base+entry);await h.locator('#create').click();await h.locator('#li
  await g.waitForFunction(()=>{const p=document.querySelector('#board').getContext('2d').getImageData(600,320,1,1).data;return p[0]>200&&p[1]<60&&p[2]<60});
  await h.locator('#permit').click();await g.waitForFunction(()=>!document.querySelector('#undo').disabled);
  await h.locator('#newPage').click();await g.waitForFunction(()=>document.querySelector('#pageLabel').textContent.includes('2 / 2'));
- await h.locator('#textMode').click();await h.locator('#boardText').fill('بِسْمِ الله');await h.locator('#textSize').fill('40');
+ await h.locator('#textMode').click();if(!wamdah)await h.locator('#boardText').fill('بِسْمِ الله');await h.locator('#textSize').fill('40');
  await h.locator('#board').scrollIntoViewIfNeeded();const textBox=await h.locator('#board').boundingBox();await h.mouse.click(textBox.x+textBox.width*.75,textBox.y+textBox.height*.2);
- await g.waitForFunction(hasInk);assert.equal([...states.values()][0].board[0].text,'بِسْمِ الله');
+ if(wamdah){const input=h.locator('#boardInlineText');await input.fill('بِسْمِ الله');await input.press('End');await input.press('Enter');await input.pressSequentially('Second line');assert.equal(await input.inputValue(),'بِسْمِ الله\nSecond line');await h.locator('#boardTextSave').click();await input.waitFor({state:'detached'});await h.locator('#textMode').click();}
+ await g.waitForFunction(hasInk);assert.equal([...states.values()][0].board[0].text,wamdah?'بِسْمِ الله\nSecond line':'بِسْمِ الله');
  await h.locator('#prevPage').click();await g.waitForFunction(()=>document.querySelector('#pageLabel').textContent.includes('1 / 2'));
  await g.locator('#chatInput').fill('مرحبًا <b>نص عادي</b>');await g.locator('#chatSend').click();
  await h.waitForFunction(()=>document.querySelector('#chatLog').textContent.includes('مرحبًا <b>نص عادي</b>'));
