@@ -68,7 +68,7 @@ jobs:
           const js=await fetch(base+'/meet/client-v13.js');assert.equal(js.status,200);const jsText=await js.text();assert.match(jsText,/getTransceivers/);assert.match(jsText,/const __name=/);
           await ready('/meet/account',async r=>(await r.text()).includes('نسيت كلمة المرور'));
           await ready('/meet/manifest.webmanifest',async r=>(await r.json()).start_url==='/meet');
-          await ready('/meet/client-v13.js',async r=>(await r.text()).includes('wamdah-host-controls-v1'));
+          await ready('/meet/client-v13.js',async r=>(await r.text()).includes('wamdah-host-controls-v2'));
           await ready('/meet/appearance.js',async r=>(await r.text()).includes('appearance?page='));
           await ready('/meet/api/appearance?page=home',async r=>{const b=await r.json();return b.isAdmin===false&&typeof b.items==='object'});
           const appearanceDenied=await fetch(base+'/meet/api/appearance?page=home',{method:'POST',headers:{origin:base,'content-type':'application/json'},body:JSON.stringify({key:'headline',value:{text:'test'}})});assert.equal(appearanceDenied.status,403);
@@ -105,7 +105,7 @@ jobs:
             await page.goto('https://wamdah.ca/meet',{waitUntil:'domcontentloaded'});
             try{await page.waitForFunction(()=>document.body.dataset.accountChecked==='true',{},{timeout:20000});}catch(e){console.log('Page errors:',errors.join('; '),'status:',await page.locator('#status').textContent());throw e}
             assert.equal(errors.length,0,errors.join('; '));
-            assert.equal(await page.locator('#create').isVisible(),false);assert.equal(await page.locator('#createGroup').isVisible(),false);assert.equal(await page.locator('#audioProfile').count(),1);assert.equal(await page.locator('#groupBulk').count(),1);
+            assert.equal(await page.locator('#create').isVisible(),false);assert.equal(await page.locator('#createGroup').isVisible(),false);assert.equal(await page.locator('#audioProfile').count(),1);assert.equal(await page.locator('#groupBulk').count(),1);assert.equal(await page.locator('#raiseHand').count(),1);assert.equal(await page.locator('#requestSpeak').count(),1);
             console.log('Canonical deployed browser script executed; anonymous home correctly gated.');
           } finally {await browser.close()}
           NODE
