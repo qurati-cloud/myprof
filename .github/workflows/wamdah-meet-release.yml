@@ -28,7 +28,7 @@ jobs:
           import assert from 'node:assert/strict';import vm from 'node:vm';import worker from './worker/src/wamdah-meet.mjs';
           const response=await worker.fetch(new Request('https://wamdah.ca/meet'),{});
           assert.equal(response.status,200);assert.ok((await response.text()).includes('اجتمع، تواصل، وتعاون.'));
-          const js=await worker.fetch(new Request('https://wamdah.ca/meet/app.js?v=9'),{});assert.equal(js.status,200);new vm.Script(await js.text());
+          const js=await worker.fetch(new Request('https://wamdah.ca/meet/app.js?v=10'),{});assert.equal(js.status,200);new vm.Script(await js.text());
           const a=await worker.fetch(new Request('https://wamdah.ca/meet/account.js'),{});new vm.Script(await a.text());
           const account=await worker.fetch(new Request('https://wamdah.ca/meet/account'),{});assert.match(await account.text(),/إرسال رسائل تأكيد البريد غير مفعّل/);
           NODE
@@ -65,16 +65,19 @@ jobs:
           async function ready(path,check){for(let i=0;i<8;i++){try{const r=await fetch(base+path,{headers:{'cache-control':'no-cache'},signal:AbortSignal.timeout(10000)});if(r.ok&&await check(r))return true;}catch{}if(i<7)await new Promise(r=>setTimeout(r,4000));}throw Error('Version not active: '+path);}
           for(let i=0;i<8;i++){const r=await fetch(base+'/meet',{headers:{'cache-control':'no-cache'}});if(r.ok&&(await r.text()).includes('/meet/manifest.webmanifest')){ok=true;break}if(i<7)await new Promise(r=>setTimeout(r,5000))}
           assert.ok(ok,'New UI not active on canonical route');
-          const js=await fetch(base+'/meet/app.js?v=9');assert.equal(js.status,200);assert.match(await js.text(),/getTransceivers/);
+          const js=await fetch(base+'/meet/app.js?v=10');assert.equal(js.status,200);assert.match(await js.text(),/getTransceivers/);
           await ready('/meet/account',async r=>(await r.text()).includes('نسيت كلمة المرور'));
           await ready('/meet/manifest.webmanifest',async r=>(await r.json()).start_url==='/meet');
           const icon=await fetch(base+'/meet/icon-192.png');assert.equal(icon.status,200);assert.equal(icon.headers.get('content-type'),'image/png');
           const sw=await fetch(base+'/meet/sw.js');assert.equal(sw.status,200);assert.equal(sw.headers.get('service-worker-allowed'),'/meet');
-          await ready('/meet/app.js?v=9',async r=>{const t=await r.text();return t.includes('makeBoardPDF')&&t.includes('chatCursor')&&t.includes('createGroupMedia')&&t.includes('scheduleForm')&&t.includes('schedule-series')&&t.includes('downloadShared')&&t.includes('localMeetingRecorder')});
+          await ready('/meet/app.js?v=10',async r=>{const t=await r.text();return t.includes('makeBoardPDF')&&t.includes('chatCursor')&&t.includes('createGroupMedia')&&t.includes('scheduleForm')&&t.includes('schedule-series')&&t.includes('downloadShared')&&t.includes('localMeetingRecorder')&&t.includes('groupPreview')});
           await ready('/meet/pdf.mjs',async r=>(r.headers.get('content-type')||'').includes('javascript'));
           await ready('/meet/pdf.worker.mjs',async r=>(r.headers.get('content-type')||'').includes('javascript'));
           await ready('/meet/pdf-LICENSE.txt',async r=>(await r.text()).includes('Apache License'));
+          await ready('/meet/admin',async r=>(await r.text()).includes('لوحة إدارة Wamdah Meet'));
+          await ready('/meet/admin.js',async r=>(await r.text()).includes('admin_not_configured'));
+          const adminDenied=await fetch(base+'/meet/api/admin/list',{method:'POST',headers:{origin:base,'content-type':'application/json'},body:'{}'});assert.ok([403,429,503].includes(adminDenied.status));
           const denied=await fetch(base+'/meet/api/rooms/create',{method:'POST',headers:{origin:base,'content-type':'application/json'},body:'{}'});assert.equal(denied.status,401);
           const root=await fetch(base+'/');assert.equal(root.status,200);assert.ok(!(await root.text()).includes('اجتمع، تواصل، وتعاون.'));
-          console.log('Wamdah v9: meeting files and local recording, plus prior features and routes verified.');
+          console.log('Wamdah v10: protected account administration, group live ink, profile and prior features verified.');
           NODE
