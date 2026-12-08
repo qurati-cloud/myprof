@@ -90,7 +90,14 @@ try{
   await h.locator('#scheduleTime').fill(future);await h.locator('#scheduleForm button').click();await h.waitForFunction(()=>document.querySelector('#meetingHistory').textContent.includes('موعد اختبار'));
   const scheduled=await h.locator('#link').inputValue();await g.goto(scheduled);await g.locator('#join').click();await g.waitForFunction(()=>document.querySelector('#status').textContent.includes('لم يحن موعد الاجتماع'));
   h.once('dialog',d=>d.accept());await h.locator('#meetingHistory > div').filter({hasText:'موعد اختبار'}).getByRole('button',{name:'إلغاء أو إنهاء'}).click();await h.waitForFunction(()=>[...document.querySelector('#meetingHistory').children].some(n=>n.textContent.includes('موعد اختبار')&&n.textContent.includes('منتهٍ')));
-  console.log('Scheduled meeting link, owner history and early-entry gate verified.');
+  await h.locator('#scheduleToggle').click();await h.locator('#scheduleTitle').fill('سلسلة أسبوعية');
+  await h.locator('#scheduleTime').fill(future);await h.locator('#scheduleRepeat').selectOption('7');await h.locator('#repeatCount').fill('3');
+  await h.locator('#scheduleSubmit').click();await h.waitForFunction(()=>document.querySelectorAll('#seriesResults a').length===3);
+  const seriesLinks=await h.locator('#seriesResults a').evaluateAll(nodes=>nodes.map(a=>a.href));assert.equal(new Set(seriesLinks).size,3);
+  await h.waitForFunction(()=>[...document.querySelector('#meetingHistory').children].filter(n=>n.textContent.includes('سلسلة أسبوعية')).length===3);
+  await h.locator('#scheduleSubmit').click();await h.waitForFunction(()=>!document.querySelector('#scheduleSubmit').disabled);
+  assert.deepEqual(await h.locator('#seriesResults a').evaluateAll(nodes=>nodes.map(a=>a.href)),seriesLinks);
+  console.log('Scheduled meeting link, owner history, early-entry gate, three weekly occurrences and retry idempotence verified.');
   console.log('Four independent browser contexts: all twelve incoming media paths, admission, distinct write permission, group chat, removal and leave verified on one network.');
  }
  console.log('Two independent browser contexts: invitation, waiting, approval, synthetic audio/video, board persistence, PDF page rendering and export, chat, permissions and end verified. Same CI network; no WAN/TURN verification.');
