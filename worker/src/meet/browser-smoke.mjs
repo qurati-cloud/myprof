@@ -115,6 +115,7 @@ await h.goto(base+entry);let invite;if(wamdah){assert.equal(await h.locator('#cr
   await h.waitForFunction(()=>{const vs=[...document.querySelectorAll('#groupVideos video')];return vs.length===5&&vs.every(v=>v.videoWidth>0)},{},{timeout:60000});
   assert.equal(await h.evaluate(()=>document.querySelector('#local').srcObject.getAudioTracks()[0]===window.__testRecoveryMic),true);
   console.log('Group automatic reconnect recovered interrupted transport without replacing local microphone.');
+  await h.locator('#cameraQuality').selectOption('audio');await h.waitForFunction(()=>document.querySelector('#local').srcObject?.getVideoTracks()[0]?.getConstraints().frameRate?.ideal===3);await h.locator('#cameraQuality').selectOption('auto');await h.locator('#networkRefresh').click();await h.waitForFunction(()=>document.querySelectorAll('#networkReport p').length===5);assert.ok(await h.locator('#networkReport').textContent());
   const targetRow=h.locator('#groupMembers > div').filter({hasText:'مشارك 2'});
   await targetRow.getByRole('button',{name:'كتم الميكروفون',exact:true}).click();
   await g.waitForFunction(()=>document.querySelector('#mic').disabled&&!document.querySelector('#local').srcObject?.getAudioTracks().length);
