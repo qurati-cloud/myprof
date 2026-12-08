@@ -32,7 +32,20 @@ try{
  for(const context of contexts)await context.addInitScript(()=>{const Native=window.RTCPeerConnection;window.__testPeers=[];window.RTCPeerConnection=class extends Native{constructor(...args){super(...args);window.__testPeers.push(this)}}});
  const [h,g]=await Promise.all(contexts.map(c=>c.newPage()));
  for(const p of [h,g])p.on('pageerror',e=>console.error('browser page error',e.message));
- if(wamdah){for(const [i,p] of [h,g].entries()){await p.goto(base+'/meet/account');await p.locator('[name=email]').fill('browser-'+i+'@example.test');await p.locator('[name=password]').fill('test-password-12345');if(i===0){await p.locator('#emailRegister').click();await p.waitForFunction(()=>document.querySelector('#status').textContent.includes('ستصلك رسالة'));const token=verificationMessage.text.match(/#email-([A-Za-z0-9_-]{43})/)[1];await p.goto(base+'/meet/account#email-'+token);await p.locator('#emailComplete').waitFor();await p.locator('[name=email]').fill('browser-0@example.test');await p.locator('[name=password]').fill('test-password-12345');await p.locator('#emailComplete').click();await p.waitForFunction(()=>document.querySelector('#status').textContent.includes('تم تعيين كلمة المرور'));await p.locator('[value=login]').waitFor();await p.locator('[name=email]').fill('browser-0@example.test');await p.locator('[name=password]').fill('test-password-12345');await p.locator('[value=login]').click()}else{await p.locator('#modeRegister').click();await p.locator('[name=firstName]').fill('Test');await p.locator('[name=lastName]').fill('Participant');await p.locator('[value=register]').click()};await p.waitForFunction(()=>document.querySelector('#status').textContent.includes('تم الدخول'));}}await h.goto(base+entry);await h.locator('#create').click();await h.locator('#link').waitFor();const invite=await h.locator('#link').inputValue();assert.ok(invite.includes('#'));
+ async function signIn(p,email,owner=false){
+  const password='test-password-12345';
+  await p.goto(base+'/meet/account');
+  if(owner){env.WAMDAH_OWNER_SETUP='test-only-owner-setup-code-1234567890';const result=await p.evaluate(async data=>{const r=await fetch('/meet/api/account/owner-bootstrap',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(data)});return r.status},{email,password,setup:env.WAMDAH_OWNER_SETUP});assert.equal(result,200);delete env.WAMDAH_OWNER_SETUP}
+  else{
+   await p.locator('#modeRegister').click();await p.locator('[name=firstName]').fill('Test');await p.locator('[name=lastName]').fill('Participant');await p.locator('[name=email]').fill(email);await p.locator('[name=password]').fill(password);await p.locator('[value=register]').click();
+   await p.waitForFunction(()=>document.querySelector('#status').textContent.includes('أرسلنا رابط تأكيد'));
+   const fragment=verificationMessage.text.match(/#verify-[a-f0-9]{64}\.[A-Za-z0-9_-]{43}/)[0];await p.goto(base+'/meet/account'+fragment);
+   await p.waitForFunction(()=>document.querySelector('#status').textContent.includes('تم تأكيد بريدك الإلكتروني'));
+  }
+  await p.locator('[name=email]').fill(email);await p.locator('[name=password]').fill(password);await p.locator('[value=login]').click();await p.waitForURL(url=>url.pathname==='/meet');
+ }
+ if(wamdah){await signIn(h,'browser-0@example.test',true);await signIn(g,'browser-1@example.test');}
+await h.goto(base+entry);await h.locator('#create').click();await h.locator('#link').waitFor();const invite=await h.locator('#link').inputValue();assert.ok(invite.includes('#'));
  await g.goto(invite);await g.locator('#join').click();await g.waitForFunction(()=>document.querySelector('#status').textContent.includes('غرفة الانتظار'));
  await h.locator('#admit').click();await g.locator('#room').waitFor();
  for(const p of [h,g]){await p.locator('#camera').click();await p.locator('#mic').click()}
@@ -82,7 +95,7 @@ try{
  if(wamdah){
   const more=await Promise.all([browser.newContext({permissions:['camera','microphone']}),browser.newContext({permissions:['camera','microphone']})]);
   const extra=await Promise.all(more.map(c=>c.newPage()));
-  for(let i=0;i<extra.length;i++){const p=extra[i];await p.goto(base+'/meet/account');await p.locator('[name=email]').fill('group-'+i+'@example.test');await p.locator('[name=password]').fill('test-password-12345');await p.locator('#modeRegister').click();await p.locator('[name=firstName]').fill('Test');await p.locator('[name=lastName]').fill('Guest');await p.locator('[value=register]').click();await p.waitForFunction(()=>document.querySelector('#status').textContent.includes('تم الدخول'))}
+  for(let i=0;i<extra.length;i++)await signIn(extra[i],'group-'+i+'@example.test');
   const pages=[h,g,...extra];
   await h.locator('#createGroup').click();await h.locator('#link').waitFor();const groupLink=await h.locator('#link').inputValue();
   for(const p of pages.slice(1)){await p.goto(groupLink);await p.locator('#join').click();await p.waitForFunction(()=>document.querySelector('#status').textContent.includes('غرفة الانتظار'))}
