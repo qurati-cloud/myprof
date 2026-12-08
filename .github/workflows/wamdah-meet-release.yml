@@ -32,14 +32,16 @@ jobs:
           const a=await worker.fetch(new Request('https://wamdah.ca/meet/account.js'),{});new vm.Script(await a.text());
           const account=await worker.fetch(new Request('https://wamdah.ca/meet/account'),{});assert.match(await account.text(),/إرسال رسائل تأكيد البريد غير مفعّل/);
           NODE
-      - name: Test individual meetings, PDF and four-person group media in isolated browser contexts
-        timeout-minutes: 8
-        env:
-          MEET_PRODUCT: wamdah
+      - name: Install browser dependencies
+        timeout-minutes: 20
         run: |
           npm install --no-save --ignore-scripts playwright@1.56.1
           npx playwright install --with-deps chromium
-          node worker/src/meet/browser-smoke.mjs
+      - name: Test individual meetings, PDF and four-person group media in isolated browser contexts
+        timeout-minutes: 6
+        env:
+          MEET_PRODUCT: wamdah
+        run: node worker/src/meet/browser-smoke.mjs
       - name: Verify public route before release
         run: |
           node --input-type=module - <<'NODE'
