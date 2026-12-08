@@ -1,0 +1,57 @@
+name: Wamdah Meet version release
+on:
+  push:
+    branches: [meet-shared-engine-2026-12-08]
+    paths: ['.github/workflows/wamdah-meet-release.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: wamdah-meet-isolated-pilot
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test worker/src/meet/*.test.mjs
+      - name: Validate branded UI and browser script syntax
+        run: |
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';import vm from 'node:vm';import worker from './worker/src/wamdah-meet.mjs';
+          const response=await worker.fetch(new Request('https://wamdah.ca/meet'),{});
+          assert.equal(response.status,200);assert.ok((await response.text()).includes('اجتمع، تواصل، وتعاون.'));
+          const js=await worker.fetch(new Request('https://wamdah.ca/meet/app.js?v=2'),{});assert.equal(js.status,200);new vm.Script(await js.text());
+          const a=await worker.fetch(new Request('https://wamdah.ca/meet/account.js'),{});new vm.Script(await a.text());
+          NODE
+      - name: Verify public route before release
+        run: |
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';const r=await fetch('https://wamdah.ca/meet');assert.equal(r.status,200);assert.match(await r.text(),/Wamdah Meet/);
+          NODE
+      - name: Upload and promote code version only, preserve manually configured routes
+        working-directory: worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 742e66c3463fcc71387b96c322c041b0
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          set -euo pipefail
+          TAG="meet-${GITHUB_SHA:0:12}"
+          npx --yes wrangler@4.171.1 versions upload --config wamdah-meet-release.toml --tag "$TAG"
+          npx --yes wrangler@4.171.1 versions deploy --config wamdah-meet-release.toml --version-tag "$TAG" --yes
+      - name: Verify upgraded canonical page and anonymous access
+        run: |
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';const base='https://wamdah.ca';let ok=false;
+          for(let i=0;i<8;i++){const r=await fetch(base+'/meet',{headers:{'cache-control':'no-cache'}});if(r.ok&&(await r.text()).includes('اجتمع، تواصل، وتعاون.')){ok=true;break}if(i<7)await new Promise(r=>setTimeout(r,5000))}
+          assert.ok(ok,'New UI not active on canonical route');
+          const js=await fetch(base+'/meet/app.js?v=2');assert.equal(js.status,200);assert.match(await js.text(),/getTransceivers/);
+          const account=await fetch(base+'/meet/account');assert.equal(account.status,200);
+          const denied=await fetch(base+'/meet/api/rooms/create',{method:'POST',headers:{origin:base,'content-type':'application/json'},body:'{}'});assert.equal(denied.status,401);
+          const root=await fetch(base+'/');assert.equal(root.status,200);assert.ok(!(await root.text()).includes('اجتمع، تواصل، وتعاون.'));
+          console.log('New Wamdah welcome, account, code and root route verified.');
+          NODE
