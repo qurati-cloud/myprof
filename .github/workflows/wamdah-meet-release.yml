@@ -68,6 +68,9 @@ jobs:
           const js=await fetch(base+'/meet/client-v13.js');assert.equal(js.status,200);const jsText=await js.text();assert.match(jsText,/getTransceivers/);assert.match(jsText,/const __name=/);
           await ready('/meet/account',async r=>(await r.text()).includes('نسيت كلمة المرور'));
           await ready('/meet/manifest.webmanifest',async r=>(await r.json()).start_url==='/meet');
+          await ready('/meet/appearance.js',async r=>(await r.text()).includes('appearance?page='));
+          await ready('/meet/api/appearance?page=home',async r=>{const b=await r.json();return b.isAdmin===false&&typeof b.items==='object'});
+          const appearanceDenied=await fetch(base+'/meet/api/appearance?page=home',{method:'POST',headers:{origin:base,'content-type':'application/json'},body:JSON.stringify({key:'headline',value:{text:'test'}})});assert.equal(appearanceDenied.status,403);
           await ready('/meet/install.js',async r=>{const t=await r.text();return t.includes('b.dataset.device=os')&&t.includes('beforeinstallprompt')&&t.includes('appinstalled')&&t.includes('wamdah-meet-installed-v1')});
           const icon=await fetch(base+'/meet/icon-192.png');assert.equal(icon.status,200);assert.equal(icon.headers.get('content-type'),'image/png');
           const sw=await fetch(base+'/meet/sw.js');assert.equal(sw.status,200);assert.equal(sw.headers.get('service-worker-allowed'),'/meet');
