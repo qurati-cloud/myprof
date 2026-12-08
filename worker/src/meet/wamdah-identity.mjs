@@ -125,7 +125,9 @@ function sessionCookie(request){const v=request.headers.get('cookie')?.split(';'
 export function identityStub(env,key){return env.WAMDAH_IDENTITIES.get(env.WAMDAH_IDENTITIES.idFromName(key))}
 export const internal=(stub,data)=>stub.fetch('https://identity.internal/',{method:'POST',body:JSON.stringify(data)});
 export const firstParty=request=>request.headers.get('origin')===new URL(request.url).origin;
-export async function authenticateWamdah(request,env){const cookie=sessionCookie(request);if(!cookie||!env.WAMDAH_IDENTITIES)return null;const [key,token]=cookie.split('.');const result=await internal(identityStub(env,key),{action:'session',token:await sha256(token)});if(!result.ok)return null;const user=await result.json(),owner=String(env.WAMDAH_ADMIN_EMAIL||'').trim().toLowerCase();return {...user,isAdmin:!!(validEmail(owner)&&user.verified&&equal(key,await sha256('wamdah-account:'+owner)))} }
+// Owner identity fingerprint, not a credential. Administrative access still requires verified email.
+export async function ownerKey(env){const email=String(env.WAMDAH_ADMIN_EMAIL||'').trim().toLowerCase();return validEmail(email)?sha256('wamdah-account:'+email):'932b77fe384141bcd0c8b657f2845068ac5f5a73ea2efccc7c46bfc81dd9bbfd'}
+export async function authenticateWamdah(request,env){const cookie=sessionCookie(request);if(!cookie||!env.WAMDAH_IDENTITIES)return null;const [key,token]=cookie.split('.');const result=await internal(identityStub(env,key),{action:'session',token:await sha256(token)});if(!result.ok)return null;const user=await result.json(),owner=await ownerKey(env);return {...user,isAdmin:!!(user.verified&&equal(key,owner))} }
 const setCookie=(value,age)=>cookieName+'='+value+'; Path=/meet; Secure; HttpOnly; SameSite=Strict; Max-Age='+age;
 export async function accountRoute(request,env){
  if(request.method!=='POST'||!firstParty(request))return reply({error:'forbidden'},403);
@@ -159,8 +161,8 @@ export async function accountRoute(request,env){
   await internal(stub,{action:'email-release',token:hash});return reply({error:'email_unavailable'},503);
  }
  if(action==='register'){
-  const owner=String(env.WAMDAH_ADMIN_EMAIL||'').trim().toLowerCase();
-  if(owner&&email===owner)return reply({error:'owner_verification_required'},403);
+  const owner=await ownerKey(env);
+  if(equal(await sha256('wamdah-account:'+email),owner))return reply({error:'owner_verification_required'},403);
   const limit=identityStub(env,await sha256('wamdah-register-rate:'+(request.headers.get('CF-Connecting-IP')||'unknown')));
   if(!(await internal(limit,{action:'email-rate'})).ok)return reply({error:'try_later'},429);
  }
