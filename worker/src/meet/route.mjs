@@ -5,7 +5,7 @@ const root='/api/academy/meet';
 const headers={'cache-control':'no-store','referrer-policy':'no-referrer','x-content-type-options':'nosniff'};
 const reply=(body,status=200)=>Response.json(body,{status,headers});
 const actions=new Set(['join','poll','admit','reject','permission','lock','end','signal','board','reset','connect','restart','ice-config','page','archive','chat']);
-export async function meetRoute(request,env,{getCookie,sha256,randomToken,isFirstParty,authenticate,product='myprof',pagePath='/academy/meet',jsPath='/academy/meet.js',apiRoot=root,html=MEET_HTML,script=MEET_JS,pdfEnabled=false}){
+export async function meetRoute(request,env,{getCookie,sha256,randomToken,isFirstParty,authenticate,product='myprof',pagePath='/academy/meet',jsPath='/academy/meet.js',apiRoot=root,html=MEET_HTML,script=MEET_JS}){
  if(!['myprof','wamdah'].includes(product))return reply({error:'invalid_product'},400);
  const path=new URL(request.url).pathname;
  if(request.method==='GET'&&path===pagePath){
@@ -23,7 +23,13 @@ export async function meetRoute(request,env,{getCookie,sha256,randomToken,isFirs
  if(!user)return reply({error:'unauthenticated'},401);
  const actor={product,id:await sha256(product+':meet:'+user.id),canHost:product==='wamdah'?user.canHost===true:['owner','admin','teacher'].includes(user.role)};
  if(path===apiRoot+'/me')return reply({canHost:actor.canHost});
- let data;try{const raw=await request.text();if(raw.length>100000)return reply({error:'too_large'},413);data=JSON.parse(raw)}catch{return reply({error:'invalid_request'},400)}
+ let data;try{
+  const limit=100000,declared=Number(request.headers.get('content-length')||0);if(declared>limit)return reply({error:'too_large'},413);
+  if(!request.body)return reply({error:'invalid_request'},400);
+  const reader=request.body.getReader(),decoder=new TextDecoder();let total=0,raw='';
+  while(true){const {done,value}=await reader.read();if(done)break;total+=value.byteLength;if(total>limit){await reader.cancel();return reply({error:'too_large'},413)}raw+=decoder.decode(value,{stream:true})}
+  raw+=decoder.decode();data=JSON.parse(raw);
+ }catch{return reply({error:'invalid_request'},400)}
  if(!data||typeof data!=='object'||Array.isArray(data))return reply({error:'invalid_request'},400);
  let action=path.slice(apiRoot.length+1),room=data.room;
  if(action==='create'){if(!actor.canHost)return reply({error:'host_required'},403);room=randomToken()}
