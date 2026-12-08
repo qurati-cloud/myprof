@@ -121,6 +121,11 @@ await h.goto(base+entry);let invite;if(wamdah){assert.equal(await h.locator('#cr
   let failedPoll=false;const pollRoute='**/meet/api/rooms/poll';await h.route(pollRoute,async route=>{if(!failedPoll){failedPoll=true;await route.fulfill({status:503,contentType:'application/json',body:JSON.stringify({error:'temporary_test_failure'})})}else await route.continue()});
   await h.waitForFunction(()=>document.querySelector('#status').textContent.includes('temporary_test_failure'));await h.waitForFunction(()=>document.querySelector('#status').textContent.includes('المشاركون'));
   await h.unroute(pollRoute);assert.ok(failedPoll);assert.equal(await h.evaluate(()=>document.querySelector('#local').srcObject.getAudioTracks()[0]===window.__testRecoveryMic),true);
+  // A transient failure publishing a camera change must retain local preview and retry on next poll.
+  await h.locator('#camera').click();await h.waitForFunction(()=>!document.querySelector('#local').srcObject?.getVideoTracks().length);
+  let mediaPublishFailed=false;const sourceRoute='**/meet/api/rooms/media-source';await h.route(sourceRoute,async route=>{if(!mediaPublishFailed&&route.request().postDataJSON().source==='camera'){mediaPublishFailed=true;await route.fulfill({status:503,contentType:'application/json',body:JSON.stringify({error:'temporary_media_failure'})})}else await route.continue()});
+  await h.locator('#camera').click();await h.waitForFunction(()=>document.querySelector('#local').srcObject?.getVideoTracks().length===1);
+  const resumed=()=>[...states.values()].find(s=>s.mode==='group'&&!s.ended).members[0].videoSource==='camera';for(let i=0;i<60&&!resumed();i++)await h.waitForTimeout(250);assert.ok(resumed());assert.ok(mediaPublishFailed);await h.unroute(sourceRoute);
   const targetRow=h.locator('#groupMembers > div').filter({hasText:'مشارك 2'});
   await targetRow.getByRole('button',{name:'كتم الميكروفون',exact:true}).click();
   await g.waitForFunction(()=>document.querySelector('#mic').disabled&&!document.querySelector('#local').srcObject?.getAudioTracks().length);
