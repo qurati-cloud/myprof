@@ -6,13 +6,20 @@ import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
 import {meetRoute} from './route.mjs';
 import {applyRoom} from './room.mjs';
+import wamdahWorker from '../wamdah-meet.mjs';
+import {WamdahIdentity} from './wamdah-identity.mjs';
+const wamdah=process.env.MEET_PRODUCT==='wamdah',entry=wamdah?'/meet':'/academy/meet';
+const pilotInvite='isolated-browser-test-invite-code';
+function mockStorage(){const m=new Map();const api={get:async k=>m.get(k),put:async(k,v)=>m.set(k,structuredClone(v)),delete:async k=>m.delete(k),list:async({prefix})=>new Map([...m].filter(([k])=>k.startsWith(prefix))),transaction:async fn=>fn(api)};return api}
+const identities=new Map();
 const teacher='t'.repeat(43),student='s'.repeat(43),states=new Map();
 const hash=async s=>createHash('sha256').update(s).digest('hex');
 const roles=new Map([[await hash(teacher),{id:'teacher',role:'teacher'}],[await hash(student),{id:'student',role:'student'}]]);
 const env={DB:{prepare(){return {bind(token){return {first:async()=>roles.get(token)||null}}}}},MEET_ROOMS:{idFromName:key=>key,get:key=>({fetch:async(url,req)=>{const x=JSON.parse(req.body);const result=applyRoom(states.get(key),x.actor,x.action,x.data);if(result.changed)states.set(key,result.state);return Response.json(result.body,{status:result.status})}})}};
+env.WAMDAH_PILOT_INVITE=pilotInvite;env.WAMDAH_IDENTITIES={idFromName:k=>k,get(k){if(!identities.has(k))identities.set(k,new WamdahIdentity({storage:mockStorage()}));return {fetch:(url,opts)=>identities.get(k).fetch(new Request(url,opts))}}};
 const server=createServer(async(req,res)=>{try{const chunks=[];for await(const c of req)chunks.push(c);const origin='http://'+req.headers.host;
  const request=new Request(origin+req.url,{method:req.method,headers:req.headers,...(req.method==='POST'?{body:Buffer.concat(chunks)}:{})});
- const result=await meetRoute(request,env,{getCookie:r=>r.headers.get('cookie')?.split(';').find(s=>s.trim().startsWith('mp_academy='))?.trim().slice(11),sha256:hash,randomToken:()=>randomBytes(32).toString('base64url'),isFirstParty:r=>r.headers.get('origin')===origin});
+ const result=wamdah?await wamdahWorker.fetch(request,env):await meetRoute(request,env,{getCookie:r=>r.headers.get('cookie')?.split(';').find(s=>s.trim().startsWith('mp_academy='))?.trim().slice(11),sha256:hash,randomToken:()=>randomBytes(32).toString('base64url'),isFirstParty:r=>r.headers.get('origin')===origin});
  res.writeHead(result.status,Object.fromEntries(result.headers));res.end(Buffer.from(await result.arrayBuffer()));
  }catch(e){res.writeHead(500);res.end('test server error');console.error(e)}});
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
@@ -21,11 +28,11 @@ let browser;
 try{
  browser=await chromium.launch({headless:true,args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream','--autoplay-policy=no-user-gesture-required','--disable-features=WebRtcHideLocalIpsWithMdns']});
  const contexts=await Promise.all([browser.newContext({permissions:['camera','microphone']}),browser.newContext({permissions:['camera','microphone']})]);
- for(let i=0;i<2;i++)await contexts[i].addCookies([{name:'mp_academy',value:i?student:teacher,url:base}]);
+ if(!wamdah)for(let i=0;i<2;i++)await contexts[i].addCookies([{name:'mp_academy',value:i?student:teacher,url:base}]);
  for(const context of contexts)await context.addInitScript(()=>{const Native=window.RTCPeerConnection;window.__testPeers=[];window.RTCPeerConnection=class extends Native{constructor(...args){super(...args);window.__testPeers.push(this)}}});
  const [h,g]=await Promise.all(contexts.map(c=>c.newPage()));
  for(const p of [h,g])p.on('pageerror',e=>console.error('browser page error',e.message));
- await h.goto(base+'/academy/meet');await h.locator('#create').click();await h.locator('#link').waitFor();const invite=await h.locator('#link').inputValue();assert.ok(invite.includes('#'));
+ if(wamdah){for(const [i,p] of [h,g].entries()){await p.goto(base+'/meet/account');await p.locator('[name=email]').fill('browser-'+i+'@example.test');await p.locator('[name=password]').fill('test-password-12345');await p.locator('[name=invite]').fill(pilotInvite);await p.locator('[value=register]').click();await p.waitForFunction(()=>document.querySelector('#status').textContent.includes('تم الدخول'));}}await h.goto(base+entry);await h.locator('#create').click();await h.locator('#link').waitFor();const invite=await h.locator('#link').inputValue();assert.ok(invite.includes('#'));
  await g.goto(invite);await g.locator('#join').click();await g.waitForFunction(()=>document.querySelector('#status').textContent.includes('غرفة الانتظار'));
  await h.locator('#admit').click();await g.locator('#room').waitFor();
  for(const p of [h,g]){await p.locator('#camera').click();await p.locator('#mic').click()}
