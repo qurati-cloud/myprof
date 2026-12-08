@@ -26,3 +26,14 @@ test('email registration and reset: transport opt-in, single-use link, old sessi
   assert.equal((await post('/meet/api/account/login',{email,password:next})).status,200);
  }finally{delete env.WAMDAH_RESEND_KEY;delete env.WAMDAH_EMAIL_FROM;delete env.WAMDAH_EMAIL_FETCH}
 });
+
+test('scheduled meetings are owner-only in history, retain invite, and cannot be joined early',async()=>{
+ const register=async email=>{const r=await post('/meet/api/account/register',{email,password:'schedule-password-123',invite:env.WAMDAH_PILOT_INVITE});assert.equal(r.status,200);return r.headers.get('set-cookie').split(';')[0]};
+ const owner=await register('schedule-owner@example.test'),guest=await register('schedule-guest@example.test');
+ const startAt=Date.now()+3600000;const created=await post('/meet/api/rooms/create',{title:'درس العربية',startAt,mode:'group'},owner);assert.equal(created.status,201);const {room,saved}=await created.json();assert.equal(saved,true);
+ assert.equal((await post('/meet/api/rooms/join',{room},guest)).status,425);
+ const own=await post('/meet/api/rooms/meeting-list',{},owner),other=await post('/meet/api/rooms/meeting-list',{},guest);assert.equal(own.status,200);assert.equal(other.status,200);assert.equal((await own.json()).meetings[0].room,room);assert.equal((await other.json()).meetings.length,0);
+ assert.equal((await post('/meet/api/rooms/end',{room},guest)).status,425);assert.equal((await post('/meet/api/rooms/end',{room},owner)).status,200);
+ assert.ok((await (await post('/meet/api/rooms/meeting-list',{},owner)).json()).meetings[0].endedAt);
+ assert.equal((await post('/meet/api/rooms/create',{startAt:Date.now()+31*86400000},owner)).status,400);
+});
