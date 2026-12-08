@@ -68,7 +68,7 @@ jobs:
           const js=await fetch(base+'/meet/client-v13.js');assert.equal(js.status,200);const jsText=await js.text();assert.match(jsText,/getTransceivers/);assert.match(jsText,/const __name=/);
           await ready('/meet/account',async r=>(await r.text()).includes('نسيت كلمة المرور'));
           await ready('/meet/manifest.webmanifest',async r=>(await r.json()).start_url==='/meet');
-          await ready('/meet/client-v13.js',async r=>(await r.text()).includes('wamdah-network-preflight-v2'));
+          await ready('/meet/client-v13.js',async r=>(await r.text()).includes('wamdah-device-selection-v1'));
           await ready('/meet/appearance.js',async r=>(await r.text()).includes('appearance?page='));
           await ready('/meet/api/appearance?page=home',async r=>{const b=await r.json();return b.isAdmin===false&&typeof b.items==='object'});
           const appearanceDenied=await fetch(base+'/meet/api/appearance?page=home',{method:'POST',headers:{origin:base,'content-type':'application/json'},body:JSON.stringify({key:'headline',value:{text:'test'}})});assert.equal(appearanceDenied.status,403);
@@ -83,7 +83,7 @@ jobs:
           await ready('/meet/admin.js',async r=>(await r.text()).includes('admin_not_configured'));
           const en=await fetch(base+'/meet',{headers:{cookie:'wamdah_meet_lang=en','cache-control':'no-cache'}});assert.equal(en.status,200);assert.match(await en.text(),/lang="en" dir="ltr"/);
           const fr=await fetch(base+'/meet/account',{headers:{cookie:'wamdah_meet_lang=fr','cache-control':'no-cache'}});assert.equal(fr.status,200);assert.match(await fr.text(),/Mon profil/);
-          await ready('/meet/devices',async r=>{const t=await r.text();return t.includes('اختبار الأجهزة')&&t.includes('sampleRecord')&&t.includes('deviceAudioProfile')&&t.includes('testMediaRoute')});
+          await ready('/meet/devices',async r=>{const t=await r.text();return t.includes('اختبار الأجهزة')&&t.includes('sampleRecord')&&t.includes('deviceAudioProfile')&&t.includes('testMediaRoute')&&t.includes('cameraDevice')&&t.includes('cameraStatus')});
           await ready('/meet/health',async r=>(await r.json()).ok===true);
           await ready('/meet/owner-setup.js',async r=>(await r.text()).includes('owner-bootstrap'));
           await ready('/meet/account',async r=>{const h=await r.text();return h.includes('name="firstName"')&&h.includes('name="lastName"')&&h.includes('id="modeRegister"')&&!h.includes('id="socialOptions"')&&h.includes('id="resendVerify"')});
