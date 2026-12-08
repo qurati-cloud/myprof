@@ -89,7 +89,7 @@ export function applyRoom(previous,actor,action,data={},now=Date.now()){
     if(image!==null&&(typeof image!=='string'||image.length>24000||!image.startsWith('data:image/jpeg;base64,/9j/')||!(/^[A-Za-z0-9+/]+={0,2}$/).test(image.slice(23))))return fail(400,'invalid_image');
     s.background=image;
    }else if(data.op==='add'){
-    if(!strokeValid(data.stroke)&&!textValid(data.stroke))return fail(400,'invalid_stroke');
+    if(data.stroke?.type==='text'?!textValid(data.stroke):!strokeValid(data.stroke))return fail(400,'invalid_stroke');
     if(s.board.some(x=>x.id===data.stroke.id))return result({revision:s.revision},false);
     if(s.board.length+s.pages.reduce((n,p)=>n+p.board.length,0)>=MAX_STROKES||[s.board,...s.pages.map(p=>p.board)].flat().reduce((n,x)=>n+(x.points?.length||0),0)+ (data.stroke.points?.length||0)>MAX_TOTAL_POINTS)return fail(409,'board_full');
     const a=data.stroke;s.board.push(a.type==='text'?{type:'text',id:a.id,text:a.text,direction:a.direction,size:a.size,x:a.x,y:a.y,color:a.color,owner:actor.id}:{id:a.id,color:a.color,width:a.width,points:a.points.map(p=>p.map(Math.round)),owner:actor.id});
