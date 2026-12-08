@@ -1,5 +1,8 @@
 // Translates only authored UI source, never meeting titles, files, names, chat or board data.
 const rows=`
+جاري إعادة الاتصال تلقائيًا…|Reconnecting automatically…|Reconnexion automatique…
+تعذر استعادة الاتصال تلقائيًا؛ جرّب إعادة الاتصال أو افحص الشبكة.|Automatic recovery failed; reconnect or check your network.|Échec de la reconnexion automatique ; reconnectez-vous ou vérifiez le réseau.
+
 رفع اليد|Raise hand|Lever la main
 خفض يدي|Lower my hand|Baisser ma main
 طلب الكلام|Request to speak|Demander la parole
