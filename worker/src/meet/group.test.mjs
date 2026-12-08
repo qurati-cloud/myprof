@@ -8,7 +8,7 @@ test('only host may mute or stop video; all restrictions persist for future admi
  let s=admit(admit(create(),b),c);
  assert.equal(run(s,b,'media-permission',{target:c.id,kind:'mic',enabled:false}).status,403);
  assert.equal(run(s,h,'media-permission',{target:h.id,kind:'mic',enabled:false}).status,404);
- assert.equal(run(s,h,'media-permission',{target:b.id,kind:'screen',enabled:false}).status,400);
+ assert.equal(run(s,h,'media-permission',{target:b.id,kind:'invalid',enabled:false}).status,400);
  s=run(s,h,'media-permission',{target:b.id,kind:'mic',enabled:false}).state;
  const member=(actor,target)=>run(s,actor,'poll').body.members.find(m=>m.id===target.id);
  assert.equal(member(b,b).micAllowed,false);assert.equal(member(c,b).micAllowed,false);assert.equal(member(c,c).micAllowed,true);
@@ -16,4 +16,25 @@ test('only host may mute or stop video; all restrictions persist for future admi
  s=admit(s,d);assert.equal(member(d,d).videoAllowed,false);assert.equal(member(d,h).videoAllowed,true);
  s=run(s,h,'media-permission',{target:b.id,kind:'mic',enabled:true}).state;assert.equal(member(b,b).micAllowed,true);
  s=run(s,h,'media-permission',{target:'all',kind:'video',enabled:true}).state;assert.equal(member(d,d).videoAllowed,true);
+});
+
+test('screen and camera permissions are independent; hand requests and delegated moderation are scoped',()=>{
+ let s=admit(admit(admit(create(),b),c),d);
+ const poll=a=>run(s,a,'poll').body, get=a=>poll(h).members.find(m=>m.id===a.id);
+ assert.equal(run(s,b,'cohost',{target:c.id,enabled:true}).status,403);
+ s=run(s,h,'cohost',{target:b.id,enabled:true}).state;assert.equal(poll(b).moderator,true);
+ assert.equal(run(s,b,'cohost',{target:c.id,enabled:true}).status,403);
+ assert.equal(run(s,b,'end').status,403);
+ assert.equal(run(s,b,'media-permission',{target:'all',kind:'mic',enabled:false}).status,403);
+ s=run(s,b,'media-permission',{target:c.id,kind:'mic',enabled:false}).state;
+ s=run(s,c,'hand',{kind:'speak',enabled:true}).state;assert.equal(get(c).requestSpeak,true);
+ s=run(s,b,'hand-answer',{target:c.id,allow:true}).state;assert.equal(get(c).micAllowed,true);assert.equal(get(c).hand,false);
+ s=run(s,h,'media-permission',{target:c.id,kind:'video',enabled:false}).state;assert.equal(get(c).screenAllowed,true);
+ s=run(s,c,'connect',{client:client(c)}).state;
+ assert.equal(run(s,c,'media-source',{source:'camera',client:client(c)}).status,403);
+ s=run(s,c,'media-source',{source:'screen',client:client(c)}).state;assert.equal(get(c).videoSource,'screen');
+ s=run(s,h,'media-permission',{target:c.id,kind:'screen',enabled:false}).state;assert.equal(get(c).videoSource,'none');
+ assert.equal(run(s,c,'media-source',{source:'screen',client:client(c)}).status,403);
+ s=run(s,h,'cohost',{target:b.id,enabled:false}).state;assert.equal(poll(b).moderator,false);
+ assert.equal(run(s,b,'hand-answer',{target:d.id,allow:true}).status,403);
 });
