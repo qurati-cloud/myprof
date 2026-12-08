@@ -82,7 +82,7 @@ try{
  if(wamdah){
   const more=await Promise.all([browser.newContext({permissions:['camera','microphone']}),browser.newContext({permissions:['camera','microphone']})]);
   const extra=await Promise.all(more.map(c=>c.newPage()));
-  for(let i=0;i<extra.length;i++){const p=extra[i];await p.goto(base+'/meet/account');await p.locator('[name=email]').fill('group-'+i+'@example.test');await p.locator('[name=password]').fill('test-password-12345');await p.locator('[value=register]').click();await p.waitForFunction(()=>document.querySelector('#status').textContent.includes('تم الدخول'))}
+  for(let i=0;i<extra.length;i++){const p=extra[i];await p.goto(base+'/meet/account');await p.locator('[name=email]').fill('group-'+i+'@example.test');await p.locator('[name=password]').fill('test-password-12345');await p.locator('#modeRegister').click();await p.locator('[name=firstName]').fill('Test');await p.locator('[name=lastName]').fill('Guest');await p.locator('[value=register]').click();await p.waitForFunction(()=>document.querySelector('#status').textContent.includes('تم الدخول'))}
   const pages=[h,g,...extra];
   await h.locator('#createGroup').click();await h.locator('#link').waitFor();const groupLink=await h.locator('#link').inputValue();
   for(const p of pages.slice(1)){await p.goto(groupLink);await p.locator('#join').click();await p.waitForFunction(()=>document.querySelector('#status').textContent.includes('غرفة الانتظار'))}
