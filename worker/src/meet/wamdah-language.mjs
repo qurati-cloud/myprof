@@ -1,5 +1,9 @@
 // Translates only authored UI source, never meeting titles, files, names, chat or board data.
 const rows=`
+إعادة إرسال رابط التأكيد|Resend verification link|Renvoyer le lien de confirmation
+ينبغي تأكيد البريد أولًا. افتح رسالة التأكيد أو اطلب إرسالها مجددًا.|Verify your email first. Open the confirmation message or request another.|Confirmez votre courriel. Ouvrez le message ou demandez un nouveau lien.
+أُرسل رابط التأكيد. افتح بريدك.|Verification link sent. Open your email.|Lien de confirmation envoyé. Ouvrez votre courriel.
+
 حساب جديد|New account|Nouveau compte
 إبقائي مسجّل الدخول|Keep me signed in|Rester connecté
 تم تأكيد بريدك الإلكتروني. يمكنك الآن تسجيل الدخول.|Your email is verified. You can now sign in.|Votre courriel est confirmé. Vous pouvez maintenant vous connecter.
