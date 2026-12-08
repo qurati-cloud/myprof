@@ -37,7 +37,7 @@ jobs:
         run: |
           npm install --no-save --ignore-scripts playwright@1.56.1
           npx playwright install --with-deps chromium
-      - name: Test individual meetings, PDF and four-person group media in isolated browser contexts
+      - name: Test meetings, owner login, PDF, mobile UI and four-person group media
         timeout-minutes: 6
         env:
           MEET_PRODUCT: wamdah
