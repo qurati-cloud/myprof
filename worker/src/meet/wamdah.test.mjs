@@ -48,3 +48,26 @@ test('recurring series creates independent rooms, retries without data loss and 
  assert.equal((await post('/meet/api/rooms/schedule-series',{...params,times:[t,t]},cookie)).status,400);
  assert.equal((await post('/meet/api/rooms/schedule-series',params)).status,401);
 });
+
+test('owner administration is secret-protected, directory private, profile name and role enforced, suspension revokes session',async()=>{
+ const email='admin-managed@example.test',password='managed-password-123';
+ const reg=await post('/meet/api/account/register',{email,password,invite:env.WAMDAH_PILOT_INVITE});assert.equal(reg.status,200);const cookie=reg.headers.get('set-cookie').split(';')[0];
+ const admin=(action,data={},key='')=>worker.fetch(new Request(origin+'/meet/api/admin/'+action,{method:'POST',headers:{origin,'content-type':'application/json','x-wamdah-admin-key':key},body:JSON.stringify(data)}),env);
+ assert.equal((await admin('list')).status,503);
+ env.WAMDAH_ADMIN_KEY='test-admin-key-'.repeat(4);
+ try{
+ const key=env.WAMDAH_ADMIN_KEY;assert.equal((await admin('list',{},'wrong')).status,403);
+ assert.equal((await admin('status',{},key)).status,200);
+ const list=await (await admin('list',{},key)).json();assert.ok(list.entries.some(e=>e.email===email));assert.ok(list.entries.every(e=>!Object.hasOwn(e,'hash')&&!Object.hasOwn(e,'password')));
+ assert.equal((await post('/meet/api/account/profile',{name:'معلّم العربية'},cookie)).status,200);
+ const profile=await (await post('/meet/api/account/profile',{},cookie)).json();assert.equal(profile.name,'معلّم العربية');
+ const info=await (await admin('lookup',{email},key)).json();assert.equal(info.name,profile.name);assert.equal(info.role,'host');
+ assert.equal((await admin('update',{email,role:'participant'},key)).status,200);
+ assert.equal((await (await post('/meet/api/rooms/me',{},cookie)).json()).canHost,false);
+ assert.equal((await post('/meet/api/rooms/create',{},cookie)).status,403);
+ assert.equal((await admin('update',{email,disabled:true},key)).status,200);
+ assert.equal((await post('/meet/api/rooms/me',{},cookie)).status,401);assert.equal((await post('/meet/api/account/login',{email,password})).status,401);
+ assert.equal((await admin('update',{email,disabled:false,role:'host'},key)).status,200);assert.equal((await post('/meet/api/account/login',{email,password})).status,200);
+ assert.equal((await admin('update',{email,role:'admin'},key)).status,400);
+ }finally{delete env.WAMDAH_ADMIN_KEY}
+});
