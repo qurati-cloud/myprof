@@ -1,5 +1,11 @@
 // Translates only authored UI source, never meeting titles, files, names, chat or board data.
 const rows=`
+أولوية الصوت|Audio priority|Priorité audio
+فقد الصوت|Audio packet loss|Perte audio
+فقد الفيديو|Video packet loss|Perte vidéo
+تذبذب الصوت|Audio jitter|Gigue audio
+الرفع المتاح تقديريًا|Estimated upload bandwidth|Débit montant estimé
+
 جاري إعادة الاتصال تلقائيًا…|Reconnecting automatically…|Reconnexion automatique…
 تعذر استعادة الاتصال تلقائيًا؛ جرّب إعادة الاتصال أو افحص الشبكة.|Automatic recovery failed; reconnect or check your network.|Échec de la reconnexion automatique ; reconnectez-vous ou vérifiez le réseau.
 
