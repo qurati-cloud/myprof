@@ -82,12 +82,12 @@ jobs:
           await ready('/meet/devices',async r=>(await r.text()).includes('اختبار الأجهزة'));
           await ready('/meet/health',async r=>(await r.json()).ok===true);
           await ready('/meet/owner-setup.js',async r=>(await r.text()).includes('owner-bootstrap'));
-          await ready('/meet/account',async r=>{const h=await r.text();return h.includes('إنشاء حساب</button>')&&!h.includes('name="invite"')});
+          await ready('/meet/account',async r=>{const h=await r.text();return h.includes('name="firstName"')&&h.includes('name="lastName"')&&h.includes('name="remember"')&&!h.includes('name="invite"')});
           await ready('/meet/language.js',async r=>(await r.text()).includes('wamdah_meet_lang'));
           const adminDenied=await fetch(base+'/meet/api/admin/list',{method:'POST',headers:{origin:base,'content-type':'application/json'},body:'{}'});assert.equal(adminDenied.status,403);
           const denied=await fetch(base+'/meet/api/rooms/create',{method:'POST',headers:{origin:base,'content-type':'application/json'},body:'{}'});assert.equal(denied.status,401);
           const root=await fetch(base+'/');assert.equal(root.status,200);assert.ok(!(await root.text()).includes('اجتمع، تواصل، وتعاون.'));
-          console.log('Wamdah v13: automatic signed-in home, fresh client asset and existing features verified.');
+          console.log('Wamdah v14: named registration, remembered login, signed-in home and prior features verified.');
           NODE
       - name: Verify deployed client initializes in real browser
         run: |
@@ -99,7 +99,7 @@ jobs:
             const page=await browser.newPage();const errors=[];
             page.on('pageerror',e=>errors.push(e.message));
             await page.goto('https://wamdah.ca/meet',{waitUntil:'domcontentloaded'});
-            await page.waitForFunction(()=>document.querySelector('#status')?.textContent.includes('ثم اضغط تحقق'),{},{timeout:20000});
+            try{await page.waitForFunction(()=>document.body.dataset.accountChecked==='true',{},{timeout:20000});}catch(e){console.log('Page errors:',errors.join('; '),'status:',await page.locator('#status').textContent());throw e}
             assert.equal(errors.length,0,errors.join('; '));
             assert.equal(await page.locator('#create').isVisible(),false);
             console.log('Canonical deployed browser script executed; anonymous home correctly gated.');
