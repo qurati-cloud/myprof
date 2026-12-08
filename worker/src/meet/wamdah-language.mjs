@@ -1,5 +1,6 @@
 // Translates only authored UI source, never meeting titles, files, names, chat or board data.
 const rows=`
+التحقق من البريد الإلكتروني غير متاح حاليًا. لا يمكن إنشاء حساب جديد أو استعادة كلمة المرور حتى تفعيل خدمة البريد.|Email verification is currently unavailable. New registration and password recovery require email service activation.|La vérification du courriel est actuellement indisponible. L’inscription et la récupération du mot de passe nécessitent l’activation du service de courriel.
 تحديد وتحريك|Select and move|Sélectionner et déplacer
 فتح السبورة|Open whiteboard|Ouvrir le tableau
 إخفاء السبورة|Hide whiteboard|Masquer le tableau
