@@ -1,3 +1,4 @@
+import {recordingView,recordingAction} from './recording-state.mjs';
 import {roomFiles} from './files.mjs';
 import {applyGroup} from './group.mjs';
 // Product-independent, server-authoritative two-person room state.
@@ -37,10 +38,11 @@ export function applyRoom(previous,actor,action,data={},now=Date.now()){
   if(!host&&!guest){if(s.waiting===actor.id)return result({status:'waiting'},false);return fail(403,'not_admitted')}
   const cursor=Number.isSafeInteger(data.cursor)&&data.cursor>=0?data.cursor:0;
   const revision=Number.isSafeInteger(data.revision)?data.revision:-1;
-  return result({status:'admitted',host,peer:host?Boolean(s.guest):true,waiting:host&&Boolean(s.waiting),write:host||s.write,guestWrite:host?s.write:undefined,locked:s.locked,generation:s.generation,connectedClients:!!s.hostClient&&!!s.guestClient,activeClient:(host?s.hostClient:s.guestClient)===data.client,page:s.page,pageCount:s.pages.length+1,revision:s.revision,board:revision===s.revision?undefined:s.board,background:revision===s.revision?undefined:(s.background||null),chat:s.chat.filter(x=>x.seq>(Number.isSafeInteger(data.chatCursor)?data.chatCursor:0)),signals:s.signals.filter(x=>x.to===actor.id&&x.seq>cursor&&now-x.at<120000).map(({seq,kind,payload})=>({seq,kind,payload}))},false);
+  return result({status:'admitted',recording:recordingView(s,actor),host,peer:host?Boolean(s.guest):true,waiting:host&&Boolean(s.waiting),write:host||s.write,guestWrite:host?s.write:undefined,locked:s.locked,generation:s.generation,connectedClients:!!s.hostClient&&!!s.guestClient,activeClient:(host?s.hostClient:s.guestClient)===data.client,page:s.page,pageCount:s.pages.length+1,revision:s.revision,board:revision===s.revision?undefined:s.board,background:revision===s.revision?undefined:(s.background||null),chat:s.chat.filter(x=>x.seq>(Number.isSafeInteger(data.chatCursor)?data.chatCursor:0)),signals:s.signals.filter(x=>x.to===actor.id&&x.seq>cursor&&now-x.at<120000).map(({seq,kind,payload})=>({seq,kind,payload}))},false);
  }
  if(!host&&!guest)return fail(403,'not_admitted');
  if(['admit','reject','permission','lock','end','reset','page','archive'].includes(action)&&!host)return fail(403,'host_required');
+ if(action==='recording')return recordingAction(s,actor,data,now);
  if(action==='file')return roomFiles(s,actor,data,now);
  switch(action){
   case 'connect':{
