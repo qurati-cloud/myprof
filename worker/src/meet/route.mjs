@@ -4,7 +4,7 @@ import {MEET_HTML,MEET_JS} from './page.mjs';
 const root='/api/academy/meet';
 const headers={'cache-control':'no-store','referrer-policy':'no-referrer','x-content-type-options':'nosniff'};
 const reply=(body,status=200)=>Response.json(body,{status,headers});
-const actions=new Set(['join','poll','admit','reject','permission','lock','end','signal','board','reset','connect','restart','ice-config','page','archive']);
+const actions=new Set(['join','poll','admit','reject','permission','lock','end','signal','board','reset','connect','restart','ice-config','page','archive','chat']);
 export async function meetRoute(request,env,{getCookie,sha256,randomToken,isFirstParty,authenticate,product='myprof',pagePath='/academy/meet',jsPath='/academy/meet.js',apiRoot=root,html=MEET_HTML,script=MEET_JS}){
  if(!['myprof','wamdah'].includes(product))return reply({error:'invalid_product'},400);
  const path=new URL(request.url).pathname;
