@@ -5,6 +5,7 @@ export const PRODUCTS=['myprof','wamdah'];
 export function roomKey(product,room){if(!PRODUCTS.includes(product)||!/^[a-zA-Z0-9_-]{43}$/.test(room))throw Error('invalid_room');return product+':'+room}
 function fail(status,error){return {status,body:{error}}}
 function ok(body={},changed=false){return {status:200,body,changed}}
+function imageValid(image){return typeof image==='string'&&image.length<=96000&&image.startsWith('data:image/jpeg;base64,/9j/')&&/^[A-Za-z0-9+/]+={0,2}$/.test(image.slice(23))}
 function textValid(s){return s&&s.type==='text'&&typeof s.id==='string'&&/^[A-Za-z0-9_-]{1,64}$/.test(s.id)&&typeof s.text==='string'&&s.text.trim().length>0&&s.text.length<=1000&&['rtl','ltr'].includes(s.direction)&&Number.isFinite(s.size)&&s.size>=14&&s.size<=100&&Number.isFinite(s.x)&&s.x>=0&&s.x<=1200&&Number.isFinite(s.y)&&s.y>=0&&s.y<=640&&/^#[0-9a-f]{6}$/i.test(s.color)}
 function strokeValid(s){return s&&typeof s.id==='string'&&/^[a-zA-Z0-9_-]{1,64}$/.test(s.id)&&/^#[0-9a-f]{6}$/i.test(s.color)&&Number.isFinite(s.width)&&s.width>=1&&s.width<=30&&Array.isArray(s.points)&&s.points.length>=1&&s.points.length<=MAX_POINTS&&s.points.every(p=>Array.isArray(p)&&p.length===2&&p.every((n,i)=>Number.isFinite(n)&&n>=0&&n<=(i?640:1200)))}
 export function applyRoom(previous,actor,action,data={},now=Date.now()){
@@ -75,10 +76,10 @@ export function applyRoom(previous,actor,action,data={},now=Date.now()){
    if(s.chat.length>80)s.chat.shift();return result({seq:s.chatSeq});
   }
   case 'page':{
-   if(data.op!=='new'&&data.op!=='select')return fail(400,'invalid_operation');
+   if(!['new','select','import'].includes(data.op))return fail(400,'invalid_operation');
    const all=s.pages.slice();all.splice(s.page,0,{board:s.board,background:s.background});
-   if(data.op==='new'){if(all.length>=MAX_PAGES)return fail(409,'page_limit');all.push({board:[],background:null});}
-   const next=data.op==='new'?all.length-1:data.page;
+   if(data.op==='new'||data.op==='import'){if(all.length>=MAX_PAGES)return fail(409,'page_limit');if(data.op==='import'&&!imageValid(data.image))return fail(400,'invalid_image');all.push({board:[],background:data.op==='import'?data.image:null});}
+   const next=data.op==='new'||data.op==='import'?all.length-1:data.page;
    if(!Number.isInteger(next)||next<0||next>=all.length)return fail(400,'invalid_page');
    if(next===s.page)return result({page:s.page,revision:s.revision},false);
    const selected=all.splice(next,1)[0];s.page=next;s.pages=all;s.board=selected.board;s.background=selected.background;
@@ -94,7 +95,7 @@ export function applyRoom(previous,actor,action,data={},now=Date.now()){
    if(data.op==='background'){
     if(!host)return fail(403,'host_required');
     const image=data.image;
-    if(image!==null&&(typeof image!=='string'||image.length>24000||!image.startsWith('data:image/jpeg;base64,/9j/')||!(/^[A-Za-z0-9+/]+={0,2}$/).test(image.slice(23))))return fail(400,'invalid_image');
+    if(image!==null&&!imageValid(image))return fail(400,'invalid_image');
     s.background=image;
    }else if(data.op==='add'){
     if(data.stroke?.type==='text'?!textValid(data.stroke):!strokeValid(data.stroke))return fail(400,'invalid_stroke');
