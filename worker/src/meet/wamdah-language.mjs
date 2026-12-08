@@ -130,7 +130,7 @@ const rows=`
 اختيارية ولم تُفعّل افتراضيًا|is optional and not enabled by default|est facultatif et désactivé par défaut
 تثبيت التطبيق|Install app|Installer l’application
 تحقق من حسابي|Check my account|Vérifier mon compte
-إنشاء اجتماع|New meeting|Nouvelle réunion
+بدء اجتماع|Start meeting|Démarrer une réunion
 اجتماع جماعي (تجريبي|Group meeting (pilot|Réunion de groupe (pilote
 جدولة اجتماع|Schedule meeting|Planifier une réunion
 اجتماعاتي|My meetings|Mes réunions
