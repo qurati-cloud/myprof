@@ -73,3 +73,18 @@ test('paragraph alignment is persisted in shared text and archives and invalid a
  s=run(s,host,'board',{op:'editText',stroke:{...item,alignments:['center','justify','left']}}).state;
  assert.deepEqual(run(s,host,'archive').body.pages[0].board[0].alignments,['center','justify','left']);
 });
+
+test('selective erase, redo and formatting are authorized and preserved in both room modes',()=>{
+ for(const mode of ['individual','group']){
+ const h={id:'h',product:'wamdah',canHost:true},g={id:'s',product:'wamdah'};let s=run(null,h,'create',{mode}).state;s=run(s,g,'join').state;s=run(s,h,'admit',mode==='group'?{target:g.id}:{}).state;
+ const text={type:'text',id:'styled',text:'نص',direction:'rtl',size:32,x:500,y:100,color:'#123456',font:'traditional',bold:true,italic:true,underline:true};
+ assert.equal(run(s,h,'board',{op:'add',stroke:{...text,font:'bad'}}).status,400);
+ s=run(s,h,'board',{op:'add',stroke:text}).state;s=run(s,h,'board',{op:'add',stroke}).state;
+ s=run(s,h,'permission',{target:g.id,enabled:true}).state;assert.equal(run(s,g,'board',{op:'erase',id:text.id}).status,403);
+ s=run(s,h,'board',{op:'erase',id:text.id}).state;assert.equal(s.board.length,1);
+ assert.equal(run(s,g,'board',{op:'redo'}).changed,false);
+ s=run(s,h,'board',{op:'redo'}).state;assert.equal(s.board[0].font,'traditional');assert.equal(s.board[0].bold,true);assert.equal(run(s,h,'archive').body.pages[0].board[0].underline,true);
+ s=run(s,h,'board',{op:'undo'}).state;s=run(s,h,'board',{op:'redo'}).state;assert.equal(s.board.length,2);
+ s=run(s,h,'board',{op:'undo'}).state;s=run(s,h,'page',{op:'new'}).state;assert.equal(run(s,h,'board',{op:'redo',page:1}).changed,false);
+ }
+});
