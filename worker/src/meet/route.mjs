@@ -22,8 +22,8 @@ export async function meetRoute(request,env,{getCookie,sha256,randomToken,isFirs
  user=await env.DB.prepare(`SELECT u.id,u.role FROM academy_sessions s JOIN academy_users u ON u.id=s.user_id WHERE s.token_hash=? AND s.expires_at>? AND u.disabled=0 AND u.verified=1`).bind(await sha256(token),Date.now()).first();
  }
  if(!user)return reply({error:'unauthenticated'},401);
- const actor={product,id:await sha256(product+':meet:'+user.id),canHost:product==='wamdah'?user.canHost===true:['owner','admin','teacher'].includes(user.role)};
- if(path===apiRoot+'/me')return reply({canHost:actor.canHost});
+ const actor={product,name:product==='wamdah'&&typeof user.name==='string'?user.name.slice(0,60):'',id:await sha256(product+':meet:'+user.id),canHost:product==='wamdah'?user.canHost===true:['owner','admin','teacher'].includes(user.role)};
+ if(path===apiRoot+'/me')return reply({canHost:actor.canHost,name:actor.name});
  let data;try{
   const limit=100000,declared=Number(request.headers.get('content-length')||0);if(declared>limit)return reply({error:'too_large'},413);
   if(!request.body)return reply({error:'invalid_request'},400);
