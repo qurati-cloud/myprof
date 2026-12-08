@@ -97,25 +97,26 @@ await h.goto(base+entry);let invite;if(wamdah){assert.equal(await h.locator('#cr
  await g.reload();await g.locator('#join').click();await g.locator('#room').waitFor();await g.waitForFunction(()=>document.querySelector('#chatLog').textContent.includes('مرحبًا'));await g.waitForFunction(hasInk);await g.waitForFunction(()=>{const p=document.querySelector('#board').getContext('2d').getImageData(600,320,1,1).data;return p[0]>200&&p[1]<60&&p[2]<60});
  await h.locator('#end').click({trial:true});h.once('dialog',d=>d.accept());await h.locator('#end').click();await g.waitForFunction(()=>document.querySelector('#room').hidden);
  if(wamdah){
-  const more=await Promise.all(Array.from({length:4},()=>browser.newContext({permissions:['camera','microphone']})));
+  const groupSize=process.env.MEET_GROUP_SIZE==='8'?8:6;
+  const more=await Promise.all(Array.from({length:groupSize-2},()=>browser.newContext({permissions:['camera','microphone']})));
   const extra=await Promise.all(more.map(c=>c.newPage()));
   for(let i=0;i<extra.length;i++)await signIn(extra[i],'group-'+i+'@example.test');
   const pages=[h,g,...extra];
   await h.locator('#create').click();await h.locator('#link').waitFor();const groupLink=await h.locator('#link').inputValue();
   for(const p of pages.slice(1)){await p.goto(groupLink);await p.locator('#join').click();await p.waitForFunction(()=>document.querySelector('#status').textContent.includes('غرفة الانتظار'))}
-  for(let i=0;i<5;i++){await h.locator('#groupWaiting button').filter({hasText:'قبول'}).first().click();await h.waitForFunction(n=>document.querySelector('#groupMembers').children.length===n,i+2)}
+  for(let i=0;i<groupSize-1;i++){await h.locator('#groupWaiting button').filter({hasText:'قبول'}).first().click();await h.waitForFunction(n=>document.querySelector('#groupMembers').children.length===n,i+2)}
   for(const p of pages){await p.locator('#groupPanel').waitFor();await p.locator('#camera').click();await p.locator('#mic').click()}await h.locator('#audioProfile').selectOption('recitation');await h.waitForFunction(()=>{const t=document.querySelector('#local').srcObject?.getAudioTracks()[0];return t&&['echoCancellation','noiseSuppression','autoGainControl'].every(k=>t.getConstraints()[k]===false)});await h.locator('#rawAudioStatus').waitFor();assert.ok(await h.locator('#rawAudioStatus').textContent());await h.locator('#audioProfile').selectOption('speech');await h.waitForFunction(()=>{const t=document.querySelector('#local').srcObject?.getAudioTracks()[0];return t&&['echoCancellation','noiseSuppression','autoGainControl'].every(k=>t.getConstraints()[k]===true)});await h.locator('#rawAudioStatus').waitFor({state:'hidden'});
-  for(const p of pages)await p.waitForFunction(()=>{const videos=[...document.querySelectorAll('#groupVideos video')];return videos.length===5&&videos.every(v=>v.srcObject?.getTracks().length===2&&v.videoWidth>0)},{},{timeout:60000});
+  for(const p of pages)await p.waitForFunction(n=>{const videos=[...document.querySelectorAll('#groupVideos video')];return videos.length===n&&videos.every(v=>v.srcObject?.getTracks().length===2&&v.videoWidth>0)},groupSize-1,{timeout:90000});
   // Close a real connected peer to simulate a transport failure. Automatic recovery must keep local capture and membership.
   const oldClient=[...states.values()].find(s=>s.mode==='group'&&!s.ended).members[0].client;
   await h.evaluate(()=>{window.__testRecoveryMic=document.querySelector('#local').srcObject.getAudioTracks()[0];const pc=window.__testPeers.find(p=>p.connectionState==='connected');if(!pc)throw Error('No connected peer to interrupt');pc.close()});
   await h.waitForFunction(()=>document.querySelector('#connection').textContent.includes('إعادة الاتصال'),{},{timeout:20000});
   const deadline=Date.now()+45000;while(Date.now()<deadline&&[...states.values()].find(s=>s.mode==='group'&&!s.ended).members[0].client===oldClient)await h.waitForTimeout(250);
   assert.notEqual([...states.values()].find(s=>s.mode==='group'&&!s.ended).members[0].client,oldClient);
-  await h.waitForFunction(()=>{const vs=[...document.querySelectorAll('#groupVideos video')];return vs.length===5&&vs.every(v=>v.videoWidth>0)},{},{timeout:60000});
+  await h.waitForFunction(n=>{const vs=[...document.querySelectorAll('#groupVideos video')];return vs.length===n&&vs.every(v=>v.videoWidth>0)},groupSize-1,{timeout:90000});
   assert.equal(await h.evaluate(()=>document.querySelector('#local').srcObject.getAudioTracks()[0]===window.__testRecoveryMic),true);
   console.log('Group automatic reconnect recovered interrupted transport without replacing local microphone.');
-  await h.locator('#cameraQuality').selectOption('audio');await h.waitForFunction(()=>document.querySelector('#local').srcObject?.getVideoTracks()[0]?.getConstraints().frameRate?.ideal===3);await h.locator('#cameraQuality').selectOption('auto');await h.locator('#networkRefresh').click();await h.waitForFunction(()=>document.querySelectorAll('#networkReport p').length===5);assert.ok(await h.locator('#networkReport').textContent());
+  await h.locator('#cameraQuality').selectOption('audio');await h.waitForFunction(()=>document.querySelector('#local').srcObject?.getVideoTracks()[0]?.getConstraints().frameRate?.ideal===3);await h.locator('#cameraQuality').selectOption('auto');await h.locator('#networkRefresh').click();await h.waitForFunction(n=>document.querySelectorAll('#networkReport p').length===n,groupSize-1);assert.ok(await h.locator('#networkReport').textContent());
   const targetRow=h.locator('#groupMembers > div').filter({hasText:'مشارك 2'});
   await targetRow.getByRole('button',{name:'كتم الميكروفون',exact:true}).click();
   await g.waitForFunction(()=>document.querySelector('#mic').disabled&&!document.querySelector('#local').srcObject?.getAudioTracks().length);
@@ -146,8 +147,8 @@ await h.goto(base+entry);let invite;if(wamdah){assert.equal(await h.locator('#cr
   assert.equal(await h.locator('#boardArea').isVisible(),false);await h.locator('#boardToggle').click();await extra[0].locator('#boardArea').waitFor();await h.locator('#board').scrollIntoViewIfNeeded();const groupBox=await h.locator('#board').boundingBox();const gx=groupBox.x+groupBox.width*.2,gy=groupBox.y+Math.min(groupBox.height*.25,80);assert.equal(await h.evaluate(([x,y])=>document.elementFromPoint(x,y)?.id,[gx,gy]),'board','board pointer must be visible');await h.mouse.move(gx,gy);await h.mouse.down();await h.mouse.move(gx+Math.min(100,groupBox.width*.2),gy+35,{steps:12});await extra[0].waitForFunction(hasInk);const groupState=[...states.values()].find(s=>s.mode==='group'&&!s.ended);assert.equal(groupState.board.length,0,'group preview is visible before server commit');await h.mouse.up();await extra[0].waitForFunction(hasInk);
   await g.locator('#chatInput').fill('رسالة جماعية');await g.locator('#chatSend').click();for(const p of pages)await p.waitForFunction(()=>document.querySelector('#chatLog').textContent.includes('رسالة جماعية'));
   h.once('dialog',d=>d.accept());await h.locator('#groupMembers > div').filter({hasText:'مشارك 3'}).getByRole('button',{name:'إزالة'}).click();
-  await extra[0].waitForFunction(()=>document.querySelector('#room').hidden);await h.waitForFunction(()=>document.querySelectorAll('#groupVideos video').length===4);
-  await extra[1].locator('#leave').click();await h.waitForFunction(()=>document.querySelectorAll('#groupVideos video').length===3);
+  await extra[0].waitForFunction(()=>document.querySelector('#room').hidden);await h.waitForFunction(n=>document.querySelectorAll('#groupVideos video').length===n,groupSize-2);
+  await extra[1].locator('#leave').click();await h.waitForFunction(n=>document.querySelectorAll('#groupVideos video').length===n,groupSize-3);
   h.once('dialog',d=>d.accept());await h.locator('#end').click();await g.waitForFunction(()=>document.querySelector('#room').hidden);
   await h.locator('#scheduleToggle').click();await h.locator('#scheduleTitle').fill('موعد اختبار');
   const future=await h.evaluate(()=>{const d=new Date(Date.now()+3600000);const pad=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes())});
@@ -181,7 +182,7 @@ await h.goto(base+entry);let invite;if(wamdah){assert.equal(await h.locator('#cr
 
 
   console.log('Scheduled meeting link, owner history, early-entry gate, three weekly occurrences and retry idempotence verified.');
-  console.log('Six independent browser contexts: all thirty incoming media paths, admission, distinct write permission, group chat, removal and leave verified on one network.');
+  console.log(groupSize+' independent browser contexts: '+(groupSize*(groupSize-1))+' incoming media paths, admission, distinct write permission, group chat, removal and leave verified on one network.');
  }
  console.log('Two independent browser contexts: invitation, waiting, approval, synthetic audio/video, board persistence, PDF page rendering and export, chat, permissions and end verified. Same CI network; no WAN/TURN verification.');
 }finally{await browser?.close();await new Promise(resolve=>server.close(resolve))}
