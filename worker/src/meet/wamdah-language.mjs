@@ -1,5 +1,33 @@
 // Translates only authored UI source, never meeting titles, files, names, chat or board data.
 const rows=`
+اختبار الأجهزة|Device check|Test des appareils
+اختبار الكاميرا|Test camera|Tester la caméra
+اختبار الميكروفون|Test microphone|Tester le microphone
+إيقاف الأجهزة|Stop devices|Arrêter les appareils
+مستوى صوت الميكروفون|Microphone level|Niveau du microphone
+اختبار الاتصال بالخادم|Test server connection|Tester la connexion au serveur
+تكبير السبورة|Focus board|Agrandir le tableau
+تصغير السبورة|Exit board focus|Réduire le tableau
+فحص جودة الاتصال|Check connection quality|Vérifier la qualité de connexion
+جودة الكاميرا|Camera quality|Qualité de la caméra
+تلقائية|Automatic|Automatique
+اقتصادية|Data saver|Économique
+عالية|High|Élevée
+اتصال عبر الترحيل|Relayed connection|Connexion via relais
+اتصال مباشر|Direct connection|Connexion directe
+مسار غير محدد|Unknown route|Route inconnue
+فقد الحزم|Packet loss|Perte de paquets
+لا يوجد اتصال بمشارك بعد|No participant connection yet|Aucune connexion à un participant
+إنشاء حساب|Create account|Créer un compte
+تأكيد البريد الإلكتروني|Verify email|Confirmer le courriel
+حساب المدير يحتاج إلى تأكيد البريد أولًا|The owner account must verify its email first|Le compte propriétaire doit d’abord confirmer son courriel
+هذا الحساب لا يملك صلاحية الإدارة|This account has no administration permission|Ce compte ne possède pas les droits d’administration
+العودة إلى الاجتماعات|Back to meetings|Retour aux réunions
+التسجيل العادي|Regular registration|Inscription ordinaire
+على الكومبيوتر استخدم رمز التثبيت في شريط العنوان أو قائمة المتصفح.|On your computer use the install icon in the address bar or browser menu.|Sur votre ordinateur utilisez l’icône d’installation ou le menu du navigateur.
+في Chrome افتح القائمة، ثم تثبيت التطبيق أو إضافة إلى الشاشة الرئيسية.|In Chrome open the menu, then Install app or Add to Home Screen.|Dans Chrome ouvrez le menu, puis Installer ou Ajouter à l’écran d’accueil.
+على Mac في Safari اختر ملف ثم إضافة إلى Dock، أو استخدم تثبيت التطبيق في Chrome.|On Mac in Safari choose File then Add to Dock, or install in Chrome.|Sur Mac dans Safari choisissez Fichier puis Ajouter au Dock, ou installez dans Chrome.
+
 اجتمع، تواصل، وتعاون|Meet, connect and collaborate|Réunissez-vous, communiquez et collaborez
 اجتماعاتك ودروسك عن بُعد، في مساحة واحدة مع ومضة|Your online meetings and lessons in one space|Vos réunions et cours en ligne dans un seul espace
 سجّل الدخول للبدء، أو افتح رابط الاجتماع الذي أُرسل إليك|Sign in to start, or open the invitation you received|Connectez-vous ou ouvrez le lien reçu
