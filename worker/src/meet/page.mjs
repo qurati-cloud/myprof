@@ -13,7 +13,7 @@ function client(){
  let running=false,host=false,peer=false,write=false,guestWrite=false,locked=false,revision=-1,cursor=0,chatCursor=0,board=[],active=null,pc=null,offered=false,media={camera:null,mic:null,screen:null},senders={},pendingIce=[],epoch=0,generation=-1,registered=false,restartTimer=null,restartCount=0,restarting=false,channel=null,remoteDraft=null,lastPreview=0,textMode=false,pageIndex=0,pageCount=1,backgroundSource=null,backgroundImage=null,iceServers=[{urls:'stun:stun.cloudflare.com:3478'}];let clientId=crypto.randomUUID(),groupMode=false,groupMedia=null,groupSelf=null,groupIceReady=false,groupControlsKey='';const groupDrafts=new Map();
  const canvas=$('board'),ctx=canvas.getContext('2d');
  let pdfDocument=null,pdfTask=null,pdfBusy=false,pdfEpoch=0;
- const errors={unauthenticated:'سجّل الدخول أو أنشئ حسابًا مجانيًا من حسابي، ثم اضغط تحقق.',host_required:'إنشاء الحصة للمدرس أو المدير فقط.',room_unavailable:'الحصة غير متاحة أو انتهت صلاحيتها.',not_admitted:'لم يُسمح بالدخول.',read_only:'الكتابة غير مسموحة.',meet_unavailable:'خادم الاجتماعات غير مفعّل.',board_full:'بلغت السبورة الحد الحالي؛ احفظها قبل مسحها.',meeting_not_open:'لم يحن موعد الاجتماع بعد. يمكنك الدخول قبل الموعد بـ15 دقيقة.',invalid_schedule:'اختر موعدًا خلال الثلاثين يومًا المقبلة.'};
+ const errors={unauthenticated:'سجّل الدخول أو أنشئ حسابًا مجانيًا من حسابي.',host_required:'إنشاء الحصة للمدرس أو المدير فقط.',room_unavailable:'الحصة غير متاحة أو انتهت صلاحيتها.',not_admitted:'لم يُسمح بالدخول.',read_only:'الكتابة غير مسموحة.',meet_unavailable:'خادم الاجتماعات غير مفعّل.',board_full:'بلغت السبورة الحد الحالي؛ احفظها قبل مسحها.',meeting_not_open:'لم يحن موعد الاجتماع بعد. يمكنك الدخول قبل الموعد بـ15 دقيقة.',invalid_schedule:'اختر موعدًا خلال الثلاثين يومًا المقبلة.'};
  async function api(action,data={}){const res=await fetch('/api/academy/meet/'+action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({room,...data,...(action==='board'?{page:pageIndex}:{})})});let b;try{b=await res.json()}catch{throw Error('تعذر الاتصال بالخادم')}if(!res.ok){const e=Error(errors[b.error]||'تعذر إكمال العملية: '+(b.error||res.status));e.code=b.error;throw e}return b}
  const safe=fn=>async()=>{try{await fn()}catch(e){status(e.message)}};
  const isWamdah=location.pathname.startsWith('/meet');
@@ -164,7 +164,7 @@ function client(){
   try{const b=await api('me');$('create').hidden=!b.canHost;$('createGroup').hidden=!b.canHost||!isWamdah;$('scheduleToggle').hidden=$('historyToggle').hidden=$('createGroup').hidden;$('join').hidden=!room;
    if(isWamdah){$('check').hidden=true;const link=$('welcomeAccount');if(link)link.hidden=true;document.body.dataset.signedIn='true'}
    status(room?'اضغط دخول الحصة.':b.canHost?'يمكنك إنشاء حصة.':'افتح رابط الحصة الذي أرسله المدرس.');
-  }catch(e){$('check').hidden=false;if(e.code==='unauthenticated'){for(const id of ['create','createGroup','scheduleToggle','historyToggle','join','ownerAdminLink'])if($(id))$(id).hidden=true;const link=$('welcomeAccount');if(link)link.hidden=false;delete document.body.dataset.signedIn;}status(e.message)}
+  }catch(e){$('check').hidden=false;if(e.code==='unauthenticated'){for(const id of ['create','createGroup','scheduleToggle','historyToggle','join','ownerAdminLink'])if($(id))$(id).hidden=true;const link=$('welcomeAccount');if(link)link.hidden=false;delete document.body.dataset.signedIn;}status(e.message)}finally{if(isWamdah)document.body.dataset.accountChecked='true'}
  }
  $('check').onclick=refreshAccount;
  async function showHistory(){
