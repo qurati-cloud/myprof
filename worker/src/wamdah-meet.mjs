@@ -31,7 +31,7 @@ export default{async fetch(request,env){
   if(path==='/meet/admin.js'&&request.method==='GET')return new Response(translate(adminJs,lang),{headers:{...headers,'content-type':'application/javascript;charset=utf-8'}});
   if(path.startsWith('/meet/api/admin/'))return adminRoute(request,env);
   if(path.startsWith('/meet/api/account/'))return accountRoute(request,env);
-  if(path==='/meet'||path==='/meet/app.js'||path.startsWith('/meet/api/rooms/'))return meetRoute(request,env,{sha256,randomToken,isFirstParty:firstParty,authenticate:authenticateWamdah,product:'wamdah',pagePath:'/meet',jsPath:'/meet/app.js',apiRoot:'/meet/api/rooms',html:localizedHtml(html,lang),script:translate(script,lang)});
+  if(path==='/meet'||path==='/meet/app.js'||path.startsWith('/meet/api/rooms/'))return meetRoute(request,env,{sha256,randomToken,isFirstParty:firstParty,authenticate:authenticateWamdah,product:'wamdah',pagePath:'/meet',jsPath:'/meet/app.js',apiRoot:'/meet/api/rooms',html:path==='/meet'?localizedHtml(html,lang):html,script:path==='/meet/app.js'?translate(script,lang):script});
   return new Response('Not found',{status:404,headers});
  }catch{return Response.json({error:'meet_unavailable'},{status:503,headers})}
 }};
