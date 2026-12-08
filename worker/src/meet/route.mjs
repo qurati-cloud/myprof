@@ -13,7 +13,7 @@ export async function meetRoute(request,env,{getCookie,sha256,randomToken,isFirs
  if(!env.MEET_ROOMS||!env.DB)return reply({error:'meet_unavailable'},503);
  if(request.method!=='POST'||!isFirstParty(request))return reply({error:'forbidden'},403);
  const token=getCookie(request,'mp_academy');
- if(!token||!/^[-\\w]{43}$/.test(token))return reply({error:'unauthenticated'},401);
+ if(!token||! /^[A-Za-z0-9_-]{43}$/.test(token))return reply({error:'unauthenticated'},401);
  const user=await env.DB.prepare(`SELECT u.id,u.role FROM academy_sessions s JOIN academy_users u ON u.id=s.user_id WHERE s.token_hash=? AND s.expires_at>? AND u.disabled=0 AND u.verified=1`).bind(await sha256(token),Date.now()).first();
  if(!user)return reply({error:'unauthenticated'},401);
  const actor={product:'myprof',id:await sha256('myprof:meet:'+user.id),canHost:['owner','admin','teacher'].includes(user.role)};
