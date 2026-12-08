@@ -29,11 +29,14 @@ try{
  await h.locator('#admit').click();await g.locator('#room').waitFor();
  for(const p of [h,g]){await p.locator('#camera').click();await p.locator('#mic').click()}
  for(const p of [h,g])await p.waitForFunction(()=>{const v=document.querySelector('#remote');return v.srcObject?.getTracks().length===2&&v.videoWidth>0},{},{timeout:45000});
- const box=await h.locator('#board').boundingBox();await h.mouse.move(box.x+30,box.y+30);await h.mouse.down();await h.mouse.move(box.x+130,box.y+100,{steps:12});await h.mouse.up();
+ const box=await h.locator('#board').boundingBox();await h.mouse.move(box.x+30,box.y+30);await h.mouse.down();await h.mouse.move(box.x+130,box.y+100,{steps:12});
  const hasInk=()=>{const c=document.querySelector('#board'),a=c.getContext('2d').getImageData(0,0,c.width,c.height).data;return a.some((n,i)=>i%4!==3&&n<230)};
- await g.waitForFunction(hasInk);await g.waitForFunction(()=>document.querySelector('#undo').disabled);
+ await g.waitForFunction(hasInk);assert.equal([...states.values()][0].board.length,0,'remote sees ink before server commit');await h.mouse.up();await h.waitForFunction(()=>document.querySelector('#room').hidden===false);await g.waitForFunction(hasInk);await g.waitForFunction(()=>document.querySelector('#undo').disabled);
+ const jpeg=await h.evaluate(()=>{const c=document.createElement('canvas');c.width=100;c.height=100;const ctx=c.getContext('2d');ctx.fillStyle='red';ctx.fillRect(0,0,100,100);return c.toDataURL('image/jpeg').split(',')[1]});
+ h.once('dialog',d=>d.accept());await h.locator('#imageFile').setInputFiles({name:'lesson.jpg',mimeType:'image/jpeg',buffer:Buffer.from(jpeg,'base64')});
+ await g.waitForFunction(()=>{const p=document.querySelector('#board').getContext('2d').getImageData(600,320,1,1).data;return p[0]>200&&p[1]<60&&p[2]<60});
  await h.locator('#permit').click();await g.waitForFunction(()=>!document.querySelector('#undo').disabled);
- await g.reload();await g.locator('#join').click();await g.locator('#room').waitFor();await g.waitForFunction(hasInk);
+ await g.reload();await g.locator('#join').click();await g.locator('#room').waitFor();await g.waitForFunction(hasInk);await g.waitForFunction(()=>{const p=document.querySelector('#board').getContext('2d').getImageData(600,320,1,1).data;return p[0]>200&&p[1]<60&&p[2]<60});
  await h.locator('#end').click({trial:true});h.once('dialog',d=>d.accept());await h.locator('#end').click();await g.waitForFunction(()=>document.querySelector('#room').hidden);
  console.log('Two independent browser contexts: invitation, waiting, approval, synthetic audio/video, board persistence, permissions and end verified. Same CI network; no WAN/TURN verification.');
 }finally{await browser?.close();await new Promise(resolve=>server.close(resolve))}
