@@ -1,0 +1,39 @@
+// Test-only loopback server: real browser UI + WebRTC, simulated identity/storage.
+// Never deploy this server; it contains artificial test identities.
+import {createServer} from 'node:http';
+import {randomBytes,createHash} from 'node:crypto';
+import {chromium} from 'playwright';
+import assert from 'node:assert/strict';
+import {meetRoute} from './route.mjs';
+import {applyRoom} from './room.mjs';
+const teacher='t'.repeat(43),student='s'.repeat(43),states=new Map();
+const hash=async s=>createHash('sha256').update(s).digest('hex');
+const roles=new Map([[await hash(teacher),{id:'teacher',role:'teacher'}],[await hash(student),{id:'student',role:'student'}]]);
+const env={DB:{prepare(){return {bind(token){return {first:async()=>roles.get(token)||null}}}}},MEET_ROOMS:{idFromName:key=>key,get:key=>({fetch:async(url,req)=>{const x=JSON.parse(req.body);const result=applyRoom(states.get(key),x.actor,x.action,x.data);if(result.changed)states.set(key,result.state);return Response.json(result.body,{status:result.status})}})}};
+const server=createServer(async(req,res)=>{try{const chunks=[];for await(const c of req)chunks.push(c);const origin='http://'+req.headers.host;
+ const request=new Request(origin+req.url,{method:req.method,headers:req.headers,...(req.method==='POST'?{body:Buffer.concat(chunks)}:{})});
+ const result=await meetRoute(request,env,{getCookie:r=>r.headers.get('cookie')?.split(';').find(s=>s.trim().startsWith('mp_academy='))?.trim().slice(11),sha256:hash,randomToken:()=>randomBytes(32).toString('base64url'),isFirstParty:r=>r.headers.get('origin')===origin});
+ res.writeHead(result.status,Object.fromEntries(result.headers));res.end(Buffer.from(await result.arrayBuffer()));
+ }catch(e){res.writeHead(500);res.end('test server error');console.error(e)}});
+await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+const base='http://127.0.0.1:'+server.address().port;
+let browser;
+try{
+ browser=await chromium.launch({headless:true,args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream','--autoplay-policy=no-user-gesture-required']});
+ const contexts=await Promise.all([browser.newContext({permissions:['camera','microphone']}),browser.newContext({permissions:['camera','microphone']})]);
+ for(let i=0;i<2;i++)await contexts[i].addCookies([{name:'mp_academy',value:i?student:teacher,url:base}]);
+ const [h,g]=await Promise.all(contexts.map(c=>c.newPage()));
+ for(const p of [h,g])p.on('pageerror',e=>console.error('browser page error',e.message));
+ await h.goto(base+'/academy/meet');await h.locator('#create').click();await h.locator('#link').waitFor();const invite=await h.locator('#link').inputValue();assert.ok(invite.includes('#'));
+ await g.goto(invite);await g.locator('#join').click();await g.waitForFunction(()=>document.querySelector('#status').textContent.includes('غرفة الانتظار'));
+ await h.locator('#admit').click();await g.locator('#room').waitFor();
+ for(const p of [h,g]){await p.locator('#camera').click();await p.locator('#mic').click()}
+ for(const p of [h,g])await p.waitForFunction(()=>{const v=document.querySelector('#remote');return v.srcObject?.getTracks().length===2&&v.videoWidth>0},{},{timeout:45000});
+ const box=await h.locator('#board').boundingBox();await h.mouse.move(box.x+30,box.y+30);await h.mouse.down();await h.mouse.move(box.x+130,box.y+100,{steps:12});await h.mouse.up();
+ const hasInk=()=>{const c=document.querySelector('#board'),a=c.getContext('2d').getImageData(0,0,c.width,c.height).data;return a.some((n,i)=>i%4!==3&&n<230)};
+ await g.waitForFunction(hasInk);await g.waitForFunction(()=>document.querySelector('#undo').disabled);
+ await h.locator('#permit').click();await g.waitForFunction(()=>!document.querySelector('#undo').disabled);
+ await g.reload();await g.locator('#join').click();await g.locator('#room').waitFor();await g.waitForFunction(hasInk);
+ await h.locator('#end').click({trial:true});h.once('dialog',d=>d.accept());await h.locator('#end').click();await g.waitForFunction(()=>document.querySelector('#room').hidden);
+ console.log('Two independent browser contexts: invitation, waiting, approval, synthetic audio/video, board persistence, permissions and end verified. Same CI network; no WAN/TURN verification.');
+}finally{await browser?.close();await new Promise(resolve=>server.close(resolve))}
