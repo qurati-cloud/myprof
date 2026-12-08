@@ -1,3 +1,4 @@
+import {createSeries} from './series.mjs';
 import {iceConfiguration} from './ice.mjs';
 import {roomKey} from './room.mjs';
 import {MEET_HTML,MEET_JS} from './page.mjs';
@@ -35,6 +36,10 @@ export async function meetRoute(request,env,{getCookie,sha256,randomToken,isFirs
  const index=product==='wamdah'&&env.WAMDAH_IDENTITIES?env.WAMDAH_IDENTITIES.get(env.WAMDAH_IDENTITIES.idFromName('meet-index:'+actor.id)):null;
  const indexCall=(operation,extra={})=>index.fetch('https://identity.internal/',{method:'POST',body:JSON.stringify({action:operation,...extra})});
  if(action==='meeting-list')return index?indexCall('meeting-list'):reply({error:'not_found'},404);
+ if(action==='schedule-series'){
+  if(!index)return reply({error:'not_found'},404);if(!actor.canHost)return reply({error:'host_required'},403);
+  const series=await createSeries({data,actor,now:Date.now(),sha256,stubFor:id=>env.MEET_ROOMS.get(env.MEET_ROOMS.idFromName(roomKey(product,id))),indexCall});return reply(series.body,series.status);
+ }
  if(action==='create'&&product==='wamdah'){const title=typeof data.title==='string'?data.title.trim():'';if(title.length>100)return reply({error:'invalid_schedule'},400);if(data.startAt!==undefined&&(!Number.isSafeInteger(data.startAt)||data.startAt<Date.now()-60000||data.startAt>Date.now()+30*86400000))return reply({error:'invalid_schedule'},400);data.title=title||'اجتماع دون عنوان';}
 
  if(action==='create'){if(!actor.canHost)return reply({error:'host_required'},403);room=randomToken()}
