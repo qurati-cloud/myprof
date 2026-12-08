@@ -1,5 +1,7 @@
 // Translates only authored UI source, never meeting titles, files, names, chat or board data.
 const rows=`
+اجتماع فردي|Individual meeting|Réunion individuelle
+
 محاذاة الفقرات|Paragraph alignment|Alignement des paragraphes
 محاذاة لليمين|Align right|Aligner à droite
 محاذاة لليسار|Align left|Aligner à gauche
