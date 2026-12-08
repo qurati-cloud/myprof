@@ -1,3 +1,4 @@
+import {applyGroup} from './group.mjs';
 // Product-independent, server-authoritative two-person room state.
 const DAY=86400000;
 const MAX_POINTS=256, MAX_STROKES=800, MAX_TOTAL_POINTS=24000, MAX_PAGES=8;
@@ -11,6 +12,7 @@ function strokeValid(s){return s&&typeof s.id==='string'&&/^[a-zA-Z0-9_-]{1,64}$
 export function applyRoom(previous,actor,action,data={},now=Date.now()){
  if(!actor||typeof actor.id!=='string'||!PRODUCTS.includes(actor.product))return fail(401,'unauthenticated');
  if(!data||typeof data!=='object'||Array.isArray(data))return fail(400,'invalid_request');
+ if((action==='create'&&actor.product==='wamdah'&&data.mode==='group')||previous?.mode==='group')return applyGroup(previous,actor,action,data,now,applyRoom);
  if(action==='create'){
   if(previous)return fail(409,'room_exists');
   if(!actor.canHost)return fail(403,'host_required');
