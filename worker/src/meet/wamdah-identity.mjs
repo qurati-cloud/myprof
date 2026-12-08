@@ -11,8 +11,32 @@ async function passwordHash(password,salt){const key=await crypto.subtle.importK
 export class WamdahIdentity{
  constructor(ctx){this.ctx=ctx}
  async fetch(request){
-  const {action,password,token,purpose,entry,room,now=Date.now()}=await request.json();
+  const {action,password,token,purpose,entry,room,email,profileName,disabled,role,cursor,now=Date.now()}=await request.json();
   const storage=this.ctx.storage;
+  // Admin directory is a separate object, populated on registration and successful login.
+  if(action==='directory-upsert'){
+   if(!entry||!validEmail(entry.email)||! /^[a-f0-9]{64}$/.test(entry.key))return reply({error:'invalid_request'},400);
+   await storage.transaction(async tx=>{const key='directory:'+entry.key,old=await tx.get(key);await tx.put(key,{key:entry.key,email:entry.email,createdAt:old?.createdAt||entry.createdAt||now,lastSeen:now})});return reply({ok:true});
+  }
+  if(action==='directory-list'){
+   const rows=await storage.list({prefix:'directory:',limit:51,...(cursor?{startAfter:'directory:'+cursor}:{})});const entries=[...rows.values()].slice(0,50);return reply({entries,next:rows.size>50?entries.at(-1).key:null});
+  }
+  if(action==='admin-rate'){
+   const allowed=await storage.transaction(async tx=>{let rate=await tx.get('admin-rate')||{start:now,count:0};if(now-rate.start>=900000)rate={start:now,count:0};if(rate.count>=10)return false;rate.count++;await tx.put('admin-rate',rate);return true});if(allowed)await storage.setAlarm?.(now+900000);return reply({ok:allowed},allowed?200:429);
+  }
+  if(action==='admin-info'){
+   const a=await storage.get('account');return a?reply({exists:true,verified:a.verified===true,disabled:a.disabled===true,role:a.role||'host',name:a.name||'',createdAt:a.createdAt||null}):reply({exists:false},404);
+  }
+  if(action==='admin-update'){
+   if(disabled!==undefined&&typeof disabled!=='boolean'||role!==undefined&&!['host','participant'].includes(role)||disabled===undefined&&role===undefined)return reply({error:'invalid_request'},400);
+   return storage.transaction(async tx=>{const a=await tx.get('account');if(!a)return reply({error:'not_found'},404);if(disabled!==undefined)a.disabled=disabled;if(role!==undefined)a.role=role;await tx.put('account',a);if(disabled===true)for(const [k] of await tx.list({prefix:'session:'}))await tx.delete(k);return reply({ok:true})});
+  }
+  if(action==='profile'){
+   return storage.transaction(async tx=>{const session=await tx.get('session:'+token),a=await tx.get('account');if(!session||session.expires<=now||!a||a.disabled||a.id!==session.id)return reply({error:'unauthenticated'},401);
+    if(profileName!==undefined){if(typeof profileName!=='string'||profileName.trim().length<1||profileName.trim().length>60||/[\x00-\x1f\x7f]/.test(profileName))return reply({error:'invalid_request'},400);a.name=profileName.trim();await tx.put('account',a)}
+    return reply({name:a.name||'',verified:a.verified===true,role:a.role||'host'});
+   });
+  }
   if(action==='email-rate'){
    const accepted=await storage.transaction(async tx=>{let rate=await tx.get('email-rate')||{start:now,count:0};if(now-rate.start>=EMAIL_LIFETIME)rate={start:now,count:0};if(rate.count>=5)return false;rate.count++;await tx.put('email-rate',rate);return true});
    if(accepted)await storage.setAlarm?.(now+EMAIL_LIFETIME);
@@ -21,6 +45,7 @@ export class WamdahIdentity{
   if(action==='email-claim'){
    const result=await storage.transaction(async tx=>{
     const account=await tx.get('account');
+    if(account?.disabled)return false;
     const eligible=purpose==='register'?!account||account.verified!==true:purpose==='reset'&&account?.verified===true;
     if(!eligible)return false;
     const old=await tx.get('email-link');
@@ -35,10 +60,10 @@ export class WamdahIdentity{
    const salt=randomToken(),hash=await passwordHash(password,salt);
    const success=await storage.transaction(async tx=>{
     const link=await tx.get('email-link'),account=await tx.get('account');
-    if(!link||link.expires<=now||!equal(link.hash,token))return false;
+    if(!link||link.expires<=now||!equal(link.hash,token)||account?.disabled)return false;
     if(link.purpose==='register'&&account?.verified===true||link.purpose==='reset'&&account?.verified!==true)return false;
     const id=link.purpose==='reset'?account.id:randomToken();
-    await tx.put('account',{salt,hash,id,verified:true});await tx.delete('email-link');for(const [key] of await tx.list({prefix:'session:'}))await tx.delete(key);return true;
+    await tx.put('account',{salt,hash,id,verified:true,createdAt:account?.createdAt||now,role:account?.role||'host',name:account?.name||''});await tx.delete('email-link');for(const [key] of await tx.list({prefix:'session:'}))await tx.delete(key);return true;
    });return success?reply({ok:true}):reply({error:'invalid_activation'},400);
   }
   // Separate owner-index objects; only the authenticated Meet router can call these.
@@ -54,7 +79,7 @@ export class WamdahIdentity{
     await tx.put('meeting-index',list);return reply({ok:true});
    });
   }
-  if(action==='session'){const session=await storage.get('session:'+token);return session&&session.expires>now?reply({id:session.id,canHost:true}):reply({error:'unauthenticated'},401)}
+  if(action==='session'){const session=await storage.get('session:'+token),a=await storage.get('account');return session&&session.expires>now&&a&&!a.disabled&&a.id===session.id?reply({id:session.id,canHost:(a.role||'host')==='host',name:a.name||'',verified:a.verified===true}):reply({error:'unauthenticated'},401)}
   if(action==='logout'){await storage.delete('session:'+token);return reply({ok:true})}
   if(!['register','login'].includes(action))return reply({error:'not_found'},404);
   if(typeof password!=='string'||password.length<12||password.length>256)return reply({error:'invalid_password'},400);
@@ -67,17 +92,17 @@ export class WamdahIdentity{
    if(action==='register'){
     if(account)return {error:'account_unavailable',status:409};
     const salt=randomToken(),hash=await passwordHash(password,salt),id=randomToken();
-    await tx.put('account',{salt,hash,id});
+    await tx.put('account',{salt,hash,id,createdAt:now,role:'host'});
     return {id,hash};
    }
-   if(!account||!equal(account.hash,await passwordHash(password,account.salt)))return {error:'invalid_login',status:401};
+   if(!account||account.disabled||!equal(account.hash,await passwordHash(password,account.salt)))return {error:'invalid_login',status:401};
    return {id:account.id,hash:account.hash};
   });
   if(result.error)return reply({error:result.error},result.status);
   const key=await sha256(token);
   // A bounded number of short-lived sessions per identity.
   const issued=await storage.transaction(async tx=>{
-   const current=await tx.get('account');if(!current||current.id!==result.id||!equal(current.hash,result.hash))return false;
+   const current=await tx.get('account');if(!current||current.disabled||current.id!==result.id||!equal(current.hash,result.hash))return false;
    const sessions=await tx.list({prefix:'session:'});
    for(const [k,v] of sessions)if(v.expires<=now)await tx.delete(k);
    const live=Array.from(sessions.entries()).filter(([,v])=>v.expires>now).sort((a,b)=>a[1].expires-b[1].expires);
@@ -89,8 +114,8 @@ export class WamdahIdentity{
 }
 const cookieName='wamdah_meet_session';
 function sessionCookie(request){const v=request.headers.get('cookie')?.split(';').map(s=>s.trim()).find(s=>s.startsWith(cookieName+'='))?.slice(cookieName.length+1)||'';return /^[a-f0-9]{64}[.][A-Za-z0-9_-]{43}$/.test(v)?v:null}
-function identityStub(env,key){return env.WAMDAH_IDENTITIES.get(env.WAMDAH_IDENTITIES.idFromName(key))}
-const internal=(stub,data)=>stub.fetch('https://identity.internal/',{method:'POST',body:JSON.stringify(data)});
+export function identityStub(env,key){return env.WAMDAH_IDENTITIES.get(env.WAMDAH_IDENTITIES.idFromName(key))}
+export const internal=(stub,data)=>stub.fetch('https://identity.internal/',{method:'POST',body:JSON.stringify(data)});
 export const firstParty=request=>request.headers.get('origin')===new URL(request.url).origin;
 export async function authenticateWamdah(request,env){const cookie=sessionCookie(request);if(!cookie||!env.WAMDAH_IDENTITIES)return null;const [key,token]=cookie.split('.');const result=await internal(identityStub(env,key),{action:'session',token:await sha256(token)});return result.ok?result.json():null}
 const setCookie=(value,age)=>cookieName+'='+value+'; Path=/meet; Secure; HttpOnly; SameSite=Strict; Max-Age='+age;
@@ -99,6 +124,7 @@ export async function accountRoute(request,env){
  if(!env.WAMDAH_IDENTITIES)return reply({error:'unavailable'},503);
  const action=new URL(request.url).pathname.split('/').at(-1);
  if(action==='logout'){const value=sessionCookie(request);if(value){const [key,token]=value.split('.');await internal(identityStub(env,key),{action:'logout',token:await sha256(token)})}return reply({ok:true},200,{'set-cookie':setCookie('',0)})}
+ if(action==='profile'){const value=sessionCookie(request);if(!value)return reply({error:'unauthenticated'},401);const [key,token]=value.split('.');let data;try{const raw=await request.text();if(raw.length>1024)return reply({error:'too_large'},413);data=JSON.parse(raw)}catch{return reply({error:'invalid_request'},400)}return internal(identityStub(env,key),{action:'profile',token:await sha256(token),profileName:data?.name})}
  if(!['register','login','request-register','request-reset','complete-email'].includes(action))return reply({error:'not_found'},404);
  const raw=await request.text();if(raw.length>4096)return reply({error:'too_large'},413);
  let data;try{data=JSON.parse(raw)}catch{return reply({error:'invalid_request'},400)}
@@ -109,7 +135,7 @@ export async function accountRoute(request,env){
   const stub=identityStub(env,await sha256('wamdah-account:'+email));
   if(action==='complete-email'){
    if(typeof data.token!=='string'||!tokenPattern.test(data.token))return reply({error:'invalid_activation'},400);
-   return internal(stub,{action:'email-complete',token:await sha256(data.token),password:data.password});
+   const completed=await internal(stub,{action:'email-complete',token:await sha256(data.token),password:data.password});if(completed.ok)await indexIdentity(env,email,await sha256('wamdah-account:'+email));return completed;
   }
   const limit=identityStub(env,await sha256('wamdah-email-rate:'+(request.headers.get('CF-Connecting-IP')||'unknown')));
   if(!(await internal(limit,{action:'email-rate'})).ok)return reply({error:'try_later'},429);
@@ -127,5 +153,8 @@ export async function accountRoute(request,env){
  const key=await sha256('wamdah-account:'+email),token=randomToken();
  const result=await internal(identityStub(env,key),{action,password:data.password,token});
  if(!result.ok)return result;
+ await indexIdentity(env,email,key);
  return reply({ok:true},200,{'set-cookie':setCookie(key+'.'+token,28800)});
 }
+
+async function indexIdentity(env,email,key){try{await internal(identityStub(env,'meet-admin-directory'),{action:'directory-upsert',entry:{email,key}})}catch{}}
