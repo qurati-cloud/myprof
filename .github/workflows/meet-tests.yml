@@ -21,4 +21,6 @@ jobs:
       - run: npm install --no-save --ignore-scripts playwright@1.56.1
       - run: npx playwright install --with-deps chromium
       - run: node worker/src/meet/browser-smoke.mjs
+        env:
+          MEET_PRODUCT: wamdah
         timeout-minutes: 4
