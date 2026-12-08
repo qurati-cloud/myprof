@@ -1,5 +1,12 @@
 // Translates only authored UI source, never meeting titles, files, names, chat or board data.
 const rows=`
+الاسم الأول|First name|Prénom
+اسم العائلة|Last name|Nom de famille
+إنشاء حساب جديد|Create a new account|Créer un nouveau compte
+أدخل الاسم الأول واسم العائلة.|Enter your first and last name.|Saisissez votre prénom et votre nom.
+إبقائي مسجّل الدخول على هذا الجهاز (30 يومًا)|Keep me signed in on this device (30 days)|Rester connecté sur cet appareil (30 jours)
+الدخول باستخدام حساب خارجي (قيد الإعداد)|External account sign-in (not yet enabled)|Connexion via un compte externe (pas encore activée)
+
 اختبار الأجهزة|Device check|Test des appareils
 اختبار الكاميرا|Test camera|Tester la caméra
 اختبار الميكروفون|Test microphone|Tester le microphone
