@@ -106,6 +106,15 @@ await h.goto(base+entry);let invite;if(wamdah){assert.equal(await h.locator('#cr
   for(let i=0;i<5;i++){await h.locator('#groupWaiting button').filter({hasText:'قبول'}).first().click();await h.waitForFunction(n=>document.querySelector('#groupMembers').children.length===n,i+2)}
   for(const p of pages){await p.locator('#groupPanel').waitFor();await p.locator('#camera').click();await p.locator('#mic').click()}await h.locator('#audioProfile').selectOption('recitation');await h.waitForFunction(()=>{const t=document.querySelector('#local').srcObject?.getAudioTracks()[0];return t&&t.getConstraints().noiseSuppression===false});await h.locator('#audioProfile').selectOption('speech');await h.waitForFunction(()=>document.querySelector('#local').srcObject?.getAudioTracks()[0]?.getConstraints().noiseSuppression===true);
   for(const p of pages)await p.waitForFunction(()=>{const videos=[...document.querySelectorAll('#groupVideos video')];return videos.length===5&&videos.every(v=>v.srcObject?.getTracks().length===2&&v.videoWidth>0)},{},{timeout:60000});
+  // Close a real connected peer to simulate a transport failure. Automatic recovery must keep local capture and membership.
+  const oldClient=[...states.values()].find(s=>s.mode==='group'&&!s.ended).members[0].client;
+  await h.evaluate(()=>{window.__testRecoveryMic=document.querySelector('#local').srcObject.getAudioTracks()[0];const pc=window.__testPeers.find(p=>p.connectionState==='connected');if(!pc)throw Error('No connected peer to interrupt');pc.close()});
+  await h.waitForFunction(()=>document.querySelector('#connection').textContent.includes('إعادة الاتصال'),{},{timeout:20000});
+  const deadline=Date.now()+45000;while(Date.now()<deadline&&[...states.values()].find(s=>s.mode==='group'&&!s.ended).members[0].client===oldClient)await h.waitForTimeout(250);
+  assert.notEqual([...states.values()].find(s=>s.mode==='group'&&!s.ended).members[0].client,oldClient);
+  await h.waitForFunction(()=>{const vs=[...document.querySelectorAll('#groupVideos video')];return vs.length===5&&vs.every(v=>v.videoWidth>0)},{},{timeout:60000});
+  assert.equal(await h.evaluate(()=>document.querySelector('#local').srcObject.getAudioTracks()[0]===window.__testRecoveryMic),true);
+  console.log('Group automatic reconnect recovered interrupted transport without replacing local microphone.');
   const targetRow=h.locator('#groupMembers > div').filter({hasText:'مشارك 2'});
   await targetRow.getByRole('button',{name:'كتم الميكروفون',exact:true}).click();
   await g.waitForFunction(()=>document.querySelector('#mic').disabled&&!document.querySelector('#local').srcObject?.getAudioTracks().length);
