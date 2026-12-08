@@ -3,9 +3,9 @@ test('Wamdah PWA is scoped to Meet and does not cache private responses',async()
 test('install icons have valid PNG dimensions and image data',()=>{for(const size of [192,512]){const buf=Buffer.from(pngIcon(size));assert.equal(buf.readUInt32BE(16),size);assert.equal(buf.readUInt32BE(20),size);assert.equal(buf[25],3);const chunks=[];let pos=8;while(pos<buf.length){const n=buf.readUInt32BE(pos),type=buf.toString('ascii',pos+4,pos+8);if(type==='IDAT')chunks.push(buf.subarray(pos+8,pos+8+n));pos+=n+12}assert.equal(inflateSync(Buffer.concat(chunks)).length,(size+1)*size);assert.equal(pos,buf.length)}});
 
 
-function installHarness({ua='',platform='',touch=0,lang='ar',standalone=false,mode=false}={}){
+function installHarness({ua='',platform='',touch=0,lang='ar',standalone=false,mode=false,storageMap=new Map()}={}){
  const listeners={},b={hidden:true,dataset:{}},hint={hidden:true};let registered;
- const sandbox={document:{documentElement:{lang},getElementById:id=>id==='installMeet'?b:hint},navigator:{userAgent:ua,platform,maxTouchPoints:touch,standalone,serviceWorker:{register:async(...args)=>{registered=args}}},matchMedia:q=>({matches:mode&&q.includes('standalone'),addEventListener(){}}),addEventListener:(name,cb)=>{listeners[name]=cb}};
+ const sandbox={localStorage:{getItem:k=>storageMap.get(k)||null,setItem:(k,v)=>storageMap.set(k,v),removeItem:k=>storageMap.delete(k)},document:{documentElement:{lang},getElementById:id=>id==='installMeet'?b:hint},navigator:{userAgent:ua,platform,maxTouchPoints:touch,standalone,serviceWorker:{register:async(...args)=>{registered=args}}},matchMedia:q=>({matches:mode&&q.includes('standalone'),addEventListener(){}}),addEventListener:(name,cb)=>{listeners[name]=cb}};
  vm.runInNewContext(installJs,sandbox);return{b,hint,listeners,registered};
 }
 test('installation automatically selects iPad, Android, Mac Safari and Windows',async()=>{
@@ -23,3 +23,5 @@ test('native installation prompt is preferred; installation event and standalone
  await h.b.onclick();assert.equal(prompts,1);assert.equal(prevented,true);assert.equal(h.hint.hidden,true);
  h.listeners.appinstalled();assert.equal(h.b.hidden,true);assert.equal(installHarness({mode:true}).b.hidden,true);assert.equal(installHarness({standalone:true}).b.hidden,true);
 });
+
+test('remember confirmed installation in browser and allow a new native offer after uninstall',async()=>{const storageMap=new Map();const app=installHarness({standalone:true,storageMap});assert.equal(app.b.hidden,true);const tab=installHarness({ua:'Mozilla Macintosh Chrome',platform:'MacIntel',storageMap});assert.equal(tab.b.hidden,true);tab.listeners.beforeinstallprompt({preventDefault(){},prompt:async()=>{},userChoice:Promise.resolve({outcome:'dismissed'})});assert.equal(tab.b.hidden,false);const next=installHarness({storageMap});assert.equal(next.b.hidden,false);tab.listeners.appinstalled();assert.equal(installHarness({storageMap}).b.hidden,true);});
