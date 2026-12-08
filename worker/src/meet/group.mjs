@@ -28,7 +28,7 @@ export function applyGroup(previous,actor,action,data,now,legacy){
   const revision=Number.isSafeInteger(data.revision)?data.revision:-1,cursor=Number.isSafeInteger(data.cursor)?data.cursor:0;
   const before=s.signals.length;
   if(member.client===data.client)s.signals=s.signals.filter(x=>now-x.at<120000&&!(x.to===actor.id&&x.seq<=cursor));
-  return result({status:'admitted',recording:recordingView(s,actor),mode:'group',host,self:actor.id,peer:s.members.length>1,write:host||member.write,locked:s.locked,activeClient:member.client===data.client,waiting:host&&s.queue.length>0,waitingList:host?s.queue:[],members:s.members.map(({id,number,client,write})=>({id,number,client,write,host:id===s.host})),page:s.page,pageCount:s.pages.length+1,revision:s.revision,board:revision===s.revision?undefined:s.board,background:revision===s.revision?undefined:s.background,chat:s.chat.filter(x=>x.seq>(data.chatCursor||0)),signals:s.signals.filter(x=>x.to===actor.id&&x.seq>cursor&&now-x.at<120000).map(({seq,kind,payload,from,pair})=>({seq,kind,payload,from,pair}))},s.signals.length!==before);
+  return result({status:'admitted',recording:recordingView(s,actor,now),mode:'group',host,self:actor.id,peer:s.members.length>1,write:host||member.write,locked:s.locked,activeClient:member.client===data.client,waiting:host&&s.queue.length>0,waitingList:host?s.queue:[],members:s.members.map(({id,number,client,write})=>({id,number,client,write,host:id===s.host})),page:s.page,pageCount:s.pages.length+1,revision:s.revision,board:revision===s.revision?undefined:s.board,background:revision===s.revision?undefined:s.background,chat:s.chat.filter(x=>x.seq>(data.chatCursor||0)),signals:s.signals.filter(x=>x.to===actor.id&&x.seq>cursor&&now-x.at<120000).map(({seq,kind,payload,from,pair})=>({seq,kind,payload,from,pair}))},s.signals.length!==before);
  }
  if(!member)return fail(403,'not_admitted');
  if(['admit','reject','permission','kick','lock','end','page','archive'].includes(action)&&!host)return fail(403,'host_required');
@@ -39,6 +39,7 @@ export function applyGroup(previous,actor,action,data,now,legacy){
  }
  if(action==='admit'||action==='reject'){
   const index=s.queue.findIndex(x=>x.id===data.target);if(index<0)return fail(409,'no_waiting');
+  if(action==='admit'&&recordingView(s,actor,now))return fail(409,'recording_pending');
   if(action==='admit'&&s.members.length>=MAX)return fail(409,'room_full');
   if(action==='reject'&&s.denied.length>=32)return fail(409,'limit');
   const [m]=s.queue.splice(index,1);if(action==='admit')s.members.push({...m,client:null,write:false,joined:now});else s.denied.push(m.id);return result();
