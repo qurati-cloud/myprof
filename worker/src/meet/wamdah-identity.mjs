@@ -1,4 +1,4 @@
-// Independent Wamdah accounts for an invite-only pilot. No Academy data or bindings.
+// Independent Wamdah accounts, with ordinary registration and optional email verification. No Academy data or bindings.
 const HOURS=8*3600000,EMAIL_LIFETIME=30*60*1000;
 const validEmail=email=>typeof email==='string'&&email.length<=254&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 const tokenPattern=/^[A-Za-z0-9_-]{43}$/;
@@ -125,12 +125,13 @@ function sessionCookie(request){const v=request.headers.get('cookie')?.split(';'
 export function identityStub(env,key){return env.WAMDAH_IDENTITIES.get(env.WAMDAH_IDENTITIES.idFromName(key))}
 export const internal=(stub,data)=>stub.fetch('https://identity.internal/',{method:'POST',body:JSON.stringify(data)});
 export const firstParty=request=>request.headers.get('origin')===new URL(request.url).origin;
-export async function authenticateWamdah(request,env){const cookie=sessionCookie(request);if(!cookie||!env.WAMDAH_IDENTITIES)return null;const [key,token]=cookie.split('.');const result=await internal(identityStub(env,key),{action:'session',token:await sha256(token)});return result.ok?result.json():null}
+export async function authenticateWamdah(request,env){const cookie=sessionCookie(request);if(!cookie||!env.WAMDAH_IDENTITIES)return null;const [key,token]=cookie.split('.');const result=await internal(identityStub(env,key),{action:'session',token:await sha256(token)});if(!result.ok)return null;const user=await result.json(),owner=String(env.WAMDAH_ADMIN_EMAIL||'').trim().toLowerCase();return {...user,isAdmin:!!(validEmail(owner)&&user.verified&&equal(key,await sha256('wamdah-account:'+owner)))} }
 const setCookie=(value,age)=>cookieName+'='+value+'; Path=/meet; Secure; HttpOnly; SameSite=Strict; Max-Age='+age;
 export async function accountRoute(request,env){
  if(request.method!=='POST'||!firstParty(request))return reply({error:'forbidden'},403);
  if(!env.WAMDAH_IDENTITIES)return reply({error:'unavailable'},503);
  const action=new URL(request.url).pathname.split('/').at(-1);
+ if(action==='me'){const user=await authenticateWamdah(request,env);return user?reply({isAdmin:user.isAdmin,verified:user.verified,name:user.name}):reply({error:'unauthenticated'},401)}
  if(action==='logout'){const value=sessionCookie(request);if(value){const [key,token]=value.split('.');await internal(identityStub(env,key),{action:'logout',token:await sha256(token)})}return reply({ok:true},200,{'set-cookie':setCookie('',0)})}
  if(action==='password-change'){const value=sessionCookie(request);if(!value)return reply({error:'unauthenticated'},401);const [key,token]=value.split('.');let data;try{const raw=await request.text();if(raw.length>2048)return reply({error:'too_large'},413);data=JSON.parse(raw)}catch{return reply({error:'invalid_request'},400)}const result=await internal(identityStub(env,key),{action:'password-change',token:await sha256(token),password:data?.password,newPassword:data?.newPassword});return result.ok?reply({ok:true},200,{'set-cookie':setCookie('',0)}):result}
  if(action==='profile'){const value=sessionCookie(request);if(!value)return reply({error:'unauthenticated'},401);const [key,token]=value.split('.');let data;try{const raw=await request.text();if(raw.length>1024)return reply({error:'too_large'},413);data=JSON.parse(raw)}catch{return reply({error:'invalid_request'},400)}return internal(identityStub(env,key),{action:'profile',token:await sha256(token),profileName:data?.name})}
@@ -157,8 +158,13 @@ export async function accountRoute(request,env){
   try{const sent=await (env.WAMDAH_EMAIL_FETCH||fetch)('https://api.resend.com/emails',{method:'POST',headers:{authorization:'Bearer '+env.WAMDAH_RESEND_KEY,'content-type':'application/json'},body:JSON.stringify({from:env.WAMDAH_EMAIL_FROM,to:[email],subject,text:[subject,url.href,'الرابط صالح لمدة 30 دقيقة.'].join(String.fromCharCode(10))}),signal:AbortSignal.timeout(7000)});if(sent.ok)return reply({ok:true},202)}catch{}
   await internal(stub,{action:'email-release',token:hash});return reply({error:'email_unavailable'},503);
  }
- if(action==='register'&&(typeof env.WAMDAH_PILOT_INVITE!=='string'||env.WAMDAH_PILOT_INVITE.length<24||typeof data.invite!=='string'||!equal(await sha256(data.invite),await sha256(env.WAMDAH_PILOT_INVITE))))return reply({error:'registration_invite_required'},403);
- // Pilot access is not email verification. Never use these accounts for email recovery.
+ if(action==='register'){
+  const owner=String(env.WAMDAH_ADMIN_EMAIL||'').trim().toLowerCase();
+  if(owner&&email===owner)return reply({error:'owner_verification_required'},403);
+  const limit=identityStub(env,await sha256('wamdah-register-rate:'+(request.headers.get('CF-Connecting-IP')||'unknown')));
+  if(!(await internal(limit,{action:'email-rate'})).ok)return reply({error:'try_later'},429);
+ }
+ // Ordinary accounts may start without email delivery; unverified email never confers administrative rights or recovery.
  const key=await sha256('wamdah-account:'+email),token=randomToken();
  const result=await internal(identityStub(env,key),{action,password:data.password,token});
  if(!result.ok)return result;
