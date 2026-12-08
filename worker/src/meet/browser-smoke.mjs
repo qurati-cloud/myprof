@@ -38,7 +38,7 @@ try{
   if(owner){env.WAMDAH_OWNER_SETUP='test-only-owner-setup-code-1234567890';const result=await p.evaluate(async data=>{const r=await fetch('/meet/api/account/owner-bootstrap',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(data)});return r.status},{email,password,setup:env.WAMDAH_OWNER_SETUP});assert.equal(result,200);delete env.WAMDAH_OWNER_SETUP}
   else{
    await p.locator('#modeRegister').click();await p.locator('[name=firstName]').fill('Test');await p.locator('[name=lastName]').fill('Participant');await p.locator('[name=email]').fill(email);await p.locator('[name=password]').fill(password);await p.locator('[value=register]').click();
-   await p.waitForFunction(()=>document.querySelector('#status').textContent.includes('أرسلنا رابط تأكيد'));
+   await p.waitForFunction(()=>document.querySelector('#status').textContent.includes('أرسلنا رابط تأكيد')).catch(async e=>{console.error('Synthetic signup status:',await p.locator('#status').textContent());throw e});
    const fragment=verificationMessage.text.match(/#verify-[a-f0-9]{64}\.[A-Za-z0-9_-]{43}/)[0];await p.goto(base+'/meet/account'+fragment);
    await p.waitForFunction(()=>document.querySelector('#status').textContent.includes('تم تأكيد بريدك الإلكتروني'));
   }
@@ -98,7 +98,7 @@ await h.goto(base+entry);let invite;if(wamdah){assert.equal(await h.locator('#cr
  await h.locator('#end').click({trial:true});h.once('dialog',d=>d.accept());await h.locator('#end').click();await g.waitForFunction(()=>document.querySelector('#room').hidden);
  if(wamdah){
   const groupSize=process.env.MEET_GROUP_SIZE==='8'?8:6;
-  const more=await Promise.all(Array.from({length:groupSize-2},()=>browser.newContext({permissions:['camera','microphone']})));
+  const more=await Promise.all(Array.from({length:groupSize-2},(_,i)=>browser.newContext({permissions:['camera','microphone'],extraHTTPHeaders:{'CF-Connecting-IP':'192.0.2.'+(i+10)}})));
   const extra=await Promise.all(more.map(c=>c.newPage()));
   for(let i=0;i<extra.length;i++)await signIn(extra[i],'group-'+i+'@example.test');
   const pages=[h,g,...extra];
