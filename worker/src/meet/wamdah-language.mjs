@@ -1,5 +1,16 @@
 // Translates only authored UI source, never meeting titles, files, names, chat or board data.
 const rows=`
+اختبار مسار الاتصال المباشر|Test direct connection path|Tester le chemin de connexion directe
+لا يستخدم هذا الفحص الكاميرا أو الميكروفون، ولا يعرض عناوين الشبكة.|This test uses neither camera nor microphone and displays no network addresses.|Ce test n’utilise ni caméra ni micro et n’affiche aucune adresse réseau.
+المتصفح لا يدعم WebRTC|WebRTC is not supported by this browser|Ce navigateur ne prend pas en charge WebRTC
+نجح تبادل البيانات المحلي عبر WebRTC.|Local WebRTC data exchange succeeded.|Échange local de données WebRTC réussi.
+لم ينجح تبادل البيانات المحلي عبر WebRTC.|Local WebRTC data exchange failed.|Échec de l’échange local de données WebRTC.
+تعذر اختبار الاتصال المحلي عبر WebRTC.|Unable to test local WebRTC connectivity.|Impossible de tester la connexion WebRTC locale.
+نجح اكتشاف مسار STUN. هذا لا يضمن الاتصال بشبكة الطالب.|STUN discovery succeeded. This does not guarantee connection to the student's network.|Découverte STUN réussie. Cela ne garantit pas la connexion au réseau de l’élève.
+لم يُكتشف مسار STUN؛ جرّب شبكة أخرى إذا تعذر الاتصال بالطالب.|No STUN path discovered; try another network if connection to the student fails.|Aucun chemin STUN détecté ; essayez un autre réseau si la connexion à l’élève échoue.
+تعذر اختبار مسار STUN.|Unable to test STUN discovery.|Impossible de tester la découverte STUN.
+انتهت مهلة الاتصال بالخادم؛ ستتم إعادة المحاولة.|Server connection timed out; retrying.|Délai de connexion au serveur dépassé ; nouvelle tentative.
+
 تسجيل عينة صوتية (10 ثوانٍ)|Record an audio sample (10 seconds)|Enregistrer un échantillon audio (10 secondes)
 إيقاف العينة|Stop sample|Arrêter l’échantillon
 العينة تبقى على جهازك ولا تُرفع إلى الخادم. استخدم سماعات الأذن في وضع التلاوة.|The sample stays on your device. Use headphones in recitation mode.|L’échantillon reste sur votre appareil. Utilisez un casque en mode récitation.
