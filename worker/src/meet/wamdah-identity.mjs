@@ -11,7 +11,7 @@ async function passwordHash(password,salt){const key=await crypto.subtle.importK
 export class WamdahIdentity{
  constructor(ctx){this.ctx=ctx}
  async fetch(request){
-  const {action,password,token,purpose,entry,room,email,profileName,disabled,role,cursor,now=Date.now()}=await request.json();
+  const {action,password,token,purpose,entry,room,email,profileName,disabled,role,cursor,newPassword,now=Date.now()}=await request.json();
   const storage=this.ctx.storage;
   // Admin directory is a separate object, populated on registration and successful login.
   if(action==='directory-upsert'){
@@ -30,6 +30,14 @@ export class WamdahIdentity{
   if(action==='admin-update'){
    if(disabled!==undefined&&typeof disabled!=='boolean'||role!==undefined&&!['host','participant'].includes(role)||disabled===undefined&&role===undefined)return reply({error:'invalid_request'},400);
    return storage.transaction(async tx=>{const a=await tx.get('account');if(!a)return reply({error:'not_found'},404);if(disabled!==undefined)a.disabled=disabled;if(role!==undefined)a.role=role;await tx.put('account',a);if(disabled===true)for(const [k] of await tx.list({prefix:'session:'}))await tx.delete(k);return reply({ok:true})});
+  }
+  if(action==='password-change'){
+   if(typeof password!=='string'||password.length<12||password.length>256||typeof newPassword!=='string'||newPassword.length<12||newPassword.length>256||password===newPassword)return reply({error:'invalid_password'},400);
+   return storage.transaction(async tx=>{const session=await tx.get('session:'+token),a=await tx.get('account');if(!session||session.expires<=now||!a||a.disabled||a.id!==session.id)return reply({error:'unauthenticated'},401);
+    let rate=await tx.get('password-rate')||{start:now,count:0};if(now-rate.start>=900000)rate={start:now,count:0};if(rate.count>=5)return reply({error:'try_later'},429);rate.count++;await tx.put('password-rate',rate);
+    if(!equal(a.hash,await passwordHash(password,a.salt)))return reply({error:'invalid_login'},401);
+    a.salt=randomToken();a.hash=await passwordHash(newPassword,a.salt);await tx.put('account',a);for(const [k] of await tx.list({prefix:'session:'}))await tx.delete(k);await tx.delete('email-link');await tx.delete('password-rate');return reply({ok:true});
+   });
   }
   if(action==='profile'){
    return storage.transaction(async tx=>{const session=await tx.get('session:'+token),a=await tx.get('account');if(!session||session.expires<=now||!a||a.disabled||a.id!==session.id)return reply({error:'unauthenticated'},401);
@@ -124,6 +132,7 @@ export async function accountRoute(request,env){
  if(!env.WAMDAH_IDENTITIES)return reply({error:'unavailable'},503);
  const action=new URL(request.url).pathname.split('/').at(-1);
  if(action==='logout'){const value=sessionCookie(request);if(value){const [key,token]=value.split('.');await internal(identityStub(env,key),{action:'logout',token:await sha256(token)})}return reply({ok:true},200,{'set-cookie':setCookie('',0)})}
+ if(action==='password-change'){const value=sessionCookie(request);if(!value)return reply({error:'unauthenticated'},401);const [key,token]=value.split('.');let data;try{const raw=await request.text();if(raw.length>2048)return reply({error:'too_large'},413);data=JSON.parse(raw)}catch{return reply({error:'invalid_request'},400)}const result=await internal(identityStub(env,key),{action:'password-change',token:await sha256(token),password:data?.password,newPassword:data?.newPassword});return result.ok?reply({ok:true},200,{'set-cookie':setCookie('',0)}):result}
  if(action==='profile'){const value=sessionCookie(request);if(!value)return reply({error:'unauthenticated'},401);const [key,token]=value.split('.');let data;try{const raw=await request.text();if(raw.length>1024)return reply({error:'too_large'},413);data=JSON.parse(raw)}catch{return reply({error:'invalid_request'},400)}return internal(identityStub(env,key),{action:'profile',token:await sha256(token),profileName:data?.name})}
  if(!['register','login','request-register','request-reset','complete-email'].includes(action))return reply({error:'not_found'},404);
  const raw=await request.text();if(raw.length>4096)return reply({error:'too_large'},413);
