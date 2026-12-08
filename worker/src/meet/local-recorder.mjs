@@ -10,8 +10,8 @@ export function localMeetingRecorder({board,videos,streams,onStop}){
   function frame(){
    ctx.fillStyle='#181321';ctx.fillRect(0,0,1280,720);
    ctx.drawImage(board,0,0,960,512);ctx.fillStyle='#fff';ctx.font='22px Arial';ctx.fillText('Wamdah Meet',20,555);
-   const active=videos().filter(v=>v.videoWidth&&v.videoHeight).slice(0,4);
-   active.forEach((v,i)=>{const x=970,y=10+i*175;ctx.drawImage(v,x,y,300,165)});
+   const active=videos().filter(v=>v.videoWidth&&v.videoHeight).slice(0,8);
+   active.forEach((v,i)=>{const x=970+(i%2)*150,y=10+Math.floor(i/2)*175;ctx.drawImage(v,x,y,145,165)});
    const tracks=new Map();for(const stream of streams())for(const track of stream?.getAudioTracks()||[])if(track.readyState==='live')tracks.set(track.id,track);
    for(const [id,node] of nodes)if(!tracks.has(id)){node.disconnect();nodes.delete(id)}
    for(const [id,track] of tracks)if(!nodes.has(id)){const node=audio.createMediaStreamSource(new MediaStream([track]));node.connect(dest);nodes.set(id,node)}
