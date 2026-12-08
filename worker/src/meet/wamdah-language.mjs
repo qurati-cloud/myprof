@@ -1,5 +1,21 @@
 // Translates only authored UI source, never meeting titles, files, names, chat or board data.
 const rows=`
+كاميرا النظام الافتراضية|Default system camera|Caméra système par défaut
+ميكروفون النظام الافتراضي|Default system microphone|Microphone système par défaut
+مخرج الصوت|Audio output|Sortie audio
+مخرج النظام الافتراضي|Default system output|Sortie système par défaut
+تحديث قائمة الأجهزة|Refresh devices|Actualiser les appareils
+اختيار مخرج الصوت غير مدعوم هنا؛ استعمل إعدادات النظام.|Audio output selection is unsupported; use system settings.|Sélection de sortie audio non prise en charge ; utilisez les réglages système.
+تم اختيار مخرج الصوت.|Audio output selected.|Sortie audio sélectionnée.
+تعذر اختيار مخرج الصوت؛ استعمل إعدادات النظام.|Cannot select audio output; use system settings.|Impossible de choisir la sortie audio ; utilisez les réglages système.
+جاري التحقق من صورة الكاميرا…|Checking camera image…|Vérification de l’image de la caméra…
+توقفت الكاميرا. اخترها وأعد الاختبار.|Camera stopped. Select it and retry.|La caméra s’est arrêtée. Sélectionnez-la et réessayez.
+الكاميرا متصلة لكن لا تصل صورة. جرّب كاميرا أخرى أو أغلق البرامج التي تستخدمها.|Camera connected but no image received. Try another camera or close apps using it.|Caméra connectée sans image. Essayez une autre caméra ou fermez les applications qui l’utilisent.
+الصورة سوداء أو الإضاءة ضعيفة جدًا. اختر كاميرا أخرى، أو جرّب الكاميرا في تطبيق آخر.|Image is black or very dark. Choose another camera or test it in another app.|Image noire ou très sombre. Choisissez une autre caméra ou testez-la dans une autre application.
+الكاميرا تعمل والصورة ظاهرة.|Camera working; image visible.|Caméra fonctionnelle ; image visible.
+تعذر التحقق من الصورة؛ افحص المعاينة بنفسك.|Unable to verify image; check the preview yourself.|Impossible de vérifier l’image ; vérifiez l’aperçu.
+تم فتح الكاميرا؛ تحقق من الصورة.|Camera opened; check the image.|Caméra ouverte ; vérifiez l’image.
+
 اختبار مسار الاتصال المباشر|Test direct connection path|Tester le chemin de connexion directe
 لا يستخدم هذا الفحص الكاميرا أو الميكروفون، ولا يعرض عناوين الشبكة.|This test uses neither camera nor microphone and displays no network addresses.|Ce test n’utilise ni caméra ni micro et n’affiche aucune adresse réseau.
 المتصفح لا يدعم WebRTC|WebRTC is not supported by this browser|Ce navigateur ne prend pas en charge WebRTC
