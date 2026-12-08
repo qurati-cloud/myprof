@@ -5,6 +5,7 @@ const validClient=c=>typeof c==='string'&&/^[A-Za-z0-9_-]{16,64}$/.test(c);
 const validId=c=>typeof c==='string'&&/^[A-Za-z0-9_-]{1,64}$/.test(c);
 export function applyGroup(previous,actor,action,data,now,legacy){
  if(action==='create'){
+  if(previous)return fail(409,'room_exists');
   const created=legacy(null,actor,'create',{startAt:data.startAt},now);if(created.status!==200)return created;
   return {...created,state:{...created.state,mode:'group',members:[{id:actor.id,number:1,client:null,write:true,joined:now}],queue:[],nextNumber:2,chat:[],chatSeq:0}};
  }
