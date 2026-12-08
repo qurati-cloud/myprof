@@ -1,5 +1,9 @@
 // Translates only authored UI source, never meeting titles, files, names, chat or board data.
 const rows=`
+وضع الصوت|Audio mode|Mode audio
+تلاوة وقراءة|Recitation and reading|Récitation et lecture
+محادثة|Conversation|Conversation
+
 اجتماع فردي|Individual meeting|Réunion individuelle
 
 محاذاة الفقرات|Paragraph alignment|Alignement des paragraphes
