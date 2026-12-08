@@ -1,3 +1,4 @@
+import {roomFiles} from './files.mjs';
 import {applyGroup} from './group.mjs';
 // Product-independent, server-authoritative two-person room state.
 const DAY=86400000;
@@ -40,6 +41,7 @@ export function applyRoom(previous,actor,action,data={},now=Date.now()){
  }
  if(!host&&!guest)return fail(403,'not_admitted');
  if(['admit','reject','permission','lock','end','reset','page','archive'].includes(action)&&!host)return fail(403,'host_required');
+ if(action==='file')return roomFiles(s,actor,data,now);
  switch(action){
   case 'connect':{
    if(typeof data.client!=='string'||!/^[a-zA-Z0-9_-]{16,64}$/.test(data.client))return fail(400,'invalid_client');
