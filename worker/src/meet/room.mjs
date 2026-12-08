@@ -13,12 +13,12 @@ export function applyRoom(previous,actor,action,data={},now=Date.now()){
  if(action==='create'){
   if(previous)return fail(409,'room_exists');
   if(!actor.canHost)return fail(403,'host_required');
-  const state={product:actor.product,host:actor.id,created:now,expires:now+DAY,ended:false,locked:false,guest:null,waiting:null,denied:[],write:false,board:[],background:null,page:0,pages:[],revision:0,seq:0,generation:0,hostClient:null,guestClient:null,lastRestart:0,signals:[]};
+  const state={product:actor.product,host:actor.id,created:now,expires:now+DAY,ended:false,locked:false,guest:null,waiting:null,denied:[],write:false,board:[],background:null,page:0,pages:[],revision:0,seq:0,generation:0,hostClient:null,guestClient:null,lastRestart:0,signals:[],chat:[],chatSeq:0};
   return {...ok({created:true},true),state};
  }
  if(!previous||previous.product!==actor.product||previous.expires<=now)return fail(404,'room_unavailable');
  const s=structuredClone(previous),host=s.host===actor.id,guest=s.guest===actor.id;
- s.page??=0;s.pages??=[];
+ s.page??=0;s.pages??=[];s.chat??=[];s.chatSeq??=0;
  const result=(body={},changed=true)=>({...ok(body,changed),state:s});
  if(s.ended)return (host||guest)?result({status:'ended'},false):fail(404,'room_unavailable');
  if(action==='join'){
@@ -31,7 +31,7 @@ export function applyRoom(previous,actor,action,data={},now=Date.now()){
   if(!host&&!guest){if(s.waiting===actor.id)return result({status:'waiting'},false);return fail(403,'not_admitted')}
   const cursor=Number.isSafeInteger(data.cursor)&&data.cursor>=0?data.cursor:0;
   const revision=Number.isSafeInteger(data.revision)?data.revision:-1;
-  return result({status:'admitted',host,peer:host?Boolean(s.guest):true,waiting:host&&Boolean(s.waiting),write:host||s.write,guestWrite:host?s.write:undefined,locked:s.locked,generation:s.generation,connectedClients:!!s.hostClient&&!!s.guestClient,activeClient:(host?s.hostClient:s.guestClient)===data.client,page:s.page,pageCount:s.pages.length+1,revision:s.revision,board:revision===s.revision?undefined:s.board,background:revision===s.revision?undefined:(s.background||null),signals:s.signals.filter(x=>x.to===actor.id&&x.seq>cursor&&now-x.at<120000).map(({seq,kind,payload})=>({seq,kind,payload}))},false);
+  return result({status:'admitted',host,peer:host?Boolean(s.guest):true,waiting:host&&Boolean(s.waiting),write:host||s.write,guestWrite:host?s.write:undefined,locked:s.locked,generation:s.generation,connectedClients:!!s.hostClient&&!!s.guestClient,activeClient:(host?s.hostClient:s.guestClient)===data.client,page:s.page,pageCount:s.pages.length+1,revision:s.revision,board:revision===s.revision?undefined:s.board,background:revision===s.revision?undefined:(s.background||null),chat:s.chat.filter(x=>x.seq>(Number.isSafeInteger(data.chatCursor)?data.chatCursor:0)),signals:s.signals.filter(x=>x.to===actor.id&&x.seq>cursor&&now-x.at<120000).map(({seq,kind,payload})=>({seq,kind,payload}))},false);
  }
  if(!host&&!guest)return fail(403,'not_admitted');
  if(['admit','reject','permission','lock','end','reset','page','archive'].includes(action)&&!host)return fail(403,'host_required');
@@ -65,6 +65,14 @@ export function applyRoom(previous,actor,action,data={},now=Date.now()){
    s.signals=s.signals.filter(x=>now-x.at<120000);
    if(s.signals.length>=128)return fail(429,'signal_limit');
    s.signals.push({seq:++s.seq,to,kind:data.kind,payload:p,at:now});return result({seq:s.seq});
+  }
+  case 'chat':{
+   const message=typeof data.text==='string'?data.text.trim():'';
+   if(!message||message.length>1000||typeof data.id!=='string'||!/^[A-Za-z0-9_-]{1,64}$/.test(data.id))return fail(400,'invalid_message');
+   if(s.chat.some(x=>x.id===data.id&&x.from===(host?'host':'guest')))return result({},false);
+   if(s.chat.filter(x=>x.from===(host?'host':'guest')&&now-x.at<10000).length>=5)return fail(429,'chat_rate');
+   s.chat.push({seq:++s.chatSeq,id:data.id,from:host?'host':'guest',text:message,at:now});
+   if(s.chat.length>80)s.chat.shift();return result({seq:s.chatSeq});
   }
   case 'page':{
    if(data.op!=='new'&&data.op!=='select')return fail(400,'invalid_operation');
