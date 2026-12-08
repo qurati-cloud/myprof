@@ -63,3 +63,13 @@ test('multiline text boxes persist and can be edited by their owner or host',()=
  assert.equal(s.board.length,1);assert.equal(run(s,student,'poll').body.board[0].text,'New\nLine');
  assert.equal(run(s,host,'archive').body.pages[0].board[0].boxWidth,400);
 });
+
+test('paragraph alignment is persisted in shared text and archives and invalid alignments rejected',()=>{
+ let s=admitted();const item={type:'text',id:'align-test',text:'عنوان\nالنص\nThird',direction:'rtl',size:32,x:600,y:100,boxWidth:400,color:'#123456',alignments:['center','right','left']};
+ assert.equal(run(s,host,'board',{op:'add',stroke:{...item,alignments:['left']}}).status,400);
+ assert.equal(run(s,host,'board',{op:'add',stroke:{...item,alignments:['center','bad','left']}}).status,400);
+ s=run(s,host,'board',{op:'add',stroke:item}).state;
+ assert.deepEqual(run(s,student,'poll').body.board[0].alignments,item.alignments);
+ s=run(s,host,'board',{op:'editText',stroke:{...item,alignments:['center','justify','left']}}).state;
+ assert.deepEqual(run(s,host,'archive').body.pages[0].board[0].alignments,['center','justify','left']);
+});
