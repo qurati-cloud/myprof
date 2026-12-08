@@ -1,6 +1,6 @@
 // Product-independent, server-authoritative two-person room state.
 const DAY=86400000;
-const MAX_POINTS=256, MAX_STROKES=800, MAX_TOTAL_POINTS=24000;
+const MAX_POINTS=256, MAX_STROKES=800, MAX_TOTAL_POINTS=24000, MAX_PAGES=8;
 export const PRODUCTS=['myprof','wamdah'];
 export function roomKey(product,room){if(!PRODUCTS.includes(product)||!/^[a-zA-Z0-9_-]{43}$/.test(room))throw Error('invalid_room');return product+':'+room}
 function fail(status,error){return {status,body:{error}}}
@@ -12,11 +12,12 @@ export function applyRoom(previous,actor,action,data={},now=Date.now()){
  if(action==='create'){
   if(previous)return fail(409,'room_exists');
   if(!actor.canHost)return fail(403,'host_required');
-  const state={product:actor.product,host:actor.id,created:now,expires:now+DAY,ended:false,locked:false,guest:null,waiting:null,denied:[],write:false,board:[],background:null,revision:0,seq:0,generation:0,hostClient:null,guestClient:null,lastRestart:0,signals:[]};
+  const state={product:actor.product,host:actor.id,created:now,expires:now+DAY,ended:false,locked:false,guest:null,waiting:null,denied:[],write:false,board:[],background:null,page:0,pages:[],revision:0,seq:0,generation:0,hostClient:null,guestClient:null,lastRestart:0,signals:[]};
   return {...ok({created:true},true),state};
  }
  if(!previous||previous.product!==actor.product||previous.expires<=now)return fail(404,'room_unavailable');
  const s=structuredClone(previous),host=s.host===actor.id,guest=s.guest===actor.id;
+ s.page??=0;s.pages??=[];
  const result=(body={},changed=true)=>({...ok(body,changed),state:s});
  if(s.ended)return (host||guest)?result({status:'ended'},false):fail(404,'room_unavailable');
  if(action==='join'){
@@ -29,10 +30,10 @@ export function applyRoom(previous,actor,action,data={},now=Date.now()){
   if(!host&&!guest){if(s.waiting===actor.id)return result({status:'waiting'},false);return fail(403,'not_admitted')}
   const cursor=Number.isSafeInteger(data.cursor)&&data.cursor>=0?data.cursor:0;
   const revision=Number.isSafeInteger(data.revision)?data.revision:-1;
-  return result({status:'admitted',host,peer:host?Boolean(s.guest):true,waiting:host&&Boolean(s.waiting),write:host||s.write,guestWrite:host?s.write:undefined,locked:s.locked,generation:s.generation,connectedClients:!!s.hostClient&&!!s.guestClient,activeClient:(host?s.hostClient:s.guestClient)===data.client,revision:s.revision,board:revision===s.revision?undefined:s.board,background:revision===s.revision?undefined:(s.background||null),signals:s.signals.filter(x=>x.to===actor.id&&x.seq>cursor&&now-x.at<120000).map(({seq,kind,payload})=>({seq,kind,payload}))},false);
+  return result({status:'admitted',host,peer:host?Boolean(s.guest):true,waiting:host&&Boolean(s.waiting),write:host||s.write,guestWrite:host?s.write:undefined,locked:s.locked,generation:s.generation,connectedClients:!!s.hostClient&&!!s.guestClient,activeClient:(host?s.hostClient:s.guestClient)===data.client,page:s.page,pageCount:s.pages.length+1,revision:s.revision,board:revision===s.revision?undefined:s.board,background:revision===s.revision?undefined:(s.background||null),signals:s.signals.filter(x=>x.to===actor.id&&x.seq>cursor&&now-x.at<120000).map(({seq,kind,payload})=>({seq,kind,payload}))},false);
  }
  if(!host&&!guest)return fail(403,'not_admitted');
- if(['admit','reject','permission','lock','end','reset'].includes(action)&&!host)return fail(403,'host_required');
+ if(['admit','reject','permission','lock','end','reset','page','archive'].includes(action)&&!host)return fail(403,'host_required');
  switch(action){
   case 'connect':{
    if(typeof data.client!=='string'||!/^[a-zA-Z0-9_-]{16,64}$/.test(data.client))return fail(400,'invalid_client');
@@ -64,8 +65,23 @@ export function applyRoom(previous,actor,action,data={},now=Date.now()){
    if(s.signals.length>=128)return fail(429,'signal_limit');
    s.signals.push({seq:++s.seq,to,kind:data.kind,payload:p,at:now});return result({seq:s.seq});
   }
+  case 'page':{
+   if(data.op!=='new'&&data.op!=='select')return fail(400,'invalid_operation');
+   const all=s.pages.slice();all.splice(s.page,0,{board:s.board,background:s.background});
+   if(data.op==='new'){if(all.length>=MAX_PAGES)return fail(409,'page_limit');all.push({board:[],background:null});}
+   const next=data.op==='new'?all.length-1:data.page;
+   if(!Number.isInteger(next)||next<0||next>=all.length)return fail(400,'invalid_page');
+   if(next===s.page)return result({page:s.page,revision:s.revision},false);
+   const selected=all.splice(next,1)[0];s.page=next;s.pages=all;s.board=selected.board;s.background=selected.background;
+   return result({page:s.page,revision:++s.revision});
+  }
+  case 'archive':{
+   const pages=s.pages.slice();pages.splice(s.page,0,{board:s.board,background:s.background});
+   return result({version:1,product:s.product,pages:pages.map(p=>({background:p.background,board:p.board.map(({owner,...stroke})=>stroke)}))},false);
+  }
   case 'board':{
    if(!host&&!s.write)return fail(403,'read_only');
+   if((data.page??0)!==s.page)return fail(409,'stale_page');
    if(data.op==='background'){
     if(!host)return fail(403,'host_required');
     const image=data.image;
@@ -74,7 +90,7 @@ export function applyRoom(previous,actor,action,data={},now=Date.now()){
    }else if(data.op==='add'){
     if(!strokeValid(data.stroke))return fail(400,'invalid_stroke');
     if(s.board.some(x=>x.id===data.stroke.id))return result({revision:s.revision},false);
-    if(s.board.length>=MAX_STROKES||s.board.reduce((n,x)=>n+x.points.length,0)+data.stroke.points.length>MAX_TOTAL_POINTS)return fail(409,'board_full');
+    if(s.board.length+s.pages.reduce((n,p)=>n+p.board.length,0)>=MAX_STROKES||[s.board,...s.pages.map(p=>p.board)].flat().reduce((n,x)=>n+x.points.length,0)+data.stroke.points.length>MAX_TOTAL_POINTS)return fail(409,'board_full');
     s.board.push({...data.stroke,owner:actor.id});
    }else if(data.op==='undo'){
     const index=s.board.findLastIndex(x=>host||x.owner===actor.id);
