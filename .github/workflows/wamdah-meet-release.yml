@@ -37,8 +37,8 @@ jobs:
         run: |
           npm install --no-save --ignore-scripts playwright@1.56.1
           npx playwright install --with-deps chromium
-      - name: Test meetings, owner login, PDF, mobile UI and four-person group media
-        timeout-minutes: 6
+      - name: Test meetings, owner login, PDF, mobile UI and six-person group media
+        timeout-minutes: 9
         env:
           MEET_PRODUCT: wamdah
         run: node worker/src/meet/browser-smoke.mjs
@@ -91,7 +91,7 @@ jobs:
           const adminDenied=await fetch(base+'/meet/api/admin/list',{method:'POST',headers:{origin:base,'content-type':'application/json'},body:'{}'});assert.equal(adminDenied.status,403);
           const denied=await fetch(base+'/meet/api/rooms/create',{method:'POST',headers:{origin:base,'content-type':'application/json'},body:'{}'});assert.equal(denied.status,401);
           const root=await fetch(base+'/');assert.equal(root.status,200);assert.ok(!(await root.text()).includes('اجتمع، تواصل، وتعاون.'));
-          console.log('Wamdah: individual/group labels, paragraph alignment and whiteboard tools verified.');
+          console.log('Wamdah: unified meeting entry, expanded capacity and whiteboard tools verified.');
           NODE
       - name: Verify deployed client initializes in real browser
         run: |
