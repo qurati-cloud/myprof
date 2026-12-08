@@ -117,3 +117,27 @@ test('one-time owner setup works without email transport and cannot replace an o
 test('verified signup issues remembered session and preserves full name',async()=>{const email='named-user@example.test',password='manual-signup-password';const invalid=await post('/meet/api/account/register',{email,password,firstName:'أحمد',lastName:''});assert.equal(invalid.status,400);const r=await verifiedSignup({email,password,firstName:'أحمد',lastName:'علي',remember:true});assert.equal(r.status,200);assert.match(r.headers.get('set-cookie'),/Max-Age=2592000/);const c=r.headers.get('set-cookie').split(';')[0];const p=await (await post('/meet/api/account/profile',{},c)).json();assert.equal(p.name,'أحمد علي');assert.equal(p.firstName,'أحمد');assert.equal(p.lastName,'علي');assert.equal((await post('/meet/api/rooms/me',{},c)).status,200);await post('/meet/api/account/logout',{},c);assert.equal((await post('/meet/api/rooms/me',{},c)).status,401);const login=await post('/meet/api/account/login',{email,password,remember:false});assert.equal(login.status,200);assert.match(login.headers.get('set-cookie'),/Max-Age=28800/)});
 
 test('new registrations fail closed when email transport is absent',async()=>{const r=await post('/meet/api/account/register',{email:'no-delivery@example.test',password:'password-test-123',firstName:'Test',lastName:'User'});assert.equal(r.status,503);assert.equal((await post('/meet/api/account/login',{email:'no-delivery@example.test',password:'password-test-123'})).status,401)});
+
+test('Firebase registration sends verification and only verified Firebase identities receive sessions; legacy owner is not merged',async()=>{
+ const email='firebase-new@example.test',password='firebase-password-12345',uid='firebase-user-id',calls=[];let verified=false;
+ env.WAMDAH_FIREBASE_API_KEY='test-firebase-api-key-12345678';
+ env.WAMDAH_FIREBASE_FETCH=async(url,opts)=>{const op=new URL(url).pathname.split(':').at(-1),data=JSON.parse(opts.body);calls.push(op);
+  if(op==='signUp'||op==='signInWithPassword'){assert.equal(data.email,email);assert.equal(data.password,password);return Response.json({idToken:'test-token',localId:uid})}
+  if(op==='update'){assert.equal(data.displayName,'أحمد علي');return Response.json({idToken:'test-token'})}
+  if(op==='sendOobCode'){assert.equal(data.continueUrl,'https://wamdah.ca/meet/account');return Response.json({email})}
+  if(op==='lookup')return Response.json({users:[{localId:uid,email,emailVerified:verified,displayName:'أحمد علي'}]});
+  throw Error('unexpected operation');
+ };
+ try{
+ const reg=await post('/meet/api/account/register',{email,password,firstName:'أحمد',lastName:'علي'});assert.equal(reg.status,202);assert.equal(reg.headers.get('set-cookie'),null);assert.deepEqual(calls,['signUp','update','sendOobCode']);
+ assert.equal((await post('/meet/api/account/login',{email,password})).status,403);
+ assert.equal((await post('/meet/api/account/resend-verification',{email,password})).status,202);
+ verified=true;
+ const login=await post('/meet/api/account/login',{email,password,remember:true});assert.equal(login.status,200);const cookie=login.headers.get('set-cookie').split(';')[0];
+ const profile=await (await post('/meet/api/account/profile',{},cookie)).json();assert.equal(profile.name,'أحمد علي');assert.equal(profile.verified,true);
+ assert.equal((await post('/meet/api/rooms/me',{},cookie)).status,200);
+ assert.equal((await post('/meet/api/account/me',{},cookie)).status,200);assert.equal((await (await post('/meet/api/account/me',{},cookie)).json()).isAdmin,false);
+ assert.equal((await post('/meet/api/account/request-reset',{email})).status,202);
+ const before=calls.length;assert.equal((await post('/meet/api/account/login',{email:'pilot@example.test',password:'correct horse test password'})).status,200);assert.equal(calls.length,before);
+ }finally{delete env.WAMDAH_FIREBASE_API_KEY;delete env.WAMDAH_FIREBASE_FETCH}
+});
