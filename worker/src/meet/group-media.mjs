@@ -1,5 +1,5 @@
 // Browser mesh transport. One peer connection per remote participant.
-export function createGroupMedia({api,client,media,conn,container,onPreview,onRemove,quality=()=> 'auto',audioProfile=()=> 'speech'}){
+export function createGroupMedia({api,client,media,conn,container,onPreview,onRemove,quality=()=> 'auto',audioProfile=()=> 'speech',applySpeaker=()=>{}}){
  const peers=new Map();let self=null,closed=false,lastAdapt=0,adapting=false,roomSize=1,pinnedId=null,speakerId=null,lastSpeakerAt=0,speakerBusy=false;
  const pairKey=(a,b)=>[a,b].sort((x,y)=>x.number-y.number).map(m=>m.client).join('.');
  function remove(id){const p=peers.get(id);if(!p)return;peers.delete(id);p.pc.onicecandidate=null;p.pc.close();p.tile.remove();if(speakerId===id)speakerId=null;paintFocus();onRemove?.(id)}
@@ -26,7 +26,7 @@ export function createGroupMedia({api,client,media,conn,container,onPreview,onRe
  function make(m,iceServers){
   const pc=new RTCPeerConnection({iceServers}),tile=document.createElement('div'),v=document.createElement('video'),label=document.createElement('small');v.autoplay=true;v.playsInline=true;label.textContent=m.name||(m.host?'المضيف':'مشارك '+m.number);tile.dataset.memberId=m.id;tile.dataset.pinned=String(pinnedId===m.id);tile.append(v,label);container.append(tile);
   const p={id:m.id,pair:pairKey(self,m),offerer:self.number<m.number,pc,tile,video:v,senders:{},ice:[],offered:false,channel:null,write:m.write||m.host,micAllowed:m.micAllowed!==false,videoAllowed:m.videoAllowed!==false,screenAllowed:m.screenAllowed!==false,videoSource:m.videoSource};peers.set(m.id,p);
-  const remote=new MediaStream();p.remote=remote;v.srcObject=remote;pc.ontrack=e=>{if(!remote.getTracks().some(t=>t.id===e.track.id))remote.addTrack(e.track);applyRemotePermission(p)};
+  const remote=new MediaStream();p.remote=remote;v.srcObject=remote;applySpeaker(v);pc.ontrack=e=>{if(!remote.getTracks().some(t=>t.id===e.track.id))remote.addTrack(e.track);applyRemotePermission(p)};
   pc.onicecandidate=e=>{if(e.candidate)send(p,'ice',e.candidate.toJSON()).catch(err=>conn(err.message))};pc.onconnectionstatechange=status;
   const attach=ch=>{p.channel=ch;ch.onmessage=e=>{if(peers.get(m.id)===p&&p.write&&typeof e.data==='string'&&e.data.length<=12000)onPreview?.(m.id,e.data)};ch.onclose=()=>onRemove?.(m.id)};
   if(p.offerer)attach(pc.createDataChannel('board-preview',{ordered:true}));else pc.ondatachannel=e=>{if(e.channel.label==='board-preview')attach(e.channel);else e.channel.close()};
