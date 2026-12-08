@@ -1,5 +1,13 @@
 // Translates only authored UI source, never meeting titles, files, names, chat or board data.
 const rows=`
+تسجيل عينة صوتية (10 ثوانٍ)|Record an audio sample (10 seconds)|Enregistrer un échantillon audio (10 secondes)
+إيقاف العينة|Stop sample|Arrêter l’échantillon
+العينة تبقى على جهازك ولا تُرفع إلى الخادم. استخدم سماعات الأذن في وضع التلاوة.|The sample stays on your device. Use headphones in recitation mode.|L’échantillon reste sur votre appareil. Utilisez un casque en mode récitation.
+اختر اختبار الميكروفون لتطبيق إعدادات الصوت الخام.|Test your microphone to apply raw audio settings.|Testez le microphone pour appliquer les réglages audio bruts.
+استمع إلى العينة المحلية.|Listen to the local sample.|Écoutez l’échantillon local.
+تسجيل عينة محلية…|Recording local sample…|Enregistrement local…
+تعذر تسجيل العينة.|Unable to record sample.|Impossible d’enregistrer l’échantillon.
+
 تلاوة وقراءة (صوت خام)|Recitation and reading (raw audio)|Récitation et lecture (audio brut)
 استخدم سماعات الأذن. تُطلب إيقاف معالجة الميكروفون عند تشغيله.|Use headphones. Microphone processing will be requested off when it starts.|Utilisez un casque. La désactivation des traitements sera demandée à l’activation du micro.
 أوقف المتصفح معالجات الميكروفون الثلاث. استخدم سماعات الأذن.|The browser reports all three microphone processing options off. Use headphones.|Le navigateur indique que les trois traitements sont désactivés. Utilisez un casque.
