@@ -49,7 +49,22 @@ try{
  const textBox=await h.locator('#board').boundingBox();await h.mouse.click(textBox.x+textBox.width*.75,textBox.y+textBox.height*.2);
  await g.waitForFunction(hasInk);assert.equal([...states.values()][0].board[0].text,'بِسْمِ الله');
  await h.locator('#prevPage').click();await g.waitForFunction(()=>document.querySelector('#pageLabel').textContent.includes('1 / 2'));
- await g.reload();await g.locator('#join').click();await g.locator('#room').waitFor();await g.waitForFunction(hasInk);await g.waitForFunction(()=>{const p=document.querySelector('#board').getContext('2d').getImageData(600,320,1,1).data;return p[0]>200&&p[1]<60&&p[2]<60});
+ await g.locator('#chatInput').fill('مرحبًا <b>نص عادي</b>');await g.locator('#chatSend').click();
+ await h.waitForFunction(()=>document.querySelector('#chatLog').textContent.includes('مرحبًا <b>نص عادي</b>'));
+ assert.equal(await h.locator('#chatLog b').count(),0);
+ if(wamdah){
+  // Generate a one-page valid PDF with a red rectangle, no external fixtures.
+  const content='1 0 0 rg 0 0 200 200 re f';
+  const objects=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>','<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200 200] /Resources << >> /Contents 4 0 R >>','<< /Length '+content.length+' >>'+String.fromCharCode(10)+'stream'+String.fromCharCode(10)+content+String.fromCharCode(10)+'endstream'];
+  const nl=String.fromCharCode(10);let pdf='%PDF-1.4'+nl;const offsets=[0];for(let i=0;i<objects.length;i++){offsets.push(pdf.length);pdf+=(i+1)+' 0 obj'+nl+objects[i]+nl+'endobj'+nl}const xref=pdf.length;pdf+='xref'+nl+'0 '+offsets.length+nl+'0000000000 65535 f '+nl+offsets.slice(1).map(n=>String(n).padStart(10,'0')+' 00000 n '+nl).join('')+'trailer'+nl+'<< /Size '+offsets.length+' /Root 1 0 R >>'+nl+'startxref'+nl+xref+nl+'%%EOF'+nl;
+  h.once('dialog',d=>d.accept());await h.locator('#pdfFile').setInputFiles({name:'test.pdf',mimeType:'application/pdf',buffer:Buffer.from(pdf)});
+  await h.locator('#pdfOptions').waitFor({timeout:30000});await h.locator('#pdfImport').click();
+  await g.waitForFunction(()=>document.querySelector('#pageLabel').textContent.includes('3 / 3'));
+  await g.waitForFunction(()=>{const p=document.querySelector('#board').getContext('2d').getImageData(600,320,1,1).data;return p[0]>200&&p[1]<60&&p[2]<60});
+  await h.locator('#prevPage').click();await g.waitForFunction(()=>document.querySelector('#pageLabel').textContent.includes('2 / 3'));
+  await h.locator('#prevPage').click();await g.waitForFunction(()=>document.querySelector('#pageLabel').textContent.includes('1 / 3'));
+ }
+ await g.reload();await g.locator('#join').click();await g.locator('#room').waitFor();await g.waitForFunction(()=>document.querySelector('#chatLog').textContent.includes('مرحبًا'));await g.waitForFunction(hasInk);await g.waitForFunction(()=>{const p=document.querySelector('#board').getContext('2d').getImageData(600,320,1,1).data;return p[0]>200&&p[1]<60&&p[2]<60});
  await h.locator('#end').click({trial:true});h.once('dialog',d=>d.accept());await h.locator('#end').click();await g.waitForFunction(()=>document.querySelector('#room').hidden);
- console.log('Two independent browser contexts: invitation, waiting, approval, synthetic audio/video, board persistence, permissions and end verified. Same CI network; no WAN/TURN verification.');
+ console.log('Two independent browser contexts: invitation, waiting, approval, synthetic audio/video, board persistence, PDF page rendering, chat, permissions and end verified. Same CI network; no WAN/TURN verification.');
 }finally{await browser?.close();await new Promise(resolve=>server.close(resolve))}
