@@ -1,5 +1,11 @@
 // Translates only authored UI source, never meeting titles, files, names, chat or board data.
 const rows=`
+محاذاة الفقرات|Paragraph alignment|Alignement des paragraphes
+محاذاة لليمين|Align right|Aligner à droite
+محاذاة لليسار|Align left|Aligner à gauche
+توسيط|Center|Centrer
+ضبط النص|Justify|Justifier
+
 نص السبورة|Whiteboard text|Texte du tableau
 اكتب هنا|Type here|Écrivez ici
 تثبيت النص|Apply text|Valider le texte
