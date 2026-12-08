@@ -5,12 +5,13 @@ const validClient=c=>typeof c==='string'&&/^[A-Za-z0-9_-]{16,64}$/.test(c);
 const validId=c=>typeof c==='string'&&/^[A-Za-z0-9_-]{1,64}$/.test(c);
 export function applyGroup(previous,actor,action,data,now,legacy){
  if(action==='create'){
-  const created=legacy(null,actor,'create',{},now);if(created.status!==200)return created;
+  const created=legacy(null,actor,'create',{startAt:data.startAt},now);if(created.status!==200)return created;
   return {...created,state:{...created.state,mode:'group',members:[{id:actor.id,number:1,client:null,write:true,joined:now}],queue:[],nextNumber:2,chat:[],chatSeq:0}};
  }
  if(!previous||previous.product!==actor.product||previous.expires<=now)return fail(404,'room_unavailable');
  const s=structuredClone(previous),host=s.host===actor.id,member=s.members.find(m=>m.id===actor.id),waiting=s.queue.find(m=>m.id===actor.id);
  const result=(body={},changed=true)=>({status:200,body,changed,state:s});
+ if(!s.ended&&s.startAt>now+900000&&!(host&&action==='end'))return fail(425,'meeting_not_open');
  if(s.ended)return member?result({status:'ended'},false):fail(404,'room_unavailable');
  if(action==='join'){
   if(member)return result({status:'admitted'},false);
