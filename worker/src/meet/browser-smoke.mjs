@@ -91,7 +91,7 @@ await h.goto(base+entry);let invite;if(wamdah){assert.equal(await h.locator('#cr
   await g.waitForFunction(()=>{const p=document.querySelector('#board').getContext('2d').getImageData(600,320,1,1).data;return p[0]>200&&p[1]<60&&p[2]<60});
   const downloadPromise=h.waitForEvent('download');await h.locator('#exportPDF').click();const downloaded=await downloadPromise;const stream=await downloaded.createReadStream();const bytes=[];for await(const chunk of stream)bytes.push(chunk);const exported=Buffer.concat(bytes);assert.ok(exported.subarray(0,8).toString().startsWith('%PDF-1.4'));
   const count=await h.evaluate(async data=>{const pdf=await import('/meet/pdf.mjs');pdf.GlobalWorkerOptions.workerSrc='/meet/pdf.worker.mjs';const task=pdf.getDocument({data:new Uint8Array(data),useWasm:false,isEvalSupported:false});const doc=await task.promise;const n=doc.numPages;await task.destroy();return n},Array.from(exported));assert.equal(count,3);
-  await h.locator('#prevPage').click();await g.waitForFunction(()=>document.querySelector('#pageLabel').textContent.includes('2 / 3'));
+  await h.locator('#prevPage').click();await h.waitForFunction(()=>document.querySelector('#pageLabel').textContent.includes('2 / 3'));await g.waitForFunction(()=>document.querySelector('#pageLabel').textContent.includes('2 / 3'));
   await h.locator('#prevPage').click();await g.waitForFunction(()=>document.querySelector('#pageLabel').textContent.includes('1 / 3'));
  }
  await g.reload();await g.locator('#join').click();await g.locator('#room').waitFor();await g.waitForFunction(()=>document.querySelector('#chatLog').textContent.includes('مرحبًا'));await g.waitForFunction(hasInk);await g.waitForFunction(()=>{const p=document.querySelector('#board').getContext('2d').getImageData(600,320,1,1).data;return p[0]>200&&p[1]<60&&p[2]<60});
@@ -110,7 +110,21 @@ await h.goto(base+entry);let invite;if(wamdah){assert.equal(await h.locator('#cr
   await targetRow.getByRole('button',{name:'كتم الميكروفون',exact:true}).click();
   await g.waitForFunction(()=>document.querySelector('#mic').disabled&&!document.querySelector('#local').srcObject?.getAudioTracks().length);
   await h.waitForFunction(()=>document.querySelector('#groupVideos [data-mic-allowed="false"] video')?.muted===true);
-  await targetRow.getByRole('button',{name:'السماح بالميكروفون',exact:true}).click();
+  await g.locator('#requestSpeak').click();await targetRow.getByText('يطلب الكلام',{exact:false}).waitFor();
+  await targetRow.getByRole('button',{name:'الإذن بالكلام',exact:true}).click();
+  await g.waitForFunction(()=>!document.querySelector('#mic').disabled&&document.querySelector('#handStatus').textContent==='');
+  await targetRow.getByRole('button',{name:'منع مشاركة الشاشة',exact:true}).click();
+  await g.waitForFunction(()=>document.querySelector('#screen').disabled&&!document.querySelector('#camera').disabled);
+  await targetRow.getByRole('button',{name:'السماح بمشاركة الشاشة',exact:true}).click();
+  await g.waitForFunction(()=>!document.querySelector('#screen').disabled);
+  await targetRow.getByRole('button',{name:'تثبيت الصورة',exact:true}).click();
+  await h.locator('#groupVideos > [data-pinned=true]').waitFor();
+  await targetRow.getByRole('button',{name:'إلغاء التثبيت',exact:true}).click();
+  await targetRow.getByRole('button',{name:'تعيين مساعد',exact:true}).click();
+  await g.locator('#groupMembers > div').filter({hasText:'مشارك 3'}).getByRole('button',{name:'كتم الميكروفون',exact:true}).waitFor();
+  await targetRow.getByRole('button',{name:'إلغاء تعيين المساعد',exact:true}).click();
+  await g.locator('#groupMembers > div').filter({hasText:'مشارك 3'}).getByRole('button',{name:'كتم الميكروفون',exact:true}).waitFor({state:'detached'});
+
   await g.waitForFunction(()=>!document.querySelector('#mic').disabled);assert.equal(await g.evaluate(()=>document.querySelector('#local').srcObject?.getAudioTracks().length),0);
   await h.locator('#groupBulk').getByRole('button',{name:'إيقاف فيديو الجميع',exact:true}).click();
   for(const p of pages.slice(1))await p.waitForFunction(()=>document.querySelector('#camera').disabled&&!document.querySelector('#local').srcObject?.getVideoTracks().length);
