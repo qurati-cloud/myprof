@@ -220,4 +220,4 @@ function client(){
  $('copy').onclick=safe(async()=>{await navigator.clipboard.writeText($('link').value);status('نُسخ رابط الحصة')});
  $('admit').onclick=safe(()=>api('admit'));$('reject').onclick=safe(()=>api('reject'));$('permit').onclick=safe(()=>api('permission',{enabled:!guestWrite}));$('lock').onclick=safe(()=>api('lock',{enabled:!locked}));$('end').onclick=safe(async()=>{if(confirm('إنهاء الحصة؟ احفظ السبورة أولًا.')){await api('end');stop();status('انتهت الحصة')}});$('leave').onclick=safe(async()=>{if(groupMode&&!host)await api('leave',{client:clientId});stop();status('غادرت الحصة')});window.addEventListener('pagehide',stop);refreshAccount();render();mediaLabels();
 }
-export const MEET_JS='const peerSummary='+peerSummary.toString()+';const localMeetingRecorder='+localMeetingRecorder.toString()+';const createGroupMedia='+createGroupMedia.toString()+';('+client.toString()+')();';
+export const MEET_JS='const __name=(target)=>target;const peerSummary='+peerSummary.toString()+';const localMeetingRecorder='+localMeetingRecorder.toString()+';const createGroupMedia='+createGroupMedia.toString()+';('+client.toString()+')();';
