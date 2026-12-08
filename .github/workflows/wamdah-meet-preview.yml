@@ -1,0 +1,25 @@
+name: Wamdah Meet build and preview
+on:
+  push:
+    branches: [meet-shared-engine-2026-12-08]
+    paths:
+      - 'worker/src/meet/**'
+      - 'worker/src/wamdah-meet.mjs'
+      - 'worker/wamdah-meet.toml'
+      - '.github/workflows/wamdah-meet-preview.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test worker/src/meet/*.test.mjs
+      - run: node --check worker/src/wamdah-meet.mjs
+      - name: Bundle standalone Worker (no deployment)
+        working-directory: worker
+        run: npx --yes wrangler@4 deploy --dry-run --config wamdah-meet.toml --outdir /tmp/wamdah-meet-build
