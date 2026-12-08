@@ -11,7 +11,7 @@ async function passwordHash(password,salt){const key=await crypto.subtle.importK
 export class WamdahIdentity{
  constructor(ctx){this.ctx=ctx}
  async fetch(request){
-  const {action,password,token,purpose,now=Date.now()}=await request.json();
+  const {action,password,token,purpose,entry,room,now=Date.now()}=await request.json();
   const storage=this.ctx.storage;
   if(action==='email-rate'){
    const accepted=await storage.transaction(async tx=>{let rate=await tx.get('email-rate')||{start:now,count:0};if(now-rate.start>=EMAIL_LIFETIME)rate={start:now,count:0};if(rate.count>=5)return false;rate.count++;await tx.put('email-rate',rate);return true});
@@ -40,6 +40,19 @@ export class WamdahIdentity{
     const id=link.purpose==='reset'?account.id:randomToken();
     await tx.put('account',{salt,hash,id,verified:true});await tx.delete('email-link');for(const [key] of await tx.list({prefix:'session:'}))await tx.delete(key);return true;
    });return success?reply({ok:true}):reply({error:'invalid_activation'},400);
+  }
+  // Separate owner-index objects; only the authenticated Meet router can call these.
+  if(action==='meeting-list'){return reply({meetings:await storage.get('meeting-index')||[]})}
+  if(action==='meeting-add'||action==='meeting-end'){
+   return storage.transaction(async tx=>{
+    const list=await tx.get('meeting-index')||[];
+    if(action==='meeting-add'){
+     if(!entry||!tokenPattern.test(entry.room)||typeof entry.title!=='string'||entry.title.length>100||!Number.isSafeInteger(entry.startAt))return reply({error:'invalid_schedule'},400);
+     if(list.some(m=>m.room===entry.room))return reply({ok:true});
+     list.unshift(entry);if(list.length>100)list.pop();
+    }else{const m=list.find(x=>x.room===room);if(m){m.endedAt=now}}
+    await tx.put('meeting-index',list);return reply({ok:true});
+   });
   }
   if(action==='session'){const session=await storage.get('session:'+token);return session&&session.expires>now?reply({id:session.id,canHost:true}):reply({error:'unauthenticated'},401)}
   if(action==='logout'){await storage.delete('session:'+token);return reply({ok:true})}
