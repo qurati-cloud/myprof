@@ -106,7 +106,7 @@ test('one-time owner setup works without email transport and cannot replace an o
  const me=await (await post('/meet/api/account/me',{},cookie)).json();assert.equal(me.isAdmin,true);assert.equal(me.verified,false);
  assert.equal((await post('/meet/api/admin/list',{},cookie)).status,200);
  const home=async c=>(await (await worker.fetch(new Request(origin+'/meet',{headers:{cookie:c}}),env)).text());
- const html=await home(cookie);assert.match(html,/data-signed-in="true"/);assert.match(html,/<button id="create">/);assert.match(html,/<button id="createGroup">/);assert.match(html,/<button id="check" hidden>/);assert.match(html,/id="welcomeAccount" hidden/);assert.match(html,/id="ownerAdminLink" href="\/meet\/admin">/);assert.match(html,/\/meet\/client-v13\.js/);
+ const html=await home(cookie);assert.match(html,/data-signed-in="true"/);assert.match(html,/<button id="create">/);assert.match(html,/<button id="createGroup" hidden>/);assert.match(html,/<button id="check" hidden>/);assert.match(html,/id="welcomeAccount" hidden/);assert.match(html,/id="ownerAdminLink" href="\/meet\/admin">/);assert.match(html,/\/meet\/client-v13\.js/);
  const visitor=await home('');assert.match(visitor,/<button id="create" hidden>/);assert.match(visitor,/id="ownerAdminLink" href="\/meet\/admin" hidden/);
  delete env.WAMDAH_OWNER_SETUP;
  assert.equal((await post('/meet/api/admin/list',{},cookie)).status,200);
