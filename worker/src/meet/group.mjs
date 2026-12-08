@@ -9,7 +9,7 @@ export function applyGroup(previous,actor,action,data,now,legacy){
  if(action==='create'){
   if(previous)return fail(409,'room_exists');
   const created=legacy(null,actor,'create',{startAt:data.startAt},now);if(created.status!==200)return created;
-  return {...created,state:{...created.state,mode:'group',members:[{id:actor.id,name:actor.name||'',number:1,client:null,write:true,joined:now}],queue:[],nextNumber:2,chat:[],chatSeq:0}};
+  return {...created,state:{...created.state,mode:'group',members:[{id:actor.id,name:actor.name||'',number:1,client:null,write:true,joined:now}],queue:[],mediaDefaults:{mic:true,video:true},nextNumber:2,chat:[],chatSeq:0}};
  }
  if(!previous||previous.product!==actor.product||previous.expires<=now)return fail(404,'room_unavailable');
  const s=structuredClone(previous),host=s.host===actor.id,member=s.members.find(m=>m.id===actor.id),waiting=s.queue.find(m=>m.id===actor.id);
@@ -28,10 +28,10 @@ export function applyGroup(previous,actor,action,data,now,legacy){
   const revision=Number.isSafeInteger(data.revision)?data.revision:-1,cursor=Number.isSafeInteger(data.cursor)?data.cursor:0;
   const before=s.signals.length;
   if(member.client===data.client)s.signals=s.signals.filter(x=>now-x.at<120000&&!(x.to===actor.id&&x.seq<=cursor));
-  return result({status:'admitted',recording:recordingView(s,actor,now),mode:'group',host,self:actor.id,peer:s.members.length>1,write:host||member.write,locked:s.locked,activeClient:member.client===data.client,waiting:host&&s.queue.length>0,waitingList:host?s.queue:[],capacity:MAX,members:s.members.map(({id,name,number,client,write})=>({id,name,number,client,write,host:id===s.host})),boardVisible:s.boardVisible===true,page:s.page,pageCount:s.pages.length+1,revision:s.revision,board:revision===s.revision?undefined:s.board,background:revision===s.revision?undefined:s.background,chat:s.chat.filter(x=>x.seq>(data.chatCursor||0)),signals:s.signals.filter(x=>x.to===actor.id&&x.seq>cursor&&now-x.at<120000).map(({seq,kind,payload,from,pair})=>({seq,kind,payload,from,pair}))},s.signals.length!==before);
+  return result({status:'admitted',recording:recordingView(s,actor,now),mode:'group',host,self:actor.id,peer:s.members.length>1,write:host||member.write,locked:s.locked,activeClient:member.client===data.client,waiting:host&&s.queue.length>0,waitingList:host?s.queue:[],capacity:MAX,mediaDefaults:s.mediaDefaults||{mic:true,video:true},members:s.members.map(({id,name,number,client,write,micAllowed,videoAllowed})=>({id,name,number,client,write,micAllowed:micAllowed!==false,videoAllowed:videoAllowed!==false,host:id===s.host})),boardVisible:s.boardVisible===true,page:s.page,pageCount:s.pages.length+1,revision:s.revision,board:revision===s.revision?undefined:s.board,background:revision===s.revision?undefined:s.background,chat:s.chat.filter(x=>x.seq>(data.chatCursor||0)),signals:s.signals.filter(x=>x.to===actor.id&&x.seq>cursor&&now-x.at<120000).map(({seq,kind,payload,from,pair})=>({seq,kind,payload,from,pair}))},s.signals.length!==before);
  }
  if(!member)return fail(403,'not_admitted');
- if(['admit','reject','permission','kick','lock','end','page','archive'].includes(action)&&!host)return fail(403,'host_required');
+ if(['admit','reject','permission','media-permission','kick','lock','end','page','archive'].includes(action)&&!host)return fail(403,'host_required');
  if(action==='connect'){
   if(!validClient(data.client))return fail(400,'invalid_client');
   if(member.client===data.client)return result({},false);
@@ -42,7 +42,14 @@ export function applyGroup(previous,actor,action,data,now,legacy){
   if(action==='admit'&&recordingView(s,actor,now))return fail(409,'recording_pending');
   if(action==='admit'&&s.members.length>=MAX)return fail(409,'room_full');
   if(action==='reject'&&s.denied.length>=32)return fail(409,'limit');
-  const [m]=s.queue.splice(index,1);if(action==='admit')s.members.push({...m,client:null,write:false,joined:now});else s.denied.push(m.id);return result();
+  const [m]=s.queue.splice(index,1);if(action==='admit')s.members.push({...m,client:null,write:false,micAllowed:s.mediaDefaults?.mic!==false,videoAllowed:s.mediaDefaults?.video!==false,joined:now});else s.denied.push(m.id);return result();
+ }
+ if(action==='media-permission'){
+  if(!['mic','video'].includes(data.kind)||typeof data.enabled!=='boolean')return fail(400,'invalid_request');
+  const key=data.kind==='mic'?'micAllowed':'videoAllowed';
+  if(data.target==='all'){s.mediaDefaults={mic:true,video:true,...s.mediaDefaults,[data.kind]:data.enabled};for(const m of s.members)if(m.id!==s.host)m[key]=data.enabled;return result()}
+  const target=s.members.find(m=>m.id===data.target&&m.id!==s.host);if(!target)return fail(404,'participant_unavailable');
+  target[key]=data.enabled;return result();
  }
  if(action==='permission'||action==='kick'){
   const target=s.members.find(m=>m.id===data.target&&m.id!==s.host);if(!target)return fail(404,'participant_unavailable');
