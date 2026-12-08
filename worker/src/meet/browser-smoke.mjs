@@ -124,6 +124,9 @@ try{
   en.once('dialog',d=>d.accept());await en.locator('#end').click();await fr.waitForFunction(()=>document.querySelector('#room').hidden);
   await fr.goto(base+'/meet/account');assert.equal(await fr.locator('html').getAttribute('lang'),'fr');assert.ok((await fr.locator('body').textContent()).includes('Mon profil'));
   console.log('English host and French participant use the same room; Arabic chat remains intact and language persists.');
+  const mobile=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,permissions:['camera','microphone']});const device=await mobile.newPage();await device.goto(base+'/meet/devices');await device.locator('#testCamera').click();await device.waitForFunction(()=>document.querySelector('#preview').videoWidth>0);await device.locator('#testMic').click();await device.waitForFunction(()=>document.querySelector('#deviceStatus').textContent.includes('الميكروفون يعمل'));await device.locator('#stopDevices').click();await device.waitForFunction(()=>!document.querySelector('#preview').srcObject);await device.locator('#testConnection').click();await device.waitForFunction(()=>document.querySelector('#results').textContent.includes('الخادم متاح'));await device.goto(base+'/meet');assert.ok(await device.locator('#installMeet').isVisible());assert.ok(await device.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));await mobile.close();
+  console.log('Mobile viewport and preflight camera/microphone controls verified with synthetic devices.');
+
 
   console.log('Scheduled meeting link, owner history, early-entry gate, three weekly occurrences and retry idempotence verified.');
   console.log('Four independent browser contexts: all twelve incoming media paths, admission, distinct write permission, group chat, removal and leave verified on one network.');
