@@ -1,5 +1,26 @@
 // Translates only authored UI source, never meeting titles, files, names, chat or board data.
 const rows=`
+رفع اليد|Raise hand|Lever la main
+خفض يدي|Lower my hand|Baisser ma main
+طلب الكلام|Request to speak|Demander la parole
+إلغاء طلب الكلام|Cancel speaking request|Annuler la demande de parole
+طلب الكلام قيد الانتظار|Speaking request pending|Demande de parole en attente
+اليد مرفوعة|Hand raised|Main levée
+الإذن بالكلام|Allow speaking|Donner la parole
+خفض اليد|Lower hand|Baisser la main
+يطلب الكلام|Requests to speak|Demande la parole
+يرفع يده|Hand raised|Main levée
+تعيين مساعد|Make cohost|Nommer coorganisateur
+إلغاء تعيين المساعد|Remove cohost|Retirer le coorganisateur
+مساعد المضيف|Cohost|Coorganisateur
+تثبيت الصورة|Pin video|Épingler la vidéo
+إلغاء التثبيت|Unpin video|Désépingler la vidéo
+منع مشاركة الشاشة|Block screen sharing|Bloquer le partage d’écran
+السماح بمشاركة الشاشة|Allow screen sharing|Autoriser le partage d’écran
+منع مشاركة الشاشة للجميع|Block all screen sharing|Bloquer tout partage d’écran
+السماح للجميع بمشاركة الشاشة|Allow all screen sharing|Autoriser tout partage d’écran
+مشاركة الشاشة ممنوعة|Screen sharing blocked|Partage d’écran bloqué
+
 كتم الجميع|Mute everyone|Couper tous les micros
 السماح للجميع بالميكروفون|Allow all microphones|Autoriser tous les micros
 إيقاف فيديو الجميع|Stop all video|Couper toutes les vidéos
