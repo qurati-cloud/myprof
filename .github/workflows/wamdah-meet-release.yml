@@ -68,14 +68,14 @@ jobs:
           const js=await fetch(base+'/meet/client-v13.js');assert.equal(js.status,200);const jsText=await js.text();assert.match(jsText,/getTransceivers/);assert.match(jsText,/const __name=/);
           await ready('/meet/account',async r=>(await r.text()).includes('نسيت كلمة المرور'));
           await ready('/meet/manifest.webmanifest',async r=>(await r.json()).start_url==='/meet');
-          await ready('/meet/client-v13.js',async r=>(await r.text()).includes('wamdah-meeting-viewport-v1'));
+          await ready('/meet/client-v13.js',async r=>(await r.text()).includes('wamdah-board-lesson-v2'));
           await ready('/meet/appearance.js',async r=>(await r.text()).includes('appearance?page='));
           await ready('/meet/api/appearance?page=home',async r=>{const b=await r.json();return b.isAdmin===false&&typeof b.items==='object'});
           const appearanceDenied=await fetch(base+'/meet/api/appearance?page=home',{method:'POST',headers:{origin:base,'content-type':'application/json'},body:JSON.stringify({key:'headline',value:{text:'test'}})});assert.equal(appearanceDenied.status,403);
           await ready('/meet/install.js',async r=>{const t=await r.text();return t.includes('b.dataset.device=os')&&t.includes('beforeinstallprompt')&&t.includes('appinstalled')&&t.includes('wamdah-meet-installed-v1')});
           const icon=await fetch(base+'/meet/icon-192.png');assert.equal(icon.status,200);assert.equal(icon.headers.get('content-type'),'image/png');
           const sw=await fetch(base+'/meet/sw.js');assert.equal(sw.status,200);assert.equal(sw.headers.get('service-worker-allowed'),'/meet');
-          await ready('/meet/client-v13.js',async r=>{const t=await r.text();return t.includes('makeBoardPDF')&&t.includes('chatCursor')&&t.includes('createGroupMedia')&&t.includes('scheduleForm')&&t.includes('schedule-series')&&t.includes('downloadShared')&&t.includes('localMeetingRecorder')&&t.includes('groupPreview')&&t.includes('peerSummary')&&t.includes('boardFocus')});
+          await ready('/meet/client-v13.js',async r=>{const t=await r.text();return t.includes('makeBoardPDF')&&t.includes('chatCursor')&&t.includes('createGroupMedia')&&t.includes('scheduleForm')&&t.includes('schedule-series')&&t.includes('downloadShared')&&t.includes('localMeetingRecorder')&&t.includes('groupPreview')&&t.includes('peerSummary')&&t.includes('boardFocus')&&t.includes('restoreBoard')&&t.includes('laserTool')});
           await ready('/meet/pdf.mjs',async r=>(r.headers.get('content-type')||'').includes('javascript'));
           await ready('/meet/pdf.worker.mjs',async r=>(r.headers.get('content-type')||'').includes('javascript'));
           await ready('/meet/pdf-LICENSE.txt',async r=>(await r.text()).includes('Apache License'));
@@ -91,7 +91,7 @@ jobs:
           const adminDenied=await fetch(base+'/meet/api/admin/list',{method:'POST',headers:{origin:base,'content-type':'application/json'},body:'{}'});assert.equal(adminDenied.status,403);
           const denied=await fetch(base+'/meet/api/rooms/create',{method:'POST',headers:{origin:base,'content-type':'application/json'},body:'{}'});assert.equal(denied.status,401);
           const root=await fetch(base+'/');assert.equal(root.status,200);assert.ok(!(await root.text()).includes('اجتمع، تواصل، وتعاون.'));
-          console.log('Wamdah: full-viewport meeting, mobile owner sign-in, compact controls and classroom regression.');
+          console.log('Wamdah: editable lesson restoration and teacher pointer, full classroom regression.');
           NODE
       - name: Verify deployed client initializes in real browser
         run: |
