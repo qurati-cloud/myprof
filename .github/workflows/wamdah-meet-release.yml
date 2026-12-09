@@ -91,7 +91,7 @@ jobs:
           const adminDenied=await fetch(base+'/meet/api/admin/list',{method:'POST',headers:{origin:base,'content-type':'application/json'},body:'{}'});assert.equal(adminDenied.status,403);
           const denied=await fetch(base+'/meet/api/rooms/create',{method:'POST',headers:{origin:base,'content-type':'application/json'},body:'{}'});assert.equal(denied.status,401);
           const root=await fetch(base+'/');assert.equal(root.status,200);assert.ok(!(await root.text()).includes('اجتمع، تواصل، وتعاون.'));
-          console.log('Wamdah: host media controls, adaptive video and recitation profile.');
+          console.log('Wamdah: full-viewport meeting, mobile owner sign-in, compact controls and classroom regression.');
           NODE
       - name: Verify deployed client initializes in real browser
         run: |
