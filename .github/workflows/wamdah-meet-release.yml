@@ -27,8 +27,8 @@ jobs:
           node --input-type=module - <<'NODE'
           import assert from 'node:assert/strict';import vm from 'node:vm';import worker from './worker/src/wamdah-meet.mjs';
           const response=await worker.fetch(new Request('https://wamdah.ca/meet'),{});
-          assert.equal(response.status,200);assert.ok((await response.text()).includes('اجتمع، تواصل، وتعاون.'));
-          const js=await worker.fetch(new Request('https://wamdah.ca/meet/client-v13.js'),{});assert.equal(js.status,200);new vm.Script(await js.text());
+          assert.equal(response.status,200);const html=await response.text();assert.ok(html.includes('اجتمع، تواصل، وتعاون.'));assert.match(html,/body\.meeting-active/);
+          const js=await worker.fetch(new Request('https://wamdah.ca/meet/client-v13.js'),{});assert.equal(js.status,200);const script=await js.text();new vm.Script(script);assert.match(script,/meetingDrawer/);assert.match(script,/meeting-active/);
           const a=await worker.fetch(new Request('https://wamdah.ca/meet/account.js'),{});new vm.Script(await a.text());
           const account=await worker.fetch(new Request('https://wamdah.ca/meet/account'),{});const accountText=await account.text();assert.match(accountText,/التحقق من البريد الإلكتروني غير متاح حاليًا/);assert.match(accountText,/id="emailStatus" role="status"/);assert.match(accountText,/id="emailReset" disabled/);
           NODE
@@ -45,7 +45,7 @@ jobs:
       - name: Verify public route before release
         run: |
           node --input-type=module - <<'NODE'
-          import assert from 'node:assert/strict';const r=await fetch('https://wamdah.ca/meet');assert.equal(r.status,200);assert.match(await r.text(),/Wamdah Meet/);
+          import assert from 'node:assert/strict';let verified=false;for(let i=0;i<4;i++){try{const r=await fetch('https://wamdah.ca/meet',{signal:AbortSignal.timeout(15000)});assert.equal(r.status,200);assert.match(await r.text(),/Wamdah Meet/);verified=true;break}catch(e){console.log('Public route attempt',i+1,e.message);if(i<3)await new Promise(r=>setTimeout(r,3000))}}assert.ok(verified,'Public meeting route unavailable');
           NODE
       - name: Upload and promote code version only, preserve manually configured routes
         working-directory: worker
@@ -68,7 +68,7 @@ jobs:
           const js=await fetch(base+'/meet/client-v13.js');assert.equal(js.status,200);const jsText=await js.text();assert.match(jsText,/getTransceivers/);assert.match(jsText,/const __name=/);
           await ready('/meet/account',async r=>(await r.text()).includes('نسيت كلمة المرور'));
           await ready('/meet/manifest.webmanifest',async r=>(await r.json()).start_url==='/meet');
-          await ready('/meet/client-v13.js',async r=>(await r.text()).includes('wamdah-media-reliability-v1'));
+          await ready('/meet/client-v13.js',async r=>(await r.text()).includes('wamdah-meeting-viewport-v1'));
           await ready('/meet/appearance.js',async r=>(await r.text()).includes('appearance?page='));
           await ready('/meet/api/appearance?page=home',async r=>{const b=await r.json();return b.isAdmin===false&&typeof b.items==='object'});
           const appearanceDenied=await fetch(base+'/meet/api/appearance?page=home',{method:'POST',headers:{origin:base,'content-type':'application/json'},body:JSON.stringify({key:'headline',value:{text:'test'}})});assert.equal(appearanceDenied.status,403);
