@@ -16,3 +16,18 @@ database_id = "e04f6485-77b9-4437-9b07-e6e9323301e4"
 [[r2_buckets]]
 binding = "MEDIA"
 bucket_name = "myprof-ai-media"
+
+# Meet client files are served by the Worker as text.
+[[rules]]
+type = "Text"
+globs = ["**/meet/*.html", "**/meet/*.css", "**/meet/*.client.js"]
+fallthrough = false
+
+# MyProf Meet rooms (SQLite-backed Durable Objects are available on the Workers Free plan).
+[[durable_objects.bindings]]
+name = "MEET_ROOMS"
+class_name = "MeetRoom"
+
+[[migrations]]
+tag = "meet-v1"
+new_sqlite_classes = ["MeetRoom"]
