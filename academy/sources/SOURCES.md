@@ -152,6 +152,57 @@ Principles:
 3. Adult level 3, then children's grades 3–4.
 4. Then continue level by level, in both tracks.
 
+
+## Fourth batch supplied on 2026-12-09
+
+Several file names do not match their content. The table below uses the title printed on each cover.
+
+| ID | Title (from cover) | File name as sent | Pages | Text layer | SHA-256 (first 12) | Strand |
+|---|---|---|---:|---|---|---|
+| `arabiyya-shabab-1-student` | العربية للشباب — كتاب الطالب، المستوى الأول | العربية للشباب كتاب الطالب 1 | 93 | Scanned | `2456c41fee44` | Integrated course (illustrated) |
+| `arabiyya-shabab-1-workbook` | العربية للشباب — كتاب التدريبات، المستوى الأول | …التدريبات 1 / …1-Copy | 63 | Scanned | `96767a99ef46` / `6dd6076bfcb2` | Workbook (two copies of the same book; byte-different scans) |
+| — | One-page extract of the workbook above (tracing letters, picture-word matching) | …التدريبات 1_Extract | 1 | Scanned | `6c30f4e52ac4` | Sample page only |
+| `mabda-qiraa-1-1` | مبدأ القراءة — المستوى الأول، الفصل الأول (ط٣ ٢٠١١–٢٠١٢) | القراءة المستوى 1 | 166 | Scanned | `0ddd8013bca0` | Reading |
+| `mabda-kitaba-1-2` | المبدأ في الكتابة — المستوى الأول، الفصل الثاني | الإملاء المستوى 2 | 162 | Scanned | `8a857f10f6ed` | Handwriting and writing |
+| `mabda-kitaba-2-1` | المبدأ في الكتابة — المستوى الثاني، الفصل ١ (ط٣ ٢٠١١–٢٠١٢) | الإملاء المستوى 3 | 117 | Poor text layer | `9a2181853884` | Handwriting and writing |
+| `mabda-imla-2-1` | المبدأ في الإملاء — المستوى الثاني، الفصل الأول | المبدأ في الكتابة م2 ف1 | 117 | Partial | `cab5f660fc3c` | Spelling |
+| `mabda-sarf-2-1-scan-a` | المبدأ في الصرف — المستوى الثاني، الفصل ١ (ط٢) | المبدأ في الصرف M2 F1 edited | 98 | Poor text layer | `7cbb570a2565` | Morphology (another copy of `mabda-sarf-2-1`) |
+| `mabda-sarf-2-1-scan-b` | المبدأ في الصرف — المستوى الثاني، الفصل ١ | الصرف المستوى الخامس | 208 | Poor text layer | `5b299b426fae` | Morphology (cover says level 2, semester 1; to compare with the other two copies) |
+| `mabda-sarf-2-1-scan-c` | المبدأ في الصرف — المستوى الثاني، الفصل ١ (small cover scan) | المبدأ في الصرف-1 | 154 | Poor text layer | `383e280614ca` | Morphology (to compare) |
+| `mabda-sarf-3-1` | المبدأ في الصرف — المستوى الثالث، الفصل ١ (ط٢) | المبدأ في الصرف | 208 | Poor text layer | `ef3af1086d2f` | Morphology |
+| `mabda-sarf-old-3` | المبدأ في الصرف — الجزء الثالث، لغة ٣ (ط٢، older edition) | المبدأ في الصرف 3 | 421 | Scanned | `7b40183245d8` | Morphology (older edition) |
+| `mujam-tasrif` | معجم تصريف — جداول تصريف الأفعال (علم يعلم … حسب الضمائر) | معجم تصريف | 15 | Yes | `faee9f964c96` | Morphology reference (conjugation tables) |
+| `tatbiqat-nahw-2` | التطبيقات في النحو — المستوى الثاني | تطبيقات في النحو | 15 | Yes | `980e595772f4` | Grammar exercises |
+| `mubtadi-1` | المبتدئ — تعبير وقراءة، الدرس الأول | المبتدئ – تعبير وقراءة – الدرس الأول | 10 | Yes | `4b999ee04cb9` | Beginner expression and reading (one lesson) |
+| `ajurrumiyya-ici` | شرح الآجرومية — المعهد الثقافي الإسلامي (كندا) | شرح الآجرومية 2 | 331 | Broken font mapping (needs OCR) | `dc1baa8c857d` | Grammar |
+
+Exact duplicates in this batch: «الإملاء للصف الثاني والثالث للمعلم فقط» = `mabda-imla` (batch 2); «المبدأ في الصرف 2» = `mabda-sarf-old-2`; «أسس في علم الصرف» (PDF) = `usus-sarf`.
+
+### Additions to the master distribution (batch 4)
+
+These books are added to the levels above without displacing the existing spines. Matching «المبدأ» levels and semesters are still taught together.
+
+| Track and level | Added sources | Role |
+|---|---|---|
+| Adult 1 | المبدأ في الكتابة (letter formation pages) · المبتدئ الدرس الأول | Handwriting; a model beginner expression and reading lesson |
+| Adult 2 | مبدأ القراءة م١ ف١ · المبدأ في الكتابة م١ ف٢ · العربية للشباب م١ (supporting reading and pictures) | Reading, writing |
+| Adult 3 | مبدأ القراءة (continued) · المبدأ في الكتابة م٢ ف١ · معجم تصريف (first verbs) | Reading, writing, conjugation drills |
+| Adult 4 | التطبيقات في النحو م٢ · المبدأ في الإملاء م٢ ف١ · معجم تصريف | Grammar exercises, spelling, conjugation |
+| Adult 5 | المبدأ في الصرف م٢ ف١ (compare the four copies; keep the clearest) | Morphology |
+| Adult 6 | المبدأ في الصرف م٣ ف١ (+ older ج٣ for extra exercises) alongside أسس في علم الصرف | Morphology |
+| Adult 7–8 | شرح الآجرومية (المعهد الثقافي الإسلامي) alongside شرح دحلان | Second commentary: a modern explanation with exercises |
+| Children prep 1–3 | المبدأ في الكتابة (tracing) · the workbook's tracing pages | Handwriting games (trace, connect letters) |
+| Children grades 1–2 | مبدأ القراءة م١ ف١ · المبدأ في الكتابة م١ ف٢ | Reading and writing |
+| Children grades 3–4 | **العربية للشباب م١ (student book + workbook) becomes the spine**, with المدينة ج١ as support | Illustrated integrated course suited to children: picture-word matching, tracing, short dialogues |
+| Children grades 5–6 | المبدأ في الكتابة م٢ ف١ · المبدأ في الإملاء م٢ ف١ · معجم تصريف (game: «conjugate the verb») | Writing, spelling, conjugation games |
+| Children grades 7–8 | التطبيقات في النحو م٢ (selected) | Grammar exercises as games |
+| Children grades 9–10 | المبدأ في الصرف م٣ ف١ (selected) | Morphology |
+
+### Interactive uses of the new reference material
+
+- **معجم تصريف** becomes the data source for the conjugation engine: pick a verb and a pronoun, then build the form. It also powers a timed challenge for adults and a matching game for children.
+- The **العربية للشباب** workbook page types (trace the letters, connect letters into a word, match picture and word) become ready-made children's game templates.
+
 ## Earlier proposed mapping (superseded by the integrated map above)
 
 | Academy level | Primary source | Supporting source |
