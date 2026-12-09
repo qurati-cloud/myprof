@@ -14,6 +14,22 @@ function validStyle(s){return (s.font===undefined||['arial','serif','traditional
 function textValid(s){return s&&s.type==='text'&&typeof s.id==='string'&&/^[A-Za-z0-9_-]{1,64}$/.test(s.id)&&typeof s.text==='string'&&s.text.trim().length>0&&s.text.length<=1000&&validAlignments(s)&&validStyle(s)&&(s.boxWidth===undefined||(Number.isInteger(s.boxWidth)&&s.boxWidth>=1&&s.boxWidth<=1200))&&['rtl','ltr'].includes(s.direction)&&Number.isFinite(s.size)&&s.size>=14&&s.size<=100&&Number.isFinite(s.x)&&s.x>=0&&s.x<=1200&&Number.isFinite(s.y)&&s.y>=0&&s.y<=640&&/^#[0-9a-f]{6}$/i.test(s.color)}
 function textStyle(s){return Object.fromEntries(['font','bold','italic','underline'].filter(k=>s[k]!==undefined).map(k=>[k,s[k]]))}
 function strokeValid(s){return s&&typeof s.id==='string'&&/^[a-zA-Z0-9_-]{1,64}$/.test(s.id)&&/^#[0-9a-f]{6}$/i.test(s.color)&&Number.isFinite(s.width)&&s.width>=1&&s.width<=30&&Array.isArray(s.points)&&s.points.length>=1&&s.points.length<=MAX_POINTS&&s.points.every(p=>Array.isArray(p)&&p.length===2&&p.every((n,i)=>Number.isFinite(n)&&n>=0&&n<=(i?640:1200)))}
+// Restore only a validated export. Strip all foreign ownership and arbitrary keys.
+function restorePages(archive,actor){
+ if(!archive||archive.version!==1||!PRODUCTS.includes(archive.product)||!Array.isArray(archive.pages)||archive.pages.length<1||archive.pages.length>MAX_PAGES)return null;
+ let count=0,points=0;const pages=[];
+ for(const p of archive.pages){
+  if(!p||!Array.isArray(p.board)||(p.background!==null&&!imageValid(p.background)))return null;
+  const board=[],ids=new Set();
+  for(const a of p.board){
+   if(++count>MAX_STROKES||(a?.type==='text'?!textValid(a):!strokeValid(a))||ids.has(a.id))return null;
+   ids.add(a.id);points+=a.points?.length||0;if(points>MAX_TOTAL_POINTS)return null;
+   board.push(a.type==='text'?{type:'text',id:a.id,text:a.text,direction:a.direction,size:a.size,x:a.x,y:a.y,...(a.boxWidth!==undefined?{boxWidth:a.boxWidth}:{}),...(a.alignments!==undefined?{alignments:[...a.alignments]}:{}),...textStyle(a),color:a.color,owner:actor.id}:{id:a.id,color:a.color,width:a.width,points:a.points.map(p=>p.map(Math.round)),owner:actor.id});
+  }
+  pages.push({background:p.background,board});
+ }
+ return pages;
+}
 export function applyRoom(previous,actor,action,data={},now=Date.now()){
  if(!actor||typeof actor.id!=='string'||!PRODUCTS.includes(actor.product))return fail(401,'unauthenticated');
  if(!data||typeof data!=='object'||Array.isArray(data))return fail(400,'invalid_request');
@@ -44,7 +60,7 @@ export function applyRoom(previous,actor,action,data={},now=Date.now()){
   return result({status:'admitted',recording:recordingView(s,actor,now),host,peerName:host?(s.guestName||''):(s.hostName||''),waitingName:host?(s.waitingName||''):undefined,peer:host?Boolean(s.guest):true,waiting:host&&Boolean(s.waiting),write:host||s.write,guestWrite:host?s.write:undefined,locked:s.locked,generation:s.generation,connectedClients:!!s.hostClient&&!!s.guestClient,activeClient:(host?s.hostClient:s.guestClient)===data.client,boardVisible:s.boardVisible===true,page:s.page,pageCount:s.pages.length+1,revision:s.revision,board:revision===s.revision?undefined:s.board,background:revision===s.revision?undefined:(s.background||null),chat:s.chat.filter(x=>x.seq>(Number.isSafeInteger(data.chatCursor)?data.chatCursor:0)),signals:s.signals.filter(x=>x.to===actor.id&&x.seq>cursor&&now-x.at<120000).map(({seq,kind,payload})=>({seq,kind,payload}))},false);
  }
  if(!host&&!guest)return fail(403,'not_admitted');
- if(['admit','reject','permission','lock','end','reset','page','archive'].includes(action)&&!host)return fail(403,'host_required');
+ if(['admit','reject','permission','lock','end','reset','page','archive','restore'].includes(action)&&!host)return fail(403,'host_required');
  if(action==='recording')return recordingAction(s,actor,data,now);
  if(action==='file')return roomFiles(s,actor,data,now);
  switch(action){
@@ -95,6 +111,13 @@ export function applyRoom(previous,actor,action,data={},now=Date.now()){
    if(next===s.page)return result({page:s.page,revision:s.revision},false);
    const selected=all.splice(next,1)[0];s.page=next;s.pages=all;s.redo=[];s.board=selected.board;s.background=selected.background;
    return result({page:s.page,revision:++s.revision});
+  }
+  case 'restore':{
+   if(actor.product!=='wamdah')return fail(400,'invalid_operation');
+   if(data.revision!==s.revision)return fail(409,'stale_board');
+   const all=restorePages(data.archive,actor);if(!all)return fail(400,'invalid_archive');
+   const first=all.shift();s.page=0;s.pages=all;s.board=first.board;s.background=first.background;s.redo=[];
+   return result({page:0,pageCount:all.length+1,revision:++s.revision});
   }
   case 'archive':{
    const pages=s.pages.slice();pages.splice(s.page,0,{board:s.board,background:s.background});
