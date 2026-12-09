@@ -10,13 +10,16 @@ shutil.copytree(root/'assets',out/'assets')
 # Publish only the public academy preview assets, never tests or private drafts.
 academy=out/'academy'
 academy.mkdir()
-for name in ['preview.html','student.html','student.js','unit-assessment.js','translation-display.mjs','trial-report.mjs','lab.html','lab.js','exercises.html','exercises.js','index.html','studio.js','studio-unit.js','studio-lesson.js','review.js','curriculum.json','progress.mjs','language.js','beginner-help.js','beginner-level-help.js','beginner-content-help.js','adult-level2-help.js','audio-editor.mjs','reading-practice.js','reading-finish.js','reading-attempt.js','recall.mjs','recall.html','speech.js','foundation.mjs','recordings.mjs','recording-scripts-ar.csv','ui.css','ui.js','meet.html','meet.js','peer.mjs']:
+for name in ['preview.html','student.html','student.js','unit-assessment.js','translation-display.mjs','trial-report.mjs','lab.html','lab.js','exercises.html','exercises.js','index.html','studio.js','studio-unit.js','studio-lesson.js','review.js','curriculum.json','progress.mjs','language.js','beginner-help.js','beginner-level-help.js','beginner-content-help.js','adult-level2-help.js','audio-editor.mjs','reading-practice.js','reading-finish.js','reading-attempt.js','recall.mjs','recall.html','speech.js','foundation.mjs','recordings.mjs','recording-scripts-ar.csv','ui.css','ui.js','meet.html','meet.js','peer.mjs','games.html','games.css','games.mjs','games-arena.js','tasrif.mjs','manifest.webmanifest','student-sw.js','offline.html']:
     shutil.copy2(root/'academy'/name,academy/name)
 assert (academy/'preview.html').is_file()
+# The installable learner app needs its manifest, service worker and offline page.
+for required in ['manifest.webmanifest','student-sw.js','offline.html']:
+    assert (academy/required).is_file(), required
 # Fail the deploy build when an Academy entry point imports a module that is
 # not included in the published static site. Without this check, browsers
 # reject the entire student module graph and leave the lesson list blank.
-module_sources = [academy/'student.js', academy/'studio.js', academy/'lab.js', academy/'exercises.js', academy/'meet.js', academy/'review.js']
+module_sources = [academy/'student.js', academy/'studio.js', academy/'lab.js', academy/'exercises.js', academy/'meet.js', academy/'review.js', academy/'games-arena.js', academy/'games.mjs']
 for source in module_sources:
     for imported in re.findall(r'''(?:from\s*|import\s*)["'](\./[^"']+)["']''', source.read_text(encoding='utf-8')):
         target = academy/imported.split('?', 1)[0].removeprefix('./')

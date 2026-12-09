@@ -7,7 +7,7 @@ const page = readFileSync(new URL('./student.html', import.meta.url), 'utf8');
 const build = readFileSync(new URL('../scripts/build.py', import.meta.url), 'utf8');
 
 test('optional audio and administrator overrides do not hold the learner screen startup', () => {
-  assert.match(page, /student\.js\?v=20261206-reviewed-only-translations/);
+  assert.match(page, /student\.js\?v=20261209-games/);
   assert.match(source, /unit-assessment\.js\?v=20261206-comprehension-forms/);
   assert.match(source, /const overridesPromise\s*=\s*fetch\(/);
   assert.match(source, /overridesPromise\.then\(/);

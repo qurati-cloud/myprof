@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#183e35">
+<title>MyProf Academy | ساحة الألعاب</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="stylesheet" href="games.css?v=20261209">
+<header class="arena-head">
+  <a href="student.html" class="arena-home">MyProf Academy</a>
+  <h1>ساحة الألعاب</h1>
+  <p class="arena-sub">تدرّب وتسلَّ بما تعلّمته في الدروس.</p>
+  <div class="arena-tracks" role="group" aria-label="المسار">
+    <button type="button" data-track="child" aria-pressed="false">🧒 للصغار</button>
+    <button type="button" data-track="adult" aria-pressed="false">🎓 للكبار</button>
+  </div>
+  <div id="rewards" class="arena-rewards" aria-live="polite"></div>
+</header>
+<main class="arena">
+  <button id="back" type="button" class="game-btn" hidden>→ كل الألعاب</button>
+  <div id="gameList" class="game-list"><p>Loading…</p></div>
+  <section id="play" class="game-play" hidden></section>
+  <p class="arena-note">تُحفظ النجوم والأوسمة في هذا المتصفح. الألعاب مبنية على الحروف والكلمات المنشورة في الدروس المعتمدة.</p>
+</main>
+<script type="module" src="games-arena.js?v=20261209"></script>
+</html>
