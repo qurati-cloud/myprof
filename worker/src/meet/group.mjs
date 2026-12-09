@@ -107,7 +107,7 @@ export function applyGroup(previous,actor,action,data,now,legacy){
   s.chat.push({seq:++s.chatSeq,id:data.id,sender:actor.id,from:host?'host':'guest',number:member.number,text:message,at:now});if(s.chat.length>80)s.chat.shift();return result();
  }
  // Use the existing authoritative drawing and export engine, with per-member permissions.
- if(['board','page','archive'].includes(action)){
+ if(['board','page','archive','restore'].includes(action)){
   const view={...s,mode:'individual',guest:host?null:actor.id,write:member.write};
   const out=legacy(view,actor,action,data,now);
   if(out.changed){for(const k of ['board','background','page','pages','revision','boardVisible','redo'])s[k]=out.state[k];return {...out,state:s}}
