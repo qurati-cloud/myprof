@@ -23,7 +23,72 @@ Sources referenced earlier (see ROADMAP): the Baghdad primer (pages 1–6 review
 - **تكلّم العربيّة ٢**: about 13 reading texts. Each has new vocabulary, comprehension, synonyms, sentence building and a guided paragraph, followed by grammar exercises (pronouns, prepositions, singular and plural, subject, object, adjective agreement, negation). This is the core of **adult level 4 (building the language)** and is already the methodological reference for adult level 2's first sequence.
 - **تكلّم العربيّة ٣**: genre-based reading and writing: the article, the narrative and the descriptive text, defined with features and «how to write». About 12 lessons (a science fair, a farmer in the field, a family day, a wall clock, a trip to Istanbul, transport, a letter, «repaying harm with kindness», a street cleaner, customs from Lebanon …), each with comprehension, opinion questions, synonyms and antonyms, and sentence and text writing. This is the core of **adult level 5 (developing the language)** and the writing strand of **adult level 6**. Selected texts also suit children's **grades 5–7**.
 
-## Proposed mapping (owner decision before authoring)
+## Second batch supplied on 2026-12-09 (expression, conversation, spelling, grammar, morphology)
+
+The owner confirmed permission to use the supplied books as the foundation of the curriculum. Some files are parallel editions of the same series; all are kept and compared before authoring.
+
+| ID | Title (as identified from the cover / first page) | Pages | Text layer | SHA-256 (first 12) | Strand |
+|---|---|---:|---|---|---|
+| `tamhid-1` | التمهيد للتعبير — المستوى الأول، المقدمة الأولى (معهد اللغة العربية في فيلادلفيا، ALiPH) | 125 | Scanned (almost no text) | `bb9d92157e5c` | Expression (beginner) |
+| `mabda-1-1-1` | المبدأ في التعبير — المستوى الأول، الفصل الأول، الجزء الأول | 123 | Scanned | `ad9d3662be73` | Expression |
+| `mabda-1-2-2` | المبدأ في التعبير — المستوى الأول، الفصل الثاني، الجزء (٢) | 272 | Scanned | `07a52513998f` | Expression |
+| `mabda-1-3-1` | المبدأ في التعبير — المستوى الأول، الفصل ٣، الجزء ١ | 118 | Scanned | `60267a5c04f7` | Expression |
+| `mabda-2-1` | المبدأ في التعبير — المستوى الثاني، الفصل الأول | 110 | Scanned | `d056d13e44f7` | Expression |
+| `mabda-2-2-1` | المبدأ في التعبير والإنشاء — المستوى الثاني، الفصل ٢، الجزء ١ | 330 | Scanned | `a5080e3e8cd6` | Expression |
+| `mabda-insha-l1-1` | المبدأ في التعبير والإنشاء — لغة ١، الجزء الأول (ط١، ٢٠٠٩–٢٠١٠) | 86 | Scanned | `52d4b7186d69` | Expression (older edition of level 1) |
+| `mabda-insha-1-2` | المبدأ في التعبير والإنشاء — المستوى الأول، الفصل الثاني (ط١، ٢٠٠٩–٢٠١٠) | 85 | Scanned | `de6d1d3477a3` | Expression (older edition) |
+| `mabda-insha-j2` | المبدأ في التعبير والإنشاء — الجزء الثاني | 129 | Scanned | `e16c5f8b1524` | Expression |
+| `alif-tabir-3` | التعبير — المستوى الثالث (معهد ألف) | 87 | Yes | `ad44f59a6846` | Expression (intermediate) |
+| `alif-muhadatha-3` | المحادثة — المستوى الثالث (معهد ألف) | 52 | Yes | `e3ca7847ced4` | Conversation (intermediate) |
+| `uqud-al-juman` | عقود الجمان ومفاتح الإتقان (كتابة وتعبير متقدم) | 183 | Text layer with broken font mapping (needs OCR) | `9f44383df683` | Advanced writing |
+| `mabda-imla` | المبدأ في الإملاء — الجامعة العالمية | 146 | Yes | `5ddfc8416b3c` | Spelling |
+| `mutammima` | متممة الآجرومية — الحطّاب (Word) | — | Yes | — | Grammar (nahw) |
+| `mutammima-tamarin` | التمارين التطبيقية على متممة الآجرومية — الجامعة العالمية | 200 | Yes | `12f8d2fb412d` | Grammar exercises |
+| `qatr-al-nada` | قطر الندى وبلّ الصدى — ابن هشام | 182 | Yes | `a48fd9117380` | Grammar (advanced) |
+| `matn-al-izzi` | متن العزي في التصريف — الزنجاني (ت ٦٥٥هـ) | 58 | Yes | `eb90e216ee45` | Morphology (sarf) |
+| `sharh-al-izzi` | شرح الكيلاني على تصريف العزي، والمتن بأعلاه (Word) | — | Yes | — | Morphology (sarf) |
+| `izzi-questions` | أسئلة وشرح على عبارات العزي (مثل: «وأبى يأبى شاذ») | 15 | Yes | `0eb895d8b30c` | Morphology exercises |
+| `sarf-tamarin` | تمارين تطبيقية في الصرف — الثانوي الثاني (ط١، ٢٠٠٩–٢٠١٠) | 104 | Scanned | `79be9cec3a29` | Morphology exercises |
+
+## Integrated curriculum map (all supplied sources)
+
+Every level combines **strands** (reading, conversation, expression/writing, spelling, grammar, morphology) rather than following one book. Each strand draws on its own sources:
+
+| Level | Reading | Conversation | Expression / writing | Spelling | Grammar / morphology |
+|---|---|---|---|---|---|
+| Adult 1: letters and reading | Baghdad primer, اقرأ بالعربية | Greetings (تكلّم ١, first themes) | التمهيد للتعبير م١ (oral first) | Letter shapes | — |
+| Adult 2: words and sentences | تكلّم ١ themes | تكلّم ١ dialogues | المبدأ في التعبير م١ ف١ | المبدأ في الإملاء (first lessons) | Word classes, nominal and verbal sentences (تكلّم ٢ method) |
+| Adult 3: basic conversation | تكلّم ١ + التطبيقات | تكلّم ١ | المبدأ م١ ف٢–٣ | المبدأ في الإملاء | Pronouns, demonstratives, singular/dual/plural |
+| Adult 4: building the language | تكلّم ٢ | تكلّم ٢ | المبدأ م٢ ف١ | المبدأ في الإملاء | تكلّم ٢ grammar exercises |
+| Adult 5: developing the language | تكلّم ٣ | المحادثة م٣ (ألف) | المبدأ م٢ ف٢ + التعبير م٣ (ألف) | المبدأ في الإملاء (hamza, alif) | Verb patterns (introduction to العزي) |
+| Adult 6: mastery | تكلّم ٣ (extended texts) | المحادثة م٣ | المبدأ في التعبير والإنشاء ج٢ | Review | Applied grammar review |
+| Adult 7: matn al-Ajurrumiyya | — | — | Short analytical writing | — | الآجرومية (28 sessions) |
+| Adult 8: commentary on the Ajurrumiyya, matn al-ʿIzzi | — | — | — | — | Commentary on the Ajurrumiyya; متن العزي + شرح الكيلاني + أسئلة العزي + تمارين الصرف |
+| Adult 9: university preparation | Classical texts | Discussion | عقود الجمان | — | متممة الآجرومية + تمارينها، قطر الندى |
+| Children prep 1–3 | Baghdad primer, اقرأ بالعربية | Songs, picture talk | التمهيد للتعبير (oral, pictures) | Tracing | — |
+| Children grades 1–4 | تكلّم ١–٢ (adapted) | تكلّم ١–٢ | المبدأ في التعبير والإنشاء (older editions, by grade) | المبدأ في الإملاء (simplified) | Grammar through games |
+| Children grades 5–8 | تكلّم ٣ (adapted) | المحادثة م٣ | المبدأ م٢ | المبدأ في الإملاء | Sentence analysis games, verb patterns |
+| Children grades 9–12 | Extended texts | Debate | التعبير م٣، عقود الجمان (selected) | Review | الآجرومية, then العزي and متممة الآجرومية (simplified) |
+
+### Interactive delivery (owner request, 2026-12-09)
+
+Lessons are delivered as short interactive steps, with learning games for children and challenges for adults. Planned activity types built on these sources:
+
+- **Children:** catch-the-letter, memory cards, drag letters to build a word, order the sentence, picture-to-word matching, colouring a word by its case ending, stars and badges.
+- **Adults:** timed challenges, daily streaks, conjugation drills by pattern (from العزي tables), sentence-analysis (iʿrāb) builders tagging each word, spelling dictation with instant hamza/alif feedback (المبدأ في الإملاء), guided writing with checklists (المبدأ في التعبير).
+
+### Duplicates and editions
+
+- `mabda-insha-*` (2009–2010 «المبدأ في التعبير والإنشاء») and `mabda-*` («المبدأ في التعبير») are two editions of the same expression series. The newer one is the primary source; the older one is used for its extra exercises.
+- `matn-al-izzi`, `sharh-al-izzi` and `izzi-questions` cover the same text: matn, commentary and exercises.
+- The Ajurrumiyya material sent earlier and `mutammima` / `mutammima-tamarin` follow each other in sequence; they are not duplicates.
+
+### Extraction plan
+
+- **Text-layer books** (تكلّم، ألف، الإملاء، المتممة وتمارينها، قطر الندى، العزي): the text is extracted and normalised automatically, and the vocalisation is checked against the page image.
+- **Scanned books** (التمهيد، المبدأ series, تمارين الصرف, اقرأ بالعربية) and **عقود الجمان** (broken font): automatic Arabic OCR is unreliable on vocalised, illustrated pages. They are reviewed visually page by page, starting with the levels authored first.
+
+## Earlier proposed mapping (superseded by the integrated map above)
 
 | Academy level | Primary source | Supporting source |
 |---|---|---|
@@ -49,7 +114,7 @@ Sources referenced earlier (see ROADMAP): the Baghdad primer (pages 1–6 review
 
 ## Next steps
 
-1. Owner confirms the mapping above, and whether the books' own texts may be reproduced (author permission), or only their method followed.
+1. Done: the owner confirmed permission to use the supplied books (2026-12-09). Passages may be adapted directly; lessons still cite their source pages.
 2. Page-by-page visual review of اقرأ بالعربية and the full books, producing a per-page outline (theme, vocabulary, grammar target, exercise types). The outline is stored here; the books' content is not.
 3. Draft adult level 2 units 5–8 from تكلّم ١ vocabulary themes with workbook-style practice, then adult level 3 from the تكلّم ١ dialogues.
 4. Word (.docx) transcriptions of each book, if wanted, are produced privately for the owner and are not committed to this public repository.
