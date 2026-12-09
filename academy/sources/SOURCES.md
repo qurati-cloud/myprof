@@ -50,7 +50,7 @@ The owner confirmed permission to use the supplied books as the foundation of th
 | `izzi-questions` | أسئلة وشرح على عبارات العزي (مثل: «وأبى يأبى شاذ») | 15 | Yes | `0eb895d8b30c` | Morphology exercises |
 | `sarf-tamarin` | تمارين تطبيقية في الصرف — الثانوي الثاني (ط١، ٢٠٠٩–٢٠١٠) | 104 | Scanned | `79be9cec3a29` | Morphology exercises |
 
-## Integrated curriculum map (all supplied sources)
+## Integrated curriculum map (batch 2; superseded by the master distribution below)
 
 Every level combines **strands** (reading, conversation, expression/writing, spelling, grammar, morphology) rather than following one book. Each strand draws on its own sources:
 
@@ -87,6 +87,70 @@ Lessons are delivered as short interactive steps, with learning games for childr
 
 - **Text-layer books** (تكلّم، ألف، الإملاء، المتممة وتمارينها، قطر الندى، العزي): the text is extracted and normalised automatically, and the vocalisation is checked against the page image.
 - **Scanned books** (التمهيد، المبدأ series, تمارين الصرف, اقرأ بالعربية) and **عقود الجمان** (broken font): automatic Arabic OCR is unreliable on vocalised, illustrated pages. They are reviewed visually page by page, starting with the levels authored first.
+
+
+## Third batch supplied on 2026-12-09 (grammar, morphology, reading, spelling)
+
+| ID | Title | Pages | Text layer | SHA-256 (first 12) | Strand |
+|---|---|---:|---|---|---|
+| `madina-1` | دروس اللغة العربية لغير الناطقين بها — الجزء الأول (د. ف. عبد الرحيم) | 125 | Scanned | `96953dee4029` | Integrated course (reading, grammar, conversation) |
+| `madina-2` | دروس اللغة العربية لغير الناطقين بها — الجزء الثاني (opens with the dialogue lesson «هاشم») | 218 | Scanned | `ad1292e41001` | Integrated course |
+| `mabda-qiraa-4` | مبدأ القراءة — الجزء الرابع، لغة ٢ (ط٢، ٢٠١٠–٢٠١١) | 50 | Scanned | `563e2fd24727` | Reading |
+| `mufrad-alam` | المفرد العَلَم في رسم القلم — أحمد الهاشمي | 183 | Scanned | `dec91ae0a978` | Spelling (advanced) |
+| `ajurrumiyya-matn` | متن الآجرومية — ابن آجروم (Word) | — | Yes | — | Grammar |
+| `ajurrumiyya-dahlan` | شرح متن الآجرومية — أحمد زيني دحلان | 161 | Scanned | `57792f2bb56d` | Grammar |
+| `tatbiqat-nahw-3-1` | تطبيقات في النحو — المستوى الثالث، الفصل الأول (الثانوي الأول/التحضيري، ط٣ ٢٠١١–٢٠١٢) | 286 | Poor text layer | `d6926b03647b` | Grammar exercises |
+| `tatbiqat-nahw-3-2` | تطبيقات في النحو — المستوى الثالث، الفصل الثاني | 113 | Scanned | `14cdbda14cb4` | Grammar exercises |
+| `mabda-sarf-1-1` | المبدأ في الصرف — المستوى الأول، الفصل الأول (أوله: الضمائر) | 158 | Yes | `be9089bcc202` | Morphology |
+| `mabda-sarf-1-2` | المبدأ في الصرف — المستوى الأول، الفصل الثاني (ط٢ ٢٠١١–٢٠١٢) | 204 | Scanned | `918f16a32284` | Morphology |
+| `mabda-sarf-2-1` | المبدأ في الصرف — المستوى الثاني، الفصل الأول | 89 | Yes | `0cdc5cc84803` | Morphology |
+| `mabda-sarf-2-2` | المبدأ في الصرف — المستوى الثاني، الفصل الثاني (أوله: الفعل الصحيح والمعتل) | 92 | Yes | `bca1dd1e282d` | Morphology |
+| `mabda-sarf-old-1` | المبدأ في الصرف — الجزء الأول، لغة ١ (ط١ ٢٠٠٩–٢٠١٠) | 168 | Scanned | `28490da1d661` | Morphology (older edition) |
+| `mabda-sarf-old-2` | المبدأ في الصرف — الجزء الثاني، لغة ٢ (ط١) | 380 | Scanned | `fd3c543d45ad` | Morphology (older edition) |
+| `usus-sarf` | أسس في علم الصرف (PDF named «الصرف المستوى الثالث والرابع» + full Word version) | 110 | Yes | `35993d370336` | Morphology (levels 3–4) |
+
+Exact duplicates in this batch (identical files): `ar-app4` = «المبدأ في الصرف ٢»; `ar-app3` = «المبدأ في التعبير والإنشاء لغة ١ ج١» (batch 2); `ar-app7` = «المبدأ في التعبير م١ ف٢ ج٢» (batch 2); `ar-app6` = «الصرف المستوى الثالث والرابع». Each is registered once.
+
+# Master distribution: every source by track and level
+
+Principles:
+1. **Two independent tracks.** The adult track moves faster and is explicit (rules, analysis). The children's track is slower and play-based, with oral work first, pictures, songs and games. Children reach the classical texts (الآجرومية، العزي) only in the upper grades, in simplified form.
+2. **One spine per stage, other books as strands.** Each level has one spine course and adds expression, spelling, grammar and morphology from the matching series level, so the books complement each other and do not repeat.
+3. **Series alignment.** The «المبدأ» series (التعبير، الصرف، الإملاء، القراءة) has matching levels and semesters. Its level N, semester S is taught together across strands.
+4. **Editions.** The newer edition is primary; the older 2009–2010 edition supplies extra exercises only.
+
+## Adult track (9 levels)
+
+| Level | Spine | Reading | Conversation | Expression | Spelling | Grammar | Morphology |
+|---|---|---|---|---|---|---|---|
+| 1. Letters and reading | Baghdad primer | اقرأ بالعربية | Greetings (تكلّم ١, first themes) | التمهيد للتعبير م١ (oral) | Letter shapes | — | — |
+| 2. Words and sentences | دروس اللغة العربية ج١ (المدينة) | تكلّم ١ themes | تكلّم ١ + التطبيقات | المبدأ في التعبير م١ ف١ | المبدأ في الإملاء (early lessons) | Nominal sentence, demonstratives, iḍāfa (المدينة ج١) | المبدأ في الصرف م١ ف١ (pronouns, singular/dual/plural) |
+| 3. Basic conversation | تكلّم ١ | مبدأ القراءة | تكلّم ١ | المبدأ في التعبير م١ ف٢–٣ | المبدأ في الإملاء | Verbal sentence, prepositions | المبدأ في الصرف م١ ف٢ |
+| 4. Building the language | دروس اللغة العربية ج٢ + تكلّم ٢ | تكلّم ٢ texts | المدينة ج٢ dialogues | المبدأ في التعبير م٢ ف١ | المبدأ في الإملاء (hamza) | تكلّم ٢ grammar; المدينة ج٢ | المبدأ في الصرف م٢ ف١ |
+| 5. Developing the language | تكلّم ٣ | تكلّم ٣ (article, narrative, description) | المحادثة م٣ (ألف) | المبدأ م٢ ف٢ + التعبير م٣ (ألف) | المبدأ في الإملاء (complete) | تطبيقات في النحو م٣ ف١ | المبدأ في الصرف م٢ ف٢ (sound and weak verbs) |
+| 6. Mastery | التعبير م٣ + المبدأ في التعبير والإنشاء ج٢ | Extended texts | Discussion and presentations | المبدأ في التعبير والإنشاء ج٢ | المفرد العلم (selected) | تطبيقات في النحو م٣ ف٢ | أسس في علم الصرف (levels 3–4) |
+| 7. Matn al-Ajurrumiyya | متن الآجرومية | — | — | Short analytical writing | — | 28-session plan + متن الآجرومية | Review of أسس في علم الصرف |
+| 8. Commentary on the Ajurrumiyya and matn al-ʿIzzi | شرح دحلان + متن العزي | — | — | — | — | شرح متن الآجرومية (دحلان) + applied exercises | متن العزي + شرح الكيلاني + أسئلة العزي + تمارين تطبيقية في الصرف |
+| 9. University preparation | متممة الآجرومية + قطر الندى | Classical prose | Academic discussion | عقود الجمان | المفرد العلم في رسم القلم | متممة الآجرومية + تمارينها + قطر الندى | — |
+
+## Children's track (3 preparatory levels + grades 1–12)
+
+| Stage | Spine | Reading | Conversation | Expression | Spelling | Grammar and morphology (through games) |
+|---|---|---|---|---|---|---|
+| Prep 1–3 | Baghdad primer (adapted) | اقرأ بالعربية | Songs, picture talk | التمهيد للتعبير (pictures, oral) | Tracing letters | — |
+| Grades 1–2 | تكلّم ١ (play-based) + كتاب التطبيقات | مبدأ القراءة | تكلّم ١ dialogues as role play | المبدأ في التعبير والإنشاء لغة ١ (older edition: short guided sentences) | المبدأ في الإملاء (letters, tāʾ marbūṭa) | Masculine/feminine, singular/plural sorting games |
+| Grades 3–4 | دروس اللغة العربية ج١ (adapted) | تكلّم ١–٢ | Picture stories | المبدأ في التعبير م١ ف١–٢ | المبدأ في الإملاء | Pronoun and demonstrative games; المبدأ في الصرف م١ ف١ (simplified) |
+| Grades 5–6 | تكلّم ٢ (adapted) + المدينة ج٢ | تكلّم ٢ texts | Short presentations | المبدأ في التعبير م١ ف٣ + م٢ ف١ | المبدأ في الإملاء (hamza) | Sentence-building games; المبدأ في الصرف م١ ف٢ |
+| Grades 7–8 | تكلّم ٣ (adapted) | تكلّم ٣ | المحادثة م٣ | المبدأ م٢ ف٢ | المبدأ في الإملاء (complete) | تطبيقات في النحو م٣ (selected); المبدأ في الصرف م٢ |
+| Grades 9–10 | التعبير م٣ + متن الآجرومية (simplified) | Extended texts | Debate | التعبير م٣ (ألف) | Review | متن الآجرومية; أسس في علم الصرف |
+| Grades 11–12 | شرح الآجرومية + العزي (selected) | Classical texts (selected) | Academic discussion | المبدأ في التعبير والإنشاء ج٢ + عقود الجمان (selected) | المفرد العلم (selected) | شرح دحلان (selected); متن العزي; introduction to متممة الآجرومية |
+
+## Authoring order
+
+1. Adult level 2: complete it with المدينة ج١ as the spine, plus المبدأ م١ ف١ (expression, morphology) and الإملاء.
+2. Children's grades 1–2 from تكلّم ١, as interactive games.
+3. Adult level 3, then children's grades 3–4.
+4. Then continue level by level, in both tracks.
 
 ## Earlier proposed mapping (superseded by the integrated map above)
 
