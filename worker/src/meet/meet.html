@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#205640">
+<title>MyProf Meet</title>
+<link rel="stylesheet" href="/academy/meet.css">
+<script src="/academy/meet.client.js" type="module"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="https://myprof.ca/academy/student.html">MyProf <b>Meet</b></a>
+  <span id="roomTitle" class="room-title"></span>
+  <span id="netStatus" class="status" role="status" aria-live="polite"></span>
+</header>
+
+<main id="app">
+  <!-- Loading -->
+  <section id="viewLoading" class="card center"><p>Loading…</p></section>
+
+  <!-- Signed out -->
+  <section id="viewSignedOut" class="card center" hidden>
+    <h1>سجّل الدخول للانضمام إلى الحصة</h1>
+    <p>الحصص المباشرة متاحة لأعضاء أكاديمية MyProf فقط، للتحقق من هوية المعلم والطالب.</p>
+    <a class="btn primary" href="/academy/account" id="signInLink">تسجيل الدخول</a>
+    <p class="muted">بعد تسجيل الدخول افتح رابط الحصة مرة أخرى، أو ارجع إلى هذه الصفحة.</p>
+  </section>
+
+  <!-- Lobby: create or join -->
+  <section id="viewLobby" hidden>
+    <div class="card" id="hostPanel" hidden>
+      <h1>حصة جديدة</h1>
+      <form id="createForm" class="row">
+        <label>عنوان الحصة <input id="newTitle" maxlength="120" required placeholder="مثال: حصة القراءة — المستوى الأول"></label>
+        <label>الموعد (اختياري) <input id="newStart" type="datetime-local"></label>
+        <button class="btn primary" type="submit">إنشاء الحصة ورابط الدعوة</button>
+      </form>
+      <div id="createdBox" class="notice" hidden>
+        <p>رابط الدعوة (أرسله للطالب؛ يدخل بعد تسجيل الدخول وبعد موافقتك):</p>
+        <div class="row"><input id="createdLink" readonly dir="ltr"><button class="btn" id="copyLink" type="button">نسخ</button><a class="btn primary" id="openCreated" href="#">ابدأ الحصة</a></div>
+      </div>
+      <h2>حصصي على هذا الجهاز</h2>
+      <ul id="myRooms" class="list"></ul>
+    </div>
+    <div class="card">
+      <h2>الانضمام إلى حصة</h2>
+      <form id="joinForm" class="row">
+        <label>رابط الحصة أو رمزها <input id="joinCode" dir="ltr" required placeholder="https://…/academy/meet#room=…"></label>
+        <button class="btn primary" type="submit">متابعة</button>
+      </form>
+      <p class="muted" id="roleNote"></p>
+    </div>
+  </section>
+
+  <!-- Pre-join device check -->
+  <section id="viewPrejoin" class="card" hidden>
+    <h1 id="prejoinTitle">التحضير للحصة</h1>
+    <div class="prejoin">
+      <div class="tile self"><video id="previewVideo" autoplay muted playsinline></video><span class="label">معاينتي</span></div>
+      <div>
+        <label>الاسم الظاهر للمشاركين <input id="displayName" maxlength="40" required></label>
+        <div class="row">
+          <label class="check"><input type="checkbox" id="preMic" checked> الميكروفون</label>
+          <label class="check"><input type="checkbox" id="preCam" checked> الكاميرا</label>
+        </div>
+        <label>مستوى الميكروفون <meter id="preLevel" min="0" max="1" value="0"></meter></label>
+        <p id="deviceStatus" class="muted" role="status"></p>
+        <button class="btn primary big" id="enterRoom">دخول الحصة</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Waiting room -->
+  <section id="viewWaiting" class="card center" hidden>
+    <h1>غرفة الانتظار</h1>
+    <p>طلبك وصل إلى المعلم. ستدخل الحصة تلقائيًا عند الموافقة.</p>
+    <div class="spinner" aria-hidden="true"></div>
+    <button class="btn" id="cancelWait">إلغاء</button>
+  </section>
+
+  <!-- Ended / rejected -->
+  <section id="viewEnded" class="card center" hidden>
+    <h1 id="endedTitle">انتهت الحصة</h1>
+    <p id="endedText"></p>
+    <a class="btn" href="/academy/meet">العودة</a>
+  </section>
+
+  <!-- Room -->
+  <section id="viewRoom" class="room" hidden>
+    <div class="stage">
+      <div id="videos" class="videos"></div>
+      <div id="boardWrap" class="board-wrap" hidden>
+        <div class="board-tools">
+          <button class="tool active" data-tool="pen" title="قلم">✏️</button>
+          <button class="tool" data-tool="eraser" title="ممحاة">🧽</button>
+          <input id="boardColor" type="color" value="#205640" aria-label="اللون">
+          <input id="boardWidth" type="range" min="1" max="30" value="4" aria-label="السمك">
+          <button id="boardUndo" class="btn small">تراجع</button>
+          <button id="boardClear" class="btn small host-only" hidden>مسح الكل</button>
+          <label class="check host-only" hidden><input type="checkbox" id="boardOpen"> السماح للطلاب بالكتابة</label>
+          <button id="boardSave" class="btn small">حفظ صورة</button>
+          <span id="boardLock" class="muted"></span>
+        </div>
+        <canvas id="board" width="1600" height="900" aria-label="السبورة المشتركة"></canvas>
+      </div>
+    </div>
+    <aside class="side">
+      <nav class="tabs" role="tablist">
+        <button role="tab" data-tab="people" class="active">المشاركون <span id="peopleCount"></span></button>
+        <button role="tab" data-tab="chat">الدردشة <span id="chatBadge" class="badge" hidden></span></button>
+        <button role="tab" data-tab="waiting" class="host-only" hidden>الانتظار <span id="waitBadge" class="badge" hidden></span></button>
+      </nav>
+      <div class="tab-body" data-body="people"><ul id="people" class="list"></ul></div>
+      <div class="tab-body" data-body="chat" hidden>
+        <ol id="chatLog" class="chat"></ol>
+        <form id="chatForm" class="row"><input id="chatText" maxlength="500" dir="auto" placeholder="اكتب رسالة" autocomplete="off"><button class="btn primary">إرسال</button></form>
+      </div>
+      <div class="tab-body" data-body="waiting" hidden><ul id="waitingList" class="list"></ul><p class="muted" id="waitEmpty">لا أحد في الانتظار.</p></div>
+    </aside>
+    <footer class="controls">
+      <button id="btnMic" class="ctl">🎙️<span>الميكروفون</span></button>
+      <button id="btnCam" class="ctl">📷<span>الكاميرا</span></button>
+      <button id="btnScreen" class="ctl">🖥️<span>مشاركة الشاشة</span></button>
+      <button id="btnBoard" class="ctl">🧑‍🏫<span>السبورة</span></button>
+      <button id="btnHand" class="ctl">✋<span>رفع اليد</span></button>
+      <button id="btnAttendance" class="ctl host-only" hidden>📋<span>الحضور</span></button>
+      <button id="btnCopy" class="ctl host-only" hidden>🔗<span>رابط الدعوة</span></button>
+      <button id="btnLeave" class="ctl danger">⏏️<span>مغادرة</span></button>
+      <button id="btnEnd" class="ctl danger host-only" hidden>⏹️<span>إنهاء الحصة</span></button>
+    </footer>
+  </section>
+</main>
+<div id="toast" class="toast" role="alert" hidden></div>
+</body>
+</html>

@@ -14,6 +14,11 @@ import { academyAdmin } from "./academy-admin.js";
 import { SETUP_HTML, SETUP_JS } from "./admin-page.js";
 import { ADMIN_HTML, ADMIN_JS, ADMIN_CSS } from "./admin-v2.js";
 import { ADMIN_AUDIO_JS } from "./admin-audio-editor.js";
+import { academyMeet } from "./academy-meet.js";
+import MEET_HTML from "./meet/meet.html";
+import MEET_CSS from "./meet/meet.css";
+import MEET_JS from "./meet/meet.client.js";
+export { MeetRoom } from "./meet-room.js";
 const siteDefaults = {
   texts: {ar:arTexts,en:enTexts,fr:frTexts},
   settings: {logo:siteSettings.logo,hero_image:siteSettings.hero_image}
@@ -125,6 +130,25 @@ export default {
         "content-security-policy": "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"
       }});
     }
+    if (method === "GET" && path === "/academy/meet") {
+      const wsOrigin = "wss://" + url.host;
+      return new Response(MEET_HTML, { headers: {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "no-store",
+        "referrer-policy": "no-referrer",
+        "x-content-type-options": "nosniff",
+        "permissions-policy": "camera=(self), microphone=(self), display-capture=(self), fullscreen=(self)",
+        "content-security-policy": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob: mediastream:; connect-src 'self' " + wsOrigin + "; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"
+      }});
+    }
+    if (method === "GET" && (path === "/academy/meet.client.js" || path === "/academy/meet.css")) {
+      const isJs = path.endsWith(".js");
+      return new Response(isJs ? MEET_JS : MEET_CSS, { headers: {
+        "content-type": (isJs ? "application/javascript" : "text/css") + "; charset=utf-8",
+        "cache-control": "no-cache",
+        "x-content-type-options": "nosniff"
+      }});
+    }
     if (method === "GET" && path === "/academy/account.js") {
       return new Response(ACCOUNT_JS, { headers: {
         "content-type": "application/javascript; charset=utf-8",
@@ -231,6 +255,9 @@ export default {
       }
       if (path === "/api/academy/lesson-edits" && method === "GET") {
         return await academyLessons(request, env, curriculum, { json, readJson, isFirstParty });
+      }
+      if (path.startsWith("/api/academy/meet/")) {
+        return await academyMeet(request, env, { json, readJson, isFirstParty, getCookie, sha256 });
       }
       if (path.startsWith("/api/academy/")) {
         return await academyIdentity(request, env, { json, readJson, isFirstParty, getCookie, randomToken, sha256, hashPassword, trialPlan, curriculum });

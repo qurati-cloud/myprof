@@ -32,6 +32,7 @@ export const ACCOUNT_HTML = `<!doctype html>
       <button id="show-reset" class="button ghost" type="button" hidden>نسيت كلمة المرور؟</button>
     </form>
     <p><a id="open-lessons" href="https://myprof.ca/academy/student.html">دروس الأكاديمية</a></p>
+    <p><a id="open-meet" href="/academy/meet">MyProf Meet — الحصص المباشرة</a></p>
     <div id="account" hidden>
       <p id="member"></p>
       <section id="trial" aria-labelledby="trial-title">
