@@ -1,5 +1,20 @@
 // Translates only authored UI source, never meeting titles, files, names, chat or board data.
 const rows=`
+أدوات العناصر المحددة|Selected item tools|Outils des éléments sélectionnés
+تحديد متعدد|Multiple selection|Sélection multiple
+تحديد كل العناصر|Select all items|Sélectionner tous les éléments
+تكرار المحدد|Duplicate selection|Dupliquer la sélection
+نسخ المحدد|Copy selection|Copier la sélection
+لصق العناصر المنسوخة|Paste copied items|Coller les éléments copiés
+نقل إلى الأمام|Bring to front|Mettre au premier plan
+نقل إلى الخلف|Send to back|Mettre à l’arrière-plan
+حذف المحدد|Delete selection|Supprimer la sélection
+تصغير مساحة السبورة|Zoom out whiteboard|Réduire le tableau
+إعادة حجم السبورة|Reset whiteboard zoom|Réinitialiser le zoom du tableau
+تكبير مساحة السبورة|Zoom in whiteboard|Agrandir le tableau
+العناصر المحددة: |Selected items: |Éléments sélectionnés : 
+نُسخت العناصر إلى الحافظة: |Items copied: |Éléments copiés : 
+يمكن نسخ 30 عنصرًا على الأكثر في المرة الواحدة.|You can copy at most 30 items at a time.|Vous pouvez copier au plus 30 éléments à la fois.
 الشاشة كاملة|Entire screen|Écran entier
 نافذة برنامج|Application window|Fenêtre d’application
 علامة تبويب في المتصفح|Browser tab|Onglet du navigateur

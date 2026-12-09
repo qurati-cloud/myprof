@@ -102,3 +102,23 @@ test('reopen a saved lesson atomically, validate limits and ignore imported owne
  assert.equal(run(s,g,'poll').body.pageCount,2);s=run(s,h,'page',{op:'select',page:1}).state;assert.equal(run(s,g,'poll').body.board[0].text,'دَرْسٌ');assert.equal(run(s,h,'archive').body.pages[1].board[0].owner,undefined);
  }
 });
+test('group move is atomic, authorized per element and bounded; layer order keeps relative order',()=>{
+ let s=admitted();const t={type:'text',id:'t',text:'تجويد',direction:'rtl',size:32,x:500,y:100,color:'#123456'};
+ s=run(s,host,'board',{op:'add',stroke}).state;s=run(s,host,'board',{op:'add',stroke:t}).state;
+ s=run(s,host,'permission',{enabled:true}).state;s=run(s,student,'board',{op:'add',stroke:{...stroke,id:'mine',points:[[100,100],[120,120]]}}).state;
+ assert.equal(run(s,student,'board',{op:'moveMany',ids:['mine','t'],dx:5,dy:5}).status,403);
+ assert.equal(run(s,host,'board',{op:'moveMany',ids:['t','t'],dx:5,dy:5}).status,400);
+ assert.equal(run(s,host,'board',{op:'moveMany',ids:['t','missing'],dx:5,dy:5}).status,404);
+ assert.equal(run(s,host,'board',{op:'moveMany',ids:['stroke-1','t'],dx:-10,dy:0}).status,400,'one element leaving the board rejects the whole move');
+ assert.equal(run(s,host,'board',{op:'moveMany',ids:Array.from({length:61},(_,i)=>'x'+i),dx:1,dy:1}).status,400);
+ const before=s.revision;let r=run(s,host,'board',{op:'moveMany',ids:['stroke-1','t'],dx:20,dy:10});assert.equal(r.status,200);s=r.state;
+ assert.equal(s.revision,before+1);assert.deepEqual(s.board[0].points,[[21,12],[23,14]]);assert.equal(s.board[1].x,520);assert.equal(s.board[2].points[0][0],100);
+ s=run(s,student,'board',{op:'moveMany',ids:['mine'],dx:10,dy:0}).state;assert.equal(s.board[2].points[0][0],110);
+ assert.equal(run(s,student,'board',{op:'order',ids:['t'],to:'front'}).status,403);
+ assert.equal(run(s,host,'board',{op:'order',ids:['t'],to:'middle'}).status,400);
+ s=run(s,host,'board',{op:'order',ids:['stroke-1','t'],to:'front'}).state;assert.deepEqual(s.board.map(x=>x.id),['mine','stroke-1','t']);
+ assert.equal(run(s,host,'board',{op:'order',ids:['stroke-1','t'],to:'front'}).changed,false);
+ s=run(s,student,'board',{op:'order',ids:['mine'],to:'front'}).state;assert.deepEqual(s.board.map(x=>x.id),['stroke-1','t','mine']);
+ s=run(s,host,'board',{op:'order',ids:['mine'],to:'back'}).state;assert.deepEqual(s.board.map(x=>x.id),['mine','stroke-1','t']);
+ assert.equal(run(s,student,'poll').body.board.length,3);
+});

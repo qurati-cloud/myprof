@@ -150,6 +150,20 @@ export function applyRoom(previous,actor,action,data={},now=Date.now()){
     const shifted=item.type==='text'?{...item,x:item.x+data.dx,y:item.y+data.dy}:{...item,points:item.points.map(([x,y])=>[x+data.dx,y+data.dy])};
     if(item.type==='text'?!textValid(shifted):!strokeValid(shifted))return fail(400,'invalid_move');
     s.redo=s.redo.filter(x=>x.actor!==actor.id);s.board[s.board.indexOf(item)]=shifted;
+   }else if(data.op==='moveMany'){
+    const ids=data.ids;if(!Array.isArray(ids)||ids.length<1||ids.length>60||new Set(ids).size!==ids.length||!ids.every(x=>typeof x==='string')||!Number.isInteger(data.dx)||!Number.isInteger(data.dy)||Math.abs(data.dx)>1200||Math.abs(data.dy)>640)return fail(400,'invalid_move');
+    const items=ids.map(id=>s.board.find(x=>x.id===id));if(items.some(x=>!x))return fail(404,'invalid_stroke');
+    if(!host&&items.some(x=>x.owner!==actor.id))return fail(403,'read_only');
+    if(data.dx===0&&data.dy===0)return result({revision:s.revision},false);
+    const moved=new Map();for(const item of items){const shifted=item.type==='text'?{...item,x:item.x+data.dx,y:item.y+data.dy}:{...item,points:item.points.map(([x,y])=>[x+data.dx,y+data.dy])};if(item.type==='text'?!textValid(shifted):!strokeValid(shifted))return fail(400,'invalid_move');moved.set(item.id,shifted)}
+    s.redo=s.redo.filter(x=>x.actor!==actor.id);s.board=s.board.map(x=>moved.get(x.id)||x);
+   }else if(data.op==='order'){
+    const ids=data.ids;if(!Array.isArray(ids)||ids.length<1||ids.length>60||new Set(ids).size!==ids.length||!ids.every(x=>typeof x==='string')||!['front','back'].includes(data.to))return fail(400,'invalid_operation');
+    const chosen=new Set(ids),items=s.board.filter(x=>chosen.has(x.id));if(items.length!==ids.length)return fail(404,'invalid_stroke');
+    if(!host&&items.some(x=>x.owner!==actor.id))return fail(403,'read_only');
+    const rest=s.board.filter(x=>!chosen.has(x.id)),next=data.to==='front'?[...rest,...items]:[...items,...rest];
+    if(next.every((x,i)=>x===s.board[i]))return result({revision:s.revision},false);
+    s.redo=s.redo.filter(x=>x.actor!==actor.id);s.board=next;
    }else if(data.op==='undo'){
     const index=s.board.findLastIndex(x=>host||x.owner===actor.id);
     if(index<0)return result({revision:s.revision},false);const [item]=s.board.splice(index,1);s.redo.push({actor:actor.id,item,index});s.redo=s.redo.slice(-12);
