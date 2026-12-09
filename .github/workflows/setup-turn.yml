@@ -1,0 +1,60 @@
+name: Set up Meet TURN (Cloudflare free allowance)
+
+# Run by hand only. Creates one Cloudflare Realtime TURN key for MyProf Meet
+# and stores it as the Worker secrets TURN_KEY_ID and TURN_KEY_API_TOKEN.
+# The key values never appear in the log. If the Worker already has the
+# secrets, nothing is changed.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: myprof-ai-worker
+  cancel-in-progress: false
+
+jobs:
+  turn:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: 742e66c3463fcc71387b96c322c041b0
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Create the TURN key and store it on the Worker
+        working-directory: worker
+        run: |
+          set -euo pipefail
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "::error::CLOUDFLARE_API_TOKEN is not set"; exit 1; fi
+          npm install --no-save --silent wrangler@4 >/dev/null 2>&1
+          if npx wrangler secret list 2>/dev/null | grep -q '"TURN_KEY_ID"'; then
+            echo "TURN secrets already exist on the Worker. Nothing changed."; exit 0
+          fi
+          response=$(curl -sS -X POST \
+            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/calls/turn_keys" \
+            -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            -H "Content-Type: application/json" \
+            --data '{"name":"myprof-meet"}')
+          ok=$(printf '%s' "$response" | jq -r '.success // false')
+          if [ "$ok" != "true" ]; then
+            echo "::error::Cloudflare refused to create the TURN key:"
+            printf '%s' "$response" | jq -c '.errors'
+            echo "The API token may need the permission Account > Calls (or Realtime) > Edit."
+            exit 1
+          fi
+          uid=$(printf '%s' "$response" | jq -r '.result.uid')
+          key=$(printf '%s' "$response" | jq -r '.result.key')
+          echo "::add-mask::$uid"
+          echo "::add-mask::$key"
+          printf '%s' "$uid" | npx wrangler secret put TURN_KEY_ID >/dev/null
+          printf '%s' "$key" | npx wrangler secret put TURN_KEY_API_TOKEN >/dev/null
+          echo "TURN key created and stored on the Worker."
+
+      - name: Confirm Meet still answers
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' https://myprof.ca/api/academy/meet/me)
+          echo "meet/me -> $code (401 expected without a session)"
+          test "$code" = "401"
