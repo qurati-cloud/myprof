@@ -1,0 +1,30 @@
+name: Shared Meet tests
+on:
+  push:
+    paths:
+      - 'worker/src/meet/**'
+      - '.github/workflows/meet-tests.yml'
+  pull_request:
+    paths:
+      - 'worker/src/meet/**'
+      - '.github/workflows/meet-tests.yml'
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare self-hosted PDF renderer
+        run: |
+          npm install --prefix /tmp/wamdah-pdf --ignore-scripts --omit=optional --no-audit --no-fund pdfjs-dist@5.4.624
+          node scripts/build-meet-pdf.mjs /tmp/wamdah-pdf/node_modules/pdfjs-dist
+      - run: node --test worker/src/meet/*.test.mjs
+      - run: for f in worker/src/meet/*.mjs; do node --check "$f"; done
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - run: node worker/src/meet/browser-smoke.mjs
+        env:
+          MEET_PRODUCT: wamdah
+        timeout-minutes: 4

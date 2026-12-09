@@ -1,3 +1,5 @@
+import { meetRoute } from "./meet/route.mjs";
+export { MeetRoom } from "./meet/object.mjs";
 import { academyAudio, publishedRecordings } from "./academy-audio.js";
 import { adminPublishedCatalog, readCatalogEdits } from "./catalog-editor.js";
 import { editPublicSite } from "./site-editor.js";
@@ -114,6 +116,11 @@ export default {
     if (method === "OPTIONS") {
       if (!allowed.includes(origin) && !isFirstParty(request)) return new Response(null, { status: 403 });
       return new Response(null, { status: 204, headers: corsHeaders(request, env) });
+    }
+
+    if (path === "/academy/meet" || path === "/academy/meet.js" || path.startsWith("/api/academy/meet/")) {
+      try { return await meetRoute(request, env, {getCookie, sha256, randomToken, isFirstParty}); }
+      catch { return json(request, env, {error:"meet_unavailable"}, 503); }
     }
 
     if (method === "GET" && path === "/academy/account") {

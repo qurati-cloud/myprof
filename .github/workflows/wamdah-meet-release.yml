@@ -1,0 +1,112 @@
+name: Wamdah Meet version release
+on:
+  push:
+    branches: [meet-shared-engine-2026-12-08]
+    paths: ['.github/workflows/wamdah-meet-release.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: wamdah-meet-isolated-pilot
+  cancel-in-progress: true
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare self-hosted PDF renderer
+        run: |
+          npm install --prefix /tmp/wamdah-pdf --ignore-scripts --omit=optional --no-audit --no-fund pdfjs-dist@5.4.624
+          node scripts/build-meet-pdf.mjs /tmp/wamdah-pdf/node_modules/pdfjs-dist
+      - run: node --test worker/src/meet/*.test.mjs
+      - name: Validate branded UI and browser script syntax
+        run: |
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';import vm from 'node:vm';import worker from './worker/src/wamdah-meet.mjs';
+          const response=await worker.fetch(new Request('https://wamdah.ca/meet'),{});
+          assert.equal(response.status,200);const html=await response.text();assert.ok(html.includes('اجتمع، تواصل، وتعاون.'));assert.match(html,/body\.meeting-active/);
+          const js=await worker.fetch(new Request('https://wamdah.ca/meet/client-v13.js'),{});assert.equal(js.status,200);const script=await js.text();new vm.Script(script);assert.match(script,/meetingDrawer/);assert.match(script,/meeting-active/);
+          const a=await worker.fetch(new Request('https://wamdah.ca/meet/account.js'),{});new vm.Script(await a.text());
+          const account=await worker.fetch(new Request('https://wamdah.ca/meet/account'),{});const accountText=await account.text();assert.match(accountText,/التحقق من البريد الإلكتروني غير متاح حاليًا/);assert.match(accountText,/id="emailStatus" role="status"/);assert.match(accountText,/id="emailReset" disabled/);
+          NODE
+      - name: Install browser dependencies
+        timeout-minutes: 20
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Test meetings, owner login, PDF, mobile UI and six-person group media
+        timeout-minutes: 11
+        env:
+          MEET_PRODUCT: wamdah
+        run: node worker/src/meet/browser-smoke.mjs
+      - name: Verify public route before release
+        run: |
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';let verified=false;for(let i=0;i<4;i++){try{const r=await fetch('https://wamdah.ca/meet',{signal:AbortSignal.timeout(15000)});assert.equal(r.status,200);assert.match(await r.text(),/Wamdah Meet/);verified=true;break}catch(e){console.log('Public route attempt',i+1,e.message);if(i<3)await new Promise(r=>setTimeout(r,3000))}}assert.ok(verified,'Public meeting route unavailable');
+          NODE
+      - name: Upload and promote code version only, preserve manually configured routes
+        working-directory: worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 742e66c3463fcc71387b96c322c041b0
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          set -euo pipefail
+          TAG="meet-${GITHUB_SHA:0:12}"
+          npx --yes wrangler@4.171.1 versions upload --config wamdah-meet-release.toml --tag "$TAG"
+          npx --yes wrangler@4.171.1 versions deploy --config wamdah-meet-release.toml --version-tag "$TAG" --yes
+      - name: Verify upgraded canonical page and anonymous access
+        run: |
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';const base='https://wamdah.ca';let ok=false;
+          async function ready(path,check){for(let i=0;i<8;i++){try{const r=await fetch(base+path,{headers:{'cache-control':'no-cache'},signal:AbortSignal.timeout(10000)});if(r.ok&&await check(r))return true;}catch{}if(i<7)await new Promise(r=>setTimeout(r,4000));}throw Error('Version not active: '+path);}
+          for(let i=0;i<8;i++){const r=await fetch(base+'/meet',{headers:{'cache-control':'no-cache'}});if(r.ok&&(await r.text()).includes('/meet/client-v13.js')){ok=true;break}if(i<7)await new Promise(r=>setTimeout(r,5000))}
+          assert.ok(ok,'New UI not active on canonical route');
+          const js=await fetch(base+'/meet/client-v13.js');assert.equal(js.status,200);const jsText=await js.text();assert.match(jsText,/getTransceivers/);assert.match(jsText,/const __name=/);
+          await ready('/meet/account',async r=>(await r.text()).includes('نسيت كلمة المرور'));
+          await ready('/meet/manifest.webmanifest',async r=>(await r.json()).start_url==='/meet');
+          await ready('/meet/client-v13.js',async r=>(await r.text()).includes('wamdah-board-lesson-v2'));
+          await ready('/meet/appearance.js',async r=>(await r.text()).includes('appearance?page='));
+          await ready('/meet/api/appearance?page=home',async r=>{const b=await r.json();return b.isAdmin===false&&typeof b.items==='object'});
+          const appearanceDenied=await fetch(base+'/meet/api/appearance?page=home',{method:'POST',headers:{origin:base,'content-type':'application/json'},body:JSON.stringify({key:'headline',value:{text:'test'}})});assert.equal(appearanceDenied.status,403);
+          await ready('/meet/install.js',async r=>{const t=await r.text();return t.includes('b.dataset.device=os')&&t.includes('beforeinstallprompt')&&t.includes('appinstalled')&&t.includes('wamdah-meet-installed-v1')});
+          const icon=await fetch(base+'/meet/icon-192.png');assert.equal(icon.status,200);assert.equal(icon.headers.get('content-type'),'image/png');
+          const sw=await fetch(base+'/meet/sw.js');assert.equal(sw.status,200);assert.equal(sw.headers.get('service-worker-allowed'),'/meet');
+          await ready('/meet/client-v13.js',async r=>{const t=await r.text();return t.includes('makeBoardPDF')&&t.includes('chatCursor')&&t.includes('createGroupMedia')&&t.includes('scheduleForm')&&t.includes('schedule-series')&&t.includes('downloadShared')&&t.includes('localMeetingRecorder')&&t.includes('groupPreview')&&t.includes('peerSummary')&&t.includes('boardFocus')&&t.includes('restoreBoard')&&t.includes('laserTool')&&t.includes('shareWindow')&&t.includes('displaySurface')&&t.includes('boardSelectTools')&&t.includes('moveMany')&&t.includes('setBoardZoom')&&t.includes('lessonSave')&&t.includes('lesson-open')&&t.includes('schedulePermanent')&&t.includes('roomPermanent')&&t.includes('NotReadableError')});
+          const lessonDenied=await fetch(base+'/meet/api/rooms/lesson-list',{method:'POST',headers:{origin:base,'content-type':'application/json'},body:'{}'});assert.equal(lessonDenied.status,401);
+          await ready('/meet/pdf.mjs',async r=>(r.headers.get('content-type')||'').includes('javascript'));
+          await ready('/meet/pdf.worker.mjs',async r=>(r.headers.get('content-type')||'').includes('javascript'));
+          await ready('/meet/pdf-LICENSE.txt',async r=>(await r.text()).includes('Apache License'));
+          const adminPage=await fetch(base+'/meet/admin');assert.equal(adminPage.status,403);
+          await ready('/meet/admin.js',async r=>(await r.text()).includes('admin_not_configured'));
+          const en=await fetch(base+'/meet',{headers:{cookie:'wamdah_meet_lang=en','cache-control':'no-cache'}});assert.equal(en.status,200);assert.match(await en.text(),/lang="en" dir="ltr"/);
+          const fr=await fetch(base+'/meet/account',{headers:{cookie:'wamdah_meet_lang=fr','cache-control':'no-cache'}});assert.equal(fr.status,200);assert.match(await fr.text(),/Mon profil/);
+          await ready('/meet/devices',async r=>{const t=await r.text();return t.includes('اختبار الأجهزة')&&t.includes('sampleRecord')&&t.includes('deviceAudioProfile')&&t.includes('testMediaRoute')&&t.includes('cameraDevice')&&t.includes('cameraStatus')});
+          await ready('/meet/health',async r=>(await r.json()).ok===true);
+          await ready('/meet/owner-setup.js',async r=>(await r.text()).includes('owner-bootstrap'));
+          await ready('/meet/account',async r=>{const h=await r.text();return h.includes('name="firstName"')&&h.includes('name="lastName"')&&h.includes('id="modeRegister"')&&!h.includes('id="socialOptions"')&&h.includes('id="resendVerify"')});
+          await ready('/meet/language.js',async r=>(await r.text()).includes('wamdah_meet_lang'));
+          const adminDenied=await fetch(base+'/meet/api/admin/list',{method:'POST',headers:{origin:base,'content-type':'application/json'},body:'{}'});assert.equal(adminDenied.status,403);
+          const denied=await fetch(base+'/meet/api/rooms/create',{method:'POST',headers:{origin:base,'content-type':'application/json'},body:'{}'});assert.equal(denied.status,401);
+          const root=await fetch(base+'/');assert.equal(root.status,200);assert.ok(!(await root.text()).includes('اجتمع، تواصل، وتعاون.'));
+          console.log('Wamdah: busy camera/microphone retry with clear guidance, permanent rooms, lesson library; full classroom regression.');
+          NODE
+      - name: Verify deployed client initializes in real browser
+        run: |
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          import {chromium} from 'playwright';
+          const browser=await chromium.launch();
+          try {
+            const page=await browser.newPage();const errors=[];
+            page.on('pageerror',e=>errors.push(e.message));
+            await page.goto('https://wamdah.ca/meet',{waitUntil:'domcontentloaded'});
+            try{await page.waitForFunction(()=>document.body.dataset.accountChecked==='true',{},{timeout:20000});}catch(e){console.log('Page errors:',errors.join('; '),'status:',await page.locator('#status').textContent());throw e}
+            assert.equal(errors.length,0,errors.join('; '));
+            assert.equal(await page.locator('#create').isVisible(),false);assert.equal(await page.locator('#createGroup').isVisible(),false);assert.equal(await page.locator('#audioProfile').count(),1);assert.equal(await page.locator('#groupBulk').count(),1);assert.equal(await page.locator('#raiseHand').count(),1);assert.equal(await page.locator('#requestSpeak').count(),1);
+            console.log('Canonical deployed browser script executed; anonymous home correctly gated.');
+          } finally {await browser.close()}
+          NODE

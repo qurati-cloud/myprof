@@ -1,0 +1,32 @@
+name: Wamdah Firebase public readiness check
+on:
+  push:
+    branches: [meet-shared-engine-2026-12-08]
+    paths: ['.github/workflows/wamdah-firebase-live-check.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check public configuration without credentials or creating accounts
+        run: |
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          const base='https://wamdah.ca';
+          const account=await fetch(base+'/meet/account',{headers:{'cache-control':'no-cache'}});
+          assert.equal(account.status,200);const html=await account.text();
+          assert.ok(html.includes('id="modeRegister"')&&html.includes('name="firstName"'));
+          assert.ok(!html.includes('التحقق من البريد الإلكتروني غير متاح حاليًا'),'Email configuration not present on public account page');
+          assert.ok(!html.includes('id="emailReset" disabled'),'Password recovery disabled');
+          const health=await fetch(base+'/meet/health');assert.equal(health.status,200);assert.equal((await health.json()).ok,true);
+          const js=await fetch(base+'/meet/client-v13.js');assert.equal(js.status,200);const src=await js.text();
+          console.log('Public signup UI enabled; health OK; client script bytes:',src.length);
+          for(const name of ['syncBoardVisibility','shareChoices','meeting-first','boardInlineText','textLayout','editText'])console.log(name,src.includes(name));
+          // Never create a test identity or send mail to an arbitrary address.
+          console.log('Configuration visibility only. Real verification email and login require a controlled mailbox.');
+          NODE

@@ -1,0 +1,56 @@
+name: Connect Wamdah Meet canonical route
+on:
+  push:
+    branches: [meet-shared-engine-2026-12-08]
+    paths:
+      - '.github/workflows/wamdah-meet-domain.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: wamdah-meet-isolated-pilot
+  cancel-in-progress: false
+jobs:
+  route:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test worker/src/meet/*.test.mjs
+      - name: Confirm existing pilot and studio before changing routes
+        run: |
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          const pilot=await fetch('https://wamdah-meet-pilot.quraaty.workers.dev/meet');
+          assert.equal(pilot.status,200);
+          assert.match(await pilot.text(),/Wamdah Meet/);
+          const studio=await fetch('https://wamdah.ca/');
+          assert.equal(studio.status,200);
+          console.log('Pilot and studio both accessible before routing.');
+          NODE
+      - name: Connect only /meet and /meet/* on the existing domain
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: 742e66c3463fcc71387b96c322c041b0
+          workingDirectory: worker
+          wranglerVersion: '4.171.1'
+          command: deploy --config wamdah-meet-domain.toml
+      - name: Verify canonical path, independent account and untouched studio
+        run: |
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          const base='https://wamdah.ca';
+          let ok=false;
+          for(let i=0;i<8;i++){
+            try{const r=await fetch(base+'/meet',{headers:{'cache-control':'no-cache'},signal:AbortSignal.timeout(10000)});const html=await r.text();console.log('canonical',r.status,r.url);if(r.ok&&html.includes('/meet/app.js')&&html.includes('Wamdah Meet')){ok=true;break}}catch(e){console.log(e.message)}
+            if(i<7)await new Promise(r=>setTimeout(r,5000));
+          }
+          assert.ok(ok,'Canonical path has not reached Wamdah Meet');
+          const account=await fetch(base+'/meet/account');assert.equal(account.status,200);assert.match(await account.text(),/Wamdah Meet/);
+          const denied=await fetch(base+'/meet/api/rooms/create',{method:'POST',headers:{origin:base,'content-type':'application/json'},body:'{}'});assert.equal(denied.status,401);
+          const studio=await fetch(base+'/');assert.equal(studio.status,200);assert.ok(!(await studio.text()).includes('/meet/app.js'));
+          console.log('Canonical Wamdah Meet route and account page verified; studio root remains distinct.');
+          NODE

@@ -1,0 +1,21 @@
+name = "wamdah-meet-pilot"
+main = "src/wamdah-meet.mjs"
+compatibility_date = "2026-11-23"
+workers_dev = true
+routes = [
+  { pattern = "wamdah.ca/meet", zone_name = "wamdah.ca" },
+  { pattern = "wamdah.ca/meet/*", zone_name = "wamdah.ca" }
+]
+
+[[durable_objects.bindings]]
+name = "MEET_ROOMS"
+class_name = "MeetRoom"
+
+[[durable_objects.bindings]]
+name = "WAMDAH_IDENTITIES"
+class_name = "WamdahIdentity"
+
+[[migrations]]
+tag = "wamdah-meet-v1"
+new_sqlite_classes = ["MeetRoom", "WamdahIdentity"]
+# Same isolated Worker and same bindings, only the exact requested paths.

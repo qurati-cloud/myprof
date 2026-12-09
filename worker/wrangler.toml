@@ -16,3 +16,12 @@ database_id = "e04f6485-77b9-4437-9b07-e6e9323301e4"
 [[r2_buckets]]
 binding = "MEDIA"
 bucket_name = "myprof-ai-media"
+
+# Shared meeting engine; SQLite-backed Durable Objects work on Workers Free.
+[[durable_objects.bindings]]
+name = "MEET_ROOMS"
+class_name = "MeetRoom"
+
+[[migrations]]
+tag = "meet-v1"
+new_sqlite_classes = ["MeetRoom"]

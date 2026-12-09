@@ -1,0 +1,65 @@
+name: Verify Wamdah Meet pilot and studio routes
+on:
+  push:
+    branches: [meet-shared-engine-2026-12-08]
+    paths:
+      - '.github/workflows/wamdah-meet-live-check.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify deployed pilot independently of deployment
+        run: |
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          const base='https://wamdah-meet-pilot.quraaty.workers.dev';
+          let page;
+          for(let i=0;i<6;i++){
+            try{page=await fetch(base+'/meet',{headers:{'cache-control':'no-cache'},signal:AbortSignal.timeout(10000)});console.log('pilot',page.status);if(page.ok)break;}catch(e){console.log('pilot fetch failed',e.message)}
+            if(i<5)await new Promise(r=>setTimeout(r,5000));
+          }
+          assert.equal(page?.status,200);
+          assert.match(await page.text(),/Wamdah Meet/);
+          assert.equal((await fetch(base+'/meet/account')).status,200);
+          const post=(path,body)=>fetch(base+path,{method:'POST',headers:{origin:base,'content-type':'application/json'},body:JSON.stringify(body)});
+          assert.equal((await post('/meet/api/rooms/create',{})).status,401);
+          assert.equal((await post('/meet/api/account/register',{email:'test@example.invalid',password:'not-a-real-account',invite:'invalid'})).status,403);
+          NODE
+      - name: Inspect existing public studio routes without modifying them
+        if: always()
+        run: |
+          node --input-type=module - <<'NODE'
+          for(const url of ['https://wamdah.ca/','https://wamdah.ca/meet','https://wamdah.pages.dev/meet']){
+            try{const r=await fetch(url,{signal:AbortSignal.timeout(10000)});const text=await r.text();console.log(url,r.status,r.url,'Wamdah Meet:',text.includes('Wamdah Meet'));}catch(e){console.log(url,e.message)}
+          }
+          NODE
+      - name: Verify manually connected canonical routes
+        run: |
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          const base='https://wamdah.ca';
+          const page=await fetch(base+'/meet',{headers:{'cache-control':'no-cache'}});
+          assert.equal(page.status,200);
+          const html=await page.text();assert.ok(html.includes('Wamdah Meet')&&html.includes('/meet/app.js'));
+          const js=await fetch(base+'/meet/app.js');assert.equal(js.status,200);assert.match(js.headers.get('content-type'),/javascript/);
+          const account=await fetch(base+'/meet/account');assert.equal(account.status,200);assert.match(await account.text(),/Wamdah Meet/);
+          const denied=await fetch(base+'/meet/api/rooms/create',{method:'POST',headers:{origin:base,'content-type':'application/json'},body:'{}'});assert.equal(denied.status,401);
+          const studio=await fetch(base+'/');assert.equal(studio.status,200);assert.ok(!(await studio.text()).includes('/meet/app.js'));
+          console.log('Canonical page, JS, account and authorization verified; studio root unchanged.');
+          NODE
+      - name: Verify v3 assets after propagation
+        run: |
+          node --input-type=module - <<'NODE'
+          import assert from 'node:assert/strict';
+          const base='https://wamdah.ca';
+          for(const path of ['/meet','/meet/manifest.webmanifest','/meet/icon.svg','/meet/icon-192.png','/meet/icon-512.png','/meet/install.js','/meet/sw.js','/meet/app.js?v=3']){
+            const r=await fetch(base+path,{headers:{'cache-control':'no-cache'},signal:AbortSignal.timeout(10000)});console.log(path,r.status,r.headers.get('content-type'));assert.equal(r.status,200,path);
+          }
+          const m=await (await fetch(base+'/meet/manifest.webmanifest')).json();assert.equal(m.start_url,'/meet');
+          NODE
