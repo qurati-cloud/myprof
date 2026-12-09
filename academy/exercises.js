@@ -1,6 +1,8 @@
-import{answerFeedback,feedback as localizedFeedback,translated}from './language.js?v=20261205-feedback';
+import{answerFeedback,feedback as localizedFeedback,translated}from './language.js?v=20261205-feedback';import{mountGame,GAME_TYPES}from './games.mjs?v=20261209';
 // Data-driven exercises. No generated answers or external services.
 export function mountExercise(root, spec, onAttempt=()=>{},helpLanguage) {
+ // Learning games report once, when the round ends: two stars or more counts as a pass.
+ if(GAME_TYPES.includes(spec.type)){mountGame(root,spec,{onFinish:r=>onAttempt(r.stars>=2)});return}
  const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n};
  root.replaceChildren(el('h3',spec.prompt));const help=translated(spec.translations?.prompt,helpLanguage);if(help){const p=el('p',help);p.dir='auto';if(helpLanguage)p.lang=helpLanguage;root.append(p)}const feedback=el('p');feedback.setAttribute('role','status');feedback.className='exercise-feedback';
  const normalize=s=>{const t=String(s).normalize('NFC').trim().replace(/\s+/g,' ');return spec.type==='vocalization'?t:t.replace(/[\u064B-\u0652\u0670]/gu,'')};
