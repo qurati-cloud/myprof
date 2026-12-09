@@ -191,6 +191,12 @@ await h.goto(base+entry);let invite;if(wamdah){assert.equal(await h.locator('#cr
   const until=async(page,f)=>{for(let i=0;i<80&&!f();i++)await page.waitForTimeout(100);assert.ok(f())};
   const enterPermanent=async()=>{await h.goto(base+entry);await h.goto(permanentLink);await h.locator('#join').click();await h.locator('#room').waitFor()};
   await enterPermanent();
+  // Camera busy in another app/tab: one automatic simple retry, then a clear Arabic message instead of the browser's English error.
+  await h.evaluate(()=>{window.__gumCalls=0;window.__statusLog=[];new MutationObserver(()=>window.__statusLog.push(document.querySelector('#status').textContent)).observe(document.querySelector('#status'),{childList:true,characterData:true,subtree:true});window.__realGum=navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);navigator.mediaDevices.getUserMedia=async c=>{if(c.video){window.__gumCalls++;if(window.__busy||window.__gumCalls===1)throw new DOMException('Could not start video source','NotReadableError')}return window.__realGum(c)}});
+  await h.locator('#camera').click();await h.waitForFunction(()=>document.querySelector('#local').srcObject?.getVideoTracks().length===1);assert.equal(await h.evaluate(()=>window.__gumCalls),2,'busy camera retried once');
+  await h.locator('#camera').click();await h.waitForFunction(()=>!document.querySelector('#local').srcObject?.getVideoTracks().length);
+  await h.evaluate(()=>{window.__busy=true});await h.locator('#camera').click();await h.waitForFunction(()=>window.__statusLog.some(t=>t.includes('مستخدمة في برنامج أو تبويب آخر')));assert.equal(await h.evaluate(()=>window.__statusLog.some(t=>t.includes('Could not start'))),false);
+  await h.evaluate(()=>{navigator.mediaDevices.getUserMedia=window.__realGum});
   await g.goto(permanentLink);await g.locator('#join').click();await g.waitForFunction(()=>document.querySelector('#status').textContent.includes('غرفة الانتظار'));
   await openMeetingOptions(h);await h.locator('#groupWaiting button').filter({hasText:'قبول'}).first().click();await h.waitForFunction(()=>document.querySelector('#groupMembers').children.length===2);await h.locator('#meetingDrawerClose').click();
   await h.locator('#screen').click();await h.locator('#shareBoard').click();await h.locator('#boardArea').waitFor();await h.locator('#board').scrollIntoViewIfNeeded();
