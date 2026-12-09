@@ -1,6 +1,6 @@
 import {recordingView,recordingAction} from './recording-state.mjs';
 import {roomFiles} from './files.mjs';
-import {applyGroup} from './group.mjs';
+import {applyGroup,PERMANENT_TTL} from './group.mjs';
 // Product-independent, server-authoritative two-person room state.
 const DAY=86400000;
 const MAX_POINTS=256, MAX_STROKES=800, MAX_TOTAL_POINTS=24000, MAX_PAGES=8;
@@ -30,10 +30,18 @@ function restorePages(archive,actor){
  }
  return pages;
 }
+// Permanent rooms stay available while their host keeps using them; refreshed at most once a day.
 export function applyRoom(previous,actor,action,data={},now=Date.now()){
+ if(data?.permanent!==undefined&&action==='create'&&(data.permanent!==true||actor?.product!=='wamdah'||data.mode!=='group'))return fail(400,'invalid_request');
+ const out=applyRoomCore(previous,actor,action,data,now);
+ const st=out.state;
+ if(out.status===200&&st?.permanent&&st.host===actor.id&&st.expires-now<PERMANENT_TTL-DAY)return {...out,changed:true,state:{...st,expires:now+PERMANENT_TTL}};
+ return out;
+}
+function applyRoomCore(previous,actor,action,data={},now=Date.now()){
  if(!actor||typeof actor.id!=='string'||!PRODUCTS.includes(actor.product))return fail(401,'unauthenticated');
  if(!data||typeof data!=='object'||Array.isArray(data))return fail(400,'invalid_request');
- if((action==='create'&&actor.product==='wamdah'&&data.mode==='group')||previous?.mode==='group')return applyGroup(previous,actor,action,data,now,applyRoom);
+ if((action==='create'&&actor.product==='wamdah'&&data.mode==='group')||previous?.mode==='group')return applyGroup(previous,actor,action,data,now,applyRoomCore);
  if(action==='create'){
   if(previous)return fail(409,'room_exists');
   if(!actor.canHost)return fail(403,'host_required');

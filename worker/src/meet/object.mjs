@@ -32,5 +32,10 @@ export class MeetRoom {
   if(action==='create'&&result.status===200)await this.ctx.storage.setAlarm(result.expires);
   return Response.json(result.body,{status:result.status,headers:{'cache-control':'no-store'}});
  }
- async alarm(){await this.ctx.storage.deleteAll()}
+ // Temporary rooms are deleted at expiry. A permanent room that is still in use has a later expiry: reschedule instead.
+ async alarm(){
+  let state=null;try{state=await readRoom(this.ctx.storage)}catch{}
+  if(state?.permanent&&Number.isSafeInteger(state.expires)&&state.expires>Date.now()){await this.ctx.storage.setAlarm(state.expires);return}
+  await this.ctx.storage.deleteAll();
+ }
 }

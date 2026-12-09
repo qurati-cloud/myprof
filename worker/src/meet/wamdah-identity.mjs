@@ -1,3 +1,4 @@
+import {lessonStorage} from './lessons.mjs';
 import {appearanceStorage} from './wamdah-appearance.mjs';
 import {firebaseReady,firebaseAuth,firebaseSignup,firebaseLogin} from './firebase-auth.mjs';
 // Independent Wamdah accounts, with ordinary registration and optional email verification. No Academy data or bindings.
@@ -18,6 +19,7 @@ export class WamdahIdentity{
   const {action,password,token,purpose,entry,room,email,profileName,disabled,role,cursor,newPassword,firstName,lastName,remember,proof,uid,now=Date.now()}=payload;
   const storage=this.ctx.storage;
   if(action==='appearance-read'||action==='appearance-write')return appearanceStorage(storage,payload);
+  if(typeof action==='string'&&action.startsWith('lesson-')){const out=await lessonStorage(storage,payload);if(out)return out}
   // Admin directory is a separate object, populated on registration and successful login.
   if(action==='directory-upsert'){
    if(!entry||!validEmail(entry.email)||! /^[a-f0-9]{64}$/.test(entry.key))return reply({error:'invalid_request'},400);

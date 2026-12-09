@@ -10,7 +10,7 @@ import wamdahWorker from '../wamdah-meet.mjs';
 import {WamdahIdentity} from './wamdah-identity.mjs';
 const wamdah=process.env.MEET_PRODUCT==='wamdah',entry=wamdah?'/meet':'/academy/meet';
 const pilotInvite='isolated-browser-test-invite-code';
-function mockStorage(){const m=new Map();const api={get:async k=>m.get(k),put:async(k,v)=>m.set(k,structuredClone(v)),delete:async k=>m.delete(k),list:async({prefix})=>new Map([...m].filter(([k])=>k.startsWith(prefix))),transaction:async fn=>fn(api)};return api}
+function mockStorage(){const m=new Map();const api={get:async k=>Array.isArray(k)?new Map(k.filter(x=>m.has(x)).map(x=>[x,structuredClone(m.get(x))])):m.get(k),put:async(k,v)=>{if(typeof k==='object')for(const [a,b] of Object.entries(k))m.set(a,structuredClone(b));else m.set(k,structuredClone(v))},delete:async k=>Array.isArray(k)?k.filter(x=>m.delete(x)).length:m.delete(k),list:async({prefix})=>new Map([...m].filter(([k])=>k.startsWith(prefix))),transaction:async fn=>fn(api)};return api}
 const identities=new Map();
 const teacher='t'.repeat(43),student='s'.repeat(43),states=new Map();
 const hash=async s=>createHash('sha256').update(s).digest('hex');
@@ -183,6 +183,34 @@ await h.goto(base+entry);let invite;if(wamdah){assert.equal(await h.locator('#cr
   await h.waitForFunction(()=>[...document.querySelector('#meetingHistory').children].filter(n=>n.textContent.includes('سلسلة أسبوعية')).length===3);
   await h.locator('#scheduleSubmit').click();await h.waitForFunction(()=>!document.querySelector('#scheduleSubmit').disabled);
   assert.deepEqual(await h.locator('#seriesResults a').evaluateAll(nodes=>nodes.map(a=>a.href)),seriesLinks);
+  // Permanent room: fixed link, board kept between sessions, server lesson library.
+  if(await h.locator('#schedulePanel').isHidden())await h.locator('#scheduleToggle').click();await h.locator('#schedulePermanent').check();assert.equal(await h.locator('#scheduleTime').isVisible(),false);assert.equal(await h.locator('#scheduleRepeat').isVisible(),false);
+  await h.locator('#scheduleTitle').fill('غرفة القرآن الدائمة');await h.locator('#scheduleSubmit').click();
+  await h.waitForFunction(()=>[...document.querySelector('#meetingHistory').children].some(n=>n.textContent.includes('غرفة القرآن الدائمة')&&n.textContent.includes('غرفة دائمة')));
+  const permanentLink=await h.locator('#link').inputValue(),pkey=[...states.entries()].find(([,v])=>v.permanent)[0],pstate=()=>states.get(pkey);
+  const until=async(page,f)=>{for(let i=0;i<80&&!f();i++)await page.waitForTimeout(100);assert.ok(f())};
+  const enterPermanent=async()=>{await h.goto(base+entry);await h.goto(permanentLink);await h.locator('#join').click();await h.locator('#room').waitFor()};
+  await enterPermanent();
+  await g.goto(permanentLink);await g.locator('#join').click();await g.waitForFunction(()=>document.querySelector('#status').textContent.includes('غرفة الانتظار'));
+  await openMeetingOptions(h);await h.locator('#groupWaiting button').filter({hasText:'قبول'}).first().click();await h.waitForFunction(()=>document.querySelector('#groupMembers').children.length===2);await h.locator('#meetingDrawerClose').click();
+  await h.locator('#screen').click();await h.locator('#shareBoard').click();await h.locator('#boardArea').waitFor();await h.locator('#board').scrollIntoViewIfNeeded();
+  {const r=await h.locator('#board').boundingBox();await h.mouse.move(r.x+60,r.y+60);await h.mouse.down();await h.mouse.move(r.x+160,r.y+120,{steps:8});await h.mouse.up()}
+  await until(h,()=>pstate().board.length===1);
+  assert.equal(await h.locator('#lessonSave').isVisible(),true);assert.equal(await g.locator('#lessonSave').isVisible(),false);
+  h.once('dialog',d=>d.accept('درس الإدغام'));await h.locator('#lessonSave').click();await h.waitForFunction(()=>document.querySelector('#status').textContent.includes('درس الإدغام'));
+  await openMeetingOptions(h);h.once('dialog',d=>{assert.match(d.message(),/الغرفة الدائمة/);d.accept()});await h.locator('#end').click();await g.waitForFunction(()=>document.querySelector('#room').hidden);
+  assert.equal(pstate().ended,false);assert.equal(pstate().members.length,1);assert.equal(pstate().chat.length,0);assert.equal(pstate().board.length,1,'board kept after session');
+  await enterPermanent();await h.locator('#screen').click();await h.locator('#shareBoard').click();await h.locator('#boardArea').waitFor();
+  await g.goto(base+entry);await g.goto(permanentLink);await g.locator('#join').click();await g.waitForFunction(()=>document.querySelector('#status').textContent.includes('غرفة الانتظار'));
+  h.once('dialog',d=>d.accept());await h.locator('#clear').click();await until(h,()=>pstate().board.length===0);
+  await h.locator('#lessonOpen').click();await h.locator('#lessonPanel .lesson-row').filter({hasText:'درس الإدغام'}).waitFor();
+  h.once('dialog',d=>d.accept());await h.locator('#lessonPanel .lesson-row .lesson-open').first().click();await until(h,()=>pstate().board.length===1);await h.waitForFunction(()=>document.querySelector('#status').textContent.includes('درس الإدغام'));
+  await h.locator('#lessonOpen').click();await h.locator('#lessonPanel .lesson-row').first().waitFor();h.once('dialog',d=>d.accept());await h.locator('#lessonPanel .lesson-delete').first().click();await h.waitForFunction(()=>document.querySelector('#lessonPanel').textContent.includes('لا دروس محفوظة بعد'));
+  await h.locator('#leave').click();await h.waitForFunction(()=>!document.body.classList.contains('meeting-active'));
+  if(await h.locator('#historyPanel').isHidden())await h.locator('#historyToggle').click();
+  h.once('dialog',d=>d.accept());await h.locator('#meetingHistory > div').filter({hasText:'غرفة القرآن الدائمة'}).getByRole('button',{name:'إغلاق الغرفة نهائيًا'}).click();
+  await h.waitForFunction(()=>[...document.querySelector('#meetingHistory').children].some(n=>n.textContent.includes('غرفة القرآن الدائمة')&&n.textContent.includes('غرفة دائمة مغلقة')));assert.equal(pstate().ended,true);assert.equal(pstate().permanent,false);
+  console.log('Permanent room: fixed link, board kept after session end, participant re-entry, server lesson save/open/delete and permanent close verified.');
   const admin=await contexts[0].newPage();await admin.goto(base+'/meet/admin');await admin.locator('#dashboard').waitFor();assert.equal(await h.locator('#ownerAdminLink').isVisible(),true);assert.equal(await g.locator('#ownerAdminLink').isVisible(),false);await admin.locator('#users tr').first().waitFor();
   await g.goto(base+'/meet/account');await g.locator('#profile').waitFor();await g.locator('#profileName').fill('طالب العربية');await g.locator('#profileForm button').click();await g.waitForFunction(()=>document.querySelector('#profileStatus').textContent.includes('تم حفظ الاسم'));
   await admin.locator('#email').fill('browser-1@example.test');await admin.locator('#lookup').click();await admin.waitForFunction(()=>document.querySelector('#accountInfo').textContent.includes('طالب العربية'));

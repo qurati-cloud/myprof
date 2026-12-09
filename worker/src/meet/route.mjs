@@ -41,6 +41,22 @@ export async function meetRoute(request,env,{getCookie,sha256,randomToken,isFirs
   if(!index)return reply({error:'not_found'},404);if(!actor.canHost)return reply({error:'host_required'},403);
   const series=await createSeries({data,actor,now:Date.now(),sha256,stubFor:id=>env.MEET_ROOMS.get(env.MEET_ROOMS.idFromName(roomKey(product,id))),indexCall});return reply(series.body,series.status);
  }
+ if(['lesson-list','lesson-save','lesson-open','lesson-delete'].includes(action)){
+  if(!index)return reply({error:'not_found'},404);if(!actor.canHost)return reply({error:'host_required'},403);
+  if(action==='lesson-list')return indexCall('lesson-list');
+  if(action==='lesson-delete')return indexCall('lesson-delete',{id:data.id});
+  let lessonKey;try{lessonKey=roomKey(actor.product,data.room)}catch{return reply({error:'invalid_room'},400)}
+  const roomStub=env.MEET_ROOMS.get(env.MEET_ROOMS.idFromName(lessonKey)),roomCall=(op,extra)=>roomStub.fetch('https://room.internal/action',{method:'POST',body:JSON.stringify({actor,action:op,data:{room:data.room,...extra}})});
+  if(action==='lesson-save'){
+   // The archive comes from the room (host-only), never from the client.
+   const archived=await roomCall('archive',{});if(!archived.ok)return archived;
+   const id=typeof data.id==='string'&&/^[A-Za-z0-9_-]{22,43}$/.test(data.id)?data.id:randomToken();
+   return indexCall('lesson-save',{lesson:{id,title:data.title,archive:await archived.json()}});
+  }
+  const stored=await indexCall('lesson-get',{id:data.id});if(!stored.ok)return stored;const lesson=await stored.json();
+  const restored=await roomCall('restore',{archive:lesson.archive,revision:data.revision});if(!restored.ok)return restored;
+  return reply({...await restored.json(),lesson:{id:lesson.id,title:lesson.title}});
+ }
  if(action==='create'&&product==='wamdah'){const title=typeof data.title==='string'?data.title.trim():'';if(title.length>100)return reply({error:'invalid_schedule'},400);if(data.startAt!==undefined&&(!Number.isSafeInteger(data.startAt)||data.startAt<Date.now()-60000||data.startAt>Date.now()+30*86400000))return reply({error:'invalid_schedule'},400);data.title=title||'اجتماع دون عنوان';}
 
  if(action==='create'){if(!actor.canHost)return reply({error:'host_required'},403);room=randomToken()}
@@ -55,7 +71,7 @@ export async function meetRoute(request,env,{getCookie,sha256,randomToken,isFirs
   return reply(await iceConfiguration(env,actor));
  }
  const result=await stub.fetch('https://room.internal/action',{method:'POST',body:JSON.stringify({actor,action,data})});
- if(action==='create'&&result.ok){let saved=false;if(index)try{saved=(await indexCall('meeting-add',{entry:{room,title:data.title,startAt:data.startAt??Date.now(),mode:data.mode==='group'?'group':'individual',createdAt:Date.now()}})).ok}catch{}return reply({room,saved},201);}
- if(action==='end'&&result.ok&&index)try{await indexCall('meeting-end',{room})}catch{}
+ if(action==='create'&&result.ok){let saved=false;if(index)try{saved=(await indexCall('meeting-add',{entry:{room,title:data.title,startAt:data.startAt??Date.now(),mode:data.mode==='group'?'group':'individual',createdAt:Date.now(),...(data.permanent===true?{permanent:true}:{})}})).ok}catch{}return reply({room,saved},201);}
+ if(action==='end'&&result.ok&&index){const body=await result.clone().json().catch(()=>({}));if(!body.permanent)try{await indexCall('meeting-end',{room})}catch{}}
  return result;
 }

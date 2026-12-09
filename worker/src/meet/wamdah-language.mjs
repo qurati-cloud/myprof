@@ -1,5 +1,31 @@
 // Translates only authored UI source, never meeting titles, files, names, chat or board data.
 const rows=`
+وصلت إلى الحد الأقصى للدروس المحفوظة (20). احذف درسًا قديمًا أولًا.|You have reached the maximum of 20 saved lessons. Delete an old lesson first.|Vous avez atteint la limite de 20 leçons enregistrées. Supprimez d’abord une ancienne leçon.
+مساحة الدروس المحفوظة ممتلئة. احذف درسًا قديمًا أولًا.|Saved lesson storage is full. Delete an old lesson first.|L’espace des leçons enregistrées est plein. Supprimez d’abord une ancienne leçon.
+السبورة أكبر من الحد المسموح لحفظ الدرس.|The whiteboard exceeds the size allowed for a saved lesson.|Le tableau dépasse la taille autorisée pour une leçon enregistrée.
+لم يعد هذا الدرس موجودًا.|This lesson no longer exists.|Cette leçon n’existe plus.
+تعذر قراءة الدرس المحفوظ.|The saved lesson could not be read.|Impossible de lire la leçon enregistrée.
+إنهاء هذه الجلسة؟ تبقى السبورة والملفات محفوظة في الغرفة الدائمة، ويبقى رابطها كما هو.|End this session? The whiteboard and files stay in the permanent room, and its link stays the same.|Terminer cette séance ? Le tableau et les fichiers restent dans la salle permanente, et son lien ne change pas.
+انتهت الجلسة. الغرفة الدائمة متاحة بالرابط نفسه.|Session ended. The permanent room remains available at the same link.|Séance terminée. La salle permanente reste disponible au même lien.
+غرفة دائمة مغلقة|Closed permanent room|Salle permanente fermée
+غرفة دائمة: رابط ثابت تعود إليه، وتبقى السبورة محفوظة بين الجلسات|Permanent room: a fixed link to return to, with the whiteboard kept between sessions|Salle permanente : un lien fixe où revenir, avec le tableau conservé entre les séances
+غرفة دائمة|Permanent room|Salle permanente
+إغلاق الغرفة نهائيًا|Close room permanently|Fermer définitivement la salle
+إغلاق الغرفة الدائمة نهائيًا؟ لن يعمل رابطها بعد ذلك، وتُحذف سبورتها خلال يوم. احفظها في دروسك أولًا إن احتجت إليها.|Close the permanent room for good? Its link will stop working and its whiteboard will be deleted within a day. Save it to your lessons first if you need it.|Fermer définitivement la salle permanente ? Son lien ne fonctionnera plus et son tableau sera supprimé sous un jour. Enregistrez-le d’abord dans vos leçons si besoin.
+اكتب عنوان الغرفة|Enter the room title|Saisissez le titre de la salle
+أُنشئت الغرفة الدائمة. رابطها ثابت، وتبقى سبورتها محفوظة بين الجلسات.|Permanent room created. Its link is fixed and its whiteboard is kept between sessions.|Salle permanente créée. Son lien est fixe et son tableau est conservé entre les séances.
+إنشاء الغرفة الدائمة|Create permanent room|Créer la salle permanente
+حفظ في دروسي|Save to my lessons|Enregistrer dans mes leçons
+دروسي المحفوظة|My saved lessons|Mes leçons enregistrées
+دروسي|My lessons|Mes leçons
+لا دروس محفوظة بعد.|No saved lessons yet.|Aucune leçon enregistrée.
+سيستبدل صفحات السبورة الحالية. هل تتابع؟|will replace the current whiteboard pages. Continue?|remplacera les pages actuelles du tableau. Continuer ?
+تم فتح الدرس: |Lesson opened: |Leçon ouverte : 
+نهائيًا من دروسك؟|permanently from your lessons?|définitivement de vos leçons ?
+تحديث الدرس|Update lesson|Mettre à jour la leçon
+بالسبورة الحالية؟ اختر «إلغاء» لحفظها درسًا جديدًا.|with the current whiteboard? Choose “Cancel” to save it as a new lesson.|avec le tableau actuel ? Choisissez « Annuler » pour l’enregistrer comme nouvelle leçon.
+اسم الدرس|Lesson name|Nom de la leçon
+حُفظ الدرس في حسابك: |Lesson saved to your account: |Leçon enregistrée dans votre compte : 
 أدوات العناصر المحددة|Selected item tools|Outils des éléments sélectionnés
 تحديد متعدد|Multiple selection|Sélection multiple
 تحديد كل العناصر|Select all items|Sélectionner tous les éléments

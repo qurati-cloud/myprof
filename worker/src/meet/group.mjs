@@ -2,6 +2,7 @@ import {recordingView,recordingAction} from './recording-state.mjs';
 import {roomFiles} from './files.mjs';
 // Small mesh meetings: at most eight participants, including the host. No SFU.
 const MAX=8;
+export const PERMANENT_TTL=90*86400000;
 const fail=(status,error)=>({status,body:{error}});
 const validClient=c=>typeof c==='string'&&/^[A-Za-z0-9_-]{16,64}$/.test(c);
 const validId=c=>typeof c==='string'&&/^[A-Za-z0-9_-]{1,64}$/.test(c);
@@ -9,7 +10,8 @@ export function applyGroup(previous,actor,action,data,now,legacy){
  if(action==='create'){
   if(previous)return fail(409,'room_exists');
   const created=legacy(null,actor,'create',{startAt:data.startAt},now);if(created.status!==200)return created;
-  return {...created,state:{...created.state,mode:'group',members:[{id:actor.id,name:actor.name||'',number:1,client:null,write:true,joined:now}],queue:[],mediaDefaults:{mic:true,video:true,screen:true},nextNumber:2,chat:[],chatSeq:0}};
+  const permanent=data.permanent===true&&actor.product==='wamdah';
+  return {...created,state:{...created.state,...(permanent?{permanent:true,expires:Math.max(now,created.state.startAt)+PERMANENT_TTL,previous:[]}:{}),mode:'group',members:[{id:actor.id,name:actor.name||'',number:1,client:null,write:true,joined:now}],queue:[],mediaDefaults:{mic:true,video:true,screen:true},nextNumber:2,chat:[],chatSeq:0}};
  }
  if(!previous||previous.product!==actor.product||previous.expires<=now)return fail(404,'room_unavailable');
  const s=structuredClone(previous),host=s.host===actor.id,member=s.members.find(m=>m.id===actor.id),waiting=s.queue.find(m=>m.id===actor.id);
@@ -20,16 +22,17 @@ export function applyGroup(previous,actor,action,data,now,legacy){
  if(action==='join'){
   if(member)return result({status:'admitted'},false);
   if(s.locked||s.denied.includes(actor.id)||s.members.length>=MAX)return fail(403,'room_unavailable');
+  if(s.previous?.includes(actor.id))s.previous=s.previous.filter(id=>id!==actor.id);
   if(waiting)return result({status:'waiting'},false);
   if(s.queue.length>=8)return fail(429,'waiting_limit');
   s.queue.push({id:actor.id,name:actor.name||'',number:s.nextNumber++});return result({status:'waiting'});
  }
  if(action==='poll'){
-  if(!member)return waiting?result({status:'waiting'},false):fail(403,'not_admitted');
+  if(!member)return waiting?result({status:'waiting'},false):s.previous?.includes(actor.id)?result({status:'ended'},false):fail(403,'not_admitted');
   const revision=Number.isSafeInteger(data.revision)?data.revision:-1,cursor=Number.isSafeInteger(data.cursor)?data.cursor:0;
   const before=s.signals.length;
   if(member.client===data.client)s.signals=s.signals.filter(x=>now-x.at<120000&&!(x.to===actor.id&&x.seq<=cursor));
-  return result({status:'admitted',recording:recordingView(s,actor,now),mode:'group',host,moderator,self:actor.id,peer:s.members.length>1,write:host||member.write,locked:s.locked,activeClient:member.client===data.client,waiting:moderator&&s.queue.length>0,waitingList:moderator?s.queue:[],capacity:MAX,mediaDefaults:{mic:true,video:true,screen:true,...s.mediaDefaults},members:s.members.map(({id,name,number,client,write,micAllowed,videoAllowed,screenAllowed,videoSource,cohost,hand,requestSpeak})=>({id,name,number,client,write,micAllowed:micAllowed!==false,videoAllowed:videoAllowed!==false,screenAllowed:screenAllowed??(videoAllowed!==false),videoSource:videoSource||'none',cohost:cohost===true,hand:hand===true,requestSpeak:requestSpeak===true,host:id===s.host})),boardVisible:s.boardVisible===true,page:s.page,pageCount:s.pages.length+1,revision:s.revision,board:revision===s.revision?undefined:s.board,background:revision===s.revision?undefined:s.background,chat:s.chat.filter(x=>x.seq>(data.chatCursor||0)),signals:s.signals.filter(x=>x.to===actor.id&&x.seq>cursor&&now-x.at<120000).map(({seq,kind,payload,from,pair})=>({seq,kind,payload,from,pair}))},s.signals.length!==before);
+  return result({status:'admitted',recording:recordingView(s,actor,now),mode:'group',...(s.permanent?{permanent:true}:{}),host,moderator,self:actor.id,peer:s.members.length>1,write:host||member.write,locked:s.locked,activeClient:member.client===data.client,waiting:moderator&&s.queue.length>0,waitingList:moderator?s.queue:[],capacity:MAX,mediaDefaults:{mic:true,video:true,screen:true,...s.mediaDefaults},members:s.members.map(({id,name,number,client,write,micAllowed,videoAllowed,screenAllowed,videoSource,cohost,hand,requestSpeak})=>({id,name,number,client,write,micAllowed:micAllowed!==false,videoAllowed:videoAllowed!==false,screenAllowed:screenAllowed??(videoAllowed!==false),videoSource:videoSource||'none',cohost:cohost===true,hand:hand===true,requestSpeak:requestSpeak===true,host:id===s.host})),boardVisible:s.boardVisible===true,page:s.page,pageCount:s.pages.length+1,revision:s.revision,board:revision===s.revision?undefined:s.board,background:revision===s.revision?undefined:s.background,chat:s.chat.filter(x=>x.seq>(data.chatCursor||0)),signals:s.signals.filter(x=>x.to===actor.id&&x.seq>cursor&&now-x.at<120000).map(({seq,kind,payload,from,pair})=>({seq,kind,payload,from,pair}))},s.signals.length!==before);
  }
  if(!member)return fail(403,'not_admitted');
  if((['end','page','archive','cohost'].includes(action)&&!host)||(['admit','reject','permission','media-permission','kick','lock','hand-answer'].includes(action)&&!moderator))return fail(403,'host_required');
@@ -84,7 +87,15 @@ export function applyGroup(previous,actor,action,data,now,legacy){
   s.members=s.members.filter(m=>m.id!==actor.id);s.signals=s.signals.filter(x=>x.from!==actor.id&&x.to!==actor.id);return result();
  }
  if(action==='lock'){if(typeof data.enabled!=='boolean')return fail(400,'invalid_request');s.locked=data.enabled;return result()}
- if(action==='end'){s.ended=true;s.queue=[];s.signals=[];return result({status:'ended'})}
+ if(action==='end'){
+  if(s.permanent&&data.close!==true){
+   // Permanent room: close this session only. Board pages, files and the link stay; people, chat and signals reset.
+   const self=s.members.find(m=>m.id===s.host);s.previous=[...new Set([...(s.previous||[]),...s.members.filter(m=>m.id!==s.host).map(m=>m.id)])].slice(-64);
+   s.members=[{id:s.host,name:self?.name||s.hostName||'',number:1,client:null,write:true,joined:now}];s.queue=[];s.signals=[];s.chat=[];s.recording=null;s.denied=[];s.locked=false;
+   return result({status:'ended',permanent:true});
+  }
+  if(s.permanent){s.permanent=false;s.expires=Math.min(s.expires,now+86400000)}
+  s.ended=true;s.queue=[];s.signals=[];return result({status:'ended'})}
  if(action==='signal'){
   const target=s.members.find(m=>m.id===data.target&&m.id!==actor.id);
   if(!target?.client||!member.client)return fail(409,'no_peer');
