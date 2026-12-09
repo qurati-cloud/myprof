@@ -233,3 +233,10 @@ These books are added to the levels above without displacing the existing spines
 2. Page-by-page visual review of اقرأ بالعربية and the full books, producing a per-page outline (theme, vocabulary, grammar target, exercise types). The outline is stored here; the books' content is not.
 3. Draft adult level 2 units 5–8 from تكلّم ١ vocabulary themes with workbook-style practice, then adult level 3 from the تكلّم ١ dialogues.
 4. Word (.docx) transcriptions of each book, if wanted, are produced privately for the owner and are not committed to this public repository.
+
+## Duplicates found in the page-by-page review (2026-12-09)
+
+Page-by-page notes are in `academy/sources/review/`.
+- `tamhid-1` (التمهيد للتعبير م١ المقدمة الأولى) is a revised scan of `madina-1`, with identical lessons, page numbers and index. Its scan is cleaner, so use it to check vocalisation. It is **not** an oral picture book, so the "التمهيد للتعبير (oral first / oral, pictures)" entries in the tables above should read `madina-1` lessons 1–9.
+- `mabda-1-1-1` (المبدأ في التعبير م١ ف١ ج١) is the same book as `madina-1`: lessons 1–23 on printed pp. 5–123, and the same index on pp. 125–126.
+- `mabda-qiraa-1-1` (مبدأ القراءة م١ ف١) has been reviewed in full. Part A has 21 decoding lessons for letters and diacritics; Part B has 52 graded reading texts. It is the reading spine for adult book 1 and for children's grade 1.
