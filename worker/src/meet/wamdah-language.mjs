@@ -1,5 +1,12 @@
 // Translates only authored UI source, never meeting titles, files, names, chat or board data.
 const rows=`
+الشاشة كاملة|Entire screen|Écran entier
+نافذة برنامج|Application window|Fenêtre d’application
+علامة تبويب في المتصفح|Browser tab|Onglet du navigateur
+في Safari وFirefox وعلى الهواتف يعرض المتصفح نافذته الخاصة لاختيار ما تشاركه.|In Safari, Firefox and on phones, the browser shows its own picker for what to share.|Dans Safari, Firefox et sur mobile, le navigateur affiche son propre sélecteur de partage.
+تجري مشاركة الشاشة كاملة.|Sharing the entire screen.|Partage de l’écran entier en cours.
+تجري مشاركة نافذة برنامج.|Sharing an application window.|Partage d’une fenêtre d’application en cours.
+تجري مشاركة علامة تبويب.|Sharing a browser tab.|Partage d’un onglet en cours.
 فتح درس محفوظ|Open saved lesson|Ouvrir une leçon enregistrée
 مؤشر المدرس|Teacher pointer|Pointeur de l’enseignant
 ملف السبورة أكبر من الحد المسموح (3.9 MB).|Whiteboard file exceeds the 3.9 MB limit.|Le fichier du tableau dépasse la limite de 3,9 Mo.
