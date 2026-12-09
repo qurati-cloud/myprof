@@ -1,5 +1,15 @@
 // Translates only authored UI source, never meeting titles, files, names, chat or board data.
 const rows=`
+فتح درس محفوظ|Open saved lesson|Ouvrir une leçon enregistrée
+مؤشر المدرس|Teacher pointer|Pointeur de l’enseignant
+ملف السبورة أكبر من الحد المسموح (3.9 MB).|Whiteboard file exceeds the 3.9 MB limit.|Le fichier du tableau dépasse la limite de 3,9 Mo.
+أنه الرسم قبل فتح الدرس|Finish drawing before opening the lesson|Terminez le dessin avant d’ouvrir la leçon
+انتظر مزامنة السبورة أولًا.|Wait for the whiteboard to synchronize first.|Attendez la synchronisation du tableau.
+ملف السبورة غير صالح.|Invalid whiteboard file.|Fichier de tableau non valide.
+فتح الدرس المحفوظ سيستبدل صفحات السبورة الحالية. احفظها أولًا إن احتجت إليها. هل تتابع؟|Opening the saved lesson replaces the current whiteboard pages. Save them first if needed. Continue?|Ouvrir la leçon enregistrée remplace les pages actuelles du tableau. Enregistrez-les d’abord si nécessaire. Continuer ?
+تم فتح الدرس المحفوظ.|Saved lesson opened.|Leçon enregistrée ouverte.
+تغيرت السبورة؛ أعد المحاولة بعد مزامنتها.|Whiteboard changed; retry after synchronization.|Le tableau a changé ; réessayez après la synchronisation.
+
 الجهاز المختار غير متاح. افتح اختبار الأجهزة واختر جهازًا آخر أو الجهاز الافتراضي.|The selected device is unavailable. Open the device test and select another or the default device.|L’appareil sélectionné est indisponible. Ouvrez le test des appareils et choisissez un autre appareil ou celui par défaut.
 
 كاميرا النظام الافتراضية|Default system camera|Caméra système par défaut
