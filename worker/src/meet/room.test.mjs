@@ -88,3 +88,17 @@ test('selective erase, redo and formatting are authorized and preserved in both 
  s=run(s,h,'board',{op:'undo'}).state;s=run(s,h,'page',{op:'new'}).state;assert.equal(run(s,h,'board',{op:'redo',page:1}).changed,false);
  }
 });
+
+test('reopen a saved lesson atomically, validate limits and ignore imported ownership',()=>{
+ for(const mode of ['individual','group']){
+ const h={id:'h',product:'wamdah',canHost:true},g={id:'s',product:'wamdah',canHost:true};let s=run(null,h,'create',{mode}).state;s=run(s,g,'join').state;s=run(s,h,'admit',mode==='group'?{target:g.id}:{}).state;
+ s=run(s,h,'board',{op:'add',stroke}).state;const archive=run(s,h,'archive').body;
+ const styled={type:'text',id:'restored',text:'دَرْسٌ',direction:'rtl',size:32,x:500,y:100,color:'#123456',font:'traditional',bold:true,owner:'untrusted'};
+ archive.pages.push({background:null,board:[styled]});
+ assert.equal(run(s,g,'restore',{archive,revision:s.revision}).status,403);
+ assert.equal(run(s,h,'restore',{archive,revision:s.revision-1}).body.error,'stale_board');
+ for(const bad of [{...archive,pages:[]},{...archive,pages:Array(9).fill(archive.pages[0])},{...archive,pages:[{background:'data:text/html,evil',board:[]}]},{...archive,pages:[{background:null,board:[styled,styled]}]},{...archive,pages:[{background:null,board:[{...styled,font:'unknown'}]}]}])assert.equal(run(s,h,'restore',{archive:bad,revision:s.revision}).status,400);
+ const old=s.revision;s=run(s,h,'restore',{archive,revision:old}).state;assert.equal(s.revision,old+1);assert.equal(s.page,0);assert.equal(s.pages.length,1);assert.equal(s.pages[0].board[0].owner,h.id);
+ assert.equal(run(s,g,'poll').body.pageCount,2);s=run(s,h,'page',{op:'select',page:1}).state;assert.equal(run(s,g,'poll').body.board[0].text,'دَرْسٌ');assert.equal(run(s,h,'archive').body.pages[1].board[0].owner,undefined);
+ }
+});
