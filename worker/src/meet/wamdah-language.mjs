@@ -1,5 +1,17 @@
 // Translates only authored UI source, never meeting titles, files, names, chat or board data.
 const rows=`
+📁 ملفات ودروس|📁 Files & lessons|📁 Fichiers et leçons
+حفظ وفتح الدروس، PDF، الصور|Save and open lessons, PDF, images|Enregistrer et ouvrir des leçons, PDF, images
+إخفاء الفيديو|Hide video|Masquer la vidéo
+إظهار الفيديو|Show video|Afficher la vidéo
+هذا المتصفح أو الجهاز لا يدعم مشاركة الشاشة. استخدم Chrome أو Edge أو Safari على الكمبيوتر.|This browser or device does not support screen sharing. Use Chrome, Edge or Safari on a computer.|Ce navigateur ou appareil ne prend pas en charge le partage d’écran. Utilisez Chrome, Edge ou Safari sur un ordinateur.
+نظام الجهاز يمنع المتصفح من تسجيل الشاشة. على Mac: إعدادات النظام ← الخصوصية والأمن ← تسجيل الشاشة، فعّل Google Chrome، ثم أغلق Chrome بالكامل (Cmd+Q) وافتحه من جديد.|Your system is blocking the browser from recording the screen. On a Mac: System Settings → Privacy & Security → Screen Recording, enable Google Chrome, then quit Chrome completely (Cmd+Q) and reopen it.|Le système empêche le navigateur d’enregistrer l’écran. Sur Mac : Réglages Système → Confidentialité et sécurité → Enregistrement de l’écran, activez Google Chrome, puis quittez complètement Chrome (Cmd+Q) et rouvrez-le.
+أُلغيت مشاركة الشاشة. اضغط «مشاركة» واختر ما تريد ثم «مشاركة».|Screen sharing was cancelled. Press “Share”, choose what to share, then “Share”.|Partage d’écran annulé. Appuyez sur « Partager », choisissez quoi partager puis « Partager ».
+مسح كل ما رسمته وكتبته أنت على هذه الصفحة؟ لن يُمسح ما أضافه الآخرون.|Clear everything you drew or wrote on this page? Others’ work will not be cleared.|Effacer tout ce que vous avez dessiné ou écrit sur cette page ? Le travail des autres ne sera pas effacé.
+مسح رسوماتي|Clear my drawings|Effacer mes dessins
+مسح ما رسمته أنت فقط|Clear only what you drew|Effacer uniquement vos dessins
+مسح السبورة المشتركة|Clear the shared whiteboard|Effacer le tableau partagé
+الخادم غير متاح مؤقتًا؛ تتم إعادة المحاولة تلقائيًا.|The server is temporarily unavailable; retrying automatically.|Le serveur est temporairement indisponible ; nouvelle tentative automatique.
 تعذر تشغيل الكاميرا: قد تكون مستخدمة في برنامج أو تبويب آخر (مثل Zoom أو FaceTime أو تبويب ومضة آخر). أغلقه ثم اضغط زر الكاميرا مجددًا.|Could not start the camera: it may be in use by another app or tab (such as Zoom, FaceTime or another Wamdah tab). Close it, then press the camera button again.|Impossible de démarrer la caméra : elle est peut-être utilisée par une autre application ou un autre onglet (Zoom, FaceTime ou un autre onglet Wamdah). Fermez-le puis appuyez de nouveau sur le bouton caméra.
 تعذر تشغيل الميكروفون: قد يكون مستخدمًا في برنامج أو تبويب آخر. أغلقه ثم اضغط زر الميكروفون مجددًا.|Could not start the microphone: it may be in use by another app or tab. Close it, then press the microphone button again.|Impossible de démarrer le micro : il est peut-être utilisé par une autre application ou un autre onglet. Fermez-le puis appuyez de nouveau sur le bouton micro.
 لم يُسمح باستخدام الكاميرا. اضغط رمز القفل بجانب عنوان الموقع واسمح بالكاميرا. على Mac تأكد أيضًا من: إعدادات النظام ← الخصوصية والأمن ← الكاميرا.|Camera access was not allowed. Click the lock icon next to the site address and allow the camera. On a Mac, also check System Settings → Privacy & Security → Camera.|L’accès à la caméra n’est pas autorisé. Cliquez sur le cadenas près de l’adresse du site et autorisez la caméra. Sur Mac, vérifiez aussi Réglages Système → Confidentialité et sécurité → Caméra.

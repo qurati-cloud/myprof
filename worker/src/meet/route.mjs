@@ -16,7 +16,7 @@ export async function meetRoute(request,env,{getCookie,sha256,randomToken,isFirs
  if(!env.MEET_ROOMS||(!authenticate&&!env.DB))return reply({error:'meet_unavailable'},503);
  if(request.method!=='POST'||!isFirstParty(request))return reply({error:'forbidden'},403);
  let user;
- if(authenticate){user=await authenticate(request,env)}else{
+ if(authenticate){try{user=await authenticate(request,env)}catch{return reply({error:'meet_unavailable'},503)}}else{
  const token=getCookie(request,'mp_academy');
  if(!token||! /^[A-Za-z0-9_-]{43}$/.test(token))return reply({error:'unauthenticated'},401);
  user=await env.DB.prepare(`SELECT u.id,u.role FROM academy_sessions s JOIN academy_users u ON u.id=s.user_id WHERE s.token_hash=? AND s.expires_at>? AND u.disabled=0 AND u.verified=1`).bind(await sha256(token),Date.now()).first();

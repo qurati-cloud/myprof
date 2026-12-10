@@ -180,6 +180,7 @@ function applyRoomCore(previous,actor,action,data={},now=Date.now()){
    }else if(data.op==='redo'){
     const index=s.redo.findLastIndex(x=>x.actor===actor.id);if(index<0)return result({revision:s.revision},false);const entry=s.redo[index],item=entry.item;if(s.board.some(x=>x.id===item.id))return fail(409,'invalid_stroke');if(s.board.length+s.pages.reduce((n,p)=>n+p.board.length,0)>=MAX_STROKES||[s.board,...s.pages.map(p=>p.board)].flat().reduce((n,x)=>n+(x.points?.length||0),0)+(item.points?.length||0)>MAX_TOTAL_POINTS)return fail(409,'board_full');s.redo.splice(index,1);s.board.splice(Math.min(entry.index,s.board.length),0,item);
    }else if(data.op==='clear'){if(!host)return fail(403,'host_required');s.board=[];s.redo=[]}
+   else if(data.op==='clearMine'){if(!s.board.some(x=>x.owner===actor.id))return result({revision:s.revision},false);s.board=s.board.filter(x=>x.owner!==actor.id);s.redo=s.redo.filter(x=>x.actor!==actor.id)}
    else return fail(400,'invalid_operation');
    return result({revision:++s.revision});
   }

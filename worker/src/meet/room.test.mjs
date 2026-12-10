@@ -122,3 +122,14 @@ test('group move is atomic, authorized per element and bounded; layer order keep
  s=run(s,host,'board',{op:'order',ids:['mine'],to:'back'}).state;assert.deepEqual(s.board.map(x=>x.id),['mine','stroke-1','t']);
  assert.equal(run(s,student,'poll').body.board.length,3);
 });
+test('participants clear only their own drawings; host clears everything',()=>{
+ let s=admitted();s=run(s,host,'board',{op:'add',stroke}).state;
+ assert.equal(run(s,student,'board',{op:'clearMine'}).status,403,'read-only participant cannot clear');
+ s=run(s,host,'permission',{enabled:true}).state;
+ s=run(s,student,'board',{op:'add',stroke:{...stroke,id:'s-a'}}).state;s=run(s,student,'board',{op:'add',stroke:{...stroke,id:'s-b'}}).state;
+ assert.equal(run(s,student,'board',{op:'clear'}).status,403);
+ let r=run(s,student,'board',{op:'clearMine'});assert.equal(r.status,200);s=r.state;assert.deepEqual(s.board.map(x=>x.id),['stroke-1']);
+ assert.equal(run(s,student,'board',{op:'clearMine'}).changed,false);
+ assert.equal(run(s,student,'board',{op:'redo'}).changed,false,'cleared items cannot be redone into the board');
+ s=run(s,host,'board',{op:'clear'}).state;assert.equal(s.board.length,0);
+});

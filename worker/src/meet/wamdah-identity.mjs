@@ -183,7 +183,7 @@ export const internal=(stub,data)=>stub.fetch('https://identity.internal/',{meth
 export const firstParty=request=>request.headers.get('origin')===new URL(request.url).origin;
 // Owner identity fingerprint, not a credential. Administrative access still requires verified email.
 export async function ownerKey(env){const email=String(env.WAMDAH_ADMIN_EMAIL||'').trim().toLowerCase();return validEmail(email)?sha256('wamdah-account:'+email):'932b77fe384141bcd0c8b657f2845068ac5f5a73ea2efccc7c46bfc81dd9bbfd'}
-export async function authenticateWamdah(request,env){const cookie=sessionCookie(request);if(!cookie||!env.WAMDAH_IDENTITIES)return null;const [key,token]=cookie.split('.');const result=await internal(identityStub(env,key),{action:'session',token:await sha256(token)});if(!result.ok)return null;const user=await result.json(),owner=await ownerKey(env);return {...user,isAdmin:!!((user.verified||user.ownerProvisioned)&&equal(key,owner))} }
+export async function authenticateWamdah(request,env,options={}){const cookie=sessionCookie(request);if(!cookie||!env.WAMDAH_IDENTITIES)return null;const [key,token]=cookie.split('.');const result=await internal(identityStub(env,key),{action:'session',token:await sha256(token)});if(!result.ok){if(options.strict&&result.status!==401)throw Error('identity_unavailable');return null}const user=await result.json(),owner=await ownerKey(env);return {...user,isAdmin:!!((user.verified||user.ownerProvisioned)&&equal(key,owner))} }
 const setCookie=(value,age)=>cookieName+'='+value+'; Path=/meet; Secure; HttpOnly; SameSite=Strict; Max-Age='+age;
 export async function accountRoute(request,env){
  if(request.method!=='POST'||!firstParty(request))return reply({error:'forbidden'},403);
