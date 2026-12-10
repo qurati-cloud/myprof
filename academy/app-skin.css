@@ -53,3 +53,6 @@ body.in-lesson .lesson-step .ai-tutor-go,.ai-tutor-go{width:100%;margin:12px 0 0
 .ai-tutor-praise{color:#8a4b00;font-weight:650}
 .ai-tutor-badge{color:#6b7c75}
 .ai-tutor-error{color:#a32121}
+.ai-tutor-wait{color:#4b2a8a;font-weight:650}
+.ai-tutor-wait::after{content:"";display:block;height:6px;margin-top:10px;border-radius:99px;background:linear-gradient(90deg,#e2d6fb 0%,#6d3fd0 50%,#e2d6fb 100%);background-size:200% 100%;animation:app-wait 1.2s linear infinite}
+@keyframes app-wait{to{background-position:-200% 0}}
