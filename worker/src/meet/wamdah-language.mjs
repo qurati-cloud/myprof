@@ -1,5 +1,6 @@
 // Translates only authored UI source, never meeting titles, files, names, chat or board data.
 const rows=`
+هذا الرابط لصف آخر. اكتب اسمك من جديد للدخول.|This link is for another class. Enter your name again to join.|Ce lien concerne une autre classe. Saisissez à nouveau votre nom pour entrer.
 السبورة|Whiteboard|Tableau
 المعلم يشرح الآن على السبورة. سيسمح لك بالكتابة عند الحاجة.|The teacher is explaining on the whiteboard. You will be allowed to write when needed.|L’enseignant explique au tableau. Vous pourrez écrire quand ce sera nécessaire.
 ارفع يدك|Raise hand|Lever la main

@@ -235,6 +235,8 @@ await h.goto(base+entry);let invite;if(wamdah){assert.equal(await h.locator('#cr
    const probe=await q.evaluate(async other=>{const post=(p,b)=>fetch('/meet/api/rooms/'+p,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}).then(r=>r.status);return {create:await post('create',{}),list:await post('meeting-list',{}),lessons:await post('lesson-list',{}),otherRoom:await post('join',{room:other})}},'x'.repeat(43));
    assert.deepEqual(probe,{create:403,list:403,lessons:403,otherRoom:403});
    const cookie=(await anon.cookies()).find(c=>c.name==='wamdah_meet_guest');assert.ok(cookie?.httpOnly);assert.equal(cookie.path,'/meet');
+   const q2=await anon.newPage();await q2.goto(base+'/meet#'+'y'.repeat(43));await q2.locator('#guestEntry').waitFor();assert.equal(await q2.locator('#join').isVisible(),false);assert.equal(await q2.locator('#guestName').inputValue(),'سارة');
+   console.log('Guest opening another class link is offered the name form again, not an error.');
    await h.locator('#meetingDrawerClose').click();await anon.close()}
   await h.locator('#leave').click();await h.waitForFunction(()=>!document.body.classList.contains('meeting-active'));
   if(await h.locator('#historyPanel').isHidden())await h.locator('#historyToggle').click();
