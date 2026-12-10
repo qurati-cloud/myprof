@@ -21,7 +21,7 @@ export function mountTutors(steps, lessonId, helpLanguage) {
       if (!text) { area.focus(); return; }
       go.disabled = true; out.replaceChildren(el('p', 'ai-tutor-wait', 'Loading…'));
       try {
-        const r = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ lessonId, blockId: step.dataset.activityId, text, helpLanguage }) });
+        const r = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ lessonId, blockId: step.dataset.activityId, text, helpLanguage }), signal: AbortSignal.timeout(45000) });
         const data = await r.json().catch(() => ({}));
         if (!r.ok || !data.success) { out.replaceChildren(el('p', 'ai-tutor-error', data.message || 'تعذّر التصحيح الآن.')); return; }
         out.dataset.verdict = data.verdict;
@@ -37,7 +37,7 @@ export function mountTutors(steps, lessonId, helpLanguage) {
         const badge = el('small', 'ai-tutor-badge', 'تصحيح AI · يراجعه المدرّس عند الحاجة');
         out.replaceChildren(head, fixed, listen, notes, praise, badge);
         if (data.verdict === 'correct') step.dispatchEvent(new Event('lesson-step-complete'));
-      } catch { out.replaceChildren(el('p', 'ai-tutor-error', 'لا يوجد اتصال الآن. حاول لاحقًا.')); }
+      } catch (error) { out.replaceChildren(el('p', 'ai-tutor-error', error?.name === 'TimeoutError' ? 'تأخّر الرد. حاول مرة أخرى بعد قليل.' : 'لا يوجد اتصال الآن. حاول لاحقًا.')); }
       finally { go.disabled = false; }
     });
     box.append(label, go, out);

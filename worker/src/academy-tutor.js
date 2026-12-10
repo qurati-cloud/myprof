@@ -104,7 +104,7 @@ export async function academyTutor(request, env, curriculum, { json, readJson, s
   }
   try {
     const [system, user] = tutorMessages(ctx, text, String(body?.helpLanguage || "en"));
-    const raw = await env.AI.run(TUTOR_MODEL, { instructions: system.content, input: user.content, reasoning: { effort: "high" } });
+    const raw = await env.AI.run(TUTOR_MODEL, { instructions: system.content, input: user.content, reasoning: { effort: "low" } });
     const reply = parseTutorReply(raw);
     if (!reply) return json(request, env, { success: false, message: "تعذّر التصحيح الآن. حاول مرة أخرى.", detail: String(replyText(raw)).slice(0, 160) }, 502);
     return json(request, env, { success: true, source: "AI", model: TUTOR_MODEL, ...reply });
