@@ -1,5 +1,29 @@
 // Translates only authored UI source, never meeting titles, files, names, chat or board data.
 const rows=`
+السبورة|Whiteboard|Tableau
+المعلم يشرح الآن على السبورة. سيسمح لك بالكتابة عند الحاجة.|The teacher is explaining on the whiteboard. You will be allowed to write when needed.|L’enseignant explique au tableau. Vous pourrez écrire quand ce sera nécessaire.
+ارفع يدك|Raise hand|Lever la main
+أنزل يدك|Lower hand|Baisser la main
+انتظر قليلًا|Please wait|Veuillez patienter
+أخبرنا المعلم بوصولك. سيُدخلك إلى الصف بعد لحظات.|The teacher has been told you are here and will let you in shortly.|L’enseignant sait que vous êtes là et vous fera entrer dans un instant.
+أبقِ هذه الصفحة مفتوحة.|Keep this page open.|Gardez cette page ouverte.
+دليل سريع|Quick guide|Guide rapide
+: أسفل الشاشة، اضغط لتشغيلها أو إيقافها.|: at the bottom of the screen; press to turn it on or off.|: en bas de l’écran ; appuyez pour l’activer ou la désactiver.
+: بجانبها، اضغط ليسمعك الآخرون.|: next to it; press so others can hear you.|: à côté ; appuyez pour que les autres vous entendent.
+: عندما تريد أن تتكلم أو تسأل.|: when you want to speak or ask.|: quand vous voulez parler ou poser une question.
+: يفتحها المعلم، وتكتب عليها عندما يسمح لك.|: the teacher opens it; you write when allowed.|: l’enseignant l’ouvre ; vous écrivez quand il vous y autorise.
+: الزر الأحمر للخروج.|: the red button to leave.|: le bouton rouge pour quitter.
+فهمت|Got it|Compris
+الدخول إلى الصف|Join the class|Rejoindre le cours
+اكتب اسمك ليعرفك المعلم، ثم اضغط «دخول الصف». لا تحتاج إلى حساب.|Type your name so the teacher knows you, then press “Join class”. No account needed.|Saisissez votre nom pour que l’enseignant vous reconnaisse, puis appuyez sur « Entrer dans le cours ». Aucun compte nécessaire.
+اسمك |Your name |Votre nom 
+دخول الصف|Join class|Entrer dans le cours
+لديك حساب؟ سجّل الدخول|Have an account? Sign in|Vous avez un compte ? Connectez-vous
+اكتب اسمك (حرفان على الأقل).|Type your name (at least two letters).|Saisissez votre nom (au moins deux lettres).
+محاولات كثيرة. انتظر قليلًا ثم أعد المحاولة.|Too many attempts. Wait a little and try again.|Trop de tentatives. Patientez un peu puis réessayez.
+تعذر الدخول. تأكد من الرابط ثم أعد المحاولة.|Could not join. Check the link and try again.|Impossible d’entrer. Vérifiez le lien puis réessayez.
+اكتب اسمك ثم اضغط «دخول الصف».|Type your name, then press “Join class”.|Saisissez votre nom puis appuyez sur « Entrer dans le cours ».
+ (ضيف)| (guest)| (invité)
 📁 ملفات ودروس|📁 Files & lessons|📁 Fichiers et leçons
 حفظ وفتح الدروس، PDF، الصور|Save and open lessons, PDF, images|Enregistrer et ouvrir des leçons, PDF, images
 إخفاء الفيديو|Hide video|Masquer la vidéo

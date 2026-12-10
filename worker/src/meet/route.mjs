@@ -23,7 +23,7 @@ export async function meetRoute(request,env,{getCookie,sha256,randomToken,isFirs
  }
  if(!user)return reply({error:'unauthenticated'},401);
  const actor={product,...(product==='wamdah'?{name:typeof user.name==='string'?user.name.slice(0,60):''}:{}),id:await sha256(product+':meet:'+user.id),canHost:product==='wamdah'?user.canHost===true:['owner','admin','teacher'].includes(user.role)};
- if(path===apiRoot+'/me')return reply({canHost:actor.canHost,...(product==='wamdah'?{name:actor.name}:{})});
+ if(path===apiRoot+'/me')return reply({canHost:actor.canHost,...(product==='wamdah'?{name:actor.name,...(user.guest?{guest:true,guestRoom:user.guestRoom}:{})}:{})});
  if(path===apiRoot+'/restore'&&(product!=='wamdah'||!actor.canHost))return reply({error:'host_required'},403);
  let data;try{
   const limit=product==='wamdah'&&path===apiRoot+'/restore'?4000000:100000,declared=Number(request.headers.get('content-length')||0);if(declared>limit)return reply({error:'too_large'},413);
@@ -34,6 +34,8 @@ export async function meetRoute(request,env,{getCookie,sha256,randomToken,isFirs
  }catch{return reply({error:'invalid_request'},400)}
  if(!data||typeof data!=='object'||Array.isArray(data))return reply({error:'invalid_request'},400);
  let action=path.slice(apiRoot.length+1),room=data.room;
+ // A guest session is limited to ordinary participant actions in the one room it was invited to.
+ if(user.guest&&(!actions.has(action)||room!==user.guestRoom))return reply({error:'guest_room_only'},403);
  const index=product==='wamdah'&&env.WAMDAH_IDENTITIES?env.WAMDAH_IDENTITIES.get(env.WAMDAH_IDENTITIES.idFromName('meet-index:'+actor.id)):null;
  const indexCall=(operation,extra={})=>index.fetch('https://identity.internal/',{method:'POST',body:JSON.stringify({action:operation,...extra})});
  if(action==='meeting-list')return index?indexCall('meeting-list'):reply({error:'not_found'},404);

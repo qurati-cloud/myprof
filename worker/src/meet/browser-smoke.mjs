@@ -222,6 +222,20 @@ await h.goto(base+entry);let invite;if(wamdah){assert.equal(await h.locator('#cr
   await openBoardExtras(h);await h.locator('#lessonOpen').click();await h.locator('#lessonPanel .lesson-row').filter({hasText:'درس الإدغام'}).waitFor();
   h.once('dialog',d=>d.accept());await h.locator('#lessonPanel .lesson-row .lesson-open').first().click();await until(h,()=>pstate().board.length===1);await h.waitForFunction(()=>document.querySelector('#status').textContent.includes('درس الإدغام'));
   await openBoardExtras(h);await h.locator('#lessonOpen').click();await h.locator('#lessonPanel .lesson-row').first().waitFor();h.once('dialog',d=>d.accept());await h.locator('#lessonPanel .lesson-delete').first().click();await h.waitForFunction(()=>document.querySelector('#lessonPanel').textContent.includes('لا دروس محفوظة بعد'));
+  // Guest entry: no account, name only, waiting room, limited to the invited room.
+  {const anon=await browser.newContext({permissions:['camera','microphone'],extraHTTPHeaders:{'CF-Connecting-IP':'192.0.2.200'}});const q=await anon.newPage();
+   await q.goto(permanentLink);await q.locator('#guestEntry').waitFor();assert.equal(await q.locator('#join').isVisible(),false);
+   await q.locator('#guestName').fill('ا');await q.locator('#guestJoin').click();await q.waitForFunction(()=>document.querySelector('#status').textContent.includes('حرفان'));
+   await q.locator('#guestName').fill('سارة');await q.locator('#guestJoin').click();await q.waitForFunction(()=>document.querySelector('#status').textContent.includes('غرفة الانتظار'));await q.locator('#waitingScreen').waitFor();
+   await openMeetingOptions(h);await h.locator('#groupWaiting > div').filter({hasText:'سارة (ضيف)'}).getByRole('button',{name:'قبول'}).click();await q.locator('#room').waitFor();
+   await h.waitForFunction(()=>document.querySelector('#groupMembers').textContent.includes('سارة (ضيف)'));
+   await q.waitForFunction(()=>!document.querySelector('#waitingScreen')||getComputedStyle(document.querySelector('#waitingScreen')).display==='none');await q.locator('#meetingGuide').waitFor();assert.ok(await q.locator('#dockHand').isVisible());await q.locator('#meetingGuideClose').click();assert.equal(await q.locator('#meetingGuide').isVisible(),false);
+   await q.locator('#dockHand').click();await q.waitForFunction(()=>document.querySelector('#dockHand').getAttribute('aria-pressed')==='true');
+   console.log('Student view: waiting screen, first-visit guide and dock raise-hand verified.');
+   const probe=await q.evaluate(async other=>{const post=(p,b)=>fetch('/meet/api/rooms/'+p,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}).then(r=>r.status);return {create:await post('create',{}),list:await post('meeting-list',{}),lessons:await post('lesson-list',{}),otherRoom:await post('join',{room:other})}},'x'.repeat(43));
+   assert.deepEqual(probe,{create:403,list:403,lessons:403,otherRoom:403});
+   const cookie=(await anon.cookies()).find(c=>c.name==='wamdah_meet_guest');assert.ok(cookie?.httpOnly);assert.equal(cookie.path,'/meet');
+   await h.locator('#meetingDrawerClose').click();await anon.close()}
   await h.locator('#leave').click();await h.waitForFunction(()=>!document.body.classList.contains('meeting-active'));
   if(await h.locator('#historyPanel').isHidden())await h.locator('#historyToggle').click();
   h.once('dialog',d=>d.accept());await h.locator('#meetingHistory > div').filter({hasText:'غرفة القرآن الدائمة'}).getByRole('button',{name:'إغلاق الغرفة نهائيًا'}).click();
@@ -249,7 +263,7 @@ await h.goto(base+entry);let invite;if(wamdah){assert.equal(await h.locator('#cr
   assert.equal(await device.locator('#meetingDrawer').isVisible(),false);
   assert.equal(await device.locator('#cameraQuality').isVisible(),false);
   assert.equal(await device.locator('#recordPanel').isVisible(),false);
-  const viewportCheck=await device.evaluate(()=>{const room=document.querySelector('#room').getBoundingClientRect(),dock=document.querySelector('#mediaControls').getBoundingClientRect(),video=document.querySelector('#videoArea').getBoundingClientRect();return {full:room.top<=1&&room.left<=1&&Math.abs(room.width-innerWidth)<=2&&Math.abs(room.height-innerHeight)<=2,videoLarge:video.height>innerHeight*.6&&video.width>innerWidth*.85,dockVisible:dock.top>=0&&dock.bottom<=innerHeight+2,buttons:[...document.querySelectorAll('#mediaControls button')].every(b=>{const r=b.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1&&r.height>=44}),noScroll:getComputedStyle(document.body).overflow==='hidden'}});
+  const viewportCheck=await device.evaluate(()=>{const room=document.querySelector('#room').getBoundingClientRect(),dock=document.querySelector('#mediaControls').getBoundingClientRect(),video=document.querySelector('#videoArea').getBoundingClientRect();return {full:room.top<=1&&room.left<=1&&Math.abs(room.width-innerWidth)<=2&&Math.abs(room.height-innerHeight)<=2,videoLarge:video.height>innerHeight*.6&&video.width>innerWidth*.85,dockVisible:dock.top>=0&&dock.bottom<=innerHeight+2,buttons:[...document.querySelectorAll('#mediaControls button')].filter(b=>!b.hidden).every(b=>{const r=b.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1&&r.height>=44}),noScroll:getComputedStyle(document.body).overflow==='hidden'}});
   assert.deepEqual(viewportCheck,{full:true,videoLarge:true,dockVisible:true,buttons:true,noScroll:true});
   await device.locator('#meetingMore').click();await device.locator('#meetingDrawer').waitFor();assert.ok(await device.locator('#audioProfile').isVisible());assert.ok(await device.locator('#link').isVisible());
   await device.locator('#meetingDrawerClose').click();assert.equal(await device.locator('#meetingDrawer').isVisible(),false);
