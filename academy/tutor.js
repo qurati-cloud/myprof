@@ -19,9 +19,9 @@ export function mountTutors(steps, lessonId, helpLanguage) {
     go.addEventListener('click', async () => {
       const text = area.value.trim();
       if (!text) { area.focus(); return; }
-      go.disabled = true; out.replaceChildren(el('p', 'ai-tutor-wait', 'Loading…'));
+      go.disabled = true; out.replaceChildren(el('p', 'ai-tutor-wait', 'Loading… المعلّم AI يراجع النحو والصرف والإملاء'));
       try {
-        const r = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ lessonId, blockId: step.dataset.activityId, text, helpLanguage }), signal: AbortSignal.timeout(45000) });
+        const r = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ lessonId, blockId: step.dataset.activityId, text, helpLanguage }), signal: AbortSignal.timeout(75000) });
         const data = await r.json().catch(() => ({}));
         if (!r.ok || !data.success) { out.replaceChildren(el('p', 'ai-tutor-error', data.message || 'تعذّر التصحيح الآن.')); return; }
         out.dataset.verdict = data.verdict;
