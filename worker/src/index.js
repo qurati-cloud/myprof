@@ -15,6 +15,7 @@ import { SETUP_HTML, SETUP_JS } from "./admin-page.js";
 import { ADMIN_HTML, ADMIN_JS, ADMIN_CSS } from "./admin-v2.js";
 import { ADMIN_AUDIO_JS } from "./admin-audio-editor.js";
 import { academyMeet } from "./academy-meet.js";
+import { academyTutor } from "./academy-tutor.js";
 import MEET_HTML from "./meet/meet.html";
 import MEET_CSS from "./meet/meet.css";
 import MEET_JS from "./meet/meet.client.js";
@@ -255,6 +256,9 @@ export default {
       }
       if (path === "/api/academy/lesson-edits" && method === "GET") {
         return await academyLessons(request, env, curriculum, { json, readJson, isFirstParty });
+      }
+      if (path === "/api/academy/tutor") {
+        return await academyTutor(request, env, curriculum, { json, readJson, sha256 });
       }
       if (path.startsWith("/api/academy/meet/")) {
         return await academyMeet(request, env, { json, readJson, isFirstParty, getCookie, sha256 });

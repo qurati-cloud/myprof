@@ -1,0 +1,55 @@
+/* MyProf app skin: phone-app look for the Academy (lessons, games, dashboard). */
+:root{--app-green:#1f8a5b;--app-green-dark:#166b46;--app-ink:#183e35;--app-line:#e3ebe6;--app-soft:#f3f8f5;--app-red:#d64545;--app-gold:#f5a623;--app-radius:18px}
+html{-webkit-tap-highlight-color:transparent}
+body{font-family:system-ui,-apple-system,"Segoe UI","Noto Naskh Arabic","Geeza Pro",sans-serif;max-width:560px!important;padding:12px 12px 96px!important;background:var(--app-soft)!important}
+header,section{border-radius:var(--app-radius)!important;box-shadow:0 2px 0 var(--app-line)}
+button,select,input,textarea{border-radius:14px!important;min-height:48px}
+button{font-weight:650;transition:transform .08s ease,filter .15s}
+button:active{transform:translateY(2px)}
+/* Lesson = full-screen app screen, one activity at a time */
+body.in-lesson{background:#fff!important;padding:0!important;max-width:none!important;overflow:hidden}
+body.in-lesson #lesson{position:fixed;inset:0;overflow-y:auto;background:#fff;padding:76px 18px calc(120px + env(safe-area-inset-bottom));margin:0;border-radius:0;box-shadow:none;max-width:560px;margin-inline:auto}
+body.in-lesson .lesson-toolbar{position:fixed;top:0;inset-inline:0;z-index:5;height:64px;display:flex;align-items:center;gap:12px;padding:8px 16px 0;background:#fff;max-width:560px;margin-inline:auto;box-sizing:border-box}
+body.in-lesson .lesson-toolbar>button:first-child{flex:none;width:44px;height:44px;min-height:44px;padding:0;margin:0;border:0;background:transparent;color:#7a8a83;font-size:0;border-radius:50%!important}
+body.in-lesson .lesson-toolbar>button:first-child::before{content:"✕";font-size:26px;line-height:44px}
+body.in-lesson .lesson-toolbar h2{flex:1;margin:0;font-size:0;height:16px;border-radius:99px;background:var(--app-line);position:relative;overflow:hidden}
+body.in-lesson .lesson-toolbar h2::after{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:var(--lesson-progress,0%);background:linear-gradient(90deg,#3cc47c,var(--app-green));border-radius:99px;transition:width .35s ease}
+body.in-lesson .lesson-activity-menu,body.in-lesson .lesson-step-counter{display:none!important}
+body.in-lesson .lesson-step{border:0!important;box-shadow:none!important;padding:8px 0!important;animation:app-in .25s ease}
+@keyframes app-in{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+body.in-lesson .lesson-step h4{font-size:1.05rem;color:#5b6f66;margin:0 0 14px}
+body.in-lesson .lesson-step[data-activity-type=reading] p:not(.translated-help),body.in-lesson .lesson-step[data-activity-type=dialogue] p:not(.translated-help){font-size:clamp(1.6rem,6.4vw,2.2rem);line-height:2.1;color:var(--app-ink);background:var(--app-soft);border-radius:var(--app-radius);padding:18px 20px}
+body.in-lesson .lesson-step button:not(.voice-button){display:block;width:100%;margin:10px 0;padding:14px 16px;font-size:1.45rem;background:#fff;color:var(--app-ink);border:2px solid var(--app-line)!important;border-bottom-width:5px!important;text-align:center}
+body.in-lesson .lesson-step button[aria-pressed=true],body.in-lesson .lesson-step button.selected{border-color:#7cc4f5!important;background:#eaf6ff}
+body.in-lesson .exercise-feedback{display:block;margin-top:16px;padding:14px 16px;border-radius:var(--app-radius);font-size:1.1rem}
+body.in-lesson .exercise-feedback[data-state=correct]{background:#d7f5e3;color:#11643b!important}
+body.in-lesson .exercise-feedback[data-state=correct]::before{content:"✓ ";font-weight:800}
+body.in-lesson .exercise-feedback[data-state=incorrect]{background:#fde2e2;color:#a32121!important}
+body.in-lesson .exercise-feedback[data-state=incorrect]::before{content:"✕ ";font-weight:800}
+body.in-lesson .exercise-feedback[data-state=uncertain]{background:#fff4d6}
+body.in-lesson .lesson-controls{position:fixed;bottom:0;inset-inline:0;z-index:5;display:flex;gap:10px;align-items:center;padding:14px 16px calc(14px + env(safe-area-inset-bottom));background:#fff;border-top:2px solid var(--app-line);max-width:560px;margin-inline:auto;box-sizing:border-box}
+body.in-lesson .lesson-controls button{flex:1;margin:0;min-height:56px;font-size:1.1rem;background:var(--app-green);color:#fff;border:0!important;box-shadow:0 5px 0 var(--app-green-dark);text-transform:none}
+body.in-lesson .lesson-controls button.lesson-secondary{flex:0 0 auto;background:#fff;color:#5b6f66;border:2px solid var(--app-line)!important;box-shadow:0 4px 0 var(--app-line)}
+/* Voice */
+.voice-button{display:inline-flex;align-items:center;gap:8px;margin:6px 0 14px;padding:10px 18px;border:0!important;background:#e4f1ff;color:#1559a0;font-size:1.05rem;box-shadow:0 4px 0 #b9d8f7}
+.voice-button[data-playing]{background:#1f7ae0;color:#fff;box-shadow:0 4px 0 #155ab0;animation:app-pulse 1s ease-in-out infinite}
+@keyframes app-pulse{50%{filter:brightness(1.15)}}
+.voice-missing{display:block;color:#8a5a00;margin-bottom:10px}
+/* Bottom tab bar */
+#academy-bottom-nav{border-radius:22px 22px 0 0;box-shadow:0 -4px 18px rgba(24,62,53,.08)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body.in-lesson .lesson-controls button.lesson-secondary{width:56px;min-width:56px;padding:0;font-size:0}
+body.in-lesson .lesson-controls button.lesson-secondary::before{content:"→";font-size:26px}
+/* AI tutor */
+.ai-tutor{margin-top:18px;padding:16px;border-radius:var(--app-radius);background:linear-gradient(135deg,#f3ecff,#eaf6ff);border:2px solid #e2d6fb}
+.ai-tutor-label{display:block;font-weight:700;color:#4b2a8a}
+.ai-tutor textarea{font-family:inherit;letter-spacing:0;display:block;width:100%;box-sizing:border-box;margin-top:8px;font-size:1.35rem;line-height:1.9;padding:12px;border:2px solid #d9cdf5;background:#fff}
+body.in-lesson .lesson-step .ai-tutor-go,.ai-tutor-go{width:100%;margin:12px 0 0;background:#6d3fd0!important;color:#fff!important;border:0!important;box-shadow:0 5px 0 #4f2aa0;font-size:1.15rem}
+.ai-tutor-result:empty{display:none}
+.ai-tutor-result{margin-top:14px;background:#fff;border-radius:14px;padding:14px}
+.ai-tutor-fixed{font-size:1.6rem;line-height:2;color:var(--app-ink);margin:6px 0}
+.ai-tutor-result[data-verdict=correct] .ai-tutor-verdict{color:#11643b;font-weight:800}
+.ai-tutor-notes{padding-inline-start:20px;color:#3b4c45}
+.ai-tutor-praise{color:#8a4b00;font-weight:650}
+.ai-tutor-badge{color:#6b7c75}
+.ai-tutor-error{color:#a32121}

@@ -11,7 +11,7 @@ Object.assign(beginnerContentHelp, adultLevel2ContentHelp);
 Object.assign(beginnerUi, beginnerLevelHelp);
 import { mountUnitAssessment } from './unit-assessment.js?v=20261206-comprehension-forms';
 import { renderLessonBlock, mountRecordingPlayer } from './studio-lesson.js?v=20261205-listening';
-import{mountExercise}from './exercises.js?v=20261209-games';import{dueReviews,skillReport,recordAttempt}from './progress.mjs';const $=id=>document.getElementById(id);const cfg=await fetch('./curriculum.json?v=20261202-unit-search',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('تعذر تحميل المنهج');return r.json()});for (const lesson of cfg.lessons.filter(item => item.track==='adult' && item.level===2)) for (const block of lesson.blocks || []) if (block.spec?.prompt && adultLevel2ContentHelp[lesson.id]?.[block.id]) beginnerUi[block.spec.prompt] = adultLevel2ContentHelp[lesson.id][block.id];
+import{attachVoices}from './voice.js?v=20261210-app';import{mountTutors}from './tutor.js?v=20261210-app';import{mountExercise}from './exercises.js?v=20261209-games';import{dueReviews,skillReport,recordAttempt}from './progress.mjs';const $=id=>document.getElementById(id);const cfg=await fetch('./curriculum.json?v=20261202-unit-search',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('تعذر تحميل المنهج');return r.json()});for (const lesson of cfg.lessons.filter(item => item.track==='adult' && item.level===2)) for (const block of lesson.blocks || []) if (block.spec?.prompt && adultLevel2ContentHelp[lesson.id]?.[block.id]) beginnerUi[block.spec.prompt] = adultLevel2ContentHelp[lesson.id][block.id];
 const published=cfg.lessons.filter(l=>l.reviewStatus==='approved'&&l.published===true);
 const audioOrigin = 'https://myprof-ai-api.quraaty.workers.dev';
 const recordingsPromise = (async () => {
@@ -139,7 +139,7 @@ if (syncUrl && !guidedTrial) {
 }
 if(!activeLesson) lessonOpener=document.activeElement;activeLesson=l;
 try { localStorage.setItem(progressKey + ':last:' + l.track, l.id); } catch {}
-renderEntryActions();lessonLifetime?.abort();lessonLifetime=new AbortController();const root=$('lesson');$('student-dashboard').hidden=true;root.hidden=false;root.replaceChildren();$('academy-bottom-nav').hidden=true;
+renderEntryActions();lessonLifetime?.abort();lessonLifetime=new AbortController();const root=$('lesson');$('student-dashboard').hidden=true;root.hidden=false;root.replaceChildren();$('academy-bottom-nav').hidden=true;document.body.classList.add('in-lesson');
 const toolbar=document.createElement('div');
 toolbar.className='lesson-toolbar';
 toolbar.append(button(bilingual(guidedTrial ? 'العودة إلى مسار التجربة' : 'العودة إلى قائمة الدروس'),()=>closeLesson()));
@@ -156,7 +156,7 @@ if(l.image){const image=document.createElement('img');image.src=l.image;image.al
 const original=published.find(item=>item.id===l.id);
 const translations=beginnerBlocks[l.id] || beginnerContentHelp[l.id] || adultLevel2ContentHelp[l.id];
 const liveIntro = 'للباء نقطة تحت الحرف، وللتاء نقطتان فوقه. العلامة الصغيرة المائلة فوق الحرف اسمها الفتحة. اقرأ بَ وتَ بصوت قصير.';
-for(const [i,b] of (l.blocks||[]).entries()){const originalBlock=original?.blocks.find(item=>item.id===b.id);const localizedBlock=useLessonTranslation?.blocks?.find(item=>item.id===b.id);const staticPair=translations?.[b.id];const manual=lessonTranslation?.status==='manual';const s=document.createElement('section');s.className='lesson-step';s.dataset.activityId=b.id||String(i);s.dataset.activityType=b.type;root.append(s);if(b.spec){const wording=b.spec.prompt===originalBlock?.spec?.prompt && staticPair;
+for(const [i,b] of (l.blocks||[]).entries()){const originalBlock=original?.blocks.find(item=>item.id===b.id);const localizedBlock=useLessonTranslation?.blocks?.find(item=>item.id===b.id);const staticPair=translations?.[b.id];const manual=lessonTranslation?.status==='manual';const s=document.createElement('section');s.className='lesson-step';s.dataset.activityId=b.id||String(i);s.dataset.activityType=b.type;s.dataset.speak=['reading','dialogue','animatedBoard'].includes(b.type)?(b.content||b.text||''):(b.spec?.prompt||'');root.append(s);if(b.spec){const wording=b.spec.prompt===originalBlock?.spec?.prompt && staticPair;
 const staticPrompt=wording ? Object.fromEntries(Object.entries(helpIndexes).filter(([,i])=>wording[i]).map(([lang,i])=>[lang,wording[i]])) : {};
 const curatedPrompt=translatedHelp(wording);
 const promptTranslation=preferReviewedTranslation({manual:manual?localizedBlock?.prompt:'',curated:curatedPrompt});
@@ -348,6 +348,7 @@ function closeLesson(target = lessonOpener, syncUrl = true) {
   lessonLifetime?.abort();
   activeLesson = null;
   $('lesson').hidden = true;
+  document.body.classList.remove('in-lesson');
   $('student-dashboard').hidden = false;
   $('academy-bottom-nav').hidden = guidedTrial;
   const fallback = $(guidedTrial ? 'guided-trial' : 'lesson-catalog');
@@ -466,6 +467,7 @@ function appendLessonNavigation(root, lesson, resumeActivity) {
       if (i === current) action.setAttribute('aria-current','step');
       else action.removeAttribute('aria-current');
     });
+    root.style.setProperty('--lesson-progress', steps.length ? ((current + 1) / steps.length * 100).toFixed(1) + '%' : '0%');
     counter.textContent = steps.length ? bilingual('النشاط') + ' ' + (current + 1) + ' / ' + steps.length : '';
     previous.textContent = bilingual(current > 0 ? 'النشاط السابق' : 'الدرس السابق');
     previous.hidden = current === 0 && !lessons[index - 1];
@@ -481,6 +483,8 @@ function appendLessonNavigation(root, lesson, resumeActivity) {
   }
   controls.append(previous,counter,next);
   root.append(controls);
+  attachVoices(steps, bilingual('استمع'));
+  mountTutors(steps, lesson.id, help.value);
   const firstUnfinished = steps.findIndex(step => !completed.has(step.dataset.activityId));
   let savedActivity;
   if (resumeActivity) {
