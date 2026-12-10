@@ -55,6 +55,10 @@ export function replyText(raw) {
   const parts = (raw?.output || []).filter(o => o.type === "message").flatMap(o => o.content || []);
   return parts.map(c => c.text || "").join("");
 }
+// Hamzat al-wasl carries no vowel mark: «وَاِشْتَرَيْتُ» → «وَاشْتَرَيْتُ».
+export function cleanVocalisation(text) {
+  return String(text).replace(/(^|[\s«(])([وفب]\u064E?|ل\u0650?)?\u0627[\u064E\u064F\u0650]/gu, '$1$2\u0627');
+}
 export function parseTutorReply(raw) {
   const body = replyText(raw);
   const value = typeof body === "object" ? body : (() => {
@@ -65,7 +69,7 @@ export function parseTutorReply(raw) {
   if (!value || typeof value.corrected !== "string") return null;
   return {
     verdict: ["correct", "minor", "errors"].includes(value.verdict) ? value.verdict : "minor",
-    corrected: value.corrected.slice(0, 800),
+    corrected: cleanVocalisation(value.corrected.slice(0, 800)),
     notes: (Array.isArray(value.notes) ? value.notes : []).map(String).slice(0, 2).map(n => n.slice(0, 300)),
     praise: String(value.praise || "").slice(0, 160),
   };
