@@ -10,7 +10,7 @@ export async function meetRoute(request,env,{getCookie,sha256,randomToken,isFirs
  if(!['myprof','wamdah'].includes(product))return reply({error:'invalid_product'},400);
  const path=new URL(request.url).pathname;
  if(request.method==='GET'&&path===pagePath){
-  return new Response(html,{headers:{...headers,'content-type':'text/html; charset=utf-8','content-security-policy':"default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; worker-src 'self'; font-src 'self' blob: data:; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",'permissions-policy':'camera=(self), microphone=(self), display-capture=(self)'}});
+  return new Response(html,{headers:{...headers,'content-type':'text/html; charset=utf-8','content-security-policy':"default-src 'none'; manifest-src 'self'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; worker-src 'self'; font-src 'self' blob: data:; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",'permissions-policy':'camera=(self), microphone=(self), display-capture=(self)'}});
  }
  if(request.method==='GET'&&path===jsPath)return new Response(script,{headers:{...headers,'content-type':'application/javascript; charset=utf-8'}});
  if(!env.MEET_ROOMS||(!authenticate&&!env.DB))return reply({error:'meet_unavailable'},503);

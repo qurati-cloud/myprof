@@ -5,7 +5,7 @@ test('install icons have valid PNG dimensions and image data',()=>{for(const siz
 
 function installHarness({ua='',platform='',touch=0,lang='ar',standalone=false,mode=false,storageMap=new Map()}={}){
  const listeners={},b={hidden:true,dataset:{}},hint={hidden:true};let registered;
- const sandbox={localStorage:{getItem:k=>storageMap.get(k)||null,setItem:(k,v)=>storageMap.set(k,v),removeItem:k=>storageMap.delete(k)},document:{documentElement:{lang},getElementById:id=>id==='installMeet'?b:hint},navigator:{userAgent:ua,platform,maxTouchPoints:touch,standalone,serviceWorker:{register:async(...args)=>{registered=args}}},matchMedia:q=>({matches:mode&&q.includes('standalone'),addEventListener(){}}),addEventListener:(name,cb)=>{listeners[name]=cb}};
+ const sandbox={setTimeout:(f)=>setTimeout(f,0),clearTimeout,localStorage:{getItem:k=>storageMap.get(k)||null,setItem:(k,v)=>storageMap.set(k,v),removeItem:k=>storageMap.delete(k)},document:{documentElement:{lang},getElementById:id=>id==='installMeet'?b:hint},navigator:{userAgent:ua,platform,maxTouchPoints:touch,standalone,serviceWorker:{register:async(...args)=>{registered=args}}},matchMedia:q=>({matches:mode&&q.includes('standalone'),addEventListener(){}}),addEventListener:(name,cb)=>{listeners[name]=cb}};
  vm.runInNewContext(installJs,sandbox);return{b,hint,listeners,registered};
 }
 test('installation automatically selects iPad, Android, Mac Safari and Windows',async()=>{
@@ -25,3 +25,10 @@ test('native installation prompt is preferred; installation event and standalone
 });
 
 test('remember confirmed installation in browser and allow a new native offer after uninstall',async()=>{const storageMap=new Map();const app=installHarness({standalone:true,storageMap});assert.equal(app.b.hidden,true);const tab=installHarness({ua:'Mozilla Macintosh Chrome',platform:'MacIntel',storageMap});assert.equal(tab.b.hidden,true);tab.listeners.beforeinstallprompt({preventDefault(){},prompt:async()=>{},userChoice:Promise.resolve({outcome:'dismissed'})});assert.equal(tab.b.hidden,false);const next=installHarness({storageMap});assert.equal(next.b.hidden,false);tab.listeners.appinstalled();assert.equal(installHarness({storageMap}).b.hidden,true);});
+
+test('install click waits for the browser offer and the page allows the manifest',async()=>{
+ const h=installHarness({ua:'Mozilla Macintosh Chrome',platform:'MacIntel'});let prompts=0;
+ const click=h.b.onclick();h.listeners.beforeinstallprompt({preventDefault(){},prompt:async()=>{prompts++},userChoice:Promise.resolve({outcome:'accepted'})});await click;
+ assert.equal(prompts,1);assert.equal(h.hint.hidden,true);
+ const page=await worker.fetch(new Request('https://wamdah.ca/meet'),{});assert.match(page.headers.get('content-security-policy'),/manifest-src 'self'/);
+});
