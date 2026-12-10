@@ -75,7 +75,7 @@ jobs:
           await ready('/meet/install.js',async r=>{const t=await r.text();return t.includes('b.dataset.device=os')&&t.includes('beforeinstallprompt')&&t.includes('appinstalled')&&t.includes('wamdah-meet-installed-v1')});
           const icon=await fetch(base+'/meet/icon-192.png');assert.equal(icon.status,200);assert.equal(icon.headers.get('content-type'),'image/png');
           const sw=await fetch(base+'/meet/sw.js');assert.equal(sw.status,200);assert.equal(sw.headers.get('service-worker-allowed'),'/meet');
-          await ready('/meet/client-v13.js',async r=>{const t=await r.text();return t.includes('makeBoardPDF')&&t.includes('chatCursor')&&t.includes('createGroupMedia')&&t.includes('scheduleForm')&&t.includes('schedule-series')&&t.includes('downloadShared')&&t.includes('localMeetingRecorder')&&t.includes('groupPreview')&&t.includes('peerSummary')&&t.includes('boardFocus')&&t.includes('restoreBoard')&&t.includes('laserTool')&&t.includes('shareWindow')&&t.includes('displaySurface')&&t.includes('boardSelectTools')&&t.includes('moveMany')&&t.includes('setBoardZoom')&&t.includes('lessonSave')&&t.includes('lesson-open')&&t.includes('schedulePermanent')&&t.includes('roomPermanent')&&t.includes('NotReadableError')});
+          await ready('/meet/client-v13.js',async r=>{const t=await r.text();return t.includes('makeBoardPDF')&&t.includes('chatCursor')&&t.includes('createGroupMedia')&&t.includes('scheduleForm')&&t.includes('schedule-series')&&t.includes('downloadShared')&&t.includes('localMeetingRecorder')&&t.includes('groupPreview')&&t.includes('peerSummary')&&t.includes('boardFocus')&&t.includes('restoreBoard')&&t.includes('laserTool')&&t.includes('shareWindow')&&t.includes('displaySurface')&&t.includes('boardSelectTools')&&t.includes('moveMany')&&t.includes('setBoardZoom')&&t.includes('lessonSave')&&t.includes('lesson-open')&&t.includes('schedulePermanent')&&t.includes('roomPermanent')&&t.includes('NotReadableError')&&t.includes('clearMine')&&t.includes('boardExtras')&&t.includes('boardVideosToggle')&&t.includes('terminalFailures')});
           const lessonDenied=await fetch(base+'/meet/api/rooms/lesson-list',{method:'POST',headers:{origin:base,'content-type':'application/json'},body:'{}'});assert.equal(lessonDenied.status,401);
           await ready('/meet/pdf.mjs',async r=>(r.headers.get('content-type')||'').includes('javascript'));
           await ready('/meet/pdf.worker.mjs',async r=>(r.headers.get('content-type')||'').includes('javascript'));
@@ -92,7 +92,7 @@ jobs:
           const adminDenied=await fetch(base+'/meet/api/admin/list',{method:'POST',headers:{origin:base,'content-type':'application/json'},body:'{}'});assert.equal(adminDenied.status,403);
           const denied=await fetch(base+'/meet/api/rooms/create',{method:'POST',headers:{origin:base,'content-type':'application/json'},body:'{}'});assert.equal(denied.status,401);
           const root=await fetch(base+'/');assert.equal(root.status,200);assert.ok(!(await root.text()).includes('اجتمع، تواصل، وتعاون.'));
-          console.log('Wamdah: busy camera/microphone retry with clear guidance, permanent rooms, lesson library; full classroom regression.');
+          console.log('Wamdah: full-screen whiteboard, participant clear-mine, resilient meeting connection, screen-share guidance; full classroom regression.');
           NODE
       - name: Verify deployed client initializes in real browser
         run: |
