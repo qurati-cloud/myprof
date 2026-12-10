@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { tutorContext, tutorMessages, parseTutorReply } from '../worker/src/academy-tutor.js';
+import { tutorContext, tutorMessages, parseTutorReply, cleanVocalisation } from '../worker/src/academy-tutor.js';
 const curriculum = JSON.parse(fs.readFileSync(new URL('./curriculum.json', import.meta.url)));
 
 test('tutor context comes only from published approved lessons', () => {
@@ -34,4 +34,11 @@ test('tutor replies are parsed defensively', () => {
 test('the published site ships the voice and tutor modules', () => {
   const build = fs.readFileSync(new URL('../scripts/build.py', import.meta.url), 'utf8');
   for (const name of ['voice.js', 'tutor.js', 'app-skin.css']) assert.ok(build.includes(`'${name}'`), name);
+});
+
+test('hamzat al-wasl never carries a vowel in tutor corrections', () => {
+  assert.equal(cleanVocalisation('ذَهَبْتُ إِلَى السُّوقِ وَاِشْتَرَيْتُ كِتَابًا'), 'ذَهَبْتُ إِلَى السُّوقِ وَاشْتَرَيْتُ كِتَابًا');
+  assert.equal(cleanVocalisation('اُكْتُبْ'), 'اكْتُبْ');
+  assert.equal(cleanVocalisation('أَنَا إِلَى'), 'أَنَا إِلَى');
+  assert.equal(cleanVocalisation('كَتَبَا'), 'كَتَبَا');
 });
