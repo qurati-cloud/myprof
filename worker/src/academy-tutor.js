@@ -2,7 +2,7 @@
 // The lesson context comes from the published curriculum on the server, never
 // from the client. Student text is not stored. Daily caps keep usage inside
 // the free allocation.
-export const TUTOR_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
+export const TUTOR_MODEL = "@cf/openai/gpt-oss-120b";
 const DAILY_TOTAL = 300, DAILY_PER_CLIENT = 25, MAX_TEXT = 600;
 const LANGS = { en: "English", fr: "French", es: "Spanish", ms: "Malay", tr: "Turkish", ar: "Arabic" };
 
@@ -43,8 +43,16 @@ export function tutorMessages(ctx, text, helpLanguage) {
   ];
 }
 
+export function replyText(raw) {
+  if (typeof raw === "string") return raw;
+  if (raw?.response !== undefined) return raw.response;
+  if (raw?.choices?.[0]?.message?.content) return raw.choices[0].message.content;
+  if (typeof raw?.output_text === "string") return raw.output_text;
+  const parts = (raw?.output || []).filter(o => o.type === "message").flatMap(o => o.content || []);
+  return parts.map(c => c.text || "").join("");
+}
 export function parseTutorReply(raw) {
-  const body = typeof raw === "string" ? raw : raw?.response ?? "";
+  const body = replyText(raw);
   const value = typeof body === "object" ? body : (() => {
     const m = String(body).match(/\{[\s\S]*\}/);
     if (!m) return null;
@@ -87,11 +95,12 @@ export async function academyTutor(request, env, curriculum, { json, readJson, s
     return json(request, env, { success: false, message: "انتهت محاولات اليوم مع المعلّم AI. أرسل كتابتك إلى مدرّسك." }, 429);
   }
   try {
-    const raw = await env.AI.run(TUTOR_MODEL, { messages: tutorMessages(ctx, text, String(body?.helpLanguage || "en")), max_tokens: 500, temperature: 0.2 });
+    const [system, user] = tutorMessages(ctx, text, String(body?.helpLanguage || "en"));
+    const raw = await env.AI.run(TUTOR_MODEL, { instructions: system.content, input: user.content, reasoning: { effort: "medium" } });
     const reply = parseTutorReply(raw);
-    if (!reply) return json(request, env, { success: false, message: "تعذّر التصحيح الآن. حاول مرة أخرى." }, 502);
+    if (!reply) return json(request, env, { success: false, message: "تعذّر التصحيح الآن. حاول مرة أخرى.", detail: String(replyText(raw)).slice(0, 160) }, 502);
     return json(request, env, { success: true, source: "AI", model: TUTOR_MODEL, ...reply });
-  } catch {
-    return json(request, env, { success: false, message: "المعلّم AI غير متاح الآن." }, 503);
+  } catch (error) {
+    return json(request, env, { success: false, message: "المعلّم AI غير متاح الآن.", detail: String(error?.message || "").slice(0, 160) }, 503);
   }
 }

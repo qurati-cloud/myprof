@@ -27,6 +27,8 @@ test('tutor replies are parsed defensively', () => {
   assert.equal(r.verdict, 'minor');
   assert.equal(r.notes.length, 2);
   assert.deepEqual(parseTutorReply({ response: { verdict: 'correct', corrected: 'نَعَمْ', notes: [] } }).verdict, 'correct');
+  const responses = { output: [{ type: 'reasoning', content: [{ text: 'x' }] }, { type: 'message', content: [{ type: 'output_text', text: '{"verdict":"errors","corrected":"هَذَا بَيْتٌ كَبِيرٌ","notes":[]}' }] }] };
+  assert.equal(parseTutorReply(responses).corrected, 'هَذَا بَيْتٌ كَبِيرٌ');
 });
 
 test('the published site ships the voice and tutor modules', () => {
