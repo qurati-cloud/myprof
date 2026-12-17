@@ -1,4 +1,5 @@
-"""Build a book: python3 build.py adult1 [--html-only]. Output goes to books/out/ (not committed).
+"""Build a book: python3 build.py adult1 [--html-only]. Output goes to books/out/ (not committed):
+HTML, PDF (needs Node and Playwright) and editable Word files (.docx).
 
 The font file is not in the repository (licence). Put it at books/fonts/TraditionalArabic.ttf."""
 import importlib
@@ -25,6 +26,12 @@ def main():
             pdf = out / f'{book.FILE_TITLES[edition]}.pdf'
             subprocess.run(['node', str(ROOT / 'pdf.cjs'), str(f), str(pdf), book.FOOTER[edition]], check=True)
             print('wrote', pdf)
+    try:
+        docx = importlib.import_module(f'{name}.book_docx')
+    except ModuleNotFoundError:
+        return
+    for f in docx.build(out):
+        print('wrote', f)
 
 
 if __name__ == '__main__':

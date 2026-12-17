@@ -10,7 +10,7 @@ from adult1.units_marks import marks_units  # noqa: E402
 from adult1.units_sentences import sentence_units  # noqa: E402
 from adult1.reviews import week8, week16  # noqa: E402
 from adult1.exams import monthly, finals  # noqa: E402
-from adult1.front import teacher_front, student_front, student_back, gradebook, month_intro, t_section  # noqa: E402
+from adult1.front import teacher_front, student_front, student_back, gradebook, month_intro, t_section, FINAL_INTRO  # noqa: E402
 
 FILE_TITLES = {'student': 'سلم-العربية-1-كتاب-الطالب', 'teacher': 'سلم-العربية-1-دليل-المعلم'}
 FOOTER = {'student': 'Sullam al-Arabiyya 1 - Student', 'teacher': 'Sullam al-Arabiyya 1 - Teacher'}
@@ -61,10 +61,7 @@ def teacher_html():
             m, title, when = MONTHS[u.no]
             parts.append(month_intro(m, title, when))
             parts += [exam_html(x, LETTERS) for x in months[m]]
-    parts.append(t_section('نماذج الاختبار النهائي للكتاب الأول',
-                           '<p>ثلاثة نماذج متكافئة من ١٠٠ (كتابي ٧٠ + شفهي ٣٠). بعد كل نموذج نسخة التصحيح مع توزيع العلامات. '
-                           'الإملاء في كل نموذج ١٥ كلمة. القراءة الجهرية والمحادثة ولعب الدور فردية (٥ دقائق لكل متعلم).</p>'
-                           '<p>النموذج (أ) للصف، و(ب) و(ج) للإعادة والغائبين.</p>'))
+    parts.append(t_section('نماذج الاختبار النهائي للكتاب الأول', ''.join(f'<p>{x}</p>' for x in FINAL_INTRO)))
     parts += [exam_html(x, LETTERS) for x in finals()]
     parts.append(gradebook(us))
     return head('سلم العربية ١ — دليل المعلم', COLOR) + ''.join(parts) + '</body></html>'
