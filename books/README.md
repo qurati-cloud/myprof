@@ -9,12 +9,14 @@
 
 ```bash
 cd books
-python3 build.py adult1            # HTML + PDF في books/out/
+python3 build.py adult1            # HTML + PDF + Word (.docx) في books/out/
 python3 build.py adult1 --html-only
 python3 check_tashkeel.py out/adult1-student.html   # كل كلمة يراها الطالب مشكولة؟
 ```
 
-يحتاج إلى Python 3 وNode مع Playwright (Chromium)، وخط Noto Color Emoji للرموز.
+يحتاج إلى Python 3 وNode مع Playwright (Chromium)، وخط Noto Color Emoji للرموز. ملفات Word لا تحتاج إلا إلى Python (وPillow لقياس عرض الكلمات إن وُجد الخط).
+
+**نسخة Word:** تُولَّد من البيانات نفسها بتصميم مطابق (الألوان والصناديق والجداول والبطاقات)، وكل نص فيها قابل للتعديل. العناوين بأنماط Heading 1–3 فتظهر الوحدات والحصص في جزء التنقل في Word. الخط Traditional Arabic مثبت مع Windows وOffice؛ على جهاز لا يحمله يعوضه Word بخط عربي آخر.
 
 ## الخط
 
@@ -35,3 +37,5 @@ python3 check_tashkeel.py out/adult1-student.html   # كل كلمة يراها �
 | `adult1/reviews.py` | الأسبوعان 8 و16 (مراجعة واختبار) |
 | `adult1/exams.py` | اختبارات الشهور والاختبار النهائي |
 | `adult1/front.py` | مقدمة الدليل وصفحات الطالب الأولى والأخيرة |
+| `docx_writer.py`, `docx_engine.py` | كاتب ملفات Word (من اليمين إلى اليسار) وصفحات الطالب والمعلم والاختبارات بصيغة Word |
+| `adult1/book_docx.py` | تجميع نسختي Word للكتاب الأول |
