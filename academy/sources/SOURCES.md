@@ -121,6 +121,8 @@ Principles:
 
 ## Adult track (9 levels)
 
+> **Superseded on 2026-12-17.** The adult track now has **6 levels = 6 integrated books** (16 weeks × 12 sessions each). The level-by-level source map is in `ADULT-PROGRAM.md`. The table below is kept as history.
+
 | Level | Spine | Reading | Conversation | Expression | Spelling | Grammar | Morphology |
 |---|---|---|---|---|---|---|---|
 | 1. Letters and reading | Baghdad primer | اقرأ بالعربية | Greetings (تكلّم ١, first themes) | التمهيد للتعبير م١ (oral) | Letter shapes | — | — |
