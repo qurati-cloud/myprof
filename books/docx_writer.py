@@ -359,9 +359,10 @@ DOC_RELS = '''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 
 
 def footer_xml(text):
-    rp = rpr(8, color='muted', font=EN, rtl=False)
-    return (f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:ftr {NS}><w:p><w:pPr><w:jc w:val="center"/></w:pPr>'
-            f'<w:r>{rp}<w:t xml:space="preserve">{escape(text)}  ·  </w:t></w:r>'
+    """The author's footer line (Arabic) with the page number after it."""
+    rp = rpr(9, color='5D6779', font=EN, rtl=False)
+    return (f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:ftr {NS}><w:p><w:pPr><w:bidi/><w:jc w:val="center"/></w:pPr>'
+            + run(text, 11, color='5D6779') + f'<w:r>{rp}<w:t xml:space="preserve">  ·  </w:t></w:r>'
             f'<w:r>{rp}<w:fldChar w:fldCharType="begin"/></w:r><w:r>{rp}<w:instrText xml:space="preserve"> PAGE </w:instrText></w:r>'
             f'<w:r>{rp}<w:fldChar w:fldCharType="separate"/></w:r><w:r>{rp}<w:t>1</w:t></w:r><w:r>{rp}<w:fldChar w:fldCharType="end"/></w:r></w:p></w:ftr>')
 
@@ -373,9 +374,9 @@ def save(path, body, title, footer):
     doc = f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document {NS}><w:body>{body}{sect}</w:body></w:document>'
     core = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" '
             'xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">'
-            f'<dc:title>{escape(title)}</dc:title><dc:creator>MyProf</dc:creator><dc:language>ar</dc:language></cp:coreProperties>')
+            f'<dc:title>{escape(title)}</dc:title><dc:creator>Wamdah</dc:creator><dc:language>ar</dc:language></cp:coreProperties>')
     app = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties">'
-           '<Application>MyProf books</Application></Properties>')
+           '<Application>Wamdah books</Application></Properties>')
     with zipfile.ZipFile(path, 'w', zipfile.ZIP_DEFLATED) as z:
         z.writestr('[Content_Types].xml', CT)
         z.writestr('_rels/.rels', RELS)

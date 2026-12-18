@@ -422,6 +422,8 @@ def student_unit(u, letters):
     out = [page_break(), opener(getattr(u, 'label', 'الْوَحْدَةُ ' + ar(u.no)), u.title, u.sub, u.color), goals_box(u.goals, u.color)]
     for i, s in enumerate(u.sessions, 1):
         sc = SCI[s.sci][2]
+        if i > 1:
+            out.append(page_break())  # every session starts at the top of a page
         out.append(session_head(i, s))
         out += [render_ex(x, j, sc, letters) for j, x in enumerate(s.exs, 1)]
     if u.cando:

@@ -426,7 +426,7 @@ def student_unit(u, letters):
     p.append('<div class="goals"><b>🎯 فِي هَذِهِ الْوَحْدَةِ:</b><ul>' + ''.join(f'<li>{e(g)}</li>' for g in u.goals) + '</ul></div>')
     for i, s in enumerate(u.sessions, 1):
         nm, _t, _c, icon, en = SCI[s.sci]
-        p.append(f'<div class="session" {sess_style(s.sci)}><div class="session-h"><span class="badge">الْحِصَّةُ {ar(i)}</span>'
+        p.append(f'<div class="session{" newpage" if i > 1 else ""}" {sess_style(s.sci)}><div class="session-h"><span class="badge">الْحِصَّةُ {ar(i)}</span>'
                  f'<span class="ico">{icon}</span><span class="t">{e(s.title)}</span><span class="en">{e(nm)} · {en}</span></div>')
         for j, x in enumerate(s.exs, 1):
             p.append(render_ex(x, j, letters))

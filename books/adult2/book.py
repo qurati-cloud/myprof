@@ -10,7 +10,7 @@ from adult2.exams import monthly, finals  # noqa: E402
 from adult2.front import teacher_front, student_front, student_back, gradebook, month_intro, t_section, FINAL_INTRO  # noqa: E402
 
 FILE_TITLES = {'student': 'سلم-العربية-2-كتاب-الطالب', 'teacher': 'سلم-العربية-2-دليل-المعلم'}
-FOOTER = {'student': 'Sullam al-Arabiyya 2 - Student', 'teacher': 'Sullam al-Arabiyya 2 - Teacher'}
+FOOTER = {'student': 'سُلَّمُ العَرَبِيَّةِ ٢، تَصْمِيمُ “وَمْضَة” www.wamdah.ca', 'teacher': 'سُلَّمُ العَرَبِيَّةِ ٢ (دَلِيلُ الْمُعَلِّمِ)، تَصْمِيمُ “وَمْضَة” www.wamdah.ca'}
 COLOR = '#0e7490'
 NAME = 'الْكِتَابُ الثَّانِي', 'أَتَكَلَّمُ'
 META = 'لِلْكِبَارِ · بَعْدَ الْكِتَابِ الْأَوَّلِ · ١٦ أُسْبُوعًا · ١٩٢ حِصَّةً'

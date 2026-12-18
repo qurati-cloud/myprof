@@ -25,6 +25,7 @@ h1,h2,h3,h4{font-weight:bold;margin:.2em 0;line-height:1.4}
 .goals{border:1.5px dashed var(--c,#1f6feb);border-radius:4mm;padding:3mm 6mm;margin:3mm 0}
 .goals li{margin:.5mm 0}
 .session{margin-top:6mm}
+.session.newpage{break-before:page}
 .session-h{display:flex;align-items:center;gap:3mm;border-bottom:2.5px solid var(--sc);padding-bottom:1mm;margin-bottom:3mm;break-after:avoid}
 .session-h .badge{background:var(--sc);color:#fff;border-radius:3mm;padding:0 3mm;font-size:13pt;white-space:nowrap}
 .session-h .t{font-size:19pt;font-weight:bold}

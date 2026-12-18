@@ -13,7 +13,7 @@ from adult1.exams import monthly, finals  # noqa: E402
 from adult1.front import teacher_front, student_front, student_back, gradebook, month_intro, t_section, FINAL_INTRO  # noqa: E402
 
 FILE_TITLES = {'student': 'سلم-العربية-1-كتاب-الطالب', 'teacher': 'سلم-العربية-1-دليل-المعلم'}
-FOOTER = {'student': 'Sullam al-Arabiyya 1 - Student', 'teacher': 'Sullam al-Arabiyya 1 - Teacher'}
+FOOTER = {'student': 'سُلَّمُ العَرَبِيَّةِ ١، تَصْمِيمُ “وَمْضَة” www.wamdah.ca', 'teacher': 'سُلَّمُ العَرَبِيَّةِ ١ (دَلِيلُ الْمُعَلِّمِ)، تَصْمِيمُ “وَمْضَة” www.wamdah.ca'}
 COLOR = '#1f6feb'
 
 MONTHS = {
