@@ -3,10 +3,11 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from engine import e, ar, render_ex, Ex, BOOK1_INS  # noqa: E402
+from engine import ar, render_ex, Ex, BOOK1_INS  # noqa: E402
 import frontkit as K  # noqa: E402
 from adult1.data import GROUPS, LETTERS  # noqa: E402
-from adult1.sentences_data import S  # noqa: E402
+from adult1.gloss_data import raw_entries  # noqa: E402
+import glossary as G  # noqa: E402
 
 BOOK_GOALS = [
     'أن يقرأ المتعلم الحروف العربية الثمانية والعشرين بأشكالها في أول الكلمة ووسطها وآخرها، مع الحركات والسكون والمدود والتنوين والشدة، قراءة صحيحة.',
@@ -198,18 +199,17 @@ def student_front(units):
     return K.student_front(units, _C)
 
 
+def glossary():
+    """The book glossary: letter keywords, reading words, phrases, units 9–15 and the cast's names (glossary.py)."""
+    return G.build(raw_entries())
+
+
 def student_back(units):
     out = ['<section class="page" style="--sc:#1f6feb"><div class="unit-open"><h1>جَدْوَلُ الْحُرُوفِ</h1><div class="sub">The letters and their shapes</div></div>']
     letters = ['ا'] + [l for g in GROUPS for l in g if l != 'أ']
     out.append(render_ex(Ex('forms', letters, title='أَشْكَالُ الْحُرُوفِ.', en='Letter shapes.'), 1, LETTERS).replace('font-size:20pt', 'font-size:15pt'))
     out.append('</section>')
-    out.append('<section class="page"><div class="unit-open"><h1>مُعْجَمُ الْكِتَابِ</h1><div class="sub">Glossary · units 9–15</div></div>')
-    for n in range(9, 16):
-        sp = S[n]
-        cells = ''.join(f'<div class="avoid" style="display:flex;justify-content:space-between;border-bottom:1px dotted var(--line)">'
-                        f'<span style="font-size:19pt">{emo} {e(w)}</span><span class="en" style="font-size:9pt;align-self:center">{e(g)}</span></div>' for w, emo, g in sp['vocab'])
-        out.append(f'<h3 style="break-after:avoid">الْوَحْدَةُ {ar(n)}: {e(sp["title"])}</h3><div class="cols2">{cells}</div>')
-    out.append('</section>')
+    out.append(G.html_alpha(glossary()))
     out.append('<section class="page"><div class="cover" style="height:250mm;--c:#b35900"><div class="series">شَهَادَةُ إِتْمَامٍ</div>'
                '<div style="font-size:22pt;margin-top:8mm">أَتَمَّ الْمُتَعَلِّمُ / الْمُتَعَلِّمَةُ</div><div class="wline" style="width:120mm"></div>'
                '<div style="font-size:24pt">الْكِتَابَ الْأَوَّلَ مِنْ «سُلَّمِ الْعَرَبِيَّةِ»: أَقْرَأُ وَأَكْتُبُ</div>'

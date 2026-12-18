@@ -7,6 +7,8 @@ from engine import e, ar, render_ex  # noqa: E402
 import frontkit as K  # noqa: E402
 from adult2.data import U  # noqa: E402
 from adult2.kit import conj  # noqa: E402
+from adult2.gloss_data import raw_entries  # noqa: E402
+import glossary as G  # noqa: E402
 
 COLOR = '#0e7490'
 
@@ -217,8 +219,9 @@ def conj_tables():
             conj('كَتَبَ', 'يَكْتُبُ', ['amr', 'nahy'], title='الْأَمْرُ وَالنَّهْيُ.', en='Commands: do and do not.')]
 
 
-def glossary_units():
-    return [n for n in sorted(U)]
+def glossary():
+    """The book glossary: every unit word and the cast's names, in alphabetical sections (glossary.py)."""
+    return G.build(raw_entries())
 
 
 def student_back(units):
@@ -226,13 +229,7 @@ def student_back(units):
     for i, x in enumerate(conj_tables(), 1):
         out.append(render_ex(x, i))
     out.append('</section>')
-    out.append('<section class="page"><div class="unit-open"><h1>مُعْجَمُ الْكِتَابِ</h1><div class="sub">Glossary · units 1–15</div></div>')
-    for n in glossary_units():
-        sp = U[n]
-        cells = ''.join(f'<div class="avoid" style="display:flex;justify-content:space-between;border-bottom:1px dotted var(--line)">'
-                        f'<span style="font-size:16pt">{emo} {e(w)}</span><span class="en" style="font-size:9pt;align-self:center">{e(g)}</span></div>' for w, emo, g in sp['vocab'])
-        out.append(f'<h3 style="break-after:avoid">الْوَحْدَةُ {ar(n)}: {e(sp["title"])}</h3><div class="cols2">{cells}</div>')
-    out.append('</section>')
+    out.append(G.html_alpha(glossary()))
     c1, c2, c3, c4 = CERTIFICATE
     out.append('<section class="page"><div class="cover" style="height:250mm;--c:#b35900"><div class="series">شَهَادَةُ إِتْمَامٍ</div>'
                f'<div style="font-size:22pt;margin-top:8mm">{e(c1)}</div><div class="wline" style="width:120mm"></div>'

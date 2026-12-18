@@ -7,7 +7,8 @@ from engine import head, student_unit, teacher_unit, exam_html  # noqa: E402
 from adult2.units import all_units  # noqa: E402
 from adult2.reviews import week8, week16  # noqa: E402
 from adult2.exams import monthly, finals  # noqa: E402
-from adult2.front import teacher_front, student_front, student_back, gradebook, month_intro, t_section, FINAL_INTRO  # noqa: E402
+from adult2.front import teacher_front, student_front, student_back, gradebook, month_intro, t_section, FINAL_INTRO, glossary  # noqa: E402
+import glossary as G  # noqa: E402
 
 FILE_TITLES = {'student': 'سلم-العربية-2-كتاب-الطالب', 'teacher': 'سلم-العربية-2-دليل-المعلم'}
 FOOTER = {'student': 'Sullam al-Arabiyya 2 - Student', 'teacher': 'Sullam al-Arabiyya 2 - Teacher'}
@@ -65,4 +66,6 @@ def teacher_html():
     parts.append(t_section('نماذج الاختبار النهائي للكتاب الثاني', ''.join(f'<p>{x}</p>' for x in FINAL_INTRO)))
     parts += [exam_html(x, None) for x in finals()]
     parts.append(gradebook(us))
+    words = glossary()
+    parts += [G.html_alpha(words), G.html_themes(words)]
     return head('سلم العربية ٢ — دليل المعلم', COLOR) + ''.join(parts) + '</body></html>'
