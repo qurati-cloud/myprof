@@ -90,6 +90,13 @@ def cards(cells, ncols, gap=140, vgap=110, total=CW):
     return spaced(rows, widths, vgap, mar=(30, 60, 30, 60))
 
 
+def raw_lat(text, size):
+    """A line of English or French as the learner reads it (left to right, not a small gloss)."""
+    from docx_writer import rpr, EN
+    from xml.sax.saxutils import escape
+    return f'<w:r>{rpr(size, False, None, EN, False)}<w:t xml:space="preserve">{escape(text)}</w:t></w:r>'
+
+
 def word_cell(w, emo='', gloss=''):
     """A word and its meaning in English and French. No picture: the meaning is written (the author's choice)."""
     c = p(run(w, 26), align='center', after=0)
@@ -218,7 +225,7 @@ def ex_head(ex, n, sc, size=16):
              keep_next=True, before=140, after=40)
 
 
-FLOW = ('trace', 'copy', 'dictation', 'qa', 'reorder', 'transform', 'write')
+FLOW = ('trace', 'copy', 'dictation', 'qa', 'reorder', 'transform', 'write', 'tr_from', 'tr_to', 'memory', 'tr_text_to', 'tr_text_from')
 
 
 def render_ex(ex, n, sc, letters=None, header=True, base=17):
@@ -282,6 +289,31 @@ def render_ex(ex, n, sc, letters=None, header=True, base=17):
         for x in it:
             out.append(p(run(x, 28), keep_next=True, after=0))
             out.append(line_rule(True))
+            if ex.ins == 'copy2':  # sentences: two lines each
+                out.append(line_rule(True))
+    elif k == 'tr_from':
+        for i, (a, _g) in enumerate(it, 1):
+            out.append(p(num(i) + run(a + '  ←', 24), keep_next=True, after=0))
+            out.append(line_rule())
+    elif k == 'tr_to':
+        for i, (_a, g) in enumerate(it, 1):
+            out.append(p(num(i) + run('←  ', 18) + en(g, 13, None), keep_next=True, after=0))
+            out.append(line_rule(True))
+    elif k == 'tr_text_to':
+        for i, (_a, en_, fr_) in enumerate(it, 1):
+            out.append(p(num(i) + raw_lat('EN  ' + en_, 13), keep_next=True, after=0, bidi=False))
+            out.append(p(raw_lat('FR  ' + fr_, 13), keep_next=True, after=0, bidi=False))
+            out.append(line_rule(True))
+            out.append(line_rule(True))
+    elif k == 'tr_text_from':
+        for i, (a, _en, _fr) in enumerate(it, 1):
+            out.append(p(num(i) + run(a, 24), keep_next=True, after=0))
+            out.append(line_rule(True))
+            out.append(line_rule(True))
+    elif k == 'memory':
+        rule = ('dashed', 8, '9AA5B8', 1)
+        items = [p(num(i) + run(NBSP, 22), after=60, bdr={'bottom': rule, 'between': rule}) for i in range(1, len(it) + 1)]
+        out.append(two_cols(items) if len(it) > 3 else ''.join(items))
     elif k == 'dictation':
         n_ = kw.get('n', len(it))
         rule = ('dashed', 8, '9AA5B8', 1)

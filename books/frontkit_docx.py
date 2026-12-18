@@ -8,14 +8,14 @@ COLOR = '1F6FEB'
 
 
 def cover(edition, number, name, meta, color=COLOR):
-    ed = 'كِتَابُ الطَّالِبِ' if edition == 'student' else 'دَلِيلُ الْمُعَلِّمِ'
+    """The cover as the author laid it out: series, book name, «the first book of the series», weeks and sessions.
+    Only the teacher's guide carries an edition label."""
     c = (p(run('سُلَّمُ الْعَرَبِيَّةِ', 30, color=color), align='center', after=200)
-         + p(run(number, 54, True), align='center', after=0)
          + p(run(name, 54, True), align='center', after=300)
-         + p(run(f'{NBSP * 4}{ed}{NBSP * 4}', 24, color='white', shd=color), align='center', after=300)
-         + p(run('📖  ✍️  🗣️  💬', 30), align='center', after=300)
-         + p(run(meta, 15, color='muted'), align='center', after=0)
-         + p(en('MyProf', 11), align='center', after=0))
+         + p(run(f'{number} مِنْ سِلْسِلَةِ سُلَّمِ الْعَرَبِيَّةِ', 22, color=color), align='center', after=300))
+    if edition != 'student':
+        c += p(run(f'{NBSP * 4}دَلِيلُ الْمُعَلِّمِ{NBSP * 4}', 24, color='white', shd=color), align='center', after=300)
+    c += p(run(meta.split(' · ', meta.count(' · ') - 1)[-1], 15, color='muted'), align='center', after=0)
     return box_table(c, fill='F3F7FF', border=('single', 72, color), height=(14600, 'exact'), valign='center', mar=(200, 400, 200, 400))
 
 

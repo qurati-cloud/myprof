@@ -63,6 +63,15 @@ INS = {
     'trace': ('✍️', 'مَرِّرِ الْقَلَمَ عَلَى الْحُرُوفِ، ثُمَّ اكْتُبْ.', 'Trace, then write.'),
     'copy': ('✍️', 'اُنْقُلْ فِي السَّطْرِ.', 'Copy on the line.'),
     'dictation': ('📝', 'اُكْتُبْ مَا تَسْمَعُ.', 'Write what you hear.'),
+    'copy5': ('✍️', 'اُنْقُلْ كُلَّ كَلِمَةٍ ٥ مَرَّاتٍ عَلَى السَّطْرِ.', 'Copy each word 5 times on the line.'),
+    'copy5s': ('✍️', 'اُنْقُلْ كُلَّ مَقْطَعٍ ٥ مَرَّاتٍ عَلَى السَّطْرِ.', 'Copy each syllable 5 times on the line.'),
+    'copy2': ('✍️', 'اُنْقُلْ كُلَّ جُمْلَةٍ مَرَّتَيْنِ.', 'Copy each sentence twice on the lines.'),
+    'memory': ('🧠', 'اُكْتُبْ كَلِمَاتِ التَّمْرِينِ السَّابِقِ مِنْ مَحْفُوظِكَ.', 'Write the words from the previous exercise from memory.'),
+    'tr_from': ('🌍', 'تَرْجِمْ إِلَى لُغَتِكَ: الْإِنْجِلِيزِيَّةِ أَوِ الْفَرَنْسِيَّةِ.', 'Translate into your language: English or French.'),
+    'tr_to': ('🌍', 'تَرْجِمْ إِلَى الْعَرَبِيَّةِ. اِخْتَرِ الْإِنْجِلِيزِيَّةَ أَوِ الْفَرَنْسِيَّةَ.', 'Translate into Arabic. Choose English or French.'),
+    'tr_text_to': ('🌍', 'تَرْجِمِ الْجُمَلَ إِلَى الْعَرَبِيَّةِ: اِخْتَرِ الْإِنْجِلِيزِيَّةَ أَوِ الْفَرَنْسِيَّةَ.', 'Translate the sentences into Arabic: choose English or French.'),
+    'tr_text_from': ('🌍', 'تَرْجِمِ الْجُمَلَ إِلَى لُغَتِكَ: الْإِنْجِلِيزِيَّةِ أَوِ الْفَرَنْسِيَّةِ.', 'Translate the sentences into your language: English or French.'),
+    'join': ('🔗', 'صِلِ الْحُرُوفَ.', 'Join the letters.'),
     'match': ('🔗', 'صِلْ كُلَّ كَلِمَةٍ بِمَعْنَاهَا.', 'Match each word with its meaning.'),
     'choose': ('⭕', 'اِخْتَرِ الْجَوَابَ الصَّحِيحَ.', 'Choose the correct answer.'),
     'complete': ('🧩', 'أَكْمِلْ بِكَلِمَةٍ مِنَ الْمُرَبَّعِ.', 'Complete with a word from the box.'),
@@ -254,7 +263,18 @@ def render_ex(ex, n, letters=None, header=True):
         for x in it:
             out.append(f'<div class="avoid"><div class="trace"><span class="model">{e(x)}</span> ' + ' '.join(e(x) for _ in range(rep)) + '</div>' + lines(1, True) + '</div>')
     elif k == 'copy':
-        out.append(''.join(f'<div class="avoid"><div class="big">{e(x)}</div>{lines(1, True)}</div>' for x in it))
+        n_lines = 2 if ex.ins == 'copy2' else 1
+        out.append(''.join(f'<div class="avoid"><div class="big">{e(x)}</div>{lines(n_lines, True)}</div>' for x in it))
+    elif k == 'tr_from':
+        out.append('<ol class="items">' + ''.join(f'<li><span class="big" style="min-width:45mm">{e(a)}</span> ← <div class="wline" style="flex:1"></div></li>' for a, _g in it) + '</ol>')
+    elif k == 'tr_to':
+        out.append('<ol class="items">' + ''.join(f'<li><span class=en style="min-width:60mm">{e(g)}</span> ← <div class="wline" style="flex:1"></div></li>' for _a, g in it) + '</ol>')
+    elif k == 'tr_text_to':
+        out.append('<ol class="items">' + ''.join(f'<li><div style="flex:1"><div class=en style="font-size:12pt">🇬🇧 {e(en_)}</div><div class=en style="font-size:12pt">🇫🇷 {e(fr_)}</div>{lines(2)}</div></li>' for _a, en_, fr_ in it) + '</ol>')
+    elif k == 'tr_text_from':
+        out.append('<ol class="items">' + ''.join(f'<li><div style="flex:1"><div class="big">{e(a)}</div>{lines(2)}</div></li>' for a, _en, _fr in it) + '</ol>')
+    elif k == 'memory':
+        out.append('<ol class="items cols2">' + ''.join('<li><div class="wline" style="flex:1"></div></li>' for _ in it) + '</ol>')
     elif k == 'dictation':
         n_ = kw.get('n', len(it))
         out.append('<ol class="items' + (' cols2' if n_ > 5 else '') + '">' + ''.join('<li><div class="wline" style="flex:1"></div></li>' for _ in range(n_)) + '</ol>')
@@ -403,6 +423,17 @@ def key_text(ex):
         return ' / '.join(f'{h}: ' + '، '.join(w for w, c in it if c == i) for i, h in enumerate(kw['heads']))
     if k == 'write' and kw.get('model'):
         return 'نموذج: ' + kw['model']
+    if k == 'memory':
+        return 'يكتب المتعلم من ذاكرته: ' + '، '.join(f'{ar(i)}- {w}' for i, w in enumerate(it, 1)) + ' (يقارن بالتمرين السابق ويصحح بقلم ملون).'
+    if k == 'tr_from':
+        from fr import fr
+        return ' / '.join(f'{ar(i)}- {a}: {g} · {fr(g)}' if g else f'{ar(i)}- {a}: تُقبل كل ترجمة تؤدي المعنى' for i, (a, g) in enumerate(it, 1))
+    if k == 'tr_text_to':
+        return ' / '.join(f'{ar(i)}- {a}' for i, (a, _en, _fr) in enumerate(it, 1))
+    if k == 'tr_text_from':
+        return ' / '.join(f'{ar(i)}- {en_} · {fr_}' for i, (_a, en_, fr_) in enumerate(it, 1)) + ' (تُقبل كل ترجمة صحيحة المعنى)'
+    if k == 'tr_to':
+        return '، '.join(f'{ar(i)}- {a}' for i, (a, _g) in enumerate(it, 1))
     if k == 'copy' or k == 'trace':
         return None
     return None

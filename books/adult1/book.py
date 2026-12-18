@@ -27,15 +27,16 @@ _cache = {}
 
 def units():
     if 'u' not in _cache:
-        _cache['u'] = letter_units() + marks_units() + [week8()] + sentence_units() + [week16()]
+        from enrich import enrich
+        _cache['u'] = enrich(letter_units() + marks_units() + [week8()] + sentence_units() + [week16()], early=range(1, 9), book_no=1)
     return _cache['u']
 
 
 def cover(edition):
-    ed = 'كِتَابُ الطَّالِبِ' if edition == 'student' else 'دَلِيلُ الْمُعَلِّمِ'
-    return (f'<section class="cover"><div class="series">سُلَّمُ الْعَرَبِيَّةِ</div><div class="bookname">الْكِتَابُ الْأَوَّلُ<br>أَقْرَأُ وَأَكْتُبُ</div>'
-            f'<div class="edition">{ed}</div><div class="emojis">📖 ✍️ 🗣️ 💬</div>'
-            '<div class="meta">لِلْكِبَارِ · مِنَ الصِّفْرِ · ١٦ أُسْبُوعًا · ١٩٢ حِصَّةً<br>MyProf</div></section>')
+    ed = '' if edition == 'student' else '<div class="edition">دَلِيلُ الْمُعَلِّمِ</div>'
+    return ('<section class="cover"><div class="series">سُلَّمُ الْعَرَبِيَّةِ</div><div class="bookname">أَقْرَأُ وَأَكْتُبُ</div>'
+            f'<div class="series">الْكِتَابُ الْأَوَّلُ مِنْ سِلْسِلَةِ سُلَّمِ الْعَرَبِيَّةِ</div>{ed}'
+            '<div class="meta">١٦ أُسْبُوعًا · ١٩٢ حِصَّةً</div></section>')
 
 
 def student_html():

@@ -28,15 +28,16 @@ _cache = {}
 def units():
     if 'u' not in _cache:
         us = all_units()
-        _cache['u'] = [us[n] for n in range(1, 8)] + [week8()] + [us[n] for n in range(9, 16)] + [week16()]
+        from enrich import enrich
+        _cache['u'] = enrich([us[n] for n in range(1, 8)] + [week8()] + [us[n] for n in range(9, 16)] + [week16()], book_no=2)
     return _cache['u']
 
 
 def cover(edition):
-    ed = 'كِتَابُ الطَّالِبِ' if edition == 'student' else 'دَلِيلُ الْمُعَلِّمِ'
-    return (f'<section class="cover" style="--c:{COLOR}"><div class="series">سُلَّمُ الْعَرَبِيَّةِ</div><div class="bookname">{NAME[0]}<br>{NAME[1]}</div>'
-            f'<div class="edition">{ed}</div><div class="emojis">🗣️ 💬 📖 ✍️</div>'
-            f'<div class="meta">{META}<br>MyProf</div></section>')
+    ed = '' if edition == 'student' else '<div class="edition">دَلِيلُ الْمُعَلِّمِ</div>'
+    return (f'<section class="cover" style="--c:{COLOR}"><div class="series">سُلَّمُ الْعَرَبِيَّةِ</div><div class="bookname">{NAME[1]}</div>'
+            f'<div class="series">{NAME[0]} مِنْ سِلْسِلَةِ سُلَّمِ الْعَرَبِيَّةِ</div>{ed}'
+            f'<div class="meta">{META.split(" · ", META.count(" · ") - 1)[-1]}</div></section>')
 
 
 def student_html():

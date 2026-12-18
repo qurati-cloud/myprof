@@ -61,6 +61,7 @@ FR = {
     'Copy on the line.': 'Recopie sur la ligne.',
     'Copy each word 5 times on the line.': 'Recopie chaque mot 5 fois sur la ligne.',
     'Copy each sentence twice on the lines.': 'Recopie chaque phrase deux fois sur les lignes.',
+    'Copy each syllable 5 times on the line.': 'Recopie chaque syllabe 5 fois sur la ligne.',
     'Write the words from the previous exercise from memory.': 'Écris de mémoire les mots de l’exercice précédent.',
     'Write what you hear.': 'Écris ce que tu entends.',
     'Match each word with its picture.': 'Relie chaque mot à son image.',
@@ -106,6 +107,8 @@ FR = {
     'Write the imperative and the prohibition.': 'Écris l’impératif et la défense.',
     'I write.': 'J’écris.',
     # translation exercises
+    'Translate the sentences into your language: English or French.': 'Traduis les phrases dans ta langue : anglais ou français.',
+    'Translate the sentences into Arabic: choose English or French.': 'Traduis les phrases en arabe : choisis l’anglais ou le français.',
     'Translate into your language: English or French.': 'Traduis dans ta langue : anglais ou français.',
     'Translate into Arabic. Choose English or French.': 'Traduis en arabe. Choisis l’anglais ou le français.',
     'Write the Arabic word.': 'Écris le mot arabe.',

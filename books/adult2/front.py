@@ -203,7 +203,7 @@ STUDENT_INTRO = [
     ('فِي كُلِّ وَحْدَةٍ: نَصٌّ، وَحِوَارٌ، وَنَحْوٌ، وَصَرْفٌ، وَإِمْلَاءٌ، وَكِتَابَةٌ.', 'Each unit: a text, a dialogue, grammar, morphology, spelling and writing.'),
     ('تَكَلَّمْ بِالْعَرَبِيَّةِ فِي الصَّفِّ، وَمَعَ زَمِيلِكَ، وَفِي الْبَيْتِ.', 'Speak Arabic in class, with your partner and at home.'),
     ('اِقْرَأْ وَاسْتَمِعْ وَاكْتُبْ كُلَّ يَوْمٍ عِشْرِينَ دَقِيقَةً.', 'Read, listen and write for twenty minutes every day.'),
-    ('لَا تَخَفْ مِنَ الْخَطَأِ: نَحْنُ نَتَعَلَّمُ مَعًا.', "Don't be afraid of mistakes: we learn together."),
+    ('نَحْنُ نَتَعَلَّمُ مَعًا.', 'We learn together.'),
 ]
 
 
