@@ -4,6 +4,7 @@ Student-facing Arabic is fully vocalised in the data files. Teacher prose is ord
 """
 import html
 import random
+import re
 
 AR_DIGITS = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')
 LETTERS_ABJAD = 'أبجدهوزحطيكلمنسعفصقرشتثخذضظغ'
@@ -81,7 +82,14 @@ INS = {
     'transform': ('🔁', 'حَوِّلْ كَمَا فِي الْمِثَالِ.', 'Change as in the example.'),
     'odd': ('⭕', 'ضَعْ دَائِرَةً حَوْلَ الْمُخْتَلِفِ.', 'Circle the odd one out.'),
     'vowel': ('⭕', 'اِسْتَمِعْ، وَضَعِ الْحَرَكَةَ الَّتِي تَسْمَعُهَا.', 'Listen and add the vowel you hear.'),
+    'conj': ('🔧', 'أَكْمِلِ الْجَدْوَلَ.', 'Complete the table.'),
+    'mark': ('✏️', 'ضَعْ خَطًّا تَحْتَ الْكَلِمَةِ الْمَطْلُوبَةِ.', 'Underline the word asked for.'),
+    'classify': ('🗂️', 'صَنِّفِ الْكَلِمَاتِ فِي الْجَدْوَلِ.', 'Sort the words into the table.'),
 }
+BOOK1_INS = ['listen', 'read', 'read_aloud', 'syll', 'words', 'sentences', 'forms', 'circle', 'listen_circle', 'connect', 'split', 'missing',
+             'trace', 'copy', 'dictation', 'match', 'choose', 'complete', 'reorder', 'qa', 'text', 'dialogue', 'vocab', 'rule', 'talk',
+             'roleplay', 'game', 'banner', 'selfcheck', 'write', 'tf', 'transform', 'odd', 'vowel']
+TAGS = re.compile(r'<[^>]+>')
 
 ALEF_LABELS = ['أ', 'ب', 'ج', 'د', 'هـ', 'و', 'ز', 'ح', 'ط', 'ي', 'ك', 'ل']
 
@@ -179,7 +187,7 @@ def marks_word(n):
 
 def render_ex(ex, n, letters=None, header=True):
     k, it, kw = ex.kind, ex.items, ex.kw
-    flow = k in ('trace', 'copy', 'dictation', 'qa', 'reorder', 'transform', 'write')
+    flow = k in ('trace', 'copy', 'dictation', 'qa', 'reorder', 'transform', 'write') or kw.get('flow')
     out = [f'<div class="ex{" flow" if flow else ""}">', ins_html(ex, n) if header else '']
     if kw.get('passage'):
         ph, pp = kw['passage']
@@ -312,6 +320,26 @@ def render_ex(ex, n, letters=None, header=True):
         out.append('<ol class="items">' + ''.join(f'<li style="display:block"><span style="font-size:21pt">{e(s)} ←</span>{lines(1)}</li>' for s, _t in it) + '</ol>')
     elif k == 'odd':
         out.append('<ol class="items">' + ''.join('<li>' + ''.join(f'<span class="tile" style="font-size:24pt">{e(o)}</span> ' for o in opts) + '</li>' for opts, _a in it) + '</ol>')
+    elif k == 'conj':
+        head, blanks = kw['head'], set(kw.get('blanks', ()))
+        if kw.get('verb'):
+            out.append(f'<div class="verb-h">{e(kw["verb"])}</div>')
+        rows = ['<tr>' + ''.join(f'<th>{e(h)}</th>' for h in head) + '</tr>']
+        for r, (lab, forms) in enumerate(it):
+            cells = ''.join(f'<td>{"" if (r, c) in blanks else f}</td>' for c, f in enumerate(forms))  # forms may hold <span class=hl>
+            rows.append(f'<tr><td class="p">{e(lab)}</td>{cells}</tr>')
+        out.append(f'<table class="forms conj">{"".join(rows)}</table>')
+    elif k == 'mark':
+        out.append('<ol class="items">' + ''.join(f'<li><span style="font-size:22pt;line-height:2.1">{e(x)}</span></li>' for x, _a in it) + '</ol>')
+    elif k == 'classify':
+        words = [w for w, _c in it]
+        random.Random(kw.get('seed', 5)).shuffle(words)
+        out.append('<div class="tiles" style="border:1.5px solid #8a94a6;border-radius:3mm;padding:1mm 3mm;margin-bottom:2mm">'
+                   + ''.join(f'<span class="tile">{e(w)}</span>' for w in words) + '</div>')
+        heads = kw['heads']
+        n_rows = max(sum(1 for _w, c in it if c == i) for i in range(len(heads)))
+        out.append('<table class="forms conj"><tr>' + ''.join(f'<th>{e(h)}</th>' for h in heads) + '</tr>'
+                   + ''.join('<tr>' + '<td></td>' * len(heads) + '</tr>' for _ in range(n_rows)) + '</table>')
     elif k == 'vowel':
         out.append('<ol class="items cols3">' + ''.join(f'<li><span class="bare" style="font-size:34pt;line-height:2.4;letter-spacing:1.5mm">{e(b)}</span></li>' for b, _a in it) + '</ol>')
     else:
@@ -357,6 +385,13 @@ def key_text(ex):
         return '، '.join(f'{ar(i)}- {a}' for i, (_o, a) in enumerate(it, 1))
     if k == 'vowel':
         return '، '.join(f'{ar(i)}- {a}' for i, (_b, a) in enumerate(it, 1))
+    if k == 'conj':
+        blanks = kw.get('blanks', ())
+        return '، '.join(f'{it[r][0]} ({kw["head"][c + 1]}): {TAGS.sub("", it[r][1][c])}' for r, c in sorted(blanks)) or None
+    if k == 'mark':
+        return '، '.join(f'{ar(i)}- {a}' for i, (_s, a) in enumerate(it, 1))
+    if k == 'classify':
+        return ' / '.join(f'{h}: ' + '، '.join(w for w, c in it if c == i) for i, h in enumerate(kw['heads']))
     if k == 'write' and kw.get('model'):
         return 'نموذج: ' + kw['model']
     if k == 'copy' or k == 'trace':

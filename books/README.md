@@ -10,6 +10,7 @@
 ```bash
 cd books
 python3 build.py adult1            # HTML + PDF + Word (.docx) في books/out/
+python3 build.py adult2            # الكتاب الثاني: أَتَكَلَّمُ
 python3 build.py adult1 --html-only
 python3 check_tashkeel.py out/adult1-student.html   # كل كلمة يراها الطالب مشكولة؟
 ```
@@ -39,3 +40,9 @@ python3 check_tashkeel.py out/adult1-student.html   # كل كلمة يراها �
 | `adult1/front.py` | مقدمة الدليل وصفحات الطالب الأولى والأخيرة |
 | `docx_writer.py`, `docx_engine.py` | كاتب ملفات Word (من اليمين إلى اليسار) وصفحات الطالب والمعلم والاختبارات بصيغة Word |
 | `adult1/book_docx.py` | تجميع نسختي Word للكتاب الأول |
+| `frontkit.py`, `frontkit_docx.py` | المقدمة وسجل العلامات وصفحات الطالب الأولى، مشتركة بين الكتب (HTML وWord) |
+| `verbs.py` | مصرِّف الأفعال: الماضي والمضارع والأمر والنهي والمستقبل وبعد «أن» مع الضمائر الثلاثة عشر |
+| `adult2/data_a.py` … `data_d.py` | الكتاب الثاني «أَتَكَلَّمُ»: نصوص الوحدات 1–7 و9–15 وحواراتها وتمارينها ونحوها وصرفها وإملاؤها |
+| `adult2/kit.py`, `units.py` | جداول التصريف، وبناء الحصص الاثنتي عشرة وخططها واختبارات الوحدات |
+| `adult2/reviews.py`, `exams.py` | الأسبوعان 8 و16، واختبارات الشهور والاختبار النهائي |
+| `adult2/front.py`, `book.py`, `book_docx.py` | مقدمة الدليل والمعجم والشهادة، وتجميع النسختين PDF وWord |
