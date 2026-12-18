@@ -511,7 +511,7 @@ def plan(i, s):
             body.append(p(num(q_i, 12) + run(q + '   ', 13.5) + run(f'← الإجابة: {a}', 12, True, 'green'), after=20))
     if s.homework:
         body.append(lbl('الواجب:', s.homework, sc))
-    head = Cell(p(run(f'{icon} الحصة {ar(i)} — {tname}: {s.title}', 17, True, 'white') + run('   ⏱ ٦٠ دقيقة', 13, False, 'white'),
+    head = Cell(p(run(f'{icon} الحصة {ar(i)} — {tname}: {s.title}', 17, True, 'white') + run('   (ستون دقيقة)', 13, False, 'white'),
                   style='Heading3', keep_next=True, after=0, before=0),
                 fill=sc, mar=(40, 200, 40, 200))
     rows = [[head], [Cell(''.join(body), mar=(80, 150, 80, 150))]]
