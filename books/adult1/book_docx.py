@@ -4,11 +4,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import docx_writer as W  # noqa: E402
-from docx_writer import p, run, en, br, Cell, table, box_table, CW, even, frac, page_break, NBSP  # noqa: E402
-from docx_engine import (render_ex, student_unit, teacher_unit, exam, t_section, plain, h3, para, olist, opener, cards,  # noqa: E402
-                         sides, LINE)
-from engine import SCI, INS, Ex, ar  # noqa: E402
-from activities import ACTIVITIES  # noqa: E402
+from docx_writer import p, run, en, Cell, table, box_table, CW, page_break, NBSP  # noqa: E402
+from docx_engine import render_ex, student_unit, teacher_unit, exam, t_section, para, opener  # noqa: E402
+from engine import Ex, ar  # noqa: E402
+import frontkit_docx as KD  # noqa: E402
 from adult1.data import GROUPS, LETTERS  # noqa: E402
 from adult1.sentences_data import S  # noqa: E402
 from adult1.book import units, MONTHS, FILE_TITLES, FOOTER  # noqa: E402
@@ -20,95 +19,23 @@ TITLES = {'student': 'سلم العربية ١ — كتاب الطالب', 'teac
 
 
 def cover(edition):
-    ed = 'كِتَابُ الطَّالِبِ' if edition == 'student' else 'دَلِيلُ الْمُعَلِّمِ'
-    c = (p(run('سُلَّمُ الْعَرَبِيَّةِ', 30, color=COLOR), align='center', after=200)
-         + p(run('الْكِتَابُ الْأَوَّلُ', 54, True), align='center', after=0)
-         + p(run('أَقْرَأُ وَأَكْتُبُ', 54, True), align='center', after=300)
-         + p(run(f'{NBSP * 4}{ed}{NBSP * 4}', 24, color='white', shd=COLOR), align='center', after=300)
-         + p(run('📖  ✍️  🗣️  💬', 30), align='center', after=300)
-         + p(run('لِلْكِبَارِ · مِنَ الصِّفْرِ · ١٦ أُسْبُوعًا · ١٩٢ حِصَّةً', 15, color='muted'), align='center', after=0)
-         + p(en('MyProf', 11), align='center', after=0))
-    return box_table(c, fill='F3F7FF', border=('single', 72, COLOR), height=(14600, 'exact'), valign='center', mar=(200, 400, 200, 400))
+    return KD.cover(edition, 'الْكِتَابُ الْأَوَّلُ', 'أَقْرَأُ وَأَكْتُبُ', 'لِلْكِبَارِ · مِنَ الصِّفْرِ · ١٦ أُسْبُوعًا · ١٩٢ حِصَّةً')
 
-
-# ---------------------------------------------------------------- teacher front matter (front.py data)
 
 def teacher_front(us):
-    out = []
-    body = ''.join(para(a, b) for a, b in F.INTRO) + h3('مبادئ تعليم الكبار في هذا الكتاب') + olist(F.ADULT_PRINCIPLES)
-    out.append(t_section('المقدمة وطريقة استعمال الدليل', body))
-    body = (h3('الأهداف العامة للكتاب') + olist(F.BOOK_GOALS) + h3('الأهداف بحسب العلوم')
-            + plain(['العلم', 'الأهداف'], F.STRAND_GOALS, frac([1, 4]), bold_col=0)
-            + h3('مخرجات التعلم في نهاية الكتاب (يستطيع المتعلم أن...)') + olist(F.OUTCOMES))
-    out.append(t_section('أهداف الكتاب كلها', body))
-    body = (para('', 'كل أسبوع وحدة واحدة باثنتي عشرة حصة. الجدول يلخص المحتوى الأساسي لكل أسبوع.')
-            + plain(['الأسبوع', 'العنوان', 'الموضوع', 'القراءة والتراكيب', 'المحادثة', 'الإملاء'], F.summary_rows(us),
-                    frac([0.7, 1.4, 1.6, 3, 2.2, 2.2]), size=12.5, bold_col=1))
-    out.append(t_section('ملخص ما سيدرسه المتعلم', body))
-    body = (plain(['الأسبوع', 'الشهر', 'الوحدة', 'التقويم'], F.timetable_rows(us), frac([0.8, 0.7, 2.2, 4]))
-            + h3('نموذج الأسبوع: ١٢ حصة (قراءة ٤، كتابة ٣، إملاء ١، محادثة ٢، تعبير ١، مراجعة ١)')
-            + plain(['الحصة', 'العلم', 'وحدات الحروف (١–٧)', 'وحدات الجمل (٩–١٥)'], F.WEEK_MODEL, frac([0.6, 0.9, 2.5, 2.5])))
-    out.append(t_section('الخطة الزمنية وتوزيع الحصص', body))
-    body = (para('', 'كل خطة في هذا الدليل مبنية على دورة الحصة النشطة الآتية. المدد تقريبية، ومجموعها ٤٥ دقيقة.')
-            + plain(['المرحلة', 'ما يفعله المعلم'], F.CYCLE, frac([1.3, 4]), bold_col=0)
-            + h3('رموز كتاب الطالب') + plain(['الرمز', 'العلم', 'English'], [(SCI[k][3], SCI[k][1], SCI[k][4]) for k in SCI], frac([0.6, 2, 2]))
-            + h3('تعليمات التمارين في كتاب الطالب')
-            + plain(['الرمز', 'التعليمة', 'English'], [(v[0], v[1], v[2]) for k, v in INS.items() if k != 'banner'], frac([0.5, 3, 2.2])))
-    out.append(t_section('دورة الحصة النشطة', body))
-    rows = [(ar(i), n, g, m, h, v) for i, (n, g, m, h, v) in enumerate(ACTIVITIES, 1)]
-    body = (para('', 'تشير الخطط إلى هذه الأنشطة بأرقامها. يتعلم المعلم النشاط مرة واحدة ثم يستعمله في الكتاب كله.')
-            + plain(['رقم', 'النشاط', 'هدفه', 'الوسائل', 'طريقته', 'تنويع'], rows, frac([0.45, 1.2, 1.4, 1.3, 3.4, 2]), size=12.5, bold_col=1))
-    out.append(t_section('دليل الأنشطة والألعاب', body))
-    body = h3('أنواع التقويم') + plain(['النوع', 'متى', 'العلامة', 'الأداة'], F.ASSESS_TYPES, frac([1.2, 1.6, 1.6, 2.8]))
-    body += h3('الدرجة النهائية للكتاب (من ١٠٠)') + ''.join(p(run('•  ' + x, 14.5), after=20) for x in F.GRADE_WEIGHTS)
-    body += ''.join(para(a, b) for a, b in F.PASS_RULES)
-    body += h3('معايير التصحيح')
-    for t, rows in F.RUBRICS:
-        body += p(run(t, 15, True, 'test'), keep_next=True, before=120, after=40) + plain(['المعيار', 'العلامة', 'الوصف'], rows, frac([1.6, 0.7, 4]))
-    body += p(run(F.RUBRIC_NOTE, 12, color='muted'))
-    out.append(t_section('التقويم وتوزيع العلامات', body))
-    return ''.join(out)
+    return KD.teacher_front(us, F)
 
 
 def month_intro(title, when):
-    return t_section(title, ''.join(para(a, b) for a, b in F.month_intro_items(when)))
+    return KD.month_intro(title, when, F)
 
 
 def gradebook(us):
-    nums = [u.no for u in us if not u.review]
-    head = ['#', 'الاسم'] + [f'و{ar(n)}' for n in nums]
-    rows = [(ar(i), '') + tuple('' for _ in nums) for i in range(1, 16)]
-    w1 = [400, 2600] + even(len(nums), CW - 3000)
-    t1 = plain(head, rows, w1, size=12).replace('<w:trPr><w:cantSplit/></w:trPr>', '<w:trPr><w:cantSplit/><w:trHeight w:val="560" w:hRule="atLeast"/></w:trPr>')
-    head2 = F.GRADEBOOK2_HEAD
-    rows2 = [(ar(i),) + tuple('' for _ in head2[1:]) for i in range(1, 16)]
-    w2 = [400, 2200] + even(len(head2) - 2, CW - 2600)
-    t2 = plain(head2, rows2, w2, size=11).replace('<w:trPr><w:cantSplit/></w:trPr>', '<w:trPr><w:cantSplit/><w:trHeight w:val="560" w:hRule="atLeast"/></w:trPr>')
-    return (page_break() + p(run('سجل العلامات (١): اختبارات الوحدات (من ٢٠)', 20, True), style='Heading2', after=120) + t1
-            + page_break() + p(run('سجل العلامات (٢): الشهور والنهائي والدرجة النهائية', 20, True), style='Heading2', after=120) + t2
-            + p(run(F.GRADE_FORMULA, 12, color='muted')))
+    return KD.gradebook(us, F)
 
-
-# ---------------------------------------------------------------- student front and back
 
 def student_front(us):
-    out = [page_break(), opener(None, 'إِلَى الْمُتَعَلِّمِ', 'To the learner', COLOR, sub_en=True), p(run(NBSP, 6), after=60)]
-    c = ''.join(p(run(a, 22) + br() + en(b, 10), after=80) for a, b in F.STUDENT_INTRO)
-    out.append(W.table([[Cell(p(run(NBSP, 3), after=0), fill=COLOR), Cell(c, fill='F7F9FC', mar=(80, 200, 80, 200))]], [85, CW - 85],
-                       mar=(0, 0, 0, 0)))
-    out.append(p(run('كَيْفَ أَسْتَعْمِلُ كِتَابِي؟', 22, True) + en('How to use this book', 9), style='Heading2', before=200, after=100))
-    cells = [Cell(p(run(SCI[k][3], 18), align='center', after=0) + p(run(SCI[k][0], 20, color=SCI[k][2]), align='center', after=0)
-                  + p(en(SCI[k][4], 8), align='center', after=0), borders=sides(('single', 12, SCI[k][2]))) for k in SCI]
-    out.append(cards(cells, 3))
-    rows = [[Cell(p(run(INS[k][0], 17), after=0)), Cell(p(run(INS[k][1], 19), after=0)), Cell(p(en(INS[k][2], 9), after=0), valign='center')]
-            for k in F.STUDENT_KEYS]
-    out.append(table(rows, frac([0.5, 3.4, 2.6]), borders=LINE, mar=(10, 90, 10, 90)))
-    out.append(page_break())
-    out.append(opener(None, 'الْمُحْتَوَى', 'Contents', COLOR, sub_en=True))
-    rows = [[Cell(p(run(getattr(u, 'label', 'الْوَحْدَةُ ' + ar(u.no)), 15), after=0)), Cell(p(run(u.title, 17, True), after=0)),
-             Cell(p(run(u.sub, 15), after=0))] for u in us]
-    out.append(table(rows, frac([1.5, 2.2, 3.5]), borders=('dotted', 8, 'line'), mar=(10, 90, 10, 90)))
-    return ''.join(out)
+    return KD.student_front(us, F)
 
 
 def student_back(us):

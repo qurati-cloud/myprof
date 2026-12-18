@@ -3,8 +3,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from engine import e, ar, SCI, INS, render_ex, Ex  # noqa: E402
-from activities import ACTIVITIES  # noqa: E402
+from engine import e, ar, render_ex, Ex, BOOK1_INS  # noqa: E402
+import frontkit as K  # noqa: E402
 from adult1.data import GROUPS, LETTERS  # noqa: E402
 from adult1.sentences_data import S  # noqa: E402
 
@@ -103,6 +103,11 @@ FINAL_INTRO = [
     'النموذج (أ) للصف، و(ب) و(ج) للإعادة والغائبين.',
 ]
 
+SUMMARY_HEAD = ['الأسبوع', 'العنوان', 'الموضوع', 'القراءة والتراكيب', 'المحادثة', 'الإملاء']
+WEEK_MODEL_TITLE = 'نموذج الأسبوع: ١٢ حصة (قراءة ٤، كتابة ٣، إملاء ١، محادثة ٢، تعبير ١، مراجعة ١)'
+WEEK_MODEL_HEAD = ['الحصة', 'العلم', 'وحدات الحروف (١–٧)', 'وحدات الجمل (٩–١٥)']
+INS_KEYS = BOOK1_INS
+
 GRADEBOOK2_HEAD = ['#', 'الاسم', 'متوسط الوحدات /١٠٠', 'ش١', 'ش٢', 'ش٣', 'ش٤', 'النهائي كتابي /٧٠', 'النهائي شفهي /٣٠', 'المشاركة /١٠', 'الدرجة النهائية', 'النتيجة']
 GRADE_FORMULA = 'الدرجة النهائية = ٠٫٢ × متوسط الوحدات (من ١٠٠) + ٠٫٣ × متوسط الشهور + ٠٫٤ × النهائي + المشاركة (من ١٠).'
 
@@ -151,83 +156,31 @@ RUBRICS = [
 ]
 
 
+_C = sys.modules[__name__]
+
+
 def t_section(title, body):
-    return f'<section class="page t-body"><div class="unit-open" style="--c:#0e7490"><div class="num">دليل المعلم</div><h1 style="font-size:28pt">{e(title)}</h1></div>{body}</section>'
+    return K.t_section(title, body)
 
 
 def table(head, rows, widths=None):
-    th = ''.join(f'<th>{e(h)}</th>' for h in head)
-    trs = ''.join('<tr>' + ''.join(f'<td>{c}</td>' for c in r) + '</tr>' for r in rows)
-    return f'<table class="plain"><tr>{th}</tr>{trs}</table>'
-
-
-def week_of(u):
-    return u.no
+    return K.table(head, rows, widths)
 
 
 def teacher_front(units):
-    out = []
-    # 1 — introduction
-    intro = [f'<p>{f"<b>{e(a)}</b> " if a else ""}{e(b)}</p>' for a, b in INTRO]
-    out.append(t_section('المقدمة وطريقة استعمال الدليل', ''.join(intro) + '<h3>مبادئ تعليم الكبار في هذا الكتاب</h3><ol>' + ''.join(f'<li>{e(x)}</li>' for x in ADULT_PRINCIPLES) + '</ol>'))
-    # 2 — goals
-    body = '<h3>الأهداف العامة للكتاب</h3><ol>' + ''.join(f'<li>{e(g)}</li>' for g in BOOK_GOALS) + '</ol>'
-    body += '<h3>الأهداف بحسب العلوم</h3>' + table(['العلم', 'الأهداف'], [(f'<b>{e(a)}</b>', e(b)) for a, b in STRAND_GOALS])
-    body += '<h3>مخرجات التعلم في نهاية الكتاب (يستطيع المتعلم أن...)</h3><ol>' + ''.join(f'<li>{e(x)}</li>' for x in OUTCOMES) + '</ol>'
-    out.append(t_section('أهداف الكتاب كلها', body))
-    # 3 — content summary
-    rows = [tuple(f'<b>{e(c)}</b>' if i == 1 else e(c) for i, c in enumerate(r)) for r in summary_rows(units)]
-    out.append(t_section('ملخص ما سيدرسه المتعلم', '<p>كل أسبوع وحدة واحدة باثنتي عشرة حصة. الجدول يلخص المحتوى الأساسي لكل أسبوع.</p>' +
-                         table(['الأسبوع', 'العنوان', 'الموضوع', 'القراءة والتراكيب', 'المحادثة', 'الإملاء'], rows)))
-    # 4 — timetable and weekly model
-    tt = [tuple(e(c) for c in r) for r in timetable_rows(units)]
-    body = table(['الأسبوع', 'الشهر', 'الوحدة', 'التقويم'], tt)
-    body += '<h3>نموذج الأسبوع: ١٢ حصة (قراءة ٤، كتابة ٣، إملاء ١، محادثة ٢، تعبير ١، مراجعة ١)</h3>'
-    body += table(['الحصة', 'العلم', 'وحدات الحروف (١–٧)', 'وحدات الجمل (٩–١٥)'], [tuple(e(c) for c in r) for r in WEEK_MODEL])
-    out.append(t_section('الخطة الزمنية وتوزيع الحصص', body))
-    # 5 — active lesson cycle
-    body = '<p>كل خطة في هذا الدليل مبنية على دورة الحصة النشطة الآتية. المدد تقريبية، ومجموعها ٤٥ دقيقة.</p>'
-    body += table(['المرحلة', 'ما يفعله المعلم'], [(f'<b>{e(a)}</b>', e(b)) for a, b in CYCLE])
-    body += ('<h3>رموز كتاب الطالب</h3>' + table(['الرمز', 'العلم', 'English'], [(SCI[k][3], e(SCI[k][1]), f'<span class="latin">{e(SCI[k][4])}</span>') for k in SCI]))
-    body += ('<h3>تعليمات التمارين في كتاب الطالب</h3>' + table(['الرمز', 'التعليمة', 'English'],
-                                                               [(v[0], e(v[1]), f'<span class="latin">{e(v[2])}</span>') for k, v in INS.items() if k not in ('banner',)]))
-    out.append(t_section('دورة الحصة النشطة', body))
-    # 6 — activities
-    rows = [(ar(i), f'<b>{e(n)}</b>', e(g), e(m), e(h), e(v)) for i, (n, g, m, h, v) in enumerate(ACTIVITIES, 1)]
-    out.append(t_section('دليل الأنشطة والألعاب', '<p>تشير الخطط إلى هذه الأنشطة بأرقامها. يتعلم المعلم النشاط مرة واحدة ثم يستعمله في الكتاب كله.</p>' +
-                         table(['رقم', 'النشاط', 'هدفه', 'الوسائل', 'طريقته', 'تنويع'], rows)))
-    # 7 — assessment
-    body = '<h3>أنواع التقويم</h3>' + table(['النوع', 'متى', 'العلامة', 'الأداة'], ASSESS_TYPES)
-    body += '<h3>الدرجة النهائية للكتاب (من ١٠٠)</h3><ul>' + ''.join(f'<li>{e(x)}</li>' for x in GRADE_WEIGHTS) + '</ul>'
-    body += ''.join(f'<p><b>{e(a)}</b> {e(b)}</p>' for a, b in PASS_RULES)
-    body += '<h3>معايير التصحيح</h3>'
-    for t, rows in RUBRICS:
-        body += f'<h4>{e(t)}</h4>' + table(['المعيار', 'العلامة', 'الوصف'], [(e(a), e(b), e(c)) for a, b, c in rows])
-    body += f'<p class="small">{e(RUBRIC_NOTE)}</p>'
-    out.append(t_section('التقويم وتوزيع العلامات', body))
-    return ''.join(out)
+    return K.teacher_front(units, _C)
 
 
 def gradebook(units):
-    nums = [u.no for u in units if not u.review]
-    head = ['#', 'الاسم'] + [f'و{ar(n)}' for n in nums]
-    rows = [(ar(i), '') + tuple('' for _ in nums) for i in range(1, 16)]
-    t1 = table(head, rows)
-    head2 = GRADEBOOK2_HEAD
-    rows2 = [(ar(i),) + tuple('' for _ in head2[1:]) for i in range(1, 16)]
-    t2 = table(head2, rows2)
-    css = '<style>.gb td{height:9mm}</style>'
-    return (css + f'<section class="page t-body gb"><h2>سجل العلامات (١): اختبارات الوحدات (من ٢٠)</h2>{t1}</section>'
-            f'<section class="page t-body gb"><h2>سجل العلامات (٢): الشهور والنهائي والدرجة النهائية</h2>{t2}'
-            f'<p class="small">{e(GRADE_FORMULA)}</p></section>')
+    return K.gradebook(units, _C)
 
 
 def month_intro_items(when):
-    return [('متى؟', when)] + MONTH_NOTES
+    return K.month_intro_items(when, _C)
 
 
 def month_intro(n, title, when):
-    return t_section(title, ''.join(f'<p><b>{e(a)}</b> {e(b)}</p>' for a, b in month_intro_items(when)))
+    return K.month_intro(title, when, _C)
 
 
 # ------------------------------------------------------------ student pages
@@ -242,22 +195,7 @@ STUDENT_INTRO = [
 
 
 def student_front(units):
-    out = ['<section class="page"><div class="unit-open"><h1>إِلَى الْمُتَعَلِّمِ</h1><div class="sub">To the learner</div></div>']
-    out.append('<div class="text" style="--sc:#1f6feb">' + ''.join(f'<p style="margin:0 0 2mm">{e(a)}<br><span class="en" style="font-size:10pt">{e(b)}</span></p>' for a, b in STUDENT_INTRO) + '</div>')
-    out.append('<h2>كَيْفَ أَسْتَعْمِلُ كِتَابِي؟ <span class="en">How to use this book</span></h2>')
-    cells = ''.join(f'<div class="cell" style="--sc:var({SCI[k][2]})"><span class="emo">{SCI[k][3]}</span><span class="w" style="font-size:20pt">{e(SCI[k][0])}</span>'
-                    f'<span class="g en">{e(SCI[k][4])}</span></div>' for k in SCI)
-    out.append(f'<div class="grid" style="grid-template-columns:repeat(3,1fr)">{cells}</div>')
-    keys = STUDENT_KEYS
-    out.append('<table class="plain" style="margin-top:4mm">' + ''.join(f'<tr><td style="font-size:18pt;width:1%">{INS[k][0]}</td><td style="font-size:19pt">{e(INS[k][1])}</td>'
-                                                                          f'<td class="en" style="font-size:9pt">{e(INS[k][2])}</td></tr>' for k in keys) + '</table></section>')
-    rows = []
-    for u in units:
-        lab = getattr(u, 'label', 'الْوَحْدَةُ ' + ar(u.no))
-        rows.append(f'<tr><td style="width:1%;white-space:nowrap">{e(lab)}</td><td><b>{e(u.title)}</b></td><td>{e(u.sub)}</td></tr>')
-    out.append('<section class="page"><div class="unit-open"><h1>الْمُحْتَوَى</h1><div class="sub">Contents</div></div>'
-               f'<table class="plain toc" style="font-size:17pt">{"".join(rows)}</table></section>')
-    return ''.join(out)
+    return K.student_front(units, _C)
 
 
 def student_back(units):

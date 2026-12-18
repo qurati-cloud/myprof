@@ -362,13 +362,37 @@ def render_ex(ex, n, sc, letters=None, header=True, base=17):
             out.append(line_rule())
     elif k == 'odd':
         out.append(grid_rows([[NUM(i)] + tile_specs(opts, 23, 220) for i, (opts, _a) in enumerate(it, 1)]))
+    elif k == 'conj':
+        head, blanks = kw['head'], set(kw.get('blanks', ()))
+        if kw.get('verb'):
+            out.append(p(run(kw['verb'], 20, True, sc), keep_next=True, after=40))
+        rows = [[Cell(p(run(h, 14, True), align='center', after=0), fill='F2F5FA', valign='center') for h in head]]
+        for r, (lab, forms) in enumerate(it):
+            rows.append([Cell(p(run(lab, 15, color='muted'), align='center', after=0), valign='center')] +
+                        [Cell(p(rich(f, 21) if (r, c) not in blanks else run(NBSP, 21), align='center', after=0), valign='center')
+                         for c, f in enumerate(forms)])
+        widths = [2000] + even(len(head) - 1, CW - 2000)
+        out.append(table(rows, widths, borders=LINE, header_rows=1, heights=[None] + [(620, 'atLeast')] * len(it), mar=(10, 80, 10, 80)))
+    elif k == 'mark':
+        for i, (x, _a) in enumerate(it, 1):
+            out.append(p(num(i) + run(x, 22), after=160))
+    elif k == 'classify':
+        words = [w for w, _c in it]
+        random.Random(kw.get('seed', 5)).shuffle(words)
+        out.append(inline([SP(200)] + tile_specs(words, 19), frame=('single', 12, '8A94A6')))
+        out.append(p(run(NBSP, 4), after=0, line=(80, 'exact')))
+        heads = kw['heads']
+        n_rows = max(sum(1 for _w, c in it if c == i) for i in range(len(heads)))
+        rows = [[Cell(p(run(h, 15, True), align='center', after=0), fill='F2F5FA') for h in heads]]
+        rows += [[Cell(p(run(NBSP, 20), after=0)) for _h in heads] for _ in range(n_rows)]
+        out.append(table(rows, even(len(heads)), borders=LINE, heights=[None] + [(600, 'atLeast')] * n_rows))
     elif k == 'vowel':
         items = [p(num(i) + run(b, 34), after=40) for i, (b, _a) in enumerate(it, 1)]
         out.append(two_cols(items, 3))
     else:
         raise ValueError(k)
     xml = ''.join(out)
-    return xml if k in FLOW else keep_together(xml)
+    return xml if k in FLOW or kw.get('flow') else keep_together(xml)
 
 
 # ---------------------------------------------------------------- headings and boxes

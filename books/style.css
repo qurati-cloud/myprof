@@ -115,3 +115,7 @@ table.plain th{background:#eef2f8}
 .stamp{display:inline-block;border:1.5px solid #1a7f37;color:#1a7f37;border-radius:2mm;padding:0 2mm;font-size:11pt;margin-right:2mm}
 .small{font-size:12pt}
 .center{text-align:center}
+.conj td{font-size:22pt;line-height:1.45;height:11mm}
+.conj td.p{font-size:16pt;color:var(--muted);white-space:nowrap}
+.conj th{font-size:14pt}
+.verb-h{font-size:20pt;font-weight:bold;color:var(--sc,#1f6feb);margin-bottom:1mm}
