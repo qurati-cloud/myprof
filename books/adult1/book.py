@@ -28,7 +28,12 @@ _cache = {}
 def units():
     if 'u' not in _cache:
         from enrich import enrich
-        _cache['u'] = enrich(letter_units() + marks_units() + [week8()] + sentence_units() + [week16()], early=range(1, 9), book_no=1)
+        from adult1.bank import BANK
+        us = letter_units() + marks_units() + [week8()] + sentence_units() + [week16()]
+        for u in us:
+            if u.no in BANK:
+                u.bank = BANK[u.no]
+        _cache['u'] = enrich(us, early=range(1, 9), book_no=1)
     return _cache['u']
 
 

@@ -287,7 +287,7 @@ def render_ex(ex, n, sc, letters=None, header=True, base=17):
             out.append(line_rule(True))
     elif k == 'copy':
         for x in it:
-            out.append(p(run(x, 28), keep_next=True, after=0))
+            out.append(p(run(x, 28) if isinstance(x, str) else run(x[0] + '   ', 28) + en(x[1], 9), keep_next=True, after=0))
             out.append(line_rule(True))
             if ex.ins == 'copy2':  # sentences: two lines each
                 out.append(line_rule(True))

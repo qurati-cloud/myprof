@@ -5,6 +5,7 @@ python3 check_tashkeel.py out/adult1-student.html
 A letter needs a mark (haraka, sukun, shadda or tanween) unless it is: alif, alif maqsura or alif madda;
 waw after damma or yaa after kasra (madd); the lam of «ال» before a doubled (shamsi) letter;
 a lone letter or letter shape (letter cards, forms, labels); or a waw/alif in the plural «ـوا».
+The name of Allah is written as the author writes it: «اللهُ، اللهِ».
 """
 import re
 import sys
@@ -41,7 +42,12 @@ class Text(HTMLParser):
             self.chunks.append(data)
 
 
+JALALA = re.compile('^(?:[وفب][\u064e\u0650]?)?الله[\u064e\u064f\u0650]$')  # the author writes «اللهُ / اللهِ» without marks on the lams
+
+
 def problems(word):
+    if JALALA.match(word):
+        return []
     letters = [(i, c) for i, c in enumerate(word) if AR.match(c)]
     if len(letters) <= 1 or 'ـ' in word:
         return []

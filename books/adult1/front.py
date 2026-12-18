@@ -189,7 +189,7 @@ def month_intro(n, title, when):
 STUDENT_INTRO = [
     ('مَرْحَبًا بِكَ!', 'Welcome!'),
     ('هَذَا كِتَابُكَ الْأَوَّلُ فِي الْعَرَبِيَّةِ.', 'This is your first Arabic book.'),
-    ('فِي سِتَّةَ عَشَرَ أُسْبُوعًا تَقْرَأُ، وَتَكْتُبُ، وَتَتَكَلَّمُ بِإِذْنِ اللَّهِ.', 'In sixteen weeks you will read, write and speak, God willing.'),
+    ('فِي سِتَّةَ عَشَرَ أُسْبُوعًا تَقْرَأُ، وَتَكْتُبُ، وَتَتَكَلَّمُ بِإِذْنِ اللهِ.', 'In sixteen weeks you will read, write and speak, God willing.'),
     ('اِسْتَمِعْ كُلَّ يَوْمٍ، وَاقْرَأْ كُلَّ يَوْمٍ، وَاكْتُبْ كُلَّ يَوْمٍ.', 'Listen, read and write every day (15–20 minutes at home).'),
     ('نَحْنُ نَتَعَلَّمُ مَعًا.', 'We learn together.'),
 ]

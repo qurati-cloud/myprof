@@ -121,7 +121,38 @@ def build_letter_unit(no):
     kws = '، '.join(f'{LETTERS[x][1]} {LETTERS[x][2]}' for x in L)
     wl = [w for w, _e, _g in words]
     rnd.shuffle(wl)
+    gloss = {w: g for w, _e, g in words}
     word_cells = [(w, emo, g) for w, emo, g in words][:12]
+    # No exercise repeats another: a word goes to one practice exercise of the unit (connect, split, dictation,
+    # missing, copy); only when the unit has run out of words may it come back, and never in the same kind.
+    practised, by_kind = set(), {}
+
+    def take(kind, n):
+        mine = by_kind.setdefault(kind, set())
+        fresh = [w for w in wl if w not in practised]
+        again = [w for w in wl if w in practised and w not in mine]
+        out = (fresh + again)[:n]
+        if len(out) < n:
+            return []
+        practised.update(out)
+        mine.update(out)
+        return out
+
+    used_chains = set()
+
+    def fresh_chains(r, n):
+        """Letter pairs for a practice exercise, never the same pair twice in the unit."""
+        out, tries = [], 0
+        while len(out) < n and tries < 2000:
+            tries += 1
+            c = chains(r, L, known, 1)[0]
+            if c not in used_chains:
+                used_chains.add(c)
+                out.append(c)
+        return out
+
+    def join_ins(items):
+        return 'connect' if all(i in wl for i in items) else 'join'
     sentences = [s for s in FATHA_SENTENCES if set(bare(s).replace(' ', '').replace('.', '')) <= set(known)]
 
     def steps(*rows):
@@ -197,8 +228,8 @@ def build_letter_unit(no):
                             [(f'ما الفرق بين {L[0]} و{(SIMILAR.get(L[0], "") or "؟")[0]}؟', 'عدد النقاط أو مكانها / المخرج')],
                             homework='قراءة التمرين ٣ مرتين.'))
     # 6: writing group B + connect
-    conn6 = wl[:3] if len(wl) >= 3 else chains(rnd, L, known, 3)
-    exs = [Ex('forms', B), Ex('circle', hunt), Ex('trace', B + [fs(x) for x in B[:2]], rep=4), Ex('connect', conn6)]
+    conn6 = take('connect', 3) or fresh_chains(rnd, 3)
+    exs = [Ex('forms', B), Ex('circle', hunt), Ex('trace', B + [fs(x) for x in B[:2]], rep=4), Ex('connect', conn6, ins=join_ins(conn6))]
     plan = dict(materials='سبورة مسطرة، بطاقات حروف.',
                 steps=steps(
                     ('٥ د', 'تهيئة', f'{act(3)} بالحروف {lname(B)}.'),
@@ -224,7 +255,7 @@ def build_letter_unit(no):
     # 8: words
     exs = [Ex('grid', [(w, '', _g) for w, emo, _g in word_cells], cols=4, ins='words'),
            Ex('match', [(w, _g) for w, emo, _g in word_cells[:5]], seed=no),
-           Ex('split', wl[:4])]
+           Ex('split', take('split', 4) or wl[:4])]
     if no == 4:
         exs.append(Ex('grid', sentences[:8], cols=2, ins='sentences'))
     plan = dict(materials='بطاقات الكلمات وصورها.',
@@ -238,8 +269,9 @@ def build_letter_unit(no):
     sessions.append(Session('qiraa', 'أَقْرَأُ كَلِمَاتٍ', 'أن يقرأ المتعلم كلمات من ثلاثة أحرف بالفتحة ويفهم معناها.', exs, plan,
                             [(f'يقرأ المتعلم: {w}', w) for w in wl[:3]], homework='قراءة التمرين ١ لأحد أفراد الأسرة.'))
     # 9: dictation
-    dic = [fs(x) for x in rnd.sample(L, 4)] + (wl[3:7] if len(wl) >= 7 else chains(rnd, L, known, 4))
-    exs = [Ex('dictation', dic), Ex('missing', missing_items(rnd, wl if len(wl) >= 6 else wl + chains(rnd, L, known, 6), 6, known))]
+    dic = [fs(x) for x in rnd.sample(L, 4)] + (take('dictation', 4) or fresh_chains(rnd, 4))
+    mis9 = take('missing', 6) or (take('missing', 3) + fresh_chains(rnd, 3))
+    exs = [Ex('dictation', dic), Ex('missing', missing_items(rnd, mis9, 6, known))]
     plan = dict(materials='سبورة، أوراق صغيرة.',
                 steps=steps(
                     ('٥ د', 'تهيئة', f'{act(8)} على السبورة.'),
@@ -252,19 +284,22 @@ def build_letter_unit(no):
     sessions.append(Session('imla', 'أَسْمَعُ وَأَكْتُبُ', 'أن يكتب المتعلم ما يسمعه من حروف ومقاطع وكلمات.', exs, plan,
                             [(f'يملي المعلم: {d}', d) for d in dic[:2]], homework='كتابة كلمات الإملاء الخاطئة ثلاث مرات.'))
     # 10: copy words
-    cw = wl[:4] if len(wl) >= 4 else wl + chains(rnd, L, known, 4 - len(wl))
-    conn10 = (wl[4:8] if len(wl) >= 8 else (wl + chains(rnd, L, known, 8))[4:8])
-    exs = [Ex('copy', cw, ins='copy5'), Ex('memory', cw), Ex('connect', conn10)]
+    cw = take('copy', 4)
+    cw_words = bool(cw)
+    cw = [(w, gloss[w]) for w in cw] if cw else fresh_chains(rnd, 4)
+    conn10 = take('connect', 4) or fresh_chains(rnd, 4)
+    exs = [Ex('copy', cw, ins='copy5' if cw_words else 'copy5s'), Ex('memory', [x if isinstance(x, str) else x[0] for x in cw], ins='memory' if cw_words else 'memory_l'),
+           Ex('connect', conn10, ins=join_ins(conn10))]
     plan = dict(materials='كراسة خط.',
                 steps=steps(
                     ('٥ د', 'تهيئة', 'كتابة سريعة لحروف الوحدة على السبورة من المتعلمين.'),
-                    ('٢٠ د', 'تطبيق موجه', 'التمرين ١: ينقل المتعلم كل كلمة خمس مرات على السطر. يتابع المعلم الاتصال والمسافة بين الكلمات وجلوس الحروف على السطر.'),
-                    ('١٠ د', 'الكتابة من الذاكرة', 'التمرين ٢: يغلق المتعلم الكتاب على التمرين ١ (يطوي الصفحة) ويكتب الكلمات من ذاكرته، ثم يفتح ويقارن ويصحح بقلم ملون.'),
+                    ('٢٠ د', 'تطبيق موجه', f'التمرين ١: ينقل المتعلم {"كل كلمة" if cw_words else "كل مقطع"} خمس مرات على السطر. يتابع المعلم الاتصال والمسافة بين الكلمات وجلوس الحروف على السطر.'),
+                    ('١٠ د', 'الكتابة من الذاكرة', f'التمرين ٢: يغلق المتعلم الكتاب على التمرين ١ (يطوي الصفحة) ويكتب {"الكلمات" if cw_words else "الأحرف"} من ذاكرته، ثم يفتح ويقارن ويصحح بقلم ملون.'),
                     ('٥ د', 'تطبيق', 'التمرين ٣: الوصل، ثم يقرأ الزملاء كلمات بعضهم.'),
                     ('٥ د', 'ختام', f'{act(6)} بكلمتين.')),
             diff='للمتعثر: ينقل كلمتين فقط بإتقان. للمتقدم: يكتب الكلمات من الذاكرة ثم يقارن.')
     sessions.append(Session('kitaba', 'أَنْقُلُ وَأَصِلُ', 'أن ينقل المتعلم الكلمات بخط واضح ويصل حروفها.', exs, plan,
-                            [(f'يكتب المتعلم {cw[0]} من الذاكرة', cw[0])], homework='نقل التمرين ١ مرة أخرى في الكراسة.'))
+                            [(f'يكتب المتعلم {cw0} من الذاكرة', cw0) for cw0 in [cw[0] if isinstance(cw[0], str) else cw[0][0]]], homework='نقل التمرين ١ مرة أخرى في الكراسة.'))
     # 11: expression
     exs = [Ex('talk', cv['talk']), Ex('write', [], title='اُكْتُبِ اسْمَكَ.', en='Write your name.', prompt='اِسْمِي:', n=2)]
     plan = dict(materials='صور، بطاقات بأسماء المتعلمين يكتبها المعلم.',
@@ -280,8 +315,8 @@ def build_letter_unit(no):
                             homework='كتابة الاسم خمس مرات، وقوله لأحد الجيران أو الزملاء بالعربية.'))
     # 12: review
     rv = random.Random(no * 7)
-    exs = [Ex('listen_circle', listen_items(rv, L, known, 4)), Ex('connect', (wl + chains(rv, L, known, 3))[-3:], ins='join'),
-           Ex('missing', missing_items(rv, wl if len(wl) >= 3 else chains(rv, L, known, 3), 3, known)),
+    exs = [Ex('listen_circle', listen_items(rv, L, known, 4)), Ex('connect', fresh_chains(rv, 3), ins='join'),
+           Ex('missing', missing_items(rv, take('missing', 3) or fresh_chains(rv, 3), 3, known)),
            Ex('syll', [fs(x) for x in L] + (wl[:5] if wl else []), cols=4, ins='read_aloud'),
            Ex('game', ['بِنْغُو الْحُرُوفِ'])]
     plan = dict(materials='شبكات البنغو، نسخ من اختبار الوحدة.',
@@ -313,6 +348,7 @@ def build_letter_unit(no):
     unit.exams = [unit_exam(no, m, no * 31 + i, L, words, known) for i, m in enumerate(['أ', 'ب', 'ج'])]
     unit.words = wl
     unit.letters = L
+    unit.bank = [(w, g) for w, _e, g in words[12:]]  # the unit's words not shown in session 8: met first when copied
     return unit
 
 

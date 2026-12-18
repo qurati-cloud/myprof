@@ -67,10 +67,11 @@ INS = {
     'copy5s': ('✍️', 'اُنْقُلْ كُلَّ مَقْطَعٍ ٥ مَرَّاتٍ عَلَى السَّطْرِ.', 'Copy each syllable 5 times on the line.'),
     'copy2': ('✍️', 'اُنْقُلْ كُلَّ جُمْلَةٍ مَرَّتَيْنِ.', 'Copy each sentence twice on the lines.'),
     'memory': ('🧠', 'اُكْتُبْ كَلِمَاتِ التَّمْرِينِ السَّابِقِ مِنْ مَحْفُوظِكَ.', 'Write the words from the previous exercise from memory.'),
-    'tr_from': ('🌍', 'تَرْجِمْ إِلَى لُغَتِكَ: الْإِنْجِلِيزِيَّةِ أَوِ الْفَرَنْسِيَّةِ.', 'Translate into your language: English or French.'),
-    'tr_to': ('🌍', 'تَرْجِمْ إِلَى الْعَرَبِيَّةِ. اِخْتَرِ الْإِنْجِلِيزِيَّةَ أَوِ الْفَرَنْسِيَّةَ.', 'Translate into Arabic. Choose English or French.'),
-    'tr_text_to': ('🌍', 'تَرْجِمِ الْجُمَلَ إِلَى الْعَرَبِيَّةِ: اِخْتَرِ الْإِنْجِلِيزِيَّةَ أَوِ الْفَرَنْسِيَّةَ.', 'Translate the sentences into Arabic: choose English or French.'),
-    'tr_text_from': ('🌍', 'تَرْجِمِ الْجُمَلَ إِلَى لُغَتِكَ: الْإِنْجِلِيزِيَّةِ أَوِ الْفَرَنْسِيَّةِ.', 'Translate the sentences into your language: English or French.'),
+    'memory_l': ('🧠', 'اُكْتُبْ أَحْرُفَ التَّمْرِينِ السَّابِقِ مِنْ مَحْفُوظِكَ.', 'Write the letters from the previous exercise from memory.'),
+    'tr_from': ('', 'تَرْجِمْ إِلَى لُغَتِكَ: الْإِنْجِلِيزِيَّةِ أَوِ الْفَرَنْسِيَّةِ.', 'Translate into your language: English or French.'),
+    'tr_to': ('', 'تَرْجِمْ إِلَى الْعَرَبِيَّةِ. اِخْتَرِ الْإِنْجِلِيزِيَّةَ أَوِ الْفَرَنْسِيَّةَ.', 'Translate into Arabic. Choose English or French.'),
+    'tr_text_to': ('', 'تَرْجِمِ الْجُمَلَ إِلَى الْعَرَبِيَّةِ: اِخْتَرِ الْإِنْجِلِيزِيَّةَ أَوِ الْفَرَنْسِيَّةَ.', 'Translate the sentences into Arabic: choose English or French.'),
+    'tr_text_from': ('', 'تَرْجِمِ الْجُمَلَ إِلَى لُغَتِكَ: الْإِنْجِلِيزِيَّةِ أَوِ الْفَرَنْسِيَّةِ.', 'Translate the sentences into your language: English or French.'),
     'join': ('🔗', 'صِلِ الْحُرُوفَ.', 'Join the letters.'),
     'match': ('🔗', 'صِلْ كُلَّ كَلِمَةٍ بِمَعْنَاهَا.', 'Match each word with its meaning.'),
     'choose': ('⭕', 'اِخْتَرِ الْجَوَابَ الصَّحِيحَ.', 'Choose the correct answer.'),
@@ -83,7 +84,7 @@ INS = {
     'rule': ('💡', 'أَتَعَلَّمُ.', 'I learn.'),
     'talk': ('💬', 'اُنْظُرْ إِلَى الصُّورَةِ، وَتَكَلَّمْ.', 'Look at the picture and speak.'),
     'roleplay': ('🎭', 'مَثِّلْ مَعَ زَمِيلِكَ.', 'Role-play with a partner.'),
-    'game': ('🧩', 'نَلْعَبُ مَعًا.', "Let's play."),
+    'game': ('', 'نَلْعَبُ مَعًا.', "Let's play."),
     'banner': ('🏁', 'اِخْتِبَارٌ.', 'Test.'),
     'selfcheck': ('⭐', 'مَاذَا تَعَلَّمْتُ؟', 'What have I learned?'),
     'write': ('✍️', 'اُكْتُبْ.', 'Write.'),
@@ -98,7 +99,7 @@ INS = {
 BOOK1_INS = ['listen', 'read', 'read_aloud', 'syll', 'words', 'sentences', 'forms', 'circle', 'listen_circle', 'connect', 'split', 'missing',
              'trace', 'copy', 'dictation', 'match', 'choose', 'complete', 'reorder', 'qa', 'text', 'dialogue', 'vocab', 'rule', 'talk',
              'roleplay', 'game', 'banner', 'selfcheck', 'write', 'tf', 'transform', 'odd', 'vowel',
-             'copy5', 'copy5s', 'memory', 'tr_from', 'tr_to', 'tr_text_to', 'tr_text_from']
+             'copy5', 'copy5s', 'memory', 'memory_l', 'join', 'tr_from', 'tr_to', 'tr_text_to', 'tr_text_from']
 TAGS = re.compile(r'<[^>]+>')
 
 # meanings of the key words on the letter cards (written, not pictured)
@@ -265,7 +266,9 @@ def render_ex(ex, n, letters=None, header=True):
             out.append(f'<div class="avoid"><div class="trace"><span class="model">{e(x)}</span> ' + ' '.join(e(x) for _ in range(rep)) + '</div>' + lines(1, True) + '</div>')
     elif k == 'copy':
         n_lines = 2 if ex.ins == 'copy2' else 1
-        out.append(''.join(f'<div class="avoid"><div class="big">{e(x)}</div>{lines(n_lines, True)}</div>' for x in it))
+        out.append(''.join(f'<div class="avoid"><div class="big">{e(x)}</div>{lines(n_lines, True)}</div>' if isinstance(x, str) else
+                           f'<div class="avoid"><div class="big">{e(x[0])} <span class=en style="font-size:9pt">{e(x[1])}</span></div>{lines(n_lines, True)}</div>'
+                           for x in it))
     elif k == 'tr_from':
         out.append('<ol class="items">' + ''.join(f'<li><span class="big" style="min-width:45mm">{e(a)}</span> ← <div class="wline" style="flex:1"></div></li>' for a, _g in it) + '</ol>')
     elif k == 'tr_to':
