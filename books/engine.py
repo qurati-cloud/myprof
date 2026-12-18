@@ -76,7 +76,7 @@ INS = {
     'match': ('🔗', 'صِلْ كُلَّ كَلِمَةٍ بِمَعْنَاهَا.', 'Match each word with its meaning.'),
     'choose': ('⭕', 'اِخْتَرِ الْجَوَابَ الصَّحِيحَ.', 'Choose the correct answer.'),
     'complete': ('🧩', 'أَكْمِلْ بِكَلِمَةٍ مِنَ الْمُرَبَّعِ.', 'Complete with a word from the box.'),
-    'reorder': ('🔀', 'رَتِّبِ الْكَلِمَاتِ لِتُكَوِّنَ جُمْلَةً.', 'Put the words in order to make a sentence.'),
+    'reorder': ('🔀', 'رَتِّبِ الْكَلِمَاتِ لِتُؤَلِّفَ جُمْلَةً.', 'Put the words in order to make a sentence.'),
     'qa': ('❓', 'أَجِبْ عَنِ الْأَسْئِلَةِ.', 'Answer the questions.'),
     'text': ('🎧', 'اِسْتَمِعْ، ثُمَّ اقْرَأْ.', 'Listen, then read.'),
     'dialogue': ('🎭', 'اِسْتَمِعْ إِلَى الْحِوَارِ، ثُمَّ مَثِّلْهُ مَعَ زَمِيلِكَ.', 'Listen to the dialogue, then act it out with a partner.'),
