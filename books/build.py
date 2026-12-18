@@ -18,7 +18,8 @@ def main():
     out.mkdir(exist_ok=True)
     if not (ROOT / 'fonts' / 'TraditionalArabic.ttf').exists():
         print('warning: books/fonts/TraditionalArabic.ttf is missing; the PDF will use a fallback font')
-    for edition, html in (('student', book.student_html()), ('teacher', book.teacher_html())):
+    from engine import bilingual
+    for edition, html in (('student', bilingual(book.student_html())), ('teacher', bilingual(book.teacher_html()))):
         f = out / f'{name}-{edition}.html'
         f.write_text(html, encoding='utf-8')
         print('wrote', f)

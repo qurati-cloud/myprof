@@ -230,7 +230,7 @@ def student_back(units):
     for n in glossary_units():
         sp = U[n]
         cells = ''.join(f'<div class="avoid" style="display:flex;justify-content:space-between;border-bottom:1px dotted var(--line)">'
-                        f'<span style="font-size:16pt">{emo} {e(w)}</span><span class="en" style="font-size:9pt;align-self:center">{e(g)}</span></div>' for w, emo, g in sp['vocab'])
+                        f'<span style="font-size:16pt">{e(w)}</span><span class="en" style="font-size:9pt;align-self:center">{e(g)}</span></div>' for w, emo, g in sp['vocab'])
         out.append(f'<h3 style="break-after:avoid">الْوَحْدَةُ {ar(n)}: {e(sp["title"])}</h3><div class="cols2">{cells}</div>')
     out.append('</section>')
     c1, c2, c3, c4 = CERTIFICATE

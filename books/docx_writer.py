@@ -137,10 +137,13 @@ def run(text, size=17, bold=False, color=None, outline=False, bdr=None, shd=None
 
 
 def en(text, size=8, color='muted'):
-    """A small English gloss, kept left-to-right (the trailing LRM keeps its full stop in place)."""
+    """A small gloss in English and French, kept left-to-right (the trailing LRM keeps its full stop in place).
+    Every English line has its French (books/fr.py); a missing one stops the build."""
     if not text:
         return ''
-    return f'<w:r>{rpr(size, False, color, EN, False)}<w:t xml:space="preserve"> {escape(text)}\u200e</w:t></w:r>'
+    from fr import fr
+    both = f'{text} · {fr(text)}' if fr(text) != text else text
+    return f'<w:r>{rpr(size, False, color, EN, False)}<w:t xml:space="preserve"> {escape(both)}\u200e</w:t></w:r>'
 
 
 def br():

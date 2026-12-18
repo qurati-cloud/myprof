@@ -104,14 +104,14 @@ def month1(model):
     rnd = random.Random(101 + ord(model))
     words = [w for w, _e, _g in FATHA_VERBS]
     rnd.shuffle(words)
-    em = [(w, emo) for w, emo, _g in FATHA_VERBS if emo]
+    em = [(w, _g) for w, emo, _g in FATHA_VERBS if _g]
     rnd.shuffle(em)
     secs = [
         ExamSec('اسمع وضع دائرة حول الحرف', 10, Ex('listen_circle', listen_items(rnd, rnd.sample(KNOWN, 10), KNOWN, 10)), 'علامة لكل إجابة صحيحة.'),
         ExamSec('صل الحروف واكتب الكلمة', 12, Ex('connect', words[:6]), 'علامتان لكل كلمة؛ علامة واحدة إذا صح الوصل وأخطأ في حرف واحد.'),
         ExamSec('قطع الكلمة إلى حروف', 8, Ex('split', words[6:10]), 'علامتان لكل كلمة؛ علامة واحدة إذا أخطأ في حرف واحد.'),
         ExamSec('اكتب الحرف الناقص', 12, Ex('missing', missing_items(rnd, words[10:30], 6, KNOWN)), 'علامتان لكل حرف صحيح بحركته.'),
-        ExamSec('صل الكلمة بصورتها', 6, Ex('match', em[:6], seed=ord(model)), 'علامة لكل وصلة صحيحة.'),
+        ExamSec('صل الكلمة بمعناها', 6, Ex('match', em[:6], seed=ord(model)), 'علامة لكل وصلة صحيحة.'),
         ExamSec('الإملاء', 16, Ex('dictation', [fs(x) for x in rnd.sample(KNOWN, 2)] + words[30:36]),
                 'علامتان لكل عنصر؛ علامة واحدة إذا أخطأ في حرف أو حركة واحدة.'),
         ExamSec('النسخ بخط واضح', 6, Ex('copy', rnd.sample(FATHA_SENTENCES, 2)), '٣ علامات لكل جملة: شكل الحروف ووصلها ١، الحركات ١، المسافات والنقطة ١.'),
@@ -131,7 +131,7 @@ def month2(model):
     P = [p for n in (5, 6, 7) for p in SPECS[n]['parts']]
     contrast = [c for p in P for c in p['contrast']]
     words = [w for p in P for w, _e, _g in p['words']]
-    em = [(w, emo) for p in P for w, emo, _g in p['words']]
+    em = [(w, _g) for p in P for w, emo, _g in p['words']]
     sents = [s for n in (5, 6, 7) for s in SPECS[n]['sentences']]
     rnd.shuffle(words)
     rnd.shuffle(em)
@@ -141,7 +141,7 @@ def month2(model):
         ExamSec('اسمع واكتب الحركات', 12, Ex('vowel', vowel_items(rnd, words, 6), title='اِسْتَمِعْ، وَاكْتُبِ الْحَرَكَاتِ عَلَى الْكَلِمَةِ.', en='Listen and add the vowels.'),
                 'علامتان لكل كلمة مشكولة كلها صحيحًا؛ علامة واحدة إذا أخطأ في حركة واحدة.'),
         ExamSec('اكتب الحرف الناقص بحركته', 12, Ex('missing', marks_missing(rnd, words[6:], 6)), 'علامتان لكل إجابة.'),
-        ExamSec('صل الكلمة بصورتها', 6, Ex('match', em[:6], seed=ord(model) + 3), 'علامة لكل وصلة.'),
+        ExamSec('صل الكلمة بمعناها', 6, Ex('match', em[:6], seed=ord(model) + 3), 'علامة لكل وصلة.'),
         ExamSec('صل الحروف واكتب الكلمة', 8, Ex('connect', rnd.sample(fw, 2) + words[12:14]), 'علامتان لكل كلمة؛ علامة إذا صح الوصل وأخطأ في حرف أو حركة.'),
         ExamSec('الإملاء', 20, Ex('dictation', words[14:20] + rnd.sample(sents, 2)),
                 'علامتان ونصف لكل عنصر؛ تُخصم نصف علامة لكل خطأ في حرف أو حركة، ولا تقل علامة العنصر عن الصفر.'),

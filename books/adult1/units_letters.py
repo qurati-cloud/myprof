@@ -222,8 +222,8 @@ def build_letter_unit(no):
     sessions.append(Session('muhadatha', cv['topic'] + ' (٢)', 'أن يسأل المتعلم ويجيب في الموقف دون النظر إلى الكتاب.', exs, plan,
                             [(f'يسأل المعلم: {cv["d2"][2][1]}', cv['d2'][3][1])], homework='تسجيل الحوار صوتيًا على الهاتف مع زميل.'))
     # 8: words
-    exs = [Ex('grid', [(w, emo) for w, emo, _g in word_cells], cols=4, ins='words'),
-           Ex('match', [(w, emo) for w, emo, _g in word_cells[:5]], seed=no),
+    exs = [Ex('grid', [(w, '', _g) for w, emo, _g in word_cells], cols=4, ins='words'),
+           Ex('match', [(w, _g) for w, emo, _g in word_cells[:5]], seed=no),
            Ex('split', wl[:4])]
     if no == 4:
         exs.append(Ex('grid', sentences[:8], cols=2, ins='sentences'))

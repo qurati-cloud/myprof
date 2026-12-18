@@ -81,7 +81,7 @@ def week8():
     sessions.append(Session('qiraa', 'أُرَاجِعُ الْحُرُوفَ وَالْحَرَكَاتِ', 'أن يقرأ المتعلم الحروف كلها بالحركات والمدود والسكون بلا تردد.', exs, plan,
                             [('يقرأ المتعلم: صَ صِ صُ صَا صُو صِي أَصْ', 'صحيح الحركات'), ('يقرأ المتعلم: ظَ ظِ ظُ', 'تمييز الظاء من الزاي والذال')],
                             homework='قراءة الجدول كله مرة في اليوم.'))
-    exs = [Ex('grid', [(w, emo) for w, emo, _g in rnd.sample(words, 12)], cols=4, ins='words'), Ex('grid', rnd.sample(sents, 8), cols=2, ins='read_aloud')]
+    exs = [Ex('grid', [(w, '', _g) for w, emo, _g in rnd.sample(words, 12)], cols=4, ins='words'), Ex('grid', rnd.sample(sents, 8), cols=2, ins='read_aloud')]
     plan = dict(materials='بطاقات الكلمات والجمل.', steps=[
         ('٥ د', 'تهيئة', f'{act(16)}.'),
         ('١٥ د', 'الكلمات', 'التمرين ١: قراءة فردية متسلسلة، ثم يغطي المتعلمون الصور ويقرؤون.'),

@@ -74,7 +74,7 @@ def build_unit(no):
 
     # 2 — reading: comprehension and reading aloud
     exs = [Ex('qa', sp['qa']), Ex('grid', list(sp['text'][1]), cols=1, ins='read_aloud'),
-           Ex('match', [(w, emo) for w, emo, _g in rnd.sample(V, 6)], seed=no)]
+           Ex('match', [(w, _g) for w, emo, _g in rnd.sample(V, 6)], seed=no)]
     plan = dict(materials='بطاقات جمل النص، ساعة توقيت.', steps=[
         ('٥ د', 'تهيئة', f'{act(23)}: يشير المعلم إلى كلمات الأمس فيقرؤها المتعلمون ويستعملونها في جملة.'),
         ('١٥ د', 'أسئلة النص', 'التمرين ١: يبحث المتعلم عن الجواب في النص ويضع تحته خطًا، ثم يجيب شفهيًا بجملة تامة، ثم كتابة. يركز المعلم على تحويل الضمير في الجواب (قَالَ سَامِي: أَنَا... ← هُوَ...).'),

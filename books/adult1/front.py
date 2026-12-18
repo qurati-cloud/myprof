@@ -207,7 +207,7 @@ def student_back(units):
     for n in range(9, 16):
         sp = S[n]
         cells = ''.join(f'<div class="avoid" style="display:flex;justify-content:space-between;border-bottom:1px dotted var(--line)">'
-                        f'<span style="font-size:19pt">{emo} {e(w)}</span><span class="en" style="font-size:9pt;align-self:center">{e(g)}</span></div>' for w, emo, g in sp['vocab'])
+                        f'<span style="font-size:19pt">{e(w)}</span><span class="en" style="font-size:9pt;align-self:center">{e(g)}</span></div>' for w, emo, g in sp['vocab'])
         out.append(f'<h3 style="break-after:avoid">الْوَحْدَةُ {ar(n)}: {e(sp["title"])}</h3><div class="cols2">{cells}</div>')
     out.append('</section>')
     out.append('<section class="page"><div class="cover" style="height:250mm;--c:#b35900"><div class="series">شَهَادَةُ إِتْمَامٍ</div>'

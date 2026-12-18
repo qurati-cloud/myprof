@@ -37,7 +37,7 @@ def student_back(us):
         for i in range(0, len(vs), 2):
             r = []
             for w, emo, g in vs[i:i + 2]:
-                r += [Cell(p(run(f'{emo} {w}', 17), after=0), borders=dot), Cell(p(en(g, 9), after=0), borders=dot, valign='center')]
+                r += [Cell(p(run(w, 17), after=0), borders=dot), Cell(p(en(g, 9), after=0), borders=dot, valign='center')]
             while len(r) < 4:
                 r.append(Cell(p(run(NBSP, 8), after=0)))
             rows.append(r)

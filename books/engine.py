@@ -59,11 +59,11 @@ INS = {
     'listen_circle': ('🎧', 'اِسْتَمِعْ، وَضَعْ دَائِرَةً حَوْلَ مَا تَسْمَعُ.', 'Listen and circle what you hear.'),
     'connect': ('🔗', 'صِلِ الْحُرُوفَ، وَاكْتُبِ الْكَلِمَةَ.', 'Join the letters and write the word.'),
     'split': ('✂️', 'قَطِّعِ الْكَلِمَةَ إِلَى حُرُوفٍ.', 'Split the word into letters.'),
-    'missing': ('🧩', 'اُكْتُبِ الْحَرْفَ النَّاقِصَ.', 'Write the missing letter.'),
+    'missing': ('📝', 'اُكْتُبِ الْحَرْفَ النَّاقِصَ.', 'Write the missing letter.'),
     'trace': ('✍️', 'مَرِّرِ الْقَلَمَ عَلَى الْحُرُوفِ، ثُمَّ اكْتُبْ.', 'Trace, then write.'),
     'copy': ('✍️', 'اُنْقُلْ فِي السَّطْرِ.', 'Copy on the line.'),
     'dictation': ('📝', 'اُكْتُبْ مَا تَسْمَعُ.', 'Write what you hear.'),
-    'match': ('🔗', 'صِلْ كُلَّ كَلِمَةٍ بِصُورَتِهَا.', 'Match each word with its picture.'),
+    'match': ('🔗', 'صِلْ كُلَّ كَلِمَةٍ بِمَعْنَاهَا.', 'Match each word with its meaning.'),
     'choose': ('⭕', 'اِخْتَرِ الْجَوَابَ الصَّحِيحَ.', 'Choose the correct answer.'),
     'complete': ('🧩', 'أَكْمِلْ بِكَلِمَةٍ مِنَ الْمُرَبَّعِ.', 'Complete with a word from the box.'),
     'reorder': ('🔀', 'رَتِّبِ الْكَلِمَاتِ لِتُكَوِّنَ جُمْلَةً.', 'Put the words in order to make a sentence.'),
@@ -74,7 +74,7 @@ INS = {
     'rule': ('💡', 'أَتَعَلَّمُ.', 'I learn.'),
     'talk': ('💬', 'اُنْظُرْ إِلَى الصُّورَةِ، وَتَكَلَّمْ.', 'Look at the picture and speak.'),
     'roleplay': ('🎭', 'مَثِّلْ مَعَ زَمِيلِكَ.', 'Role-play with a partner.'),
-    'game': ('🎲', 'نَلْعَبُ مَعًا.', "Let's play."),
+    'game': ('🧩', 'نَلْعَبُ مَعًا.', "Let's play."),
     'banner': ('🏁', 'اِخْتِبَارٌ.', 'Test.'),
     'selfcheck': ('⭐', 'مَاذَا تَعَلَّمْتُ؟', 'What have I learned?'),
     'write': ('✍️', 'اُكْتُبْ.', 'Write.'),
@@ -90,6 +90,15 @@ BOOK1_INS = ['listen', 'read', 'read_aloud', 'syll', 'words', 'sentences', 'form
              'trace', 'copy', 'dictation', 'match', 'choose', 'complete', 'reorder', 'qa', 'text', 'dialogue', 'vocab', 'rule', 'talk',
              'roleplay', 'game', 'banner', 'selfcheck', 'write', 'tf', 'transform', 'odd', 'vowel']
 TAGS = re.compile(r'<[^>]+>')
+
+# meanings of the key words on the letter cards (written, not pictured)
+KEY_EN = {
+    'بَابٌ': 'door', 'تُفَّاحَةٌ': 'apple', 'ثَعْلَبٌ': 'fox', 'جَمَلٌ': 'camel', 'حِصَانٌ': 'horse', 'خُبْزٌ': 'bread',
+    'دَجَاجَةٌ': 'hen', 'ذُرَةٌ': 'corn', 'رَجُلٌ': 'man', 'زَرَافَةٌ': 'giraffe', 'سَمَكَةٌ': 'fish', 'شَمْسٌ': 'sun',
+    'صُنْدُوقٌ': 'box', 'ضِفْدَعٌ': 'frog', 'طَائِرَةٌ': 'plane', 'ظَرْفٌ': 'envelope', 'عِنَبٌ': 'grapes', 'غَيْمَةٌ': 'cloud',
+    'فِيلٌ': 'elephant', 'قَمَرٌ': 'moon', 'كِتَابٌ': 'book', 'لَيْمُونٌ': 'lemon', 'مَوْزٌ': 'bananas', 'نَحْلَةٌ': 'bee',
+    'هَاتِفٌ': 'phone', 'وَرْدَةٌ': 'rose', 'يَدٌ': 'hand', 'أَرْنَبٌ': 'rabbit',
+}
 
 ALEF_LABELS = ['أ', 'ب', 'ج', 'د', 'هـ', 'و', 'ز', 'ح', 'ط', 'ي', 'ك', 'ل']
 
@@ -154,8 +163,8 @@ def grid(cells, cols):
 
 
 def word_cell(w, emo='', gloss=''):
-    return (f'<div class="cell">{f"<span class=emo>{emo}</span>" if emo else ""}<span class="w">{e(w)}</span>'
-            f'{f"<span class=\'g en\'>{e(gloss)}</span>" if gloss else ""}</div>')
+    return (f'<div class="cell"><span class="w">{e(w)}</span>'
+            f'{f"<span class=en>{e(gloss)}</span>" if gloss else ""}</div>')
 
 
 def lines(n, tall=False):
@@ -197,7 +206,7 @@ def render_ex(ex, n, letters=None, header=True):
         for l in it:
             name, kwd, emo = letters[l]
             cells.append(f'<div class="card"><div class="huge">{e(l)}</div><div class="name">{e(name)}</div>'
-                         f'<div class="kw">{emo} {e(kwd)}</div></div>')
+                         f'<div class="kw">{e(kwd)} <span class=en>{e(KEY_EN.get(kwd, ""))}</span></div></div>')
         out.append(grid(cells, min(len(it), ex.cols)))
     elif k == 'forms':
         rows = ['<tr><th>الْحَرْفُ</th><th>وَحْدَهُ</th><th>فِي الْأَوَّلِ</th><th>فِي الْوَسَطِ</th><th>فِي الْآخِرِ</th></tr>']
@@ -254,10 +263,10 @@ def render_ex(ex, n, letters=None, header=True):
         right = list(range(len(it)))
         rnd.shuffle(right)
         rows = []
-        for i, (w, emo) in enumerate(it):
+        for i, (w, _g) in enumerate(it):
             j = right[i]
             rows.append(f'<div class="m-a">{ar(i + 1)}. {e(w)}</div><div class="dot">• • •</div>'
-                        f'<div class="m-b">{ALEF_LABELS[i]}. {it[j][1]}</div>')
+                        f'<div class="m-b">{ALEF_LABELS[i]}. <span class=en>{e(it[j][1])}</span></div>')
         out.append(f'<div class="match">{"".join(rows)}</div>')
     elif k == 'choose':
         lis = []
@@ -307,7 +316,7 @@ def render_ex(ex, n, letters=None, header=True):
         out.append(f'<div class="game" style="background:#ecfeff;border-color:var(--test)">{kw.get("icon", "🏁")} <b>{e(it[0])}</b>'
                    + ''.join(f'<br>{e(x)}' for x in it[1:]) + '</div>')
     elif k == 'game':
-        out.append(f'<div class="game">🎲 <b>{e(it[0])}</b>{f"<br>{e(it[1])}" if len(it) > 1 else ""}</div>')
+        out.append(f'<div class="game">🧩 <b>{e(it[0])}</b>{f"<br>{e(it[1])}" if len(it) > 1 else ""}</div>')
     elif k == 'selfcheck':
         out.append('<ul class="check">' + ''.join(f'<li>{e(x)} <span class="smileys">😀 🙂 😐</span></li>' for x in it) + '</ul>')
     elif k == 'write':
@@ -523,3 +532,30 @@ def teacher_unit(u, letters):
     for x in u.exams:
         p.append(exam_html(x, letters))
     return ''.join(p)
+
+
+EN_SPAN = re.compile(r'(<(span|td) class="?en"?[^>]*>)(.*?)(</\2>)', re.S)
+
+
+def bilingual(page):
+    """Add the French after every English gloss of a finished HTML page (books/fr.py; a missing one stops the build)."""
+    from fr import fr
+
+    def add(m):
+        inner = m.group(3)
+        if '<' in inner or not inner.strip():
+            return m.group(0)
+        if ' · ' in inner and inner.split(' · ', 1)[0] in ('قِرَاءَةٌ',):
+            return m.group(0)
+        parts = inner.split(' · ')
+        last = html.unescape(parts[-1]).strip()
+        try:
+            f = fr(last)
+        except KeyError:
+            if re.search('[A-Za-z]', last):
+                raise
+            return m.group(0)
+        if f == last:
+            return m.group(0)
+        return m.group(1) + inner + ' · ' + e(f) + m.group(4)
+    return EN_SPAN.sub(add, page)

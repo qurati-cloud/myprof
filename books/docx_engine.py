@@ -5,7 +5,7 @@ Every function here mirrors one in engine.py, so the HTML/PDF and the Word files
 import random
 import re
 
-from engine import SCI, ALEF_LABELS, NONJOIN, ar, clusters, key_text, marks_word, ins_parts, ORAL_SHEET, Ex
+from engine import KEY_EN, SCI, ALEF_LABELS, NONJOIN, ar, clusters, key_text, marks_word, ins_parts, ORAL_SHEET, Ex
 from docx_writer import p, run, en, br, Cell, table, box_table, CW, even, frac, line_rule, page_break, text_width, NBSP
 
 HL = re.compile(r'<span class=hl>(.*?)</span>')
@@ -91,10 +91,8 @@ def cards(cells, ncols, gap=140, vgap=110, total=CW):
 
 
 def word_cell(w, emo='', gloss=''):
-    c = ''
-    if emo:
-        c += p(run(emo, 18), align='center', after=0)
-    c += p(run(w, 26), align='center', after=0)
+    """A word and its meaning in English and French. No picture: the meaning is written (the author's choice)."""
+    c = p(run(w, 26), align='center', after=0)
     if gloss:
         c += p(en(gloss, 7), align='center', after=0)
     return Cell(c, fill='FBFCFE', borders=sides(LINE), valign='center')
@@ -234,7 +232,8 @@ def render_ex(ex, n, sc, letters=None, header=True, base=17):
         for l in it:
             name, kwd, emo = letters[l]
             cells.append(Cell(p(run(l, 60, color=sc), align='center', after=0, line=(1500, 'exact')) +
-                              p(run(name, 18), align='center', after=0) + p(run(f'{emo} {kwd}', 17), align='center', after=0),
+                              p(run(name, 18), align='center', after=0) + p(run(kwd, 17), align='center', after=0) +
+                              p(en(KEY_EN.get(kwd, ''), 7), align='center', after=0),
                               borders=sides(('single', 16, sc)), valign='center'))
         out.append(cards(cells, min(len(it), ex.cols)))
     elif k == 'forms':
@@ -293,11 +292,11 @@ def render_ex(ex, n, sc, letters=None, header=True, base=17):
         right = list(range(len(it)))
         rnd.shuffle(right)
         rows = []
-        for i, (w, _emo) in enumerate(it):
+        for i, (w, _g) in enumerate(it):
             j = right[i]
             rows.append([Cell(p(run(f'{ar(i + 1)}. {w}', 24), align='center', after=0), borders=sides(LINE), valign='center'),
                          Cell(p(run('• • •', 14, color='8A94A6'), align='center', after=0), valign='center'),
-                         Cell(p(run(f'{ALEF_LABELS[i]}. {it[j][1]}', 22), align='center', after=0), borders=sides(LINE), valign='center')])
+                         Cell(p(run(f'{ALEF_LABELS[i]}. ', 18) + en(it[j][1], 11, None), align='center', after=0), borders=sides(LINE), valign='center')])
         out.append(spaced(rows, frac([1, 0.45, 1]), 60))
     elif k == 'choose':
         out.append(grid_rows([[NUM(i), T(q, 21), SP(250)] + tile_specs(opts, 19) for i, (q, opts, _a) in enumerate(it, 1)]))
@@ -343,7 +342,7 @@ def render_ex(ex, n, sc, letters=None, header=True, base=17):
         c = p(run(kw.get('icon', '🏁') + ' ', 17) + run(it[0], 17, True), after=0) + ''.join(p(run(x, 17), after=0) for x in it[1:])
         out.append(box_table(c, fill='ECFEFF', border=('single', 12, 'test')))
     elif k == 'game':
-        c = p(run('🎲 ', 17) + run(it[0], 17, True), after=0) + (p(run(it[1], 17), after=0) if len(it) > 1 else '')
+        c = p(run('🧩 ', 17) + run(it[0], 17, True), after=0) + (p(run(it[1], 17), after=0) if len(it) > 1 else '')
         out.append(box_table(c, fill='FFF8E6', border=('single', 12, 'E3B341')))
     elif k == 'selfcheck':
         for x in it:

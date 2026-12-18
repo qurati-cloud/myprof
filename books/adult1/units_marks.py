@@ -194,7 +194,7 @@ def build_marks_unit(no):
         exs = [Ex('rule', p['rule'], head=p['rule_head']),
                Ex('syll', p['sylls'], cols=7 if len(p['sylls']) > 14 else 6),
                Ex('listen_circle', listen_pairs(rnd, p['contrast'], 5)),
-               Ex('grid', [(w, emo) for w, emo, _g in p['words']], cols=4, ins='words')]
+               Ex('grid', [(w, '', _g) for w, emo, _g in p['words']], cols=4, ins='words')]
         plan = std_plan('read', p['short'],
                         'التمرين ٢ بالقراءة المتدرجة؛ ثم التمرين ٣: يقرأ المعلم من المفتاح، والمتعلمون يحيطون ما يسمعون. ثم التمرين ٤: كلمات مع الصور، يشرح المعلم المعنى بالإشارة.',
                         [1, 2], 'للمتعثر: يقرأ المقاطع بإصبعه مع زميل متقدم. للمتقدم: يقرأ الكلمات بلا صور ويضع كل كلمة في جملة شفهية.',
@@ -237,7 +237,7 @@ def build_marks_unit(no):
     sessions.append(Session('muhadatha', cv['topic'] + ' (٢)', 'أن يسأل المتعلم ويجيب في الموقف بطلاقة.', exs, plan,
                             [(f'يسأل المعلم: {cv["d2"][0][1]}', cv['d2'][1][1])], homework='تسجيل الحوار صوتيًا.'))
     match_w = rnd.sample([x for p in P for x in p['words'] if x[1]], 6)
-    exs = [Ex('grid', sp['sentences'], cols=2, ins='sentences'), Ex('match', [(w, emo) for w, emo, _g in match_w], seed=no),
+    exs = [Ex('grid', sp['sentences'], cols=2, ins='sentences'), Ex('match', [(w, _g) for w, emo, _g in match_w], seed=no),
            Ex('split', rnd.sample(allwords, 3))]
     plan = std_plan('read', 'الجمل', f'التمرين ١ بالقراءة المتدرجة: صدى ثم جماعي ثم أزواج ثم فردي. ثم التمرينان ٢ و٣.', [10, 17],
                     'للمتعثر: جملتان فقط. للمتقدم: يمثل الجملة ويقرؤها زملاؤه.')
