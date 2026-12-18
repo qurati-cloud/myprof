@@ -22,6 +22,8 @@ def cover(edition, number, name, meta, color=COLOR):
 def teacher_front(us, C):
     out = []
     body = ''.join(para(a, b) for a, b in C.INTRO) + h3('مبادئ تعليم الكبار في هذا الكتاب') + olist(C.ADULT_PRINCIPLES)
+    from teaching import PRINCIPLES_60
+    body += h3('الحصة ذات الستين دقيقة وما يتكرر في كل حصة') + olist(PRINCIPLES_60)
     out.append(t_section('المقدمة وطريقة استعمال الدليل', body))
     body = (h3('الأهداف العامة للكتاب') + olist(C.BOOK_GOALS) + h3('الأهداف بحسب العلوم')
             + plain(['العلم', 'الأهداف'], C.STRAND_GOALS, frac([1, 4]), bold_col=0)
@@ -35,7 +37,7 @@ def teacher_front(us, C):
             + h3(C.WEEK_MODEL_TITLE)
             + plain(C.WEEK_MODEL_HEAD, C.WEEK_MODEL, frac([0.6, 0.9, 2.5, 2.5])))
     out.append(t_section('الخطة الزمنية وتوزيع الحصص', body))
-    body = (para('', 'كل خطة في هذا الدليل مبنية على دورة الحصة النشطة الآتية. المدد تقريبية، ومجموعها ٤٥ دقيقة.')
+    body = (para('', 'كل خطة في هذا الدليل مبنية على دورة الحصة النشطة الآتية. المدد تقريبية، ومجموعها ستون دقيقة (ساعة كاملة).')
             + plain(['المرحلة', 'ما يفعله المعلم'], C.CYCLE, frac([1.3, 4]), bold_col=0)
             + h3('رموز كتاب الطالب') + plain(['الرمز', 'العلم', 'English'], [(SCI[k][3], SCI[k][1], SCI[k][4]) for k in SCI], frac([0.6, 2, 2]))
             + h3('تعليمات التمارين في كتاب الطالب')

@@ -111,10 +111,18 @@ def enrich_session(unit, s, i, st, book_no):
         sylls = list(dict.fromkeys(y for y in sylls if any(c in '\u064e\u064f\u0650' for c in y)))
         if len(sylls) < 3:  # a writing session: the letters just taught, each with its vowel
             sylls = [l + '\u064e' for ex in s.exs if ex.kind == 'forms' for l in ex.items if l != 'ا']
-        if 'copy' not in kinds and (readable or len(sylls) >= 3):
-            words = [w for w, _g in pick(readable, 4, i + unit.no)] if len(readable) >= 3 else sylls[:6]
+        # no repetition: a word is copied once per unit, and translated once per unit
+        copied = unit.__dict__.setdefault('_copied', set())
+        translated = unit.__dict__.setdefault('_translated', set())
+        fresh = [x for x in readable if x[0] not in copied]
+        sylls = [y for y in sylls if y not in copied]
+        words = []
+        if 'copy' not in kinds:
+            words = [w for w, _g in pick(fresh, 4, i + unit.no)] if len(fresh) >= 3 else sylls[:6]
+        if words:
             if len(words) >= 3:
-                s.exs.append(Ex('copy', words, ins='copy5' if len(readable) >= 3 else 'copy5s'))
+                copied.update(words)
+                s.exs.append(Ex('copy', words, ins='copy5' if len(fresh) >= 3 else 'copy5s'))
                 s.exs.append(Ex('memory', words))
                 a, b = n0 + 1, n0 + 2
                 added.append((mins(8), 'نسخ وكتابة من الذاكرة',
@@ -129,7 +137,9 @@ def enrich_session(unit, s, i, st, book_no):
         elif tr and any(x.kind == 'text' for x in s.exs) and getattr(unit, '_tr_from_done', False) is False and i > 1:
             text_kind = 'tr_text_from'
             unit._tr_from_done = True
-        pool = [p for p in readable if p[1]]
+        pool = [p for p in readable if p[1] and p[0] not in translated and p[0] not in words]
+        cap = 1 if unit.no in st.early else 2  # word translations per direction in one unit
+        done = unit.__dict__.setdefault('_tr_count', {'tr_from': 0, 'tr_to': 0})
         if text_kind:
             n = len(s.exs) + 1
             if text_kind == 'tr_text_to':
@@ -144,16 +154,25 @@ def enrich_session(unit, s, i, st, book_no):
                               'يقرأ بعض المتعلمين ترجماتهم، ويبيّن المعلم أن الترجمة الجيدة تنقل المعنى لا الكلمات واحدة واحدة.'))
         elif len(pool) >= 4 and s.sci not in ('muraja',):
             n = len(s.exs) + 1
-            if (i + unit.no) % 2:
+            want = 'tr_from' if (i + unit.no) % 2 else 'tr_to'
+            if done[want] >= cap:
+                want = 'tr_to' if want == 'tr_from' else 'tr_from'
+            if done[want] >= cap:
+                want = None
+            if want == 'tr_from':
                 items = pick(pool, 5, i * 3 + unit.no, avoid=shown)
                 if len(items) >= 4:
+                    done['tr_from'] += 1
+                    translated.update(w for w, _g in items)
                     s.exs.append(Ex('tr_from', items))
                     added.append((mins(7), 'ترجمة',
                                   f'التمرين {ar(n)}: يترجم المتعلم الكلمات العربية إلى لغته (الإنجليزية أو الفرنسية، يختار هو). '
                                   'يقرأ كل متعلم ترجمته، ويستعمل المعلم المفتاح للتصحيح. الهدف فهم المعنى لا الترجمة الحرفية.'))
-            else:
+            elif want == 'tr_to':
                 items = pick(pool, 5, i * 5 + unit.no, avoid=shown)
                 if len(items) >= 4:
+                    done['tr_to'] += 1
+                    translated.update(w for w, _g in items)
                     s.exs.append(Ex('tr_to', items))
                     added.append((mins(7), 'ترجمة إلى العربية',
                                   f'التمرين {ar(n)}: يقرأ المتعلم الكلمة بلغته (الإنجليزية أو الفرنسية، يختار هو) ويكتبها بالعربية مشكولة. '

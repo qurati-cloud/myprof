@@ -21,7 +21,8 @@ def table(head, rows, widths=None):
 def teacher_front(units, C):
     out = []
     intro = [f'<p>{f"<b>{e(a)}</b> " if a else ""}{e(b)}</p>' for a, b in C.INTRO]
-    out.append(t_section('المقدمة وطريقة استعمال الدليل', ''.join(intro) + '<h3>مبادئ تعليم الكبار في هذا الكتاب</h3><ol>' + ''.join(f'<li>{e(x)}</li>' for x in C.ADULT_PRINCIPLES) + '</ol>'))
+    out.append(t_section('المقدمة وطريقة استعمال الدليل', ''.join(intro) + '<h3>مبادئ تعليم الكبار في هذا الكتاب</h3><ol>' + ''.join(f'<li>{e(x)}</li>' for x in C.ADULT_PRINCIPLES) + '</ol>'
+                       + '<h3>الحصة ذات الستين دقيقة وما يتكرر في كل حصة</h3><ol>' + ''.join(f'<li>{e(x)}</li>' for x in __import__('teaching').PRINCIPLES_60) + '</ol>'))
     body = '<h3>الأهداف العامة للكتاب</h3><ol>' + ''.join(f'<li>{e(g)}</li>' for g in C.BOOK_GOALS) + '</ol>'
     body += '<h3>الأهداف بحسب العلوم</h3>' + table(['العلم', 'الأهداف'], [(f'<b>{e(a)}</b>', e(b)) for a, b in C.STRAND_GOALS])
     body += '<h3>مخرجات التعلم في نهاية الكتاب (يستطيع المتعلم أن...)</h3><ol>' + ''.join(f'<li>{e(x)}</li>' for x in C.OUTCOMES) + '</ol>'
@@ -34,7 +35,7 @@ def teacher_front(units, C):
     body += f'<h3>{e(C.WEEK_MODEL_TITLE)}</h3>'
     body += table(C.WEEK_MODEL_HEAD, [tuple(e(c) for c in r) for r in C.WEEK_MODEL])
     out.append(t_section('الخطة الزمنية وتوزيع الحصص', body))
-    body = '<p>كل خطة في هذا الدليل مبنية على دورة الحصة النشطة الآتية. المدد تقريبية، ومجموعها ٤٥ دقيقة.</p>'
+    body = '<p>كل خطة في هذا الدليل مبنية على دورة الحصة النشطة الآتية. المدد تقريبية، ومجموعها ستون دقيقة (ساعة كاملة).</p>'
     body += table(['المرحلة', 'ما يفعله المعلم'], [(f'<b>{e(a)}</b>', e(b)) for a, b in C.CYCLE])
     body += ('<h3>رموز كتاب الطالب</h3>' + table(['الرمز', 'العلم', 'English'], [(SCI[k][3], e(SCI[k][1]), f'<span class="latin">{e(SCI[k][4])}</span>') for k in SCI]))
     body += ('<h3>تعليمات التمارين في كتاب الطالب</h3>' + table(['الرمز', 'التعليمة', 'English'],

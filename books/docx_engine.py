@@ -94,7 +94,7 @@ def raw_lat(text, size):
     """A line of English or French as the learner reads it (left to right, not a small gloss)."""
     from docx_writer import rpr, EN
     from xml.sax.saxutils import escape
-    return f'<w:r>{rpr(size, False, None, EN, False)}<w:t xml:space="preserve">{escape(text)}</w:t></w:r>'
+    return f'<w:r>{rpr(size, False, None, EN, False)}<w:t xml:space="preserve">\u200e{escape(text)}\u200e</w:t></w:r>'
 
 
 def word_cell(w, emo='', gloss=''):
@@ -466,7 +466,7 @@ def student_unit(u, letters):
 
 # ---------------------------------------------------------------- teacher
 
-TS = 14.5  # teacher body size
+TS = 15  # teacher body size (larger, easier to read)
 
 
 def lbl(name, text, sc, size=TS):
@@ -492,6 +492,11 @@ def plan(i, s):
         body.append(table(rows, [1000, CW - 1000 - 300], borders=LINE, mar=(20, 90, 20, 90)))
     if pl.get('activity'):
         body.append(lbl('النشاط المقترح:', pl['activity'], sc))
+    from teaching import methods
+    ms = methods(s)
+    if ms:
+        mc = p(run('💡 طرق التدريس في هذه الحصة', TS, True, sc), after=20) + ''.join(p(run('•  ' + m, 13.5), after=20) for m in ms)
+        body.append(box_table(mc, fill='FFFBEA', border=('single', 8, 'E3B341'), mar=(60, 160, 60, 160)))
     if pl.get('diff'):
         body.append(lbl('مراعاة الفروق:', pl['diff'], sc))
     if pl.get('tips'):
@@ -506,7 +511,8 @@ def plan(i, s):
             body.append(p(num(q_i, 12) + run(q + '   ', 13.5) + run(f'← الإجابة: {a}', 12, True, 'green'), after=20))
     if s.homework:
         body.append(lbl('الواجب:', s.homework, sc))
-    head = Cell(p(run(f'{icon} الحصة {ar(i)} — {tname}: {s.title}', 16, True, 'white'), style='Heading3', keep_next=True, after=0, before=0),
+    head = Cell(p(run(f'{icon} الحصة {ar(i)} — {tname}: {s.title}', 17, True, 'white') + run('   ⏱ ٦٠ دقيقة', 13, False, 'white'),
+                  style='Heading3', keep_next=True, after=0, before=0),
                 fill=sc, mar=(40, 200, 40, 200))
     rows = [[head], [Cell(''.join(body), mar=(80, 150, 80, 150))]]
     return (p(run(NBSP, 4), after=0, line=(120, 'exact'), keep_next=True)
@@ -602,7 +608,7 @@ def teacher_unit(u, letters, with_exams=True):
         out.append(para('الوسائل العامة:', '، '.join(u.materials)))
     for n in u.t_notes:
         out.append(p(run('📌 ' + n, 13, color='muted'), after=60))
-    out += [plan(i, s) for i, s in enumerate(u.sessions, 1)]
+    out += [(page_break() if i > 1 else '') + plan(i, s) for i, s in enumerate(u.sessions, 1)]
     if with_exams:
         out += [exam(x, letters) for x in u.exams]
     return ''.join(out)

@@ -97,7 +97,8 @@ INS = {
 }
 BOOK1_INS = ['listen', 'read', 'read_aloud', 'syll', 'words', 'sentences', 'forms', 'circle', 'listen_circle', 'connect', 'split', 'missing',
              'trace', 'copy', 'dictation', 'match', 'choose', 'complete', 'reorder', 'qa', 'text', 'dialogue', 'vocab', 'rule', 'talk',
-             'roleplay', 'game', 'banner', 'selfcheck', 'write', 'tf', 'transform', 'odd', 'vowel']
+             'roleplay', 'game', 'banner', 'selfcheck', 'write', 'tf', 'transform', 'odd', 'vowel',
+             'copy5', 'copy5s', 'memory', 'tr_from', 'tr_to', 'tr_text_to', 'tr_text_from']
 TAGS = re.compile(r'<[^>]+>')
 
 # meanings of the key words on the letter cards (written, not pictured)
@@ -557,8 +558,12 @@ def teacher_unit(u, letters):
         p.append(f'<div><b>الوسائل العامة:</b> {e("، ".join(u.materials))}</div>')
     for n in u.t_notes:
         p.append(f'<div class="note">📌 {e(n)}</div>')
+    from teaching import methods
     for i, s in enumerate(u.sessions, 1):
-        p.append(plan_html(i, s, u))
+        ms = methods(s)
+        mbox = ('<div class="note" style="background:#fffbea;border:1px solid #e3b341;padding:2mm 4mm"><b>💡 طرق التدريس في هذه الحصة</b><ul>'
+                + ''.join(f'<li>{e(m)}</li>' for m in ms) + '</ul></div>') if ms else ''
+        p.append(f'<div style="break-before:{"page" if i > 1 else "auto"}">' + plan_html(i, s, u) + mbox + '</div>')
     p.append('</section>')
     for x in u.exams:
         p.append(exam_html(x, letters))
