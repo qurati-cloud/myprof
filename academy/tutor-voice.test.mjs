@@ -73,3 +73,13 @@ test('notes about pronouns are kept (الضمير is not a vowel mark)', async (
   const r = applyGradingPolicy({ verdict: 'errors', corrected: 'هِيَ طَالِبَةٌ', notes: ['الضمير «هِيَ» للمؤنث'] }, { gradeMarks: false, gradePunctuation: false, gradeSpelling: false, task: '' }, 'هو طالبة');
   assert.equal(r.notes.length, 1);
 });
+
+test('letter names may be masculine or feminine, and the approved model text is shown', async () => {
+  const { applyGradingPolicy, gradingFocus } = await import('../worker/src/academy-tutor.js');
+  const task = 'أَشِرْ إِلَى الْبَاءِ، وَقُلْ: هَذِهِ بَاءٌ.';
+  const ctx = { ...gradingFocus({ level: 1, title: 'الباء', objectives: [] }, { type: 'freeExpression' }), task };
+  const m = applyGradingPolicy({ verdict: 'errors', corrected: 'أَشِرْ إِلَى البَاءِ وَقُلْ هَذِهِ بَاءٌ', notes: ['«هَذِهِ» مؤنث'] }, ctx, 'اشر الى الباء وقل هذا باء');
+  assert.equal(m.verdict, 'correct');
+  const same = applyGradingPolicy({ verdict: 'correct', corrected: 'أَشِّرْ إِلَى الْبَاءِ', notes: [] }, ctx, 'أشر إلى الباء، وقل: هذه باء');
+  assert.equal(same.corrected, task);
+});

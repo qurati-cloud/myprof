@@ -42,8 +42,11 @@ const SPELL_TOPIC = /همز|الْهَمْز|المربوطة|الْمَرْبُ
 export function skeleton(text, keepSpelling = false) {
   let t = String(text).normalize("NFC").replace(/[\u064B-\u0652\u0670\u0640]/gu, "").replace(/[^\p{L}\s]/gu, " ");
   if (!keepSpelling) t = t.replace(/[أإآٱ]/gu, "ا").replace(/ة/gu, "ه").replace(/ى/gu, "ي").replace(/ؤ/gu, "و").replace(/ئ/gu, "ي");
-  return t.replace(/\s+/g, " ").trim();
+  t = t.replace(/\s+/g, " ").trim();
+  // Letter names may be masculine or feminine: «هذا باء» = «هذه باء».
+  return t.replace(new RegExp("هذه (" + LETTER_NAMES + ")(?= |$)", "gu"), "هذا $1");
 }
+const LETTER_NAMES = "الف|ألف|باء|تاء|ثاء|جيم|حاء|خاء|دال|ذال|راء|زاي|سين|شين|صاد|ضاد|طاء|ظاء|عين|غين|فاء|قاف|كاف|لام|ميم|نون|هاء|واو|ياء";
 
 const MARK_NOTE = /حركة|الحركات|بالكسرة|بالفتحة|بالضمة|كسرة|فتحة|ضمّ?ة|سكون|شدّ?ة|تنوين|harakat|vowel mark|kasra|fatha|damma|sukun|shadda|tanwin|tanween/iu;
 const PUNCT_NOTE = /ترقيم|فاصلة|الفاصلة|نقطة|النقطة|علامة الاستفهام|punctuation|comma|full stop|period|question mark/iu;
@@ -59,7 +62,8 @@ export function applyGradingPolicy(reply, ctx, text) {
   const mine = skeleton(text, keep);
   const sameAsModel = !ctx.gradeMarks && mine &&
     (mine === skeleton(reply.corrected, keep) || skeleton(ctx.task, keep).includes(mine));
-  if (sameAsModel) return { ...reply, verdict: "correct", notes: [] };
+  // When the learner wrote the task's own sentence, show the lesson's approved vocalisation.
+  if (sameAsModel) return { ...reply, verdict: "correct", notes: [], corrected: mine === skeleton(ctx.task, keep) ? ctx.task : reply.corrected };
   if (!notes.length && reply.verdict === "errors") return { ...reply, verdict: "minor", notes };
   return { ...reply, notes };
 }
