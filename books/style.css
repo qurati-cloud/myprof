@@ -2,7 +2,7 @@
 @font-face{font-family:"Ruqaa";src:url("fonts/ArefRuqaa-Regular.ttf")}
 @page{size:A4;margin:14mm 14mm 16mm 14mm}
 :root{--ink:#1d2433;--muted:#5d6779;--line:#c9d1dd;--paper:#fff;
---qiraa:#1f6feb;--kitaba:#8250df;--imla:#bf3989;--muhadatha:#1a7f37;--tabir:#b35900;--nahw:#cf222e;--sarf:#7d4e00;--muraja:#4b5563;--test:#0e7490}
+--qiraa:#1f6feb;--kitaba:#8250df;--imla:#bf3989;--muhadatha:#1a7f37;--tabir:#b35900;--nahw:#cf222e;--sarf:#7d4e00;--adab:#0f766e;--muraja:#4b5563;--test:#0e7490}
 *{box-sizing:border-box}
 html{font-family:"BookArabic",serif;color:var(--ink);font-size:17pt;line-height:1.75}
 body{margin:0}

@@ -12,7 +12,7 @@ M_TOP, M_BOTTOM, M_SIDE = 794, 907, 794
 CW = PAGE_W - 2 * M_SIDE  # content width in twentieths of a point (dxa)
 
 COL = {'ink': '1D2433', 'muted': '5D6779', 'line': 'C9D1DD', 'qiraa': '1F6FEB', 'kitaba': '8250DF', 'imla': 'BF3989',
-       'muhadatha': '1A7F37', 'tabir': 'B35900', 'nahw': 'CF222E', 'sarf': '7D4E00', 'muraja': '4B5563', 'test': '0E7490',
+       'muhadatha': '1A7F37', 'tabir': 'B35900', 'nahw': 'CF222E', 'sarf': '7D4E00', 'adab': '0F766E', 'muraja': '4B5563', 'test': '0E7490',
        'white': 'FFFFFF', 'green': '1A7F37'}
 
 NS = ('xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" '

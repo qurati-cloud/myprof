@@ -5,7 +5,7 @@ Every function here mirrors one in engine.py, so the HTML/PDF and the Word files
 import random
 import re
 
-from engine import SCI, ALEF_LABELS, NONJOIN, ar, clusters, key_text, marks_word, ins_parts, ORAL_SHEET, Ex
+from engine import SCI, ALEF_LABELS, NONJOIN, ar, bare, clusters, key_text, marks_word, ins_parts, ORAL_SHEET, Ex
 from docx_writer import p, run, en, br, Cell, table, box_table, CW, even, frac, line_rule, page_break, text_width, NBSP
 
 HL = re.compile(r'<span class=hl>(.*?)</span>')
@@ -106,7 +106,7 @@ def text_box(heading, paras, sc, size=24, emo=None):
         c += p(run(heading, size - 2, True, sc), after=40)
     if emo:
         c += p(run(emo, 26), align='center', after=0)
-    c += ''.join(p(run(x, size), after=60) for x in paras)
+    c += ''.join(p(rich(x, size), after=60) for x in paras)
     return table([[Cell(tiny(), fill=sc), Cell(c, fill='F7F9FC', mar=(80, 200, 80, 200))]], [85, CW - 85], cant_split=False,
                  mar=(0, 0, 0, 0))
 
@@ -220,7 +220,7 @@ def ex_head(ex, n, sc, size=16):
              keep_next=True, before=140, after=40)
 
 
-FLOW = ('trace', 'copy', 'dictation', 'qa', 'reorder', 'transform', 'write', 'irab', 'ruqaa')
+FLOW = ('trace', 'copy', 'dictation', 'qa', 'reorder', 'transform', 'write', 'irab', 'ruqaa', 'vocalize')
 
 
 def render_ex(ex, n, sc, letters=None, header=True, base=17):
@@ -396,6 +396,18 @@ def render_ex(ex, n, sc, letters=None, header=True, base=17):
         for i, x in enumerate(it, 1):
             out.append(p(num(i) + run(x, 26, color='imla', font='Aref Ruqaa'), keep_next=True, after=0))
             out.append(line_rule(True))
+    elif k == 'poem':
+        c = p(run(kw['heading'], 22, True, sc), align='center', after=40) if kw.get('heading') else ''
+        rows = [[Cell(p(run(a, 22), align='center', after=0)), Cell(p(run(NBSP, 10), after=0)), Cell(p(run(b, 22), align='center', after=0))] for a, b in it]
+        c += table(rows, [int(CW * 0.46) - 200, int(CW * 0.08), int(CW * 0.46) - 200], mar=(20, 40, 20, 40))
+        if kw.get('who'):
+            c += p(run('— ' + kw['who'], 13, color='muted'), align='center', after=0)
+        out.append(box_table(c, fill='FBFAF5', border=('single', 8, sc)))
+    elif k == 'vocalize':
+        if kw.get('heading'):
+            out.append(p(run(kw['heading'], 20, True, sc), keep_next=True, after=40))
+        for x in it:
+            out.append(p(run(bare(x), 21), line=(900, 'atLeast'), after=120))
     elif k == 'vowel':
         items = [p(num(i) + run(b, 34), after=40) for i, (b, _a) in enumerate(it, 1)]
         out.append(two_cols(items, 3))
