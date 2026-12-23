@@ -1,5 +1,5 @@
 // "المعلّم AI": typed writing gets instant, rule-based feedback from the Worker.
-import { speak } from './voice.js?v=20261210-app';
+import { speak } from './voice.js?v=20261223-help';
 const endpoint = 'https://myprof-ai-api.quraaty.workers.dev/api/academy/tutor';
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
 export function mountTutors(steps, lessonId, helpLanguage) {

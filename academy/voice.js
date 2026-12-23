@@ -73,7 +73,10 @@ export function attachVoices(steps, label = 'استمع') {
       if (!ok && !b.nextElementSibling?.classList.contains('voice-missing')) {
         const note = document.createElement('small');
         note.className = 'voice-missing';
-        note.textContent = 'لا يوجد صوت عربي على هذا الجهاز. ثبّت صوتًا عربيًّا من إعدادات النطق في جهازك.';
+        const ios = /iPhone|iPad|Mac/i.test(navigator.userAgent);
+        note.textContent = 'لا يوجد صوت عربي على هذا الجهاز بعد. ' + (ios
+          ? 'ثبّته مجانًا: الإعدادات ← تسهيلات الاستخدام ← المحتوى المنطوق ← الأصوات ← العربية، ثم أعد فتح الصفحة.'
+          : 'ثبّته مجانًا: الإعدادات ← الإدارة العامة أو النظام ← تحويل النص إلى كلام ← محرّك Google ← تثبيت بيانات الصوت ← العربية، ثم أعد فتح الصفحة.');
         b.after(note);
       }
     });
