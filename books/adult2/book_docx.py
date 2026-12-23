@@ -31,7 +31,7 @@ def student_back(us):
          + p(run(c1, 22), align='center', after=0)
          + p(run(NBSP * 60, 22), align='center', after=200, bdr={'bottom': ('dashed', 8, '9AA5B8', 1)})
          + p(run(c2, 24), align='center', after=300) + p(run(c3, 20), align='center', after=300) + p(run(c4, 20), align='center', after=400)
-         + p(run('🎓  📖  🗣️  💬', 30), align='center', after=0))
+         + p(run('📚  📖  🗣️  💬', 30), align='center', after=0))
     out.append(box_table(c, fill='FFFDF7', border=('double', 24, 'B35900'), height=(13800, 'exact'), valign='center', mar=(200, 400, 200, 400)))
     return ''.join(out)
 

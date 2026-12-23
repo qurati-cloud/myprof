@@ -236,5 +236,5 @@ def student_back(units):
                f'<div style="font-size:24pt">{e(c2)}</div>'
                f'<div style="font-size:20pt;margin-top:6mm">{e(c3).replace("   ", " &nbsp; ")}</div>'
                f'<div style="font-size:20pt;margin-top:10mm">{e(c4).replace("   ", " &nbsp; ")}</div>'
-               '<div class="emojis">🎓 📖 🗣️ 💬</div></div></section>')
+               '<div class="emojis">📚 📖 🗣️ 💬</div></div></section>')
     return ''.join(out)

@@ -1798,7 +1798,7 @@
             },
             {
               "word": "جَامِعَةٌ",
-              "emoji": "🎓",
+              "emoji": "🏛️",
               "en": "university",
               "fr": "université"
             },
@@ -2113,7 +2113,7 @@
               },
               {
                 "word": "جَامِعَةٌ",
-                "hint": "🎓 university"
+                "hint": "🏛️ university"
               },
               {
                 "word": "شَرِكَةٌ",
@@ -16282,7 +16282,7 @@
             },
             {
               "word": "شَهَادَةٌ",
-              "emoji": "🎓",
+              "emoji": "📜",
               "en": "certificate, degree",
               "fr": "diplôme"
             },
@@ -16362,7 +16362,7 @@
               ],
               [
                 "شَهَادَةٌ",
-                "🎓 certificate, degree"
+                "📜 certificate, degree"
               ],
               [
                 "يَجِبُ أَنْ",
@@ -16580,7 +16580,7 @@
               },
               {
                 "word": "شَهَادَةٌ",
-                "hint": "🎓 certificate, degree"
+                "hint": "📜 certificate, degree"
               },
               {
                 "word": "وَظِيفَةٌ",

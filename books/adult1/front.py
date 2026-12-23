@@ -215,5 +215,5 @@ def student_back(units):
                '<div style="font-size:24pt">الْكِتَابَ الْأَوَّلَ مِنْ «سُلَّمِ الْعَرَبِيَّةِ»: أَقْرَأُ وَأَكْتُبُ</div>'
                '<div style="font-size:20pt;margin-top:6mm">بِتَقْدِيرِ: ............ &nbsp; التَّارِيخُ: ............</div>'
                '<div style="font-size:20pt;margin-top:10mm">الْمُعَلِّمُ: ............ &nbsp; التَّوْقِيعُ: ............</div>'
-               '<div class="emojis">🎓 📖 ✍️ 🗣️</div></div></section>')
+               '<div class="emojis">📚 📖 ✍️ 🗣️</div></div></section>')
     return ''.join(out)
