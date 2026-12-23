@@ -42,3 +42,17 @@ test('hamzat al-wasl never carries a vowel in tutor corrections', () => {
   assert.equal(cleanVocalisation('أَنَا إِلَى'), 'أَنَا إِلَى');
   assert.equal(cleanVocalisation('كَتَبَا'), 'كَتَبَا');
 });
+
+test('the tutor overlooks vowel marks and punctuation unless the task is about them', async () => {
+  const { gradingFocus } = await import('../worker/src/academy-tutor.js');
+  const early = { level: 1, title: 'الباء', objectives: ['أن يقرأ الباء'] };
+  const free = gradingFocus(early, { type: 'freeExpression', content: 'أشر إلى الباء، وقل: هذه باء' });
+  assert.equal(free.gradeMarks, false);
+  assert.equal(free.gradePunctuation, false);
+  assert.equal(gradingFocus(early, { content: 'اضبط الكلمات بالشكل' }).gradeMarks, true);
+  assert.equal(gradingFocus(early, { spec: { type: 'parsing', prompt: 'أعرب' } }).gradeMarks, true);
+  assert.equal(gradingFocus({ ...early, level: 3 }, {}).gradePunctuation, true);
+  const [system] = tutorMessages({ ...free, track: 'adult', level: 1, objectives: '', reading: '', task: '' }, 'نص', 'en');
+  assert.match(system.content, /تغافل تمامًا عن الحركات/);
+  assert.match(system.content, /تغافل عن علامات الترقيم/);
+});
