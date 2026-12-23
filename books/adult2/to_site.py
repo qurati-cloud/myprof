@@ -257,6 +257,8 @@ def main():
     cur['unitAssessments'] = [a for a in cur['unitAssessments']
                               if not (a['track'] == 'adult' and a['level'] == 2)] + assessments
     CURRICULUM.write_text(json.dumps(cur, ensure_ascii=False, indent=2) + '\n')
+    import runpy  # the unit self-tests become the last pages of each unit
+    runpy.run_path(str(HERE.parent.parent / 'scripts' / 'unit_checks.py'), run_name='__main__')
     print(len(lessons), 'lessons,', len(assessments), 'assessments,',
           sum(len(l['blocks']) for l in lessons), 'activities')
 

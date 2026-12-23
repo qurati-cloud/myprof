@@ -57,6 +57,8 @@ export const adultLevel2Ui = {
   'الْمُسْتَقْبَلُ وَ«أَنْ»':['The future and «an»','Le futur et « an »','El futuro y «an»','Kala akan datang dan «an»','Gelecek zaman ve «en»'],
   'رِسَالَةٌ إِلَى الْمُسْتَقْبَلِ':['A letter to the future','Une lettre pour le futur','Una carta al futuro','Surat untuk masa depan','Geleceğe mektup'],
   // fixed directions and headings
+  '✅ اِخْتَبِرْ نَفْسَكَ':['Test yourself','Teste-toi','Ponte a prueba','Uji diri','Kendini dene'],
+  'أَجِبْ عَنْ هَذِهِ الْأَسْئِلَةِ لِتَرَى مَا تَعَلَّمْتَ فِي هَذِهِ الْوَحْدَةِ.':['Answer these questions to see what you learned in this unit.','Réponds à ces questions pour voir ce que tu as appris dans cette unité.','Responde estas preguntas para ver lo que aprendiste en esta unidad.','Jawab soalan ini untuk melihat apa yang kamu pelajari dalam unit ini.','Bu ünitede ne öğrendiğini görmek için bu soruları cevapla.'],
   'الإعدادات':['Settings','Réglages','Ajustes','Tetapan','Ayarlar'],
   'كَلِمَاتُ الْوَحْدَةِ':['Words of the unit','Les mots de l’unité','Las palabras de la unidad','Perkataan unit ini','Ünitenin kelimeleri'],
   'حِوَارٌ':['Dialogue','Dialogue','Diálogo','Dialog','Diyalog'],

@@ -41,6 +41,7 @@ test('the first seven reading units in both tracks have five help translations',
   for (const lesson of opening) {
     const keys = [beginnerUi[lesson.title]];
     for (const block of lesson.blocks) {
+      if (String(block.id).startsWith('check')) continue; // unit self-test pages, generated from unitAssessments
       if (block.spec || ['reading', 'handwriting', 'freeExpression'].includes(block.type)) {
         keys.push(beginnerBlocks[lesson.id]?.[block.id]);
       }

@@ -107,3 +107,7 @@ header>p{margin:0 0 14px;opacity:.9}
 .learner-settings .learner-preferences{display:grid;gap:6px;margin:6px 0}
 .lesson-step .sort-card{width:auto!important;height:auto!important;min-height:120px;max-width:100%;padding:16px 18px;font-size:clamp(1.4rem,6vw,2rem)!important;line-height:1.9}
 .lesson-step .sort-bins{display:grid!important;grid-template-columns:1fr 1fr}
+/* Unit list: lessons as full-width rows, the self-test as a distinct gold card */
+#lessons details>button{display:flex;align-items:center;width:100%;justify-content:flex-start;text-align:start;margin:6px 0!important}
+#lessons details.unit-assessment{background:#fffaf0;border:2px solid #f4dfae!important;border-radius:14px}
+#lessons details.unit-assessment>summary{color:#8a5a00;font-weight:800}

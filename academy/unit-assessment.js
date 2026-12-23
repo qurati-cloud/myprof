@@ -107,22 +107,22 @@ export function mountUnitAssessment(root, unit, label = text => text, { guidedEx
       : 'اختر البطاقة المطابقة للحرف المعروض.';
     const teacherReview = comprehension ? 'يراجع المدرّس التعبير والنطق والكتابة بصورة منفصلة.'
       : 'يراجع المدرّس النطق والكتابة بصورة منفصلة.';
-    root.replaceChildren(el('h3',label('قياس تقدّم الوحدة')),
+    root.replaceChildren(el('h3',label('اختبر نفسك')),
       el('p',label(instruction)),el('p',label(teacherReview)));
     if (!hasBaseline) {
-      root.append(makeForm(unit.baseline,label('القياس القبلي'),includeDiacritics,unit.visualSkill,label,correct => remember('baseline',correct),helpLanguage));
+      root.append(makeForm(unit.baseline,label('قبل الدروس'),includeDiacritics,unit.visualSkill,label,correct => remember('baseline',correct),helpLanguage));
     } else {
-      root.append(el('p',label('القياس القبلي') + ' · ' + labelResult(baseline)));
+      root.append(el('p',label('قبل الدروس') + ' · ' + labelResult(baseline)));
       if (!hasExit) {
         const followup = el('details','');
-        followup.append(el('summary',label('افتح القياس الختامي بعد دراسة الوحدة')),
-          makeForm(unit.exit,label('القياس الختامي'),includeDiacritics,unit.visualSkill,label,correct => remember('exit',correct),helpLanguage));
+        followup.append(el('summary',label('أنهيت الدروس؟ اختبر نفسك مرة ثانية')),
+          makeForm(unit.exit,label('بعد الدروس'),includeDiacritics,unit.visualSkill,label,correct => remember('exit',correct),helpLanguage));
         (guidedExit || root).append(followup);
       } else {
-        root.append(el('p',label('القياس الختامي') + ' · ' + labelResult(exit)));
+        root.append(el('p',label('بعد الدروس') + ' · ' + labelResult(exit)));
         const remaining = missedLetters(unit.exit, exitMissed);
         if (guidedExit && remaining.length) {
-          root.append(el('p', label('راجع هذه البطاقات بعد القياس الختامي') + ' · ' + remaining.join('، ')));
+          root.append(el('p', label('راجع هذه البطاقات') + ' · ' + remaining.join('، ')));
         }
         const [report] = compareTrial([memoryScore(baseline)],[memoryScore(exit)]);
         if (report) {

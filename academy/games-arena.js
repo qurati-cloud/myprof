@@ -39,7 +39,7 @@ export function arenaGames(curriculum) {
   return {
     child: [
       { id: 'child-catch', type: 'catchLetter', title: 'صيد الحروف', target: shuffle(['ب','ت','ث','ج','ح','خ'])[0], pool: ALPHABET.slice(0, 12), seconds: 30, emoji: '🎯' },
-      { id: 'child-memory-forms', type: 'memory', title: 'بطاقات الذاكرة: الحرف وشكله في أول الكلمة', instructions: 'طابق الحرف مع شكله في أول الكلمة.', pairs: shuffle(connectors).slice(0, 6).map(l => [l, l + 'ـ']), emoji: '🃏' },
+      { id: 'child-memory-forms', type: 'memory', title: 'بطاقات الذاكرة: الحرف وشكله في أول الكلمة', instructions: 'طابق الحرف مع شكله في أول الكلمة.', pairs: shuffle(connectors).slice(0, 6).map(l => [l, l + 'ـ']), emoji: '🧠' },
       { id: 'child-dots', type: 'sortGroups', title: 'أين النقاط؟', instructions: 'هل نقاط الحرف فوقه أم تحته أم لا نقاط له؟', groups: [{ label: 'فوق ⬆️', items: DOTS_ABOVE }, { label: 'تحت ⬇️', items: DOTS_BELOW }, { label: 'بلا نقاط ⭕', items: NO_DOTS }], rounds: 10, emoji: '🔵' },
       childWords.length ? { id: 'child-build', type: 'buildWord', title: 'ركّب الكلمة', words: childWords.map(word => ({ word })), rounds: 5, emoji: '🧩' } : null
     ].filter(Boolean),
@@ -47,8 +47,8 @@ export function arenaGames(curriculum) {
       { id: 'adult-conj-past', type: 'conjugate', title: 'تحدّي تصريف الماضي', tenses: ['past'], rounds: 10, seconds: 90, emoji: '⚡' },
       { id: 'adult-conj-all', type: 'conjugate', title: 'تحدّي الماضي والمضارع والأمر', tenses: ['past', 'present', 'imperative'], rounds: 12, seconds: 120, emoji: '🔥' },
       adultWords.length ? { id: 'adult-build', type: 'buildWord', title: 'ركّب الكلمة بسرعة', words: adultWords.map(word => ({ word })), rounds: 8, seconds: 75, emoji: '🧩' } : null,
-      { id: 'adult-sun-moon', type: 'sortGroups', title: 'الحروف الشمسية والقمرية', instructions: 'هل تُنطق اللام قبل هذا الحرف (قمرية) أم تُدغم (شمسية)؟', groups: [{ label: 'شمسية ☀️', items: SUN_LETTERS }, { label: 'قمرية 🌙', items: MOON_LETTERS }], rounds: 14, seconds: 60, emoji: '🌗' },
-      { id: 'adult-memory-forms', type: 'memory', title: 'ذاكرة أشكال الحروف', pairs: shuffle(connectors).slice(0, 8).map(l => [l, l + 'ـ']), emoji: '🃏' }
+      { id: 'adult-sun-moon', type: 'sortGroups', title: 'الحروف الشمسية والقمرية', instructions: 'هل تُنطق اللام قبل هذا الحرف (قمرية) أم تُدغم (شمسية)؟', groups: [{ label: 'شمسية ☀️', items: SUN_LETTERS }, { label: 'قمرية 🌙', items: MOON_LETTERS }], rounds: 14, seconds: 60, emoji: '☀️ 🌙' },
+      { id: 'adult-memory-forms', type: 'memory', title: 'ذاكرة أشكال الحروف', pairs: shuffle(connectors).slice(0, 8).map(l => [l, l + 'ـ']), emoji: '🧠' }
     ].filter(Boolean)
   };
 }

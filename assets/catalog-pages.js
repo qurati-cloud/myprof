@@ -27,7 +27,7 @@
     const wrap=el('div',cls);
     const src=image(local(item,'image'));
     if(src){const pic=el('img');pic.src=src;pic.alt=local(item,'title');pic.loading='lazy';wrap.append(pic);}
-    else wrap.append(el('span','catalog-fallback',kind==='books'?'📖':'🎓'));
+    else wrap.append(el('span','catalog-fallback',kind==='books'?'📖':'📚'));
     return wrap;
   }
   function card(item,kind){
