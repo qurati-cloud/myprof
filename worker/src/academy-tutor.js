@@ -163,8 +163,10 @@ export async function academyTutor(request, env, curriculum, { json, readJson, s
   }
   try {
     const [system, user] = tutorMessages(ctx, text, String(body?.helpLanguage || "en"));
-    const raw = await env.AI.run(TUTOR_MODEL, { instructions: system.content, input: user.content, reasoning: { effort: "medium" } });
-    const parsed = parseTutorReply(raw);
+    const ask = () => env.AI.run(TUTOR_MODEL, { instructions: system.content, input: user.content, reasoning: { effort: "medium" } });
+    let raw = await ask();
+    let parsed = parseTutorReply(raw);
+    if (!parsed) { raw = await ask(); parsed = parseTutorReply(raw); } // one retry when the reply is not valid JSON
     const reply = parsed && applyGradingPolicy(parsed, ctx, text);
     if (!reply) return json(request, env, { success: false, message: "تعذّر التصحيح الآن. حاول مرة أخرى.", detail: String(replyText(raw)).slice(0, 160) }, 502);
     return json(request, env, { success: true, source: "AI", model: TUTOR_MODEL, ...reply });
