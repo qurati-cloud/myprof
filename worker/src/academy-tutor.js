@@ -17,6 +17,22 @@ export function tutorContext(curriculum, lessonId, blockId) {
     objectives: (lesson.objectives || []).join(" "),
     reading: reading.slice(0, 800),
     level: lesson.level, track: lesson.track,
+    ...gradingFocus(lesson, block),
+  };
+}
+
+// What the tutor may count as a mistake depends on the task. Vowel marks are graded
+// only when the task is about them (vocalise, parse, conjugate); punctuation from
+// level 3 or when the lesson teaches it; spelling details only when they are the topic.
+const MARKS_TASK = /شَ?كِّ?لْ|شكّل|اضبط|اضْبِطْ|التشكيل|التَّشْكِيل|الحركات|الْحَرَكَات|حركة|حَرَكَة|الإعراب|الْإِعْرَاب|أعرب|أَعْرِبْ|صرّف|صَرِّفْ|تصريف|تَصْرِيف|الصرف|الصَّرْف|السكون|الشدة|التنوين/u;
+const PUNCT_TASK = /الترقيم|التَّرْقِيم|الفاصلة|الْفَاصِلَة|علامة الاستفهام|عَلَامَةُ الِاسْتِفْهَامِ|علامات الوقف/u;
+export function gradingFocus(lesson, block = {}) {
+  const taskText = [block.content, block.spec?.prompt, block.skill, block.spec?.type].join(" ");
+  const lessonText = [lesson.title, lesson.unitTitle, ...(lesson.objectives || [])].join(" ");
+  return {
+    gradeMarks: ["vocalization", "parsing", "conjugation", "morphologyScale", "derivation"].includes(block.spec?.type) || MARKS_TASK.test(taskText),
+    gradePunctuation: Number(lesson.level) >= 3 || PUNCT_TASK.test(taskText + " " + lessonText),
+    topic: lessonText.slice(0, 300),
   };
 }
 
@@ -28,8 +44,17 @@ export function tutorMessages(ctx, text, helpLanguage) {
     `أهداف الدرس: ${ctx.objectives}`,
     `نص الدرس: ${ctx.reading}`,
     `المهمة: ${ctx.task}`,
+    "ما تحاسب عليه وما تتغافل عنه:",
+    ctx.gradeMarks
+      ? "• المهمة تطلب الضبط بالحركات (تشكيلًا أو إعرابًا أو تصريفًا)، فحاسِب على كل حركة وشدّة وسكون وتنوين."
+      : "• تغافل تمامًا عن الحركات والشدّة والسكون والتنوين في نص المتعلّم أو غيابها: لا تعدّها خطأ ولا تذكرها في الملاحظات. (أنت تكتب الجملة المصحّحة مشكولة كاملة.)",
+    ctx.gradePunctuation
+      ? "• حاسِب على علامات الترقيم والوقف (الفاصلة والنقطة وعلامة الاستفهام) إن كان استعمالها خاطئًا أو ناقصًا نقصًا يغيّر المعنى."
+      : "• تغافل عن علامات الترقيم (الفاصلة والنقطة وعلامة الاستفهام والنقطتين) ولا تذكرها.",
+    `• تغافل عن دقائق الرسم (الهمزات وصورها، التاء المربوطة والهاء، الألف المقصورة والياء، نقط الحروف) إلا إذا كانت من موضوع الدرس: «${ctx.topic || ""}».`,
+    "• إن لم يبقَ إلا ما تتغافل عنه، فالحكم «correct» بلا ملاحظات.",
     "قواعد صارمة:",
-    "١. صحّح الأخطاء النحوية والصرفية والإملائية وأخطاء المطابقة (التذكير والتأنيث، الإفراد والتثنية والجمع، التعريف والتنكير) وحروف الجر والضمائر.",
+    "١. صحّح الأخطاء النحوية والصرفية وأخطاء المطابقة (التذكير والتأنيث، الإفراد والتثنية والجمع، التعريف والتنكير) وحروف الجر والضمائر.",
     "٢. اكتب الجملة المصحَّحة بالفصحى مشكولة شكلًا تامًّا صحيحًا، وغيّر أقل ما يمكن واحتفظ بمعنى المتعلّم.",
     "٣. اذكر ملاحظتين على الأكثر، قصيرتين، كل واحدة تسمّي القاعدة باسمها (مثل: الصفة تتبع الموصوف في التأنيث).",
     `٤. اكتب كل ملاحظة بالعربية البسيطة ثم ترجمتها إلى ${lang} بعد « — ».`,
