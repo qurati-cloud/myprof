@@ -105,3 +105,5 @@ header>p{margin:0 0 14px;opacity:.9}
 .learner-settings{margin-bottom:10px;border:1px solid var(--app-line);border-radius:14px;padding:6px 12px}
 .learner-settings>summary{cursor:pointer;color:#5b6f66;font-weight:650;padding:6px 0}
 .learner-settings .learner-preferences{display:grid;gap:6px;margin:6px 0}
+.lesson-step .sort-card{width:auto!important;height:auto!important;min-height:120px;max-width:100%;padding:16px 18px;font-size:clamp(1.4rem,6vw,2rem)!important;line-height:1.9}
+.lesson-step .sort-bins{display:grid!important;grid-template-columns:1fr 1fr}
