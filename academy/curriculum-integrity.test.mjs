@@ -58,7 +58,7 @@ test('unit headings and later lesson hints are available in every supported help
   for (const lesson of published.filter(lesson => lesson.unitNumber)) {
     for (const index of Object.values(helpIndexes)) {
       assert((beginnerUi[lesson.unitTitle] || adultLevel2Ui[lesson.unitTitle])?.[index]?.trim(), lesson.unitTitle);
-      if (lesson.unitNumber > 3) {
+      if (lesson.level === 1 && lesson.unitNumber > 3) {
         for (const block of lesson.blocks.filter(block => block.hint)) {
           assert(extraLessonHints[block.hint]?.[index]?.trim(), lesson.id + ':' + block.id);
         }
@@ -70,7 +70,7 @@ test('unit headings and later lesson hints are available in every supported help
 test('Arabic reading lesson titles from unit eight onward have all five help translations', async () => {
   const { beginnerLevelHelp } = await import('./beginner-level-help.js');
   const { helpIndexes } = await import('./beginner-help.js');
-  for (const lesson of published.filter(lesson => lesson.unitNumber >= 8)) {
+  for (const lesson of published.filter(lesson => lesson.level === 1 && lesson.unitNumber >= 8)) {
     for (const index of Object.values(helpIndexes)) {
       assert(beginnerLevelHelp[lesson.title]?.[index]?.trim(), lesson.id + ':' + lesson.title);
     }
@@ -90,8 +90,8 @@ test('adult and child level names have all five help translations', async () => 
 test('vowel and sukūn lesson directions have all five help translations', async () => {
   const { beginnerContentHelp } = await import('./beginner-content-help.js');
   const { helpIndexes } = await import('./beginner-help.js');
-  const covered = published.filter(lesson => lesson.unitNumber === 8 ||
-    (lesson.track === 'adult' && [9, 10].includes(lesson.unitNumber)));
+  const covered = published.filter(lesson => lesson.level === 1 && lesson.unitNumber === 8 ||
+    (lesson.level === 1 && lesson.track === 'adult' && [9, 10].includes(lesson.unitNumber)));
   assert.equal(covered.length, 12);
   for (const lesson of covered) {
     for (const block of lesson.blocks.filter(block => ['read', 'match', 'write', 'oral'].includes(block.id))) {

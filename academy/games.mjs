@@ -170,7 +170,9 @@ function buildWord(root, spec, opts) {
       };
       tiles.append(tile);
     }
-    stage.replaceChildren(words[index].hint ? el('p', { class: 'muted' }, words[index].hint) : '', slots, tiles);
+    const word = words[index].word;
+    const listen = spec.speak ? el('button', { type: 'button', class: 'build-listen', 'aria-label': 'استمع', onclick: e => import('./voice.js').then(v => v.speak(word, e.currentTarget)).catch(() => {}) }, '🔊 استمع') : '';
+    stage.replaceChildren(words[index].hint ? el('p', { class: 'muted build-hint' }, words[index].hint) : '', listen, slots, tiles);
   }
   round();
 }

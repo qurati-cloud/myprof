@@ -1,10 +1,10 @@
-const CACHE = 'myprof-academy-shell-v2';
+const CACHE = 'myprof-academy-shell-v3';
 const CORE = [
   './student.html', './curriculum.json', './student.js', './beginner-help.js',
   './beginner-level-help.js', './beginner-content-help.js', './reading-attempt.js',
   './reading-finish.js', './reading-practice.js', './unit-assessment.js',
   './studio-lesson.js', './exercises.js', './progress.mjs', './manifest.webmanifest',
-  './games.html', './games.css', './games.mjs', './games-arena.js', './tasrif.mjs',
+  './games.html', './games.css', './lesson-games.css', './app-skin.css', './games.mjs', './games-arena.js', './tasrif.mjs',
   '../assets/myprof-logo.png', '../assets/myprof-favicon.svg', './offline.html'
 ];
 

@@ -1,5 +1,5 @@
 // Games arena: builds practice games from the published, approved curriculum only.
-import { mountGame, loadRewards, BADGES, graphemes, shuffle } from './games.mjs?v=20261209';
+import { mountGame, loadRewards, BADGES, graphemes, shuffle } from './games.mjs?v=20261223-book2';
 
 const $ = id => document.getElementById(id);
 
@@ -54,7 +54,7 @@ export function arenaGames(curriculum) {
 }
 
 async function start() {
-  const curriculum = await fetch('./curriculum.json?v=20261209-games', { cache: 'no-store' }).then(r => r.json());
+  const curriculum = await fetch('./curriculum.json?v=20261223-book2', { cache: 'no-store' }).then(r => r.json());
   const games = arenaGames(curriculum);
   const params = new URLSearchParams(location.search);
   let track = params.get('track') === 'adult' ? 'adult' : params.get('track') === 'child' ? 'child' : (localStorage.getItem('academy-track') === 'adult' ? 'adult' : 'child');
