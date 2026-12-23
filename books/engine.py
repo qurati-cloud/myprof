@@ -85,6 +85,8 @@ INS = {
     'conj': ('🔧', 'أَكْمِلِ الْجَدْوَلَ.', 'Complete the table.'),
     'mark': ('✏️', 'ضَعْ خَطًّا تَحْتَ الْكَلِمَةِ الْمَطْلُوبَةِ.', 'Underline the word asked for.'),
     'classify': ('🗂️', 'صَنِّفِ الْكَلِمَاتِ فِي الْجَدْوَلِ.', 'Sort the words into the table.'),
+    'irab': ('🧩', 'أَعْرِبْ مَا تَحْتَهُ خَطٌّ.', 'Parse the underlined words.'),
+    'ruqaa': ('✒️', 'لَاحِظِ الْكَلِمَاتِ بِخَطِّ الرُّقْعَةِ، ثُمَّ اكْتُبْهَا مِثْلَهَا.', 'Notice the words in Ruqʿa script, then copy them.'),
 }
 BOOK1_INS = ['listen', 'read', 'read_aloud', 'syll', 'words', 'sentences', 'forms', 'circle', 'listen_circle', 'connect', 'split', 'missing',
              'trace', 'copy', 'dictation', 'match', 'choose', 'complete', 'reorder', 'qa', 'text', 'dialogue', 'vocab', 'rule', 'talk',
@@ -158,6 +160,14 @@ def word_cell(w, emo='', gloss=''):
             f'{f"<span class=\'g en\'>{e(gloss)}</span>" if gloss else ""}</div>')
 
 
+def underline(sentence, word):
+    """The sentence with the first occurrence of `word` underlined."""
+    i = sentence.find(word)
+    if i < 0:
+        return e(sentence)
+    return f'{e(sentence[:i])}<u style="text-underline-offset:2mm">{e(word)}</u>{e(sentence[i + len(word):])}'
+
+
 def lines(n, tall=False):
     return ''.join(f'<div class="wline{" tall" if tall else ""}"></div>' for _ in range(n))
 
@@ -187,7 +197,7 @@ def marks_word(n):
 
 def render_ex(ex, n, letters=None, header=True):
     k, it, kw = ex.kind, ex.items, ex.kw
-    flow = k in ('trace', 'copy', 'dictation', 'qa', 'reorder', 'transform', 'write') or kw.get('flow')
+    flow = k in ('trace', 'copy', 'dictation', 'qa', 'reorder', 'transform', 'write', 'irab', 'ruqaa') or kw.get('flow')
     out = [f'<div class="ex{" flow" if flow else ""}">', ins_html(ex, n) if header else '']
     if kw.get('passage'):
         ph, pp = kw['passage']
@@ -340,6 +350,12 @@ def render_ex(ex, n, letters=None, header=True):
         n_rows = max(sum(1 for _w, c in it if c == i) for i in range(len(heads)))
         out.append('<table class="forms conj"><tr>' + ''.join(f'<th>{e(h)}</th>' for h in heads) + '</tr>'
                    + ''.join('<tr>' + '<td></td>' * len(heads) + '</tr>' for _ in range(n_rows)) + '</table>')
+    elif k == 'irab':
+        lis = ''.join(f'<li style="display:block"><span style="font-size:21pt">{underline(sen, w)}</span>{lines(kw.get("n", 1))}</li>' for sen, w, _a in it)
+        out.append(f'<ol class="items">{lis}</ol>')
+    elif k == 'ruqaa':
+        out.append('<ol class="items">' + ''.join(
+            f'<li style="display:block"><span class="ruqaa">{e(x)}</span>{lines(1)}</li>' for x in it) + '</ol>')
     elif k == 'vowel':
         out.append('<ol class="items cols3">' + ''.join(f'<li><span class="bare" style="font-size:34pt;line-height:2.4;letter-spacing:1.5mm">{e(b)}</span></li>' for b, _a in it) + '</ol>')
     else:
@@ -390,6 +406,8 @@ def key_text(ex):
         return '، '.join(f'{it[r][0]} ({kw["head"][c + 1]}): {TAGS.sub("", it[r][1][c])}' for r, c in sorted(blanks)) or None
     if k == 'mark':
         return '، '.join(f'{ar(i)}- {a}' for i, (_s, a) in enumerate(it, 1))
+    if k == 'irab':
+        return ' / '.join(f'{ar(i)}- {w}: {a}' for i, (_s, w, a) in enumerate(it, 1))
     if k == 'classify':
         return ' / '.join(f'{h}: ' + '، '.join(w for w, c in it if c == i) for i, h in enumerate(kw['heads']))
     if k == 'write' and kw.get('model'):

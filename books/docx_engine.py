@@ -220,7 +220,7 @@ def ex_head(ex, n, sc, size=16):
              keep_next=True, before=140, after=40)
 
 
-FLOW = ('trace', 'copy', 'dictation', 'qa', 'reorder', 'transform', 'write')
+FLOW = ('trace', 'copy', 'dictation', 'qa', 'reorder', 'transform', 'write', 'irab', 'ruqaa')
 
 
 def render_ex(ex, n, sc, letters=None, header=True, base=17):
@@ -386,6 +386,16 @@ def render_ex(ex, n, sc, letters=None, header=True, base=17):
         rows = [[Cell(p(run(h, 15, True), align='center', after=0), fill='F2F5FA') for h in heads]]
         rows += [[Cell(p(run(NBSP, 20), after=0)) for _h in heads] for _ in range(n_rows)]
         out.append(table(rows, even(len(heads)), borders=LINE, heights=[None] + [(600, 'atLeast')] * n_rows))
+    elif k == 'irab':
+        for i, (sen, w, _a) in enumerate(it, 1):
+            j = sen.find(w)
+            body = run(sen, 21) if j < 0 else (run(sen[:j], 21) + run(w, 21, color='nahw', u=True) + run(sen[j + len(w):], 21))
+            out.append(p(num(i) + body, keep_next=True, after=0))
+            out.append(line_rule())
+    elif k == 'ruqaa':
+        for i, x in enumerate(it, 1):
+            out.append(p(num(i) + run(x, 26, color='imla', font='Aref Ruqaa'), keep_next=True, after=0))
+            out.append(line_rule(True))
     elif k == 'vowel':
         items = [p(num(i) + run(b, 34), after=40) for i, (b, _a) in enumerate(it, 1)]
         out.append(two_cols(items, 3))

@@ -1,4 +1,4 @@
-const CACHE = 'myprof-academy-shell-v3';
+const CACHE = 'myprof-academy-shell-v4';
 const CORE = [
   './student.html', './curriculum.json', './student.js', './beginner-help.js',
   './beginner-level-help.js', './beginner-content-help.js', './reading-attempt.js',
