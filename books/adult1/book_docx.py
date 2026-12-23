@@ -4,12 +4,12 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import docx_writer as W  # noqa: E402
-from docx_writer import p, run, en, Cell, table, box_table, CW, page_break, NBSP  # noqa: E402
+from docx_writer import p, run, box_table, page_break, NBSP  # noqa: E402
 from docx_engine import render_ex, student_unit, teacher_unit, exam, t_section, para, opener  # noqa: E402
-from engine import Ex, ar  # noqa: E402
+from engine import Ex  # noqa: E402
 import frontkit_docx as KD  # noqa: E402
+import glossary as G  # noqa: E402
 from adult1.data import GROUPS, LETTERS  # noqa: E402
-from adult1.sentences_data import S  # noqa: E402
 from adult1.book import units, MONTHS, FILE_TITLES, FOOTER  # noqa: E402
 from adult1.exams import monthly, finals  # noqa: E402
 from adult1 import front as F  # noqa: E402
@@ -42,23 +42,7 @@ def student_back(us):
     out = [page_break(), opener(None, 'جَدْوَلُ الْحُرُوفِ', 'The letters and their shapes', COLOR, sub_en=True)]
     letters = ['ا'] + [l for g in GROUPS for l in g if l != 'أ']
     out.append(render_ex(Ex('forms', letters, title='أَشْكَالُ الْحُرُوفِ.', en='Letter shapes.', name_size=15), 1, '--qiraa', LETTERS))
-    out.append(page_break())
-    out.append(opener(None, 'مُعْجَمُ الْكِتَابِ', 'Glossary · units 9–15', COLOR, sub_en=True))
-    dot = {'bottom': ('dotted', 8, 'line')}
-    for n in range(9, 16):
-        sp = S[n]
-        out.append(p(run(f'الْوَحْدَةُ {ar(n)}: {sp["title"]}', 18, True, sp.get('color') or COLOR),
-                     style='Heading3', keep_next=True, before=200, after=40))
-        vs = sp['vocab']
-        rows = []
-        for i in range(0, len(vs), 2):
-            r = []
-            for w, emo, g in vs[i:i + 2]:
-                r += [Cell(p(run(f'{emo} {w}', 18), after=0), borders=dot), Cell(p(en(g, 9), after=0), borders=dot, valign='center')]
-            while len(r) < 4:
-                r.append(Cell(p(run(NBSP, 8), after=0)))
-            rows.append(r)
-        out.append(table(rows, [2900, 2000, 2900, CW - 7800], mar=(0, 90, 0, 90)))
+    out.append(G.docx_alpha(F.glossary(), COLOR))
     out.append(page_break())
     c1, c2, c3, c4 = F.CERTIFICATE
     c = (p(run('شَهَادَةُ إِتْمَامٍ', 34, True, 'B35900'), align='center', after=400)
@@ -94,6 +78,8 @@ def teacher_docx(path):
     parts.append(t_section('نماذج الاختبار النهائي للكتاب الأول', ''.join(para('', x) for x in F.FINAL_INTRO)))
     parts += [exam(x, LETTERS) for x in finals()]
     parts.append(gradebook(us))
+    words = F.glossary()
+    parts += [G.docx_alpha(words, COLOR), G.docx_themes(words)]
     W.save(path, ''.join(parts), TITLES['teacher'], FOOTER['teacher'])
 
 

@@ -1,4 +1,4 @@
-import{answerFeedback,feedback as localizedFeedback,translated}from './language.js?v=20261205-feedback';import{mountGame,GAME_TYPES}from './games.mjs?v=20261209';
+import{answerFeedback,feedback as localizedFeedback,translated}from './language.js?v=20261205-feedback';import{mountGame,GAME_TYPES}from './games.mjs?v=20261223-book2';
 // Data-driven exercises. No generated answers or external services.
 export function mountExercise(root, spec, onAttempt=()=>{},helpLanguage) {
  // Learning games report once, when the round ends: two stars or more counts as a pass.

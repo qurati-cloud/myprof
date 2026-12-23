@@ -6,6 +6,86 @@ function text(tag, content) {
   return node;
 }
 
+// [[word]] marks a highlighted part of a rule line.
+function marked(tag, line, className) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  String(line).split(/(\[\[.*?\]\])/).forEach(part => {
+    if (!part) return;
+    if (part.startsWith('[[')) node.append(text('mark', part.slice(2, -2)));
+    else node.append(document.createTextNode(part));
+  });
+  return node;
+}
+
+function say(word, button) {
+  import('./voice.js').then(voice => voice.speak(word, button)).catch(() => {});
+}
+
+// Book-style blocks: vocabulary cards, rule boards, paragraphs with a title, dialogues.
+function richBlock(root, block, label) {
+  if (Array.isArray(block.cards)) {
+    root.append(text('h4', block.title || label || 'كلمات'));
+    const grid = document.createElement('div');
+    grid.className = 'vocab-grid';
+    for (const card of block.cards) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'vocab-card';
+      b.setAttribute('aria-label', card.word + ' — ' + (card.en || ''));
+      b.append(text('span', card.emoji || ''), text('strong', card.word), text('small', [card.en, card.fr].filter(Boolean).join(' · ')));
+      b.firstChild.className = 'vocab-emoji';
+      b.onclick = () => say(card.word, b);
+      grid.append(b);
+    }
+    root.append(grid);
+    return true;
+  }
+  if (Array.isArray(block.lines)) {
+    const box = document.createElement('div');
+    box.className = 'rule-board';
+    box.append(text('h4', block.title || label || ''));
+    const list = document.createElement('ul');
+    for (const line of block.lines) list.append(marked('li', line));
+    box.append(list);
+    root.append(box);
+    return true;
+  }
+  if (Array.isArray(block.paragraphs)) {
+    const box = document.createElement('article');
+    box.className = 'reading-card';
+    if (block.emoji) box.append(text('div', block.emoji)), box.lastChild.className = 'reading-emoji';
+    box.append(text('h4', block.title || label || ''));
+    for (const para of block.paragraphs) box.append(text('p', para));
+    root.append(box);
+    return true;
+  }
+  if (Array.isArray(block.turns)) {
+    root.append(text('h4', block.title || label || ''));
+    const chat = document.createElement('div');
+    chat.className = 'chat';
+    const speakers = [...new Set(block.turns.map(turn => turn.who))];
+    for (const turn of block.turns) {
+      const row = document.createElement('div');
+      row.className = 'chat-row ' + (speakers.indexOf(turn.who) % 2 ? 'other' : 'self');
+      row.append(text('span', turn.who), text('p', turn.say));
+      row.firstChild.className = 'chat-who';
+      chat.append(row);
+    }
+    root.append(chat);
+    return true;
+  }
+  if (block.type === 'handwriting' && block.model) {
+    root.append(text('h4', label || 'نشاط'), text('p', block.content || ''));
+    drawingPad(root);
+    const model = document.createElement('details');
+    model.append(text('summary', 'نَمُوذَجٌ لِلْمُقَارَنَةِ بَعْدَ الْكِتَابَةِ'), text('p', block.model));
+    root.append(model);
+    return true;
+  }
+  return false;
+}
+
 function drawingPad(root) {
   const canvas = document.createElement('canvas');
   canvas.width = 900;
@@ -165,6 +245,7 @@ export function renderLessonBlock(root, block, label, recordingFile, previewUrls
     }
     return;
   }
+  if (richBlock(root, block, label)) return;
   root.append(text('h4', label || 'نشاط'), text('p', block.content || block.text || ''));
   if (block.type === 'handwriting') drawingPad(root);
   if (block.type === 'audio' && typeof block.audioId === 'string') {
