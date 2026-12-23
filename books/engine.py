@@ -43,6 +43,7 @@ SCI = {
     'tabir': ('تَعْبِيرٌ', 'تعبير', '--tabir', '💬', 'Expression'),
     'nahw': ('نَحْوٌ', 'نحو', '--nahw', '🧩', 'Grammar'),
     'sarf': ('صَرْفٌ', 'صرف', '--sarf', '🔧', 'Morphology'),
+    'adab': ('أَدَبٌ', 'أدب', '--adab', '🪶', 'Literature'),
     'muraja': ('مُرَاجَعَةٌ', 'مراجعة وتقويم', '--muraja', '✅', 'Review'),
     'test': ('اِخْتِبَارٌ', 'اختبار', '--test', '🏁', 'Test'),
 }
@@ -87,6 +88,8 @@ INS = {
     'classify': ('🗂️', 'صَنِّفِ الْكَلِمَاتِ فِي الْجَدْوَلِ.', 'Sort the words into the table.'),
     'irab': ('🧩', 'أَعْرِبْ مَا تَحْتَهُ خَطٌّ.', 'Parse the underlined words.'),
     'ruqaa': ('✒️', 'لَاحِظِ الْكَلِمَاتِ بِخَطِّ الرُّقْعَةِ، ثُمَّ اكْتُبْهَا مِثْلَهَا.', 'Notice the words in Ruqʿa script, then copy them.'),
+    'poem': ('🪶', 'اِسْتَمِعْ، ثُمَّ اقْرَأِ الْأَبْيَاتَ قِرَاءَةً مُعَبِّرَةً.', 'Listen, then read the verses expressively.'),
+    'vocalize': ('✍️', 'اِقْرَأِ النَّصَّ غَيْرَ الْمَشْكُولِ قِرَاءَةً صَحِيحَةً، ثُمَّ اضْبِطْ أَوَاخِرَ كَلِمَاتِهِ بِالشَّكْلِ.', 'Read the unvocalised text correctly, then add the case endings.'),
 }
 BOOK1_INS = ['listen', 'read', 'read_aloud', 'syll', 'words', 'sentences', 'forms', 'circle', 'listen_circle', 'connect', 'split', 'missing',
              'trace', 'copy', 'dictation', 'match', 'choose', 'complete', 'reorder', 'qa', 'text', 'dialogue', 'vocab', 'rule', 'talk',
@@ -197,7 +200,7 @@ def marks_word(n):
 
 def render_ex(ex, n, letters=None, header=True):
     k, it, kw = ex.kind, ex.items, ex.kw
-    flow = k in ('trace', 'copy', 'dictation', 'qa', 'reorder', 'transform', 'write', 'irab', 'ruqaa') or kw.get('flow')
+    flow = k in ('trace', 'copy', 'dictation', 'qa', 'reorder', 'transform', 'write', 'irab', 'ruqaa', 'vocalize') or kw.get('flow')
     out = [f'<div class="ex{" flow" if flow else ""}">', ins_html(ex, n) if header else '']
     if kw.get('passage'):
         ph, pp = kw['passage']
@@ -298,7 +301,7 @@ def render_ex(ex, n, letters=None, header=True):
         out.append(f'<ol class="items">{lis}</ol>')
     elif k == 'text':
         t = kw.get('heading', '')
-        paras = ''.join(f'<p style="margin:0 0 1.5mm">{e(p)}</p>' for p in it)
+        paras = ''.join(f'<p style="margin:0 0 1.5mm">{p if kw.get("rich") else e(p)}</p>' for p in it)  # rich: may hold <span class=hl>
         out.append(f'<div class="text">{f"<h3>{e(t)}</h3>" if t else ""}{kw.get("emo", "")}{paras}</div>')
     elif k == 'dialogue':
         av = kw.get('av', {})
@@ -356,6 +359,15 @@ def render_ex(ex, n, letters=None, header=True):
     elif k == 'ruqaa':
         out.append('<ol class="items">' + ''.join(
             f'<li style="display:block"><span class="ruqaa">{e(x)}</span>{lines(1)}</li>' for x in it) + '</ol>')
+    elif k == 'poem':
+        rows = ''.join(f'<tr><td style="width:47%;text-align:center;padding:1.5mm 2mm">{e(a)}</td><td style="width:6%"></td>'
+                       f'<td style="width:47%;text-align:center;padding:1.5mm 2mm">{e(b)}</td></tr>' for a, b in it)
+        who = f'<p style="text-align:center;font-size:13pt;color:#555;margin:1mm 0 0">— {e(kw["who"])}</p>' if kw.get('who') else ''
+        head = f'<h3>{e(kw["heading"])}</h3>' if kw.get('heading') else ''
+        out.append(f'<div class="text">{head}<table style="width:100%;border-collapse:collapse;font-size:23pt;line-height:2">{rows}</table>{who}</div>')
+    elif k == 'vocalize':
+        head = f'<h3>{e(kw["heading"])}</h3>' if kw.get('heading') else ''
+        out.append(f'<div class="text">{head}' + ''.join(f'<p class="bare" style="margin:0 0 2mm;font-size:21pt;line-height:3.1;word-spacing:2mm">{e(bare(x))}</p>' for x in it) + '</div>')
     elif k == 'vowel':
         out.append('<ol class="items cols3">' + ''.join(f'<li><span class="bare" style="font-size:34pt;line-height:2.4;letter-spacing:1.5mm">{e(b)}</span></li>' for b, _a in it) + '</ol>')
     else:
@@ -401,6 +413,8 @@ def key_text(ex):
         return '، '.join(f'{ar(i)}- {a}' for i, (_o, a) in enumerate(it, 1))
     if k == 'vowel':
         return '، '.join(f'{ar(i)}- {a}' for i, (_b, a) in enumerate(it, 1))
+    if k == 'vocalize':
+        return ' '.join(it)
     if k == 'conj':
         blanks = kw.get('blanks', ())
         return '، '.join(f'{it[r][0]} ({kw["head"][c + 1]}): {TAGS.sub("", it[r][1][c])}' for r, c in sorted(blanks)) or None
