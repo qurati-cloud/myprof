@@ -56,3 +56,20 @@ test('the tutor overlooks vowel marks and punctuation unless the task is about t
   assert.match(system.content, /تغافل تمامًا عن الحركات/);
   assert.match(system.content, /تغافل عن علامات الترقيم/);
 });
+
+test('the server drops notes about marks, punctuation and hamza when they are not graded', async () => {
+  const { applyGradingPolicy, gradingFocus } = await import('../worker/src/academy-tutor.js');
+  const ctx = { ...gradingFocus({ level: 1, title: 'الباء', objectives: [] }, { type: 'freeExpression' }), task: 'أَشِرْ إِلَى الْبَاءِ، وَقُلْ: هَذِهِ بَاءٌ.' };
+  const asked = applyGradingPolicy({ verdict: 'errors', corrected: 'أَشِرْ إِلَى البَاءِ وَقُلْ هَذَا بَاءٌ.', notes: ['«باء» مذكر', 'الباء مجرور بالكسرة'] }, ctx, 'أشر إلى الباء، وقل: هذه باء');
+  assert.equal(asked.verdict, 'correct');
+  assert.deepEqual(asked.notes, []);
+  const other = applyGradingPolicy({ verdict: 'errors', corrected: 'هَذَا بَيْتٌ كَبِيرٌ', notes: ['«أَشِرْ» بهمزة قطع', 'النعت يتبع المنعوت في التذكير'] }, ctx, 'هذه بيت كبيرة');
+  assert.deepEqual(other.notes, ['النعت يتبع المنعوت في التذكير']);
+  assert.equal(other.verdict, 'errors');
+});
+
+test('notes about pronouns are kept (الضمير is not a vowel mark)', async () => {
+  const { applyGradingPolicy } = await import('../worker/src/academy-tutor.js');
+  const r = applyGradingPolicy({ verdict: 'errors', corrected: 'هِيَ طَالِبَةٌ', notes: ['الضمير «هِيَ» للمؤنث'] }, { gradeMarks: false, gradePunctuation: false, gradeSpelling: false, task: '' }, 'هو طالبة');
+  assert.equal(r.notes.length, 1);
+});

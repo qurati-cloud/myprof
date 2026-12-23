@@ -32,8 +32,36 @@ export function gradingFocus(lesson, block = {}) {
   return {
     gradeMarks: ["vocalization", "parsing", "conjugation", "morphologyScale", "derivation"].includes(block.spec?.type) || MARKS_TASK.test(taskText),
     gradePunctuation: Number(lesson.level) >= 3 || PUNCT_TASK.test(taskText + " " + lessonText),
+    gradeSpelling: SPELL_TOPIC.test(taskText + " " + lessonText),
     topic: lessonText.slice(0, 300),
   };
+}
+const SPELL_TOPIC = /همز|الْهَمْز|المربوطة|الْمَرْبُوطَة|المقصورة|الْمَقْصُورَة|الإملاء|الْإِمْلَاء|التاء المفتوحة/u;
+
+// Letters only: no vowel marks or punctuation; spelling variants merged unless graded.
+export function skeleton(text, keepSpelling = false) {
+  let t = String(text).normalize("NFC").replace(/[\u064B-\u0652\u0670\u0640]/gu, "").replace(/[^\p{L}\s]/gu, " ");
+  if (!keepSpelling) t = t.replace(/[أإآٱ]/gu, "ا").replace(/ة/gu, "ه").replace(/ى/gu, "ي").replace(/ؤ/gu, "و").replace(/ئ/gu, "ي");
+  return t.replace(/\s+/g, " ").trim();
+}
+
+const MARK_NOTE = /حركة|الحركات|بالكسرة|بالفتحة|بالضمة|كسرة|فتحة|ضمّ?ة|سكون|شدّ?ة|تنوين|harakat|vowel mark|kasra|fatha|damma|sukun|shadda|tanwin|tanween/iu;
+const PUNCT_NOTE = /ترقيم|فاصلة|الفاصلة|نقطة|النقطة|علامة الاستفهام|punctuation|comma|full stop|period|question mark/iu;
+const SPELL_NOTE = /همزة|الهمزة|المربوطة|المقصورة|النقط|نقطت|hamza|ta marbuta|alif maqsura/iu;
+
+// The model does not always respect the policy, so the server enforces it.
+export function applyGradingPolicy(reply, ctx, text) {
+  const keep = Boolean(ctx.gradeSpelling);
+  const notes = reply.notes.filter(note =>
+    !(!ctx.gradeMarks && MARK_NOTE.test(note)) &&
+    !(!ctx.gradePunctuation && PUNCT_NOTE.test(note)) &&
+    !(!keep && SPELL_NOTE.test(note)));
+  const mine = skeleton(text, keep);
+  const sameAsModel = !ctx.gradeMarks && mine &&
+    (mine === skeleton(reply.corrected, keep) || skeleton(ctx.task, keep).includes(mine));
+  if (sameAsModel) return { ...reply, verdict: "correct", notes: [] };
+  if (!notes.length && reply.verdict === "errors") return { ...reply, verdict: "minor", notes };
+  return { ...reply, notes };
 }
 
 export function tutorMessages(ctx, text, helpLanguage) {
@@ -53,6 +81,8 @@ export function tutorMessages(ctx, text, helpLanguage) {
       : "• تغافل عن علامات الترقيم (الفاصلة والنقطة وعلامة الاستفهام والنقطتين) ولا تذكرها.",
     `• تغافل عن دقائق الرسم (الهمزات وصورها، التاء المربوطة والهاء، الألف المقصورة والياء، نقط الحروف) إلا إذا كانت من موضوع الدرس: «${ctx.topic || ""}».`,
     "• إن لم يبقَ إلا ما تتغافل عنه، فالحكم «correct» بلا ملاحظات.",
+    "• إذا كتب المتعلّم ما في المهمة أو المثال نفسه (بلا حركات أو ترقيم) فهو صحيح.",
+    "• أسماء حروف الهجاء يجوز تذكيرها وتأنيثها («هَذِهِ بَاءٌ» و«هَذَا بَاءٌ» كلاهما صحيح)، فلا تعدّ أحدهما خطأ.",
     "قواعد صارمة:",
     "١. صحّح الأخطاء النحوية والصرفية وأخطاء المطابقة (التذكير والتأنيث، الإفراد والتثنية والجمع، التعريف والتنكير) وحروف الجر والضمائر.",
     "٢. اكتب الجملة المصحَّحة بالفصحى مشكولة شكلًا تامًّا صحيحًا، وغيّر أقل ما يمكن واحتفظ بمعنى المتعلّم.",
@@ -130,7 +160,8 @@ export async function academyTutor(request, env, curriculum, { json, readJson, s
   try {
     const [system, user] = tutorMessages(ctx, text, String(body?.helpLanguage || "en"));
     const raw = await env.AI.run(TUTOR_MODEL, { instructions: system.content, input: user.content, reasoning: { effort: "medium" } });
-    const reply = parseTutorReply(raw);
+    const parsed = parseTutorReply(raw);
+    const reply = parsed && applyGradingPolicy(parsed, ctx, text);
     if (!reply) return json(request, env, { success: false, message: "تعذّر التصحيح الآن. حاول مرة أخرى.", detail: String(replyText(raw)).slice(0, 160) }, 502);
     return json(request, env, { success: true, source: "AI", model: TUTOR_MODEL, ...reply });
   } catch (error) {
