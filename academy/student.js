@@ -5,15 +5,16 @@ import { beginnerUi, beginnerBlocks, extraLessonHints, helpLanguages, helpIndexe
 import { beginnerLevelHelp } from './beginner-level-help.js?v=20261205-translated-titles';
 import { beginnerContentHelp } from './beginner-content-help.js?v=20261205-content-u8-adult-u9-u10';
 import { adultLevel2Ui, adultLevel2ContentHelp } from './adult-level2-help.js?v=20261223-simple';
-import { adultLevel3Ui } from './adult-level3-help.js?v=20261223-book4';
-import { adultLevel4Ui } from './adult-level4-help.js?v=20261223-book4';
+import { adultLevel3Ui } from './adult-level3-help.js?v=20261223-book5';
+import { adultLevel4Ui } from './adult-level4-help.js?v=20261223-book5';
+import { adultLevel5Ui } from './adult-level5-help.js?v=20261223-book5';
 import { preferReviewedTranslation } from './translation-display.mjs';
-Object.assign(beginnerUi, adultLevel2Ui, adultLevel3Ui, adultLevel4Ui);
+Object.assign(beginnerUi, adultLevel2Ui, adultLevel3Ui, adultLevel4Ui, adultLevel5Ui);
 Object.assign(beginnerContentHelp, adultLevel2ContentHelp);
 Object.assign(beginnerUi, beginnerLevelHelp);
 import { mountUnitAssessment } from './unit-assessment.js?v=20261223-simple';
 import { renderLessonBlock, mountRecordingPlayer } from './studio-lesson.js?v=20261223-simple';
-import{attachVoices}from './voice.js?v=20261223-help';import{mountTutors}from './tutor.js?v=20261210-app';import{mountExercise}from './exercises.js?v=20261223-simple';import{dueReviews,skillReport,recordAttempt}from './progress.mjs';const $=id=>document.getElementById(id);const cfg=await fetch('./curriculum.json?v=20261223-book4',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('تعذر تحميل المنهج');return r.json()});for (const lesson of cfg.lessons.filter(item => item.track==='adult' && item.level===2)) for (const block of lesson.blocks || []) if (block.spec?.prompt && adultLevel2ContentHelp[lesson.id]?.[block.id]) beginnerUi[block.spec.prompt] = adultLevel2ContentHelp[lesson.id][block.id];
+import{attachVoices}from './voice.js?v=20261223-help';import{mountTutors}from './tutor.js?v=20261210-app';import{mountExercise}from './exercises.js?v=20261223-simple';import{dueReviews,skillReport,recordAttempt}from './progress.mjs';const $=id=>document.getElementById(id);const cfg=await fetch('./curriculum.json?v=20261223-book5',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('تعذر تحميل المنهج');return r.json()});for (const lesson of cfg.lessons.filter(item => item.track==='adult' && item.level===2)) for (const block of lesson.blocks || []) if (block.spec?.prompt && adultLevel2ContentHelp[lesson.id]?.[block.id]) beginnerUi[block.spec.prompt] = adultLevel2ContentHelp[lesson.id][block.id];
 const published=cfg.lessons.filter(l=>l.reviewStatus==='approved'&&l.published===true);
 const audioOrigin = 'https://myprof-ai-api.quraaty.workers.dev';
 const recordingsPromise = (async () => {
