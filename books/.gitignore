@@ -1,4 +1,5 @@
 out/
 fonts/*.ttf
 fonts/*.otf
+!fonts/ArefRuqaa-Regular.ttf
 __pycache__/

@@ -99,7 +99,7 @@ def _bdr(tag, spec):
     return f'<w:{tag} w:val="{val}" w:sz="{sz}" w:space="{space}" w:color="{hx(color)}"/>'
 
 
-def rpr(size, bold=False, color=None, font=AR, rtl=True, outline=False, bdr=None, shd=None, spacing=None):
+def rpr(size, bold=False, color=None, font=AR, rtl=True, outline=False, bdr=None, shd=None, spacing=None, u=False):
     hs = round(size * 2)
     x = [f'<w:rFonts w:ascii="{font}" w:hAnsi="{font}" w:cs="{font}" w:eastAsia="{font}"/>']
     if bold:
@@ -111,6 +111,8 @@ def rpr(size, bold=False, color=None, font=AR, rtl=True, outline=False, bdr=None
     if spacing:
         x.append(f'<w:spacing w:val="{spacing}"/>')
     x.append(f'<w:sz w:val="{hs}"/><w:szCs w:val="{hs}"/>')
+    if u:
+        x.append('<w:u w:val="single"/>')
     if bdr:
         x.append(_bdr('bdr', bdr))
     if shd:
@@ -120,19 +122,19 @@ def rpr(size, bold=False, color=None, font=AR, rtl=True, outline=False, bdr=None
     return '<w:rPr>' + ''.join(x) + '</w:rPr>'
 
 
-def run(text, size=17, bold=False, color=None, outline=False, bdr=None, shd=None, spacing=None):
+def run(text, size=17, bold=False, color=None, outline=False, bdr=None, shd=None, spacing=None, font=None, u=False):
     """Arabic text (with any emoji or Latin inside it) as one or more runs."""
     if text is None or text == '':
         return ''
     out = []
     for cls, seg in segments(str(text)):
         if cls == 'emo':
-            font, rtl, sz = EMO, True, size * 0.8
+            face, rtl, sz = EMO, True, size * 0.8
         elif cls == 'lat':
-            font, rtl, sz = EN, False, max(size * 0.6, 8)
+            face, rtl, sz = EN, False, max(size * 0.6, 8)
         else:
-            font, rtl, sz = AR, True, size
-        out.append(f'<w:r>{rpr(sz, bold, color, font, rtl, outline, bdr, shd, spacing)}<w:t xml:space="preserve">{escape(seg)}</w:t></w:r>')
+            face, rtl, sz = font or AR, True, size
+        out.append(f'<w:r>{rpr(sz, bold, color, face, rtl, outline, bdr, shd, spacing, u)}<w:t xml:space="preserve">{escape(seg)}</w:t></w:r>')
     return ''.join(out)
 
 

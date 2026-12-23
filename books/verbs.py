@@ -23,6 +23,8 @@ PRES_SUF = {'1s': DA, '1p': DA, '2ms': DA, '2fs': KA + 'ينَ', '2d': FA + 'ا�
             '3ms': DA, '3fs': DA, '3md': FA + 'انِ', '3fd': FA + 'انِ', '3mp': DA + 'ونَ', '3fp': SU + 'نَ'}
 # jussive (imperative and prohibition) and subjunctive endings
 JUSS_SUF = {'2ms': SU, '2fs': KA + 'ي', '2d': FA + 'ا', '2mp': DA + 'وا', '2fp': SU + 'نَ'}
+JAZM_SUF = {'1s': SU, '1p': SU, '2ms': SU, '2fs': KA + 'ي', '2d': FA + 'ا', '2mp': DA + 'وا', '2fp': SU + 'نَ',
+            '3ms': SU, '3fs': SU, '3md': FA + 'ا', '3fd': FA + 'ا', '3mp': DA + 'وا', '3fp': SU + 'نَ'}
 SUBJ_SUF = {'1s': FA, '1p': FA, '2ms': FA, '2fs': KA + 'ي', '2d': FA + 'ا', '2mp': DA + 'وا', '2fp': SU + 'نَ',
             '3ms': FA, '3fs': FA, '3md': FA + 'ا', '3fd': FA + 'ا', '3mp': DA + 'وا', '3fp': SU + 'نَ'}
 
@@ -63,12 +65,16 @@ class Verb:
         parts = {'past': self.past_parts, 'pres': self.pres_parts, 'amr': self.amr_parts,
                  'nahy': lambda q: ('لَا ت' + self.pv, self.sstem, JUSS_SUF[q]),
                  'subj': lambda q: (PRES_PRE[q] + self.pv, self.sstem, SUBJ_SUF[q]),
+                 'lan': lambda q: ('لَنْ ' + PRES_PRE[q] + self.pv, self.sstem, SUBJ_SUF[q]),
+                 'lam': lambda q: ('لَمْ ' + PRES_PRE[q] + self.pv, self.sstem, JAZM_SUF[q]),
                  'fut': lambda q: ('سَ' + PRES_PRE[q] + self.pv, self.sstem, PRES_SUF[q])}[tense](p)
         pre, st, suf = parts
         if not marked:
             return pre + st + suf
         if tense == 'nahy':
             return 'لَا ' + hl('ت' + self.pv) + st + hl(suf)
+        if tense in ('lan', 'lam'):
+            return pre + st + hl(suf)
         return hl(pre) + st + hl(suf)
 
     def table(self, tenses, persons=None, marked=False):
@@ -80,4 +86,4 @@ class Verb:
         return rows
 
 
-TENSE_HEAD = {'past': 'الْمَاضِي', 'pres': 'الْمُضَارِعُ', 'amr': 'الْأَمْرُ', 'nahy': 'النَّهْيُ', 'fut': 'الْمُسْتَقْبَلُ', 'subj': 'بَعْدَ «أَنْ»'}
+TENSE_HEAD = {'past': 'الْمَاضِي', 'pres': 'الْمُضَارِعُ', 'amr': 'الْأَمْرُ', 'nahy': 'النَّهْيُ', 'fut': 'الْمُسْتَقْبَلُ', 'subj': 'بَعْدَ «أَنْ»', 'lan': 'مَعَ «لَنْ»', 'lam': 'مَعَ «لَمْ»'}

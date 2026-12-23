@@ -1,4 +1,5 @@
 @font-face{font-family:"BookArabic";src:url("fonts/TraditionalArabic.ttf")}
+@font-face{font-family:"Ruqaa";src:url("fonts/ArefRuqaa-Regular.ttf")}
 @page{size:A4;margin:14mm 14mm 16mm 14mm}
 :root{--ink:#1d2433;--muted:#5d6779;--line:#c9d1dd;--paper:#fff;
 --qiraa:#1f6feb;--kitaba:#8250df;--imla:#bf3989;--muhadatha:#1a7f37;--tabir:#b35900;--nahw:#cf222e;--sarf:#7d4e00;--muraja:#4b5563;--test:#0e7490}
@@ -119,3 +120,5 @@ table.plain th{background:#eef2f8}
 .conj td.p{font-size:16pt;color:var(--muted);white-space:nowrap}
 .conj th{font-size:14pt}
 .verb-h{font-size:20pt;font-weight:bold;color:var(--sc,#1f6feb);margin-bottom:1mm}
+
+.ruqaa{font-family:"Ruqaa","BookArabic",serif;font-size:26pt;line-height:2;color:var(--imla)}
