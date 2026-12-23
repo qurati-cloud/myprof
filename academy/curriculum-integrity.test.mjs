@@ -58,9 +58,10 @@ test('unit headings and later lesson hints are available in every supported help
   const { adultLevel2Ui } = await import('./adult-level2-help.js');
   const { adultLevel3Ui } = await import('./adult-level3-help.js');
   const { adultLevel4Ui } = await import('./adult-level4-help.js');
+  const { adultLevel5Ui } = await import('./adult-level5-help.js');
   for (const lesson of published.filter(lesson => lesson.unitNumber)) {
     for (const index of Object.values(helpIndexes)) {
-      assert((beginnerUi[lesson.unitTitle] || adultLevel2Ui[lesson.unitTitle] || adultLevel3Ui[lesson.unitTitle] || adultLevel4Ui[lesson.unitTitle])?.[index]?.trim(), lesson.unitTitle);
+      assert((beginnerUi[lesson.unitTitle] || adultLevel2Ui[lesson.unitTitle] || adultLevel3Ui[lesson.unitTitle] || adultLevel4Ui[lesson.unitTitle] || adultLevel5Ui[lesson.unitTitle])?.[index]?.trim(), lesson.unitTitle);
       if (lesson.level === 1 && lesson.unitNumber > 3) {
         for (const block of lesson.blocks.filter(block => block.hint)) {
           assert(extraLessonHints[block.hint]?.[index]?.trim(), lesson.id + ':' + block.id);
