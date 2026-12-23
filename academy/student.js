@@ -4,14 +4,14 @@ import { mountReadingPractice } from './reading-practice.js?v=20261203-related-l
 import { beginnerUi, beginnerBlocks, extraLessonHints, helpLanguages, helpIndexes } from './beginner-help.js?v=20261205-feedback';
 import { beginnerLevelHelp } from './beginner-level-help.js?v=20261205-translated-titles';
 import { beginnerContentHelp } from './beginner-content-help.js?v=20261205-content-u8-adult-u9-u10';
-import { adultLevel2Ui, adultLevel2ContentHelp } from './adult-level2-help.js?v=20261223-book2';
+import { adultLevel2Ui, adultLevel2ContentHelp } from './adult-level2-help.js?v=20261223-simple';
 import { preferReviewedTranslation } from './translation-display.mjs';
 Object.assign(beginnerUi, adultLevel2Ui);
 Object.assign(beginnerContentHelp, adultLevel2ContentHelp);
 Object.assign(beginnerUi, beginnerLevelHelp);
-import { mountUnitAssessment } from './unit-assessment.js?v=20261206-comprehension-forms';
-import { renderLessonBlock, mountRecordingPlayer } from './studio-lesson.js?v=20261223-book2';
-import{attachVoices}from './voice.js?v=20261210-app';import{mountTutors}from './tutor.js?v=20261210-app';import{mountExercise}from './exercises.js?v=20261223-book2';import{dueReviews,skillReport,recordAttempt}from './progress.mjs';const $=id=>document.getElementById(id);const cfg=await fetch('./curriculum.json?v=20261223-book2',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('تعذر تحميل المنهج');return r.json()});for (const lesson of cfg.lessons.filter(item => item.track==='adult' && item.level===2)) for (const block of lesson.blocks || []) if (block.spec?.prompt && adultLevel2ContentHelp[lesson.id]?.[block.id]) beginnerUi[block.spec.prompt] = adultLevel2ContentHelp[lesson.id][block.id];
+import { mountUnitAssessment } from './unit-assessment.js?v=20261223-simple';
+import { renderLessonBlock, mountRecordingPlayer } from './studio-lesson.js?v=20261223-simple';
+import{attachVoices}from './voice.js?v=20261210-app';import{mountTutors}from './tutor.js?v=20261210-app';import{mountExercise}from './exercises.js?v=20261223-simple';import{dueReviews,skillReport,recordAttempt}from './progress.mjs';const $=id=>document.getElementById(id);const cfg=await fetch('./curriculum.json?v=20261223-simple',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('تعذر تحميل المنهج');return r.json()});for (const lesson of cfg.lessons.filter(item => item.track==='adult' && item.level===2)) for (const block of lesson.blocks || []) if (block.spec?.prompt && adultLevel2ContentHelp[lesson.id]?.[block.id]) beginnerUi[block.spec.prompt] = adultLevel2ContentHelp[lesson.id][block.id];
 const published=cfg.lessons.filter(l=>l.reviewStatus==='approved'&&l.published===true);
 const audioOrigin = 'https://myprof-ai-api.quraaty.workers.dev';
 const recordingsPromise = (async () => {
@@ -323,7 +323,7 @@ function renderLessonList(root, lessons) {
     const panel = document.createElement('details');
     panel.className = 'unit-assessment';
     const summary = document.createElement('summary');
-    summary.textContent = bilingual('القياس القبلي والختامي');
+    summary.textContent = bilingual('✅ اختبر نفسك');
     const content = document.createElement('div');
     const localizedAssessment = {...assessment};
     for (const stage of ['baseline','exit']) localizedAssessment[stage] = (assessment[stage] || []).map(question => ({...question, passageTranslations: adultLevel2ContentHelp[question.lessonId]?.read ? Object.fromEntries(Object.entries(helpIndexes).map(([language,index]) => [language, adultLevel2ContentHelp[question.lessonId].read[index]])) : question.passageTranslations}));
@@ -473,7 +473,7 @@ function appendLessonNavigation(root, lesson, resumeActivity) {
     previous.hidden = current === 0 && !lessons[index - 1];
     const nextLabel = current < steps.length - 1 ? 'النشاط التالي' :
       lessons[index + 1] ? 'الدرس التالي' :
-      guidedTrial && document.querySelector('#trial-exit details') ? 'اذهب إلى القياس الختامي' : 'العودة إلى قائمة الدروس';
+      guidedTrial && document.querySelector('#trial-exit details') ? 'اذهب إلى الاختبار' : 'العودة إلى قائمة الدروس';
     next.textContent = bilingual(nextLabel);
     if (moveFocus && steps[current]) {
       steps[current].tabIndex = -1;
@@ -506,7 +506,7 @@ function renderGuidedTrial() {
   const heading = document.createElement('h2');
   heading.textContent = bilingual('مسار البداية في التجربة المجانية');
   root.replaceChildren(heading);
-  p(root, bilingual('ابدأ بالقياس القبلي، ثم ادرس الدروس وأجرِ القياس الختامي.'));
+  p(root, bilingual('جرّب اختبارًا قصيرًا، ثم ادرس الدروس، ثم أعد الاختبار لترى تقدّمك.'));
   p(root, bilingual('تُحفظ نتائج التمارين في هذا المتصفح.'));
   const assessment = cfg.unitAssessments.find(unit => unit.track === track && unit.level === 1 && unit.unitNumber === 1);
   const panel = document.createElement('div');
