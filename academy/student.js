@@ -319,7 +319,8 @@ function renderLessonList(root, lessons) {
     const firstLesson = lessons.find(lesson => lesson.unitNumber === unitNumber);
     const assessment = cfg.unitAssessments?.find(item => item.unitNumber === unitNumber &&
       item.track === firstLesson.track && item.level === firstLesson.level);
-    if (!assessment) continue;
+    // The self-test is now the last pages of the unit's last lesson; no separate card.
+    if (!assessment || lessons.some(lesson => lesson.unitNumber === unitNumber && lesson.blocks?.some(block => block.id === 'check-intro'))) continue;
     const panel = document.createElement('details');
     panel.className = 'unit-assessment';
     const summary = document.createElement('summary');
