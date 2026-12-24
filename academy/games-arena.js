@@ -54,7 +54,7 @@ export function arenaGames(curriculum) {
 }
 
 async function start() {
-  const curriculum = await fetch('./curriculum.json?v=20261224-child3', { cache: 'no-store' }).then(r => r.json());
+  const curriculum = await fetch('./curriculum.json?v=20261224-child4', { cache: 'no-store' }).then(r => r.json());
   const games = arenaGames(curriculum);
   const params = new URLSearchParams(location.search);
   let track = params.get('track') === 'adult' ? 'adult' : params.get('track') === 'child' ? 'child' : (localStorage.getItem('academy-track') === 'adult' ? 'adult' : 'child');

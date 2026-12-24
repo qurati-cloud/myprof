@@ -4,7 +4,7 @@ import test from 'node:test';
 
 const curriculum = JSON.parse(readFileSync(new URL('./curriculum.json', import.meta.url)));
 const { childUi } = await import('./child-help.js');
-const LEVELS = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+const LEVELS = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15];
 const lessons = curriculum.lessons.filter(lesson => lesson.track === 'child' && LEVELS.includes(lesson.level));
 const assessments = curriculum.unitAssessments.filter(unit => unit.track === 'child' && LEVELS.includes(unit.level));
 const marks = /[\u064B-\u0652]/u;
