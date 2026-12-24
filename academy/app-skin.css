@@ -61,6 +61,8 @@ body.in-lesson .lesson-step .ai-tutor-go,.ai-tutor-go{width:100%;margin:12px 0 0
 .vocab-card{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:14px 8px!important;margin:0!important;background:#fff!important;color:var(--app-ink)!important;border:2px solid var(--app-line)!important;box-shadow:0 3px 0 var(--app-line);min-height:132px;width:100%}
 .vocab-card:active{box-shadow:none}
 .vocab-card .vocab-emoji{font-size:2.4rem;line-height:1.1}
+.vocab-card .vocab-root{font-size:.95rem;letter-spacing:.35em;color:#8a5a00;background:#fff4dc;border-radius:999px;padding:2px 12px}
+.vocab-card small.vocab-meaning{direction:rtl;font-size:.95rem;color:var(--app-ink);line-height:1.6}
 .vocab-card strong{font-size:1.55rem;font-weight:700;line-height:1.6}
 .vocab-card small{direction:ltr;font-size:.82rem;color:#5f7169;font-weight:500;text-align:center}
 .rule-board{background:linear-gradient(160deg,#fffaf0,#fff4dc);border:2px solid #f4dfae;border-radius:var(--app-radius);padding:16px 18px}

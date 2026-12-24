@@ -4,7 +4,7 @@ import test from 'node:test';
 
 const curriculum = JSON.parse(readFileSync(new URL('./curriculum.json', import.meta.url)));
 const { childUi } = await import('./child-help.js');
-const LEVELS = [2, 3, 4, 5, 6, 7, 8, 9];
+const LEVELS = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
 const lessons = curriculum.lessons.filter(lesson => lesson.track === 'child' && LEVELS.includes(lesson.level));
 const assessments = curriculum.unitAssessments.filter(unit => unit.track === 'child' && LEVELS.includes(unit.level));
 const marks = /[\u064B-\u0652]/u;
@@ -54,9 +54,16 @@ test('stories, words and chants are fully vocalised, and a unit never repeats a 
       for (const word of texts.join(' ').split(/\s+/)) if (/\p{Script=Arabic}{2,}/u.test(word)) assert(marks.test(word), lesson.id + ': ' + word);
     }
     const vocab = lesson.blocks.find(block => block.id === 'vocab');
-    if (vocab) assert.equal(new Set(vocab.cards.map(card => card.emoji)).size, vocab.cards.length, lesson.id);
+    if (vocab && lesson.level < 10) assert.equal(new Set(vocab.cards.map(card => card.emoji)).size, vocab.cards.length, lesson.id);
+    if (vocab && lesson.level >= 10) {
+      // From level 10 a word comes with its root and an Arabic meaning instead of a picture.
+      assert(vocab.cards.every(card => card.root && card.meaning && !card.emoji), lesson.id);
+      assert.equal(new Set(vocab.cards.map(card => card.root)).size, vocab.cards.length, lesson.id + ': repeated root');
+      assert.equal(new Set(vocab.cards.map(card => card.meaning)).size, vocab.cards.length, lesson.id + ': repeated meaning');
+      for (const card of vocab.cards) for (const word of card.meaning.split(/\s+/)) if (/\p{Script=Arabic}{2,}/u.test(word)) assert(marks.test(word), lesson.id + ': ' + word);
+    }
   }
-  const all = lessons.flatMap(lesson => lesson.blocks.filter(block => block.id === 'vocab').flatMap(block => block.cards.map(card => card.emoji)));
+  const all = lessons.flatMap(lesson => lesson.blocks.filter(block => block.id === 'vocab').flatMap(block => block.cards.filter(card => card.emoji).map(card => card.emoji)));
   assert.equal(new Set(all).size, all.length, 'a picture is reused across units');
 });
 

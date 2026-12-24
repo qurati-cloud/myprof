@@ -24,7 +24,7 @@ TRUE, FALSE = 'صَحِيحٌ ✔️', 'خَطَأٌ ✖️'
 LESSON_TITLES = ['أَسْمَعُ وَأَتَعَرَّفُ', 'أَقْرَأُ وَأَفْهَمُ', 'أَلْعَبُ بِاللُّغَةِ', 'أَكْتُبُ وَأُغَنِّي']
 RUBRIC = ('يُقَيَّمُ الطِّفْلُ فِي كُلِّ مَهَارَةٍ وَحْدَهَا: الِاسْتِمَاعُ وَالْمُفْرَدَاتُ، وَفَهْمُ الْمَقْرُوءِ، وَالتَّطْبِيقُ اللُّغَوِيُّ، '
           'وَالْكِتَابَةُ، وَالتَّعْبِيرُ الشَّفَهِيُّ. يُرَاجِعُ الْمُدَرِّسُ الْكِتَابَةَ وَالْكَلَامَ.')
-LEVELS = [2, 3, 4, 5, 6, 7, 8, 9]
+LEVELS = [n for n in range(2, 16) if (HERE / f'lv{n:02d}.py').exists()]
 
 
 def hl(s):
@@ -84,25 +84,44 @@ def unit_lessons(level, meta, n, u):
                 'expressionAssessment': {'speaking': {'required': True, 'humanReview': True},
                                          'writing': {'required': True, 'humanReview': True}}}
 
-    # 1 — words and pictures
+    # 1 — words: pictures for the young; root and meaning (مختار الصحاح order) from level 10
     words = u['words']
-    cards = [{'word': w, 'emoji': e, 'en': en} for w, e, en in words]
-    pairs = [[w, e] for w, e, _en in words]
-    rng.shuffle(pairs)
-    b1 = [{'id': 'vocab', 'type': 'animatedBoard', 'title': 'كَلِمَاتُ الْوَحْدَةِ', 'cards': cards,
-           'content': 'كَلِمَاتُ الْوَحْدَةِ: ' + '، '.join(w for w, _e, _en in words)},
-          {'id': 'vocab-game', 'type': 'game', 'skill': 'المفردات',
-           'spec': {'type': 'memory', 'title': 'طَابِقِ الْكَلِمَةَ بِصُورَتِهَا', 'instructions': 'اقلب بطاقتين: الكلمة وصورتها.', 'pairs': pairs[:8]}}]
-    allw = [w for w, _e, _en in words]
-    for i, (w, e, _en) in enumerate(words[:5], 1):
-        b1.append(quiz(f'pic{i}', f'مَا هَذَا؟ {e}', opts(w, allw, rng), w, 'المفردات'))
-    spell = [{'word': w, 'hint': e} for w, e, _en in words if short(w)]
+    allw = [w[0] for w in words]
+    if len(words[0]) == 4:
+        cards = [{'word': w, 'root': r, 'meaning': m, 'en': en} for w, r, m, en in words]
+        pairs = [[w, r] for w, r, _m, _en in words]
+        rng.shuffle(pairs)
+        b1 = [{'id': 'vocab', 'type': 'animatedBoard', 'title': 'كَلِمَاتُ الْوَحْدَةِ', 'cards': cards,
+               'content': 'كَلِمَاتُ الْوَحْدَةِ: ' + '؛ '.join(f'{w} ({r}): {m}' for w, r, m, _en in words)},
+              {'id': 'vocab-game', 'type': 'game', 'skill': 'المفردات',
+               'spec': {'type': 'memory', 'title': 'طَابِقِ الْكَلِمَةَ بِجِذْرِهَا', 'instructions': 'اقلب بطاقتين: الكلمة وجذرها.', 'pairs': pairs[:8]}}]
+        means = [m for _w, _r, m, _en in words]
+        for i, (w, _r, m, _en) in enumerate(words[:5], 1):
+            b1.append(quiz(f'pic{i}', f'مَا مَعْنَى «{w}»؟', opts(m, means, rng), m, 'المفردات'))
+        spell = [{'word': w, 'hint': m} for w, _r, m, _en in words if short(w)]
+        say_text = 'اقْرَأْ كُلَّ كَلِمَةٍ بِصَوْتٍ عَالٍ، وَاذْكُرْ جِذْرَهَا وَمَعْنَاهَا، ثُمَّ اسْتَعْمِلْهَا فِي جُمْلَةٍ: '
+        obj1 = ['أن يتعرّف الطالب كلمات الوحدة: جذرها، ثم الكلمة، ثم معناها.', 'أن يربط الكلمة بجذرها ويكتبها كتابة صحيحة.']
+        spell_note = 'اقرأ المعنى، ثم اضغط حروف الكلمة بالترتيب.'
+    else:
+        cards = [{'word': w, 'emoji': e, 'en': en} for w, e, en in words]
+        pairs = [[w, e] for w, e, _en in words]
+        rng.shuffle(pairs)
+        b1 = [{'id': 'vocab', 'type': 'animatedBoard', 'title': 'كَلِمَاتُ الْوَحْدَةِ', 'cards': cards,
+               'content': 'كَلِمَاتُ الْوَحْدَةِ: ' + '، '.join(allw)},
+              {'id': 'vocab-game', 'type': 'game', 'skill': 'المفردات',
+               'spec': {'type': 'memory', 'title': 'طَابِقِ الْكَلِمَةَ بِصُورَتِهَا', 'instructions': 'اقلب بطاقتين: الكلمة وصورتها.', 'pairs': pairs[:8]}}]
+        for i, (w, e, _en) in enumerate(words[:5], 1):
+            b1.append(quiz(f'pic{i}', f'مَا هَذَا؟ {e}', opts(w, allw, rng), w, 'المفردات'))
+        spell = [{'word': w, 'hint': e} for w, e, _en in words if short(w)]
+        say_text = 'قُلْ كُلَّ كَلِمَةٍ بِصَوْتٍ عَالٍ، ثُمَّ أَشِرْ إِلَى صُورَتِهَا: '
+        obj1 = ['أن يسمع الطفل كلمات الوحدة وينطقها ويربطها بصورها.', 'أن يركّب الكلمات القصيرة من حروفها.']
+        spell_note = 'انظر إلى الصورة، ثم اضغط الحروف بالترتيب.'
     if spell:
         b1.append({'id': 'spell-game', 'type': 'game', 'skill': 'الإملاء',
-                   'spec': {'type': 'buildWord', 'title': 'رَكِّبِ الْكَلِمَةَ', 'instructions': 'انظر إلى الصورة، ثم اضغط الحروف بالترتيب.',
+                   'spec': {'type': 'buildWord', 'title': 'رَكِّبِ الْكَلِمَةَ', 'instructions': spell_note,
                             'rounds': min(5, len(spell)), 'words': spell}})
-    b1.append({'id': 'say', 'type': 'freeExpression', 'content': 'قُلْ كُلَّ كَلِمَةٍ بِصَوْتٍ عَالٍ، ثُمَّ أَشِرْ إِلَى صُورَتِهَا: ' + '، '.join(allw)})
-    l1 = lesson(1, b1, ['أن يسمع الطفل كلمات الوحدة وينطقها ويربطها بصورها.', 'أن يركّب الكلمات القصيرة من حروفها.'], allw[:4])
+    b1.append({'id': 'say', 'type': 'freeExpression', 'content': say_text + '، '.join(allw)})
+    l1 = lesson(1, b1, obj1, allw[:4])
 
     # 2 — the story
     t_title, paras, emo = u['text']
@@ -171,6 +190,7 @@ LESSON_HELP = {
     '📜 أَحْفَظُ': ['📜 I memorise', '📜 Je mémorise', '📜 Memorizo', '📜 Saya hafal', '📜 Ezberliyorum'],
     '🎵 أُنْشُودَةُ الْوَحْدَةِ': ['🎵 The unit’s song', '🎵 La chanson de l’unité', '🎵 La canción de la unidad', '🎵 Lagu unit', '🎵 Ünitenin şarkısı'],
     'طَابِقِ الْكَلِمَةَ بِصُورَتِهَا': ['Match the word to its picture', 'Associe le mot à son image', 'Une la palabra con su imagen', 'Padankan perkataan dengan gambarnya', 'Kelimeyi resmiyle eşleştir'],
+    'طَابِقِ الْكَلِمَةَ بِجِذْرِهَا': ['Match the word to its root', 'Associe le mot à sa racine', 'Une la palabra con su raíz', 'Padankan perkataan dengan akar katanya', 'Kelimeyi köküyle eşleştir'],
     'رَكِّبِ الْكَلِمَةَ': ['Build the word', 'Construis le mot', 'Forma la palabra', 'Bina perkataan', 'Kelimeyi oluştur'],
     'صَحِيحٌ أَمْ خَطَأٌ؟': ['True or false?', 'Vrai ou faux ?', '¿Verdadero o falso?', 'Betul atau salah?', 'Doğru mu yanlış mı?'],
 }
@@ -184,7 +204,7 @@ def write_help(levels):
             ui[u['title']] = list(u['help'])
     out = HERE.parent.parent / 'academy' / 'child-help.js'
     rows = ',\n'.join(f'  {json.dumps(k, ensure_ascii=False)}:{json.dumps(v, ensure_ascii=False)}' for k, v in ui.items())
-    out.write_text('// Children levels 2–9 (books/child/lvNN.py): help-language versions of unit titles, lesson titles and the fixed\n'
+    out.write_text('// Children levels 2–15 (books/child/lvNN.py): help-language versions of unit titles, lesson titles and the fixed\n'
                    '// headings, in the order of helpIndexes: en, fr, es, ms, tr. Generated by books/child/to_site.py.\n'
                    f'export const childUi = {{\n{rows},\n}};\n')
 
