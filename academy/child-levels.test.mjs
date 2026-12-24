@@ -4,7 +4,7 @@ import test from 'node:test';
 
 const curriculum = JSON.parse(readFileSync(new URL('./curriculum.json', import.meta.url)));
 const { childUi } = await import('./child-help.js');
-const LEVELS = [2, 3, 4, 5];
+const LEVELS = [2, 3, 4, 5, 6, 7, 8, 9];
 const lessons = curriculum.lessons.filter(lesson => lesson.track === 'child' && LEVELS.includes(lesson.level));
 const assessments = curriculum.unitAssessments.filter(unit => unit.track === 'child' && LEVELS.includes(unit.level));
 const marks = /[\u064B-\u0652]/u;
@@ -61,7 +61,7 @@ test('stories, words and chants are fully vocalised, and a unit never repeats a 
 });
 
 test('each unit ends with its self-test, and has a balanced comprehension assessment', () => {
-  assert.equal(assessments.length, 56);
+  assert.equal(assessments.length, LEVELS.length * 14);
   for (const unit of assessments) {
     assert.equal(unit.kind, 'comprehension');
     assert(unit.baseline.length >= 2 && unit.baseline.length === unit.exit.length, unit.id);
