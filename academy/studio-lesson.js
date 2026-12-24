@@ -33,8 +33,16 @@ function richBlock(root, block, label) {
       b.type = 'button';
       b.className = 'vocab-card';
       b.setAttribute('aria-label', card.word + ' — ' + (card.en || ''));
-      b.append(text('span', card.emoji || ''), text('strong', card.word), text('small', [card.en, card.fr].filter(Boolean).join(' · ')));
-      b.firstChild.className = 'vocab-emoji';
+      if (card.root) {
+        // Older learners: root, then the word, then its meaning (مختار الصحاح order).
+        const meaning = text('small', card.meaning || '');
+        meaning.className = 'vocab-meaning';
+        b.append(text('span', card.root), text('strong', card.word), meaning, text('small', card.en || ''));
+        b.firstChild.className = 'vocab-root';
+      } else {
+        b.append(text('span', card.emoji || ''), text('strong', card.word), text('small', [card.en, card.fr].filter(Boolean).join(' · ')));
+        b.firstChild.className = 'vocab-emoji';
+      }
       b.onclick = () => say(card.word, b);
       grid.append(b);
     }
